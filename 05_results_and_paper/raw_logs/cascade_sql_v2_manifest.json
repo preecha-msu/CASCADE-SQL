@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0-init",
+  "release_tag": "CASCADE-SQL_V2",
+  "branched_from_v1_commit": "d01c1a70a73a11e556a6fe120f7a3d8580874196",
+  "timestamp_utc": "2026-11-28T16:57:22.982516+00:00",
+  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v2",
+  "git_branch": "v2-main",
+  "isolation_policy": "Strict V2 Isolation \u2014 Zero Modification to V1 Files, main Branch, or v1.0.0 Tag",
+  "v2_target_packages": {
+    "full_archive": "CASCADE-SQL_V2.zip",
+    "manuscript_archive": "05_results_and_paper/CASCADE-SQL_manuscript_V2.zip",
+    "manifest": "05_results_and_paper/raw_logs/cascade_sql_v2_manifest.json"
+  }
+}

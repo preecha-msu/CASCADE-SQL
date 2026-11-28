@@ -12,6 +12,7 @@ Gemini_Generated_Image_*.jpg
 *.bak
 *~
 CASCADE-SQL_V1.zip
+CASCADE-SQL_V2.zip
 
 # Large Raw Datasets, PyTorch Checkpoints & Intermediate Binary Arrays (Tracked via SHA-256 Manifest)
 01_datasets/raw/**/*.csv
