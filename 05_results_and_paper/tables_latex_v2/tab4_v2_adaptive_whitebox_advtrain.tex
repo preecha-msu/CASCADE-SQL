@@ -1,0 +1,22 @@
+\begin{table*}[htbp]
+\centering
+\caption{Adversarial evaluation across query budgets up to $B=1,000$ ($200,000$ queries), White-Box Router-Aware attacks targeting $(\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65)$, and Adversarial Fine-Tuning mitigation ($N=200$ held-out SQLi seeds).}
+\label{tab:v2_adaptive_whitebox_advtrain}
+\footnotesize
+\begin{tabular}{lrrrrl}
+\toprule
+\textbf{Threat Model \& Budget} & \textbf{Oracle Queries} & \textbf{Stage-1 Recall (ASR)} & \textbf{Cascade Recall [95\% CI] (ASR)} & \textbf{Escalated} & \textbf{Pairs $(b,c)$ / $p$-val} \\
+\midrule
+Grey-Box WAF-A-MoLE ($B=0$) & 0 & 100.00\% (0.0\%) & \textbf{100.00\%} [98.2\%, 100.0\%] (0.0\%) & 2.5\% & (0, 0) / $1.0000$ \\
+Grey-Box WAF-A-MoLE ($B=24$) & 4,800 & 93.50\% (6.5\%) & \textbf{95.00\%} [91.0\%, 97.6\%] (5.0\%) & 11.5\% & (3, 0) / $0.2500$ \\
+Grey-Box WAF-A-MoLE ($B=100$) & 20,000 & 91.50\% (8.5\%) & \textbf{94.50\%} [90.4\%, 97.2\%] (5.5\%) & 13.5\% & (6, 0) / $0.0312$ \\
+Grey-Box WAF-A-MoLE ($B=500$) & 100,000 & 91.50\% (8.5\%) & \textbf{94.50\%} [90.4\%, 97.2\%] (5.5\%) & 13.5\% & (6, 0) / $0.0312$ \\
+Grey-Box WAF-A-MoLE ($B=1,000$) & 200,000 & 91.50\% (8.5\%) & \textbf{94.50\%} [90.4\%, 97.2\%] (5.5\%) & 13.5\% & (6, 0) / $0.0312$ \\
+\midrule
+White-Box Router-Aware ($B=200$, Frozen) & 40,000 & --- & \textbf{96.00\%} [92.3\%, 98.3\%] (4.0\% ASR) & --- & 7 Fast-Benign / 1 Stage-2 \\
+\midrule
+\textbf{Adversarially Fine-Tuned} vs Grey-Box ($B=1,000$) & 200,000 & --- & \textbf{99.00\%} [96.4\%, 99.9\%] (\textbf{1.0\% ASR}) & --- & Clean Test F1: 0.9984 \\
+\textbf{Adversarially Fine-Tuned} vs White-Box ($B=200$) & 40,000 & --- & \textbf{99.00\%} [96.4\%, 99.9\%] (\textbf{1.0\% ASR}) & --- & Clean Test FPR: 0.32\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

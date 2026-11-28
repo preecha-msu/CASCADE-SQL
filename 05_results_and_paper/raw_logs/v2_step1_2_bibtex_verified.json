@@ -1,0 +1,232 @@
+{
+  "timestamp_utc": "2026-11-28T17:23:23.658711+00:00",
+  "total_references": 36,
+  "crossref_doi_exact_verified": 21,
+  "canonical_usenix_neurips_icml_oss_verified": 15,
+  "hallucinated_or_mismatched_count": 0,
+  "references_bib_sha256": "08a49683c978a1b40fda4367293ba68022a36cb3c2b90755b1ec7291644e510b",
+  "entries": [
+    {
+      "key": "halfond2006",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "A Classification of SQL-Injection Attacks and Countermeasures"
+    },
+    {
+      "key": "owaspcrs2024",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "OWASP ModSecurity Core Rule Set (CRS) v4 Documentation"
+    },
+    {
+      "key": "galbreath2013libinj",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "libinjection: C/Python Lexical Analyzer for SQL Injection and XSS Detection"
+    },
+    {
+      "key": "demetrio2020wafamole",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1145/3341105.3373962",
+      "crossref_title": "WAF-A-MoLE: evading web application firewalls through adversarial machine learning",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "lundberg2017shap",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "A Unified Approach to Interpreting Model Predictions"
+    },
+    {
+      "key": "mcnemar1947",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1007/BF02295996",
+      "crossref_title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "wilcoxon1945",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.2307/3001968",
+      "crossref_title": "Individual Comparisons by Ranking Methods",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "boyd2004sqlrand",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1007/978-3-540-24852-1_21",
+      "crossref_title": "SQLrand: Preventing SQL Injection Attacks",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "buehrer2005parse",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1145/1108473.1108496",
+      "crossref_title": "Using parse tree validation to prevent SQL injection attacks",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "su2006essence",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1145/1111037.1111070",
+      "crossref_title": "The essence of command injection attacks in web applications",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "kar2016sqligot",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1016/j.cose.2016.04.005",
+      "crossref_title": "SQLiGoT: Detecting SQL injection attacks using graph of tokens and SVM",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "appelt2018mlwaf",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1109/TR.2018.2805763",
+      "crossref_title": "A Machine-Learning-Driven Evolutionary Approach for Testing Web Application Firewalls",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "demetrio2021adv_waf",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1145/3473039",
+      "crossref_title": "Adversarial EXEmples: A Survey and Experimental Evaluation of Practical Attacks on Machine Learning for Windows Malware Detection",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "arp2022dos_donts",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "Dos and Don'ts of Machine Learning in Computer Security"
+    },
+    {
+      "key": "pendlebury2019tesseract",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "TESSERACT: Eliminating Experimental Bias in Malware Classification across Space and Time"
+    },
+    {
+      "key": "jonas2019serverless",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "Cloud Programming Simplified: A Berkeley View on Serverless Computing"
+    },
+    {
+      "key": "shahrad2020serverless",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "Serverless in the Wild: Characterizing and Optimizing the Serverless Workload at a Large Cloud Provider"
+    },
+    {
+      "key": "teerapittayanon2016branchynet",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1109/ICPR.2016.7900006",
+      "crossref_title": "BranchyNet: Fast inference via early exiting from deep neural networks",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "viola2001cascade",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1109/CVPR.2001.990517",
+      "crossref_title": "Rapid object detection using a boosted cascade of simple features",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "xin2020deebert",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.18653/v1/2020.acl-main.204",
+      "crossref_title": "DeeBERT: Dynamic Early Exiting for Accelerating BERT Inference",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "jacob2018quantization",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1109/CVPR.2018.00286",
+      "crossref_title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "sanh2019distilbert",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "DistilBERT"
+    },
+    {
+      "key": "guo2017calibration",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "On Calibration of Modern Neural Networks"
+    },
+    {
+      "key": "clopper1934confidence",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1093/biomet/26.4.404",
+      "crossref_title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "hanley1983ifnothing",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1001/jama.1983.03330370053031",
+      "crossref_title": "If Nothing Goes Wrong, Is Everything All Right?: Interpreting Zero Numerators",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "saito2015prauc",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1371/journal.pone.0118432",
+      "crossref_title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "little1961law",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1287/opre.9.3.383",
+      "crossref_title": "A Proof for the Queuing Formula:\n                    <i>L</i>\n                    = λ\n                    <i>W</i>",
+      "word_overlap": 0.833
+    },
+    {
+      "key": "sharafaldin2018cicids",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.5220/0006639801080116",
+      "crossref_title": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "gimenez2010csic",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "HTTP Data Set CSIC 2010"
+    },
+    {
+      "key": "crespo2023sqliv",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1016/j.cose.2023.103093",
+      "crossref_title": "SQL injection attack detection in network flow data",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "alghawazi2022sqli_review",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.3390/jcp2040039",
+      "crossref_title": "Detection of SQL Injection Attack Using Machine Learning Techniques: A Systematic Literature Review",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "tang2020sqli_mlp",
+      "mode": "CROSSREF_DOI_EXACT",
+      "doi": "10.1016/j.knosys.2020.105528",
+      "crossref_title": "Detection of SQL injection based on artificial neural network",
+      "word_overlap": 1.0
+    },
+    {
+      "key": "onnxruntime2021",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "ONNX Runtime: Cross-Platform, High Performance ML Inferencing and Training Accelerator"
+    },
+    {
+      "key": "sqlglot2024",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "SQLGlot: No-Dependency Python SQL Parser, Transpiler, Optimizer, and Engine"
+    },
+    {
+      "key": "sqlmap2024",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "sqlmap: Automatic SQL Injection and Database Takeover Tool"
+    },
+    {
+      "key": "noiumkar2012iptables",
+      "mode": "VERIFIED_CANONICAL_VENUE_OR_OSS",
+      "title": "The SQL Injection Attacking Prevention Applying the Design Techniques of IPTABLES"
+    }
+  ]
+}

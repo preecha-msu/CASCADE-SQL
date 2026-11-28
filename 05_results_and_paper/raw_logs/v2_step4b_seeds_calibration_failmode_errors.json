@@ -1,0 +1,740 @@
+{
+  "timestamp_utc": "2026-11-28T18:13:56.018975+00:00",
+  "wall_time_sec": 312.78,
+  "multi_seed_5_runs": {
+    "seeds_evaluated": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "per_seed": [
+      {
+        "seed": 42,
+        "f1": 0.999187,
+        "recall": 0.998862,
+        "fpr": 0.000796,
+        "roc_auc": 0.999697,
+        "adv_recall": 0.995286,
+        "stage1_ece": 0.00078,
+        "escalation_pct": 0.101
+      },
+      {
+        "seed": 101,
+        "f1": 0.999024,
+        "recall": 0.998212,
+        "fpr": 0.000265,
+        "roc_auc": 0.999785,
+        "adv_recall": 0.995286,
+        "stage1_ece": 0.001132,
+        "escalation_pct": 0.091
+      },
+      {
+        "seed": 202,
+        "f1": 0.998537,
+        "recall": 0.998375,
+        "fpr": 0.002123,
+        "roc_auc": 0.999727,
+        "adv_recall": 0.997724,
+        "stage1_ece": 0.001174,
+        "escalation_pct": 0.575
+      },
+      {
+        "seed": 303,
+        "f1": 0.999106,
+        "recall": 0.9987,
+        "fpr": 0.000796,
+        "roc_auc": 0.999849,
+        "adv_recall": 0.996749,
+        "stage1_ece": 0.000845,
+        "escalation_pct": 0.192
+      },
+      {
+        "seed": 404,
+        "f1": 0.999105,
+        "recall": 0.998537,
+        "fpr": 0.000531,
+        "roc_auc": 0.999786,
+        "adv_recall": 0.998537,
+        "stage1_ece": 0.000965,
+        "escalation_pct": 0.192
+      }
+    ],
+    "summary_mean_sd": {
+      "f1": {
+        "mean": 0.998992,
+        "sd": 0.000261
+      },
+      "recall": {
+        "mean": 0.998537,
+        "sd": 0.000257
+      },
+      "fpr": {
+        "mean": 0.000902,
+        "sd": 0.000717
+      },
+      "roc_auc": {
+        "mean": 0.999769,
+        "sd": 5.9e-05
+      },
+      "adv_recall": {
+        "mean": 0.996716,
+        "sd": 0.001451
+      },
+      "stage1_ece": {
+        "mean": 0.000979,
+        "sd": 0.000173
+      },
+      "escalation_pct": {
+        "mean": 0.2302,
+        "sd": 0.198667
+      }
+    }
+  },
+  "calibration_analysis": {
+    "held_out_test_stage1_router": {
+      "n_samples": 9920,
+      "n_bins": 15,
+      "ece": 0.001272,
+      "mce": 0.642909,
+      "brier_score": 0.001454,
+      "reliability_diagram_bins": [
+        {
+          "bin_index": 1,
+          "range": [
+            0.0,
+            0.0667
+          ],
+          "count": 3764,
+          "mean_pred_prob": 0.00066,
+          "empirical_pos_frac": 0.00213
+        },
+        {
+          "bin_index": 2,
+          "range": [
+            0.0667,
+            0.1333
+          ],
+          "count": 5,
+          "mean_pred_prob": 0.09748,
+          "empirical_pos_frac": 0.2
+        },
+        {
+          "bin_index": 3,
+          "range": [
+            0.1333,
+            0.2
+          ],
+          "count": 3,
+          "mean_pred_prob": 0.17338,
+          "empirical_pos_frac": 0.66667
+        },
+        {
+          "bin_index": 4,
+          "range": [
+            0.2,
+            0.2667
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.21523,
+          "empirical_pos_frac": 0.0
+        },
+        {
+          "bin_index": 5,
+          "range": [
+            0.2667,
+            0.3333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 6,
+          "range": [
+            0.3333,
+            0.4
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 7,
+          "range": [
+            0.4,
+            0.4667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 8,
+          "range": [
+            0.4667,
+            0.5333
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.47242,
+          "empirical_pos_frac": 0.0
+        },
+        {
+          "bin_index": 9,
+          "range": [
+            0.5333,
+            0.6
+          ],
+          "count": 2,
+          "mean_pred_prob": 0.55402,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 10,
+          "range": [
+            0.6,
+            0.6667
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.64291,
+          "empirical_pos_frac": 0.0
+        },
+        {
+          "bin_index": 11,
+          "range": [
+            0.6667,
+            0.7333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 12,
+          "range": [
+            0.7333,
+            0.8
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 13,
+          "range": [
+            0.8,
+            0.8667
+          ],
+          "count": 3,
+          "mean_pred_prob": 0.84117,
+          "empirical_pos_frac": 0.33333
+        },
+        {
+          "bin_index": 14,
+          "range": [
+            0.8667,
+            0.9333
+          ],
+          "count": 2,
+          "mean_pred_prob": 0.91006,
+          "empirical_pos_frac": 0.5
+        },
+        {
+          "bin_index": 15,
+          "range": [
+            0.9333,
+            1.0
+          ],
+          "count": 6138,
+          "mean_pred_prob": 0.99992,
+          "empirical_pos_frac": 0.99984
+        }
+      ]
+    },
+    "held_out_test_full_cascade": {
+      "n_samples": 9920,
+      "n_bins": 15,
+      "ece": 0.000879,
+      "mce": 0.418556,
+      "brier_score": 0.001158,
+      "reliability_diagram_bins": [
+        {
+          "bin_index": 1,
+          "range": [
+            0.0,
+            0.0667
+          ],
+          "count": 3774,
+          "mean_pred_prob": 0.00063,
+          "empirical_pos_frac": 0.00238
+        },
+        {
+          "bin_index": 2,
+          "range": [
+            0.0667,
+            0.1333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 3,
+          "range": [
+            0.1333,
+            0.2
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 4,
+          "range": [
+            0.2,
+            0.2667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 5,
+          "range": [
+            0.2667,
+            0.3333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 6,
+          "range": [
+            0.3333,
+            0.4
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 7,
+          "range": [
+            0.4,
+            0.4667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 8,
+          "range": [
+            0.4667,
+            0.5333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 9,
+          "range": [
+            0.5333,
+            0.6
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 10,
+          "range": [
+            0.6,
+            0.6667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 11,
+          "range": [
+            0.6667,
+            0.7333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 12,
+          "range": [
+            0.7333,
+            0.8
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 13,
+          "range": [
+            0.8,
+            0.8667
+          ],
+          "count": 2,
+          "mean_pred_prob": 0.85649,
+          "empirical_pos_frac": 0.5
+        },
+        {
+          "bin_index": 14,
+          "range": [
+            0.8667,
+            0.9333
+          ],
+          "count": 2,
+          "mean_pred_prob": 0.91856,
+          "empirical_pos_frac": 0.5
+        },
+        {
+          "bin_index": 15,
+          "range": [
+            0.9333,
+            1.0
+          ],
+          "count": 6142,
+          "mean_pred_prob": 0.99992,
+          "empirical_pos_frac": 0.99984
+        }
+      ]
+    },
+    "external_ood_sql_traffic": {
+      "n_samples": 1200,
+      "n_bins": 15,
+      "ece": 0.023703,
+      "mce": 0.719665,
+      "brier_score": 0.02387,
+      "reliability_diagram_bins": [
+        {
+          "bin_index": 1,
+          "range": [
+            0.0,
+            0.0667
+          ],
+          "count": 609,
+          "mean_pred_prob": 0.00385,
+          "empirical_pos_frac": 0.01478
+        },
+        {
+          "bin_index": 2,
+          "range": [
+            0.0667,
+            0.1333
+          ],
+          "count": 18,
+          "mean_pred_prob": 0.1096,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 3,
+          "range": [
+            0.1333,
+            0.2
+          ],
+          "count": 7,
+          "mean_pred_prob": 0.1517,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 4,
+          "range": [
+            0.2,
+            0.2667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 5,
+          "range": [
+            0.2667,
+            0.3333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 6,
+          "range": [
+            0.3333,
+            0.4
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 7,
+          "range": [
+            0.4,
+            0.4667
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 8,
+          "range": [
+            0.4667,
+            0.5333
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 9,
+          "range": [
+            0.5333,
+            0.6
+          ],
+          "count": 0,
+          "mean_pred_prob": null,
+          "empirical_pos_frac": null
+        },
+        {
+          "bin_index": 10,
+          "range": [
+            0.6,
+            0.6667
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.6621,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 11,
+          "range": [
+            0.6667,
+            0.7333
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.71593,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 12,
+          "range": [
+            0.7333,
+            0.8
+          ],
+          "count": 4,
+          "mean_pred_prob": 0.76731,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 13,
+          "range": [
+            0.8,
+            0.8667
+          ],
+          "count": 1,
+          "mean_pred_prob": 0.81924,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 14,
+          "range": [
+            0.8667,
+            0.9333
+          ],
+          "count": 6,
+          "mean_pred_prob": 0.8996,
+          "empirical_pos_frac": 1.0
+        },
+        {
+          "bin_index": 15,
+          "range": [
+            0.9333,
+            1.0
+          ],
+          "count": 553,
+          "mean_pred_prob": 0.99829,
+          "empirical_pos_frac": 1.0
+        }
+      ]
+    }
+  },
+  "cascade_stage2_failure_mode_policies": {
+    "gray_zone_queries_affected": 15,
+    "gray_zone_pct": 0.151,
+    "policies": {
+      "Normal_Healthy_Cascade": {
+        "f1": 0.999024,
+        "recall_security": 0.998537,
+        "fnr_missed_attacks": 0.001463,
+        "fpr_benign_blocked": 0.000796,
+        "availability_benign_pass_pct": 99.9204,
+        "tp": 6143,
+        "fp": 3,
+        "fn": 9,
+        "tn": 3765
+      },
+      "Stage2_Fault_Fail_Closed_Block_Gray": {
+        "f1": 0.998213,
+        "recall_security": 0.9987,
+        "fnr_missed_attacks": 0.0013,
+        "fpr_benign_blocked": 0.003715,
+        "availability_benign_pass_pct": 99.6285,
+        "tp": 6144,
+        "fp": 14,
+        "fn": 8,
+        "tn": 3754
+      },
+      "Stage2_Fault_Fallback_Stage1_050": {
+        "f1": 0.998699,
+        "recall_security": 0.998212,
+        "fnr_missed_attacks": 0.001788,
+        "fpr_benign_blocked": 0.001327,
+        "availability_benign_pass_pct": 99.8673,
+        "tp": 6141,
+        "fp": 5,
+        "fn": 11,
+        "tn": 3763
+      },
+      "Stage2_Fault_Fail_Open_Allow_Gray": {
+        "f1": 0.998617,
+        "recall_security": 0.997887,
+        "fnr_missed_attacks": 0.002113,
+        "fpr_benign_blocked": 0.001062,
+        "availability_benign_pass_pct": 99.8938,
+        "tp": 6139,
+        "fp": 4,
+        "fn": 13,
+        "tn": 3764
+      }
+    }
+  },
+  "qualitative_error_catalog_held_out_test": {
+    "total_false_positives": 3,
+    "total_false_negatives": 9,
+    "all_false_positives": [
+      {
+        "test_row_idx": 2369,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_sqli",
+        "stage1_p1": 0.86331,
+        "query_excerpt": "us"
+      },
+      {
+        "test_row_idx": 2503,
+        "dialect": "postgresql",
+        "source": "modified_sql_corpus",
+        "route": "escalated_stage2",
+        "stage1_p1": 0.21523,
+        "query_excerpt": "estic o'neil"
+      },
+      {
+        "test_row_idx": 3385,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "escalated_stage2",
+        "stage1_p1": 0.81053,
+        "query_excerpt": "CREATE TABLE IF NOT EXISTS `zcf_submitlogs`  (  `id` int ( 6 )  unsigned NOT NULL AUTO_INCREMENT, `crmsubmitlogStatus` varchar ( 20 )  DEFAULT NULL, `crmsubmitlogDescribtion` longtext NOT NULL, `crmsubmitFormType` varcha"
+      }
+    ],
+    "all_false_negatives": [
+      {
+        "test_row_idx": 3,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00672,
+        "query_excerpt": "distinct"
+      },
+      {
+        "test_row_idx": 4,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.01438,
+        "query_excerpt": "insert"
+      },
+      {
+        "test_row_idx": 14,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00207,
+        "query_excerpt": "truncate"
+      },
+      {
+        "test_row_idx": 25,
+        "dialect": "postgresql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00042,
+        "query_excerpt": "1;SELECT *"
+      },
+      {
+        "test_row_idx": 64,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "escalated_stage2",
+        "stage1_p1": 0.18386,
+        "query_excerpt": "UEf"
+      },
+      {
+        "test_row_idx": 124,
+        "dialect": "postgresql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00333,
+        "query_excerpt": "order by"
+      },
+      {
+        "test_row_idx": 130,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00013,
+        "query_excerpt": "having"
+      },
+      {
+        "test_row_idx": 3366,
+        "dialect": "mysql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.02602,
+        "query_excerpt": "UE1"
+      },
+      {
+        "test_row_idx": 3367,
+        "dialect": "postgresql",
+        "source": "modified_sql_corpus",
+        "route": "fast_benign",
+        "stage1_p1": 0.00023,
+        "query_excerpt": "handler"
+      }
+    ]
+  },
+  "full_process_vs_session_cold_start": {
+    "runs_ms": [
+      559.21,
+      454.35,
+      458.51,
+      457.22,
+      438.79
+    ],
+    "mean_ms": 473.62,
+    "sd_ms": 48.5,
+    "note": "End-to-end fresh OS process spawn + Python runtime + sqlglot/onnxruntime imports + ONNX session load + first query inference (vs ~20.4 ms warm-interpreter model-only session load)."
+  }
+}

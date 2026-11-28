@@ -1,7 +1,12 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+\section*{Highlights}
 \begin{itemize}
-  \item Cascaded INT8 ONNX proxy defends serverless SQL DBs in 0.636 ms mean latency.
-  \item 5-fold zero-leakage AST benchmark on 50,460 queries yields 0.9989 +/- 0.0002 F1.
-  \item Strided multi-window pooling stops 256B-4KB tail-padding bypass (99.1-100% hit).
-  \item 0.00% FPR on 2,000 hard-benign ORM queries vs. 80.0% FPR in OWASP CRS v4.
-  \item Live FastAPI+OTel proxy sustains 549 RPS at 0% error and cuts AI cost by 81.1%.
+  \item Strided multi-window cascade stops 256B prefix-padding SQLi truncation bypasses.
+  \item Evaluated on 50,460 template-disjoint queries plus 3 external OOD SQL benchmarks.
+  \item Runs 15.2x faster than ONNX INT8 Transformers (0.698 vs 10.62 ms) at 721.8 KB.
+  \item Leave-one-family-out retraining achieves 97.9%--99.8% recall on unseen SQLi types.
+  \item Adversarial fine-tuning cuts B=1,000 grey-box and white-box evasion ASR to 1.0%.
 \end{itemize}
+\end{document}

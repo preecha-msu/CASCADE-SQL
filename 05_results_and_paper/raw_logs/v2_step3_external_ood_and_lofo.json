@@ -1,0 +1,237 @@
+{
+  "timestamp_utc": "2026-11-28T17:55:53.573579+00:00",
+  "wall_time_sec": 216.48,
+  "external_ood_evaluation": {
+    "OOD1_Spider_WikiSQL_Unseen_Schemas": {
+      "cascade_strided_int8": {
+        "n": 3000,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 2996,
+        "fpr_cp95": {
+          "k": 4,
+          "n": 3000,
+          "point": 0.001333,
+          "ci95": [
+            0.000363,
+            0.00341
+          ]
+        }
+      },
+      "owasp_crs_v4": {
+        "n": 3000,
+        "tp": 0,
+        "fp": 1413,
+        "fn": 0,
+        "tn": 1587,
+        "fpr_cp95": {
+          "k": 1413,
+          "n": 3000,
+          "point": 0.471,
+          "ci95": [
+            0.453007,
+            0.489049
+          ]
+        }
+      },
+      "wordpress_where_1_eq_1_subanalysis": null
+    },
+    "OOD2_PayloadsAllTheThings_Field_SQLi": {
+      "cascade_strided_int8": {
+        "n": 775,
+        "tp": 733,
+        "fp": 0,
+        "fn": 42,
+        "tn": 0,
+        "recall_cp95": {
+          "k": 733,
+          "n": 775,
+          "point": 0.945806,
+          "ci95": [
+            0.927449,
+            0.960666
+          ]
+        }
+      },
+      "owasp_crs_v4": {
+        "n": 775,
+        "tp": 702,
+        "fp": 0,
+        "fn": 73,
+        "tn": 0,
+        "recall_cp95": {
+          "k": 702,
+          "n": 775,
+          "point": 0.905806,
+          "ci95": [
+            0.883023,
+            0.925441
+          ]
+        }
+      },
+      "wordpress_where_1_eq_1_subanalysis": null
+    },
+    "OOD3_WordPress_Django_Mixed_Traffic": {
+      "cascade_strided_int8": {
+        "n": 1500,
+        "tp": 566,
+        "fp": 300,
+        "fn": 34,
+        "tn": 600,
+        "recall_cp95": {
+          "k": 566,
+          "n": 600,
+          "point": 0.943333,
+          "ci95": [
+            0.921711,
+            0.960441
+          ]
+        },
+        "fpr_cp95": {
+          "k": 300,
+          "n": 900,
+          "point": 0.333333,
+          "ci95": [
+            0.302568,
+            0.365194
+          ]
+        },
+        "precision": 0.65358,
+        "f1": 0.77217,
+        "roc_auc": 0.96089,
+        "pr_auc": 0.95867
+      },
+      "owasp_crs_v4": {
+        "n": 1500,
+        "tp": 540,
+        "fp": 600,
+        "fn": 60,
+        "tn": 300,
+        "recall_cp95": {
+          "k": 540,
+          "n": 600,
+          "point": 0.9,
+          "ci95": [
+            0.873157,
+            0.92282
+          ]
+        },
+        "fpr_cp95": {
+          "k": 600,
+          "n": 900,
+          "point": 0.666667,
+          "ci95": [
+            0.634806,
+            0.697432
+          ]
+        },
+        "precision": 0.47368,
+        "f1": 0.62069
+      },
+      "wordpress_where_1_eq_1_subanalysis": {
+        "wordpress_wp_query_where_1_eq_1_samples": 300,
+        "cascade_fpr_cp95": {
+          "k": 0,
+          "n": 300,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.012221
+          ]
+        },
+        "crs_v4_fpr_cp95": {
+          "k": 300,
+          "n": 300,
+          "point": 1.0,
+          "ci95": [
+            0.987779,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "leave_one_attack_family_out_lofo": {
+    "F1_Union_Based": {
+      "removed_from_train_count": 10224,
+      "unseen_test_attack_count": 3237,
+      "held_out_benign_count": 3768,
+      "stage1_only_unseen_recall": 0.9861,
+      "cascade_unseen_recall_cp95": {
+        "k": 3213,
+        "n": 3237,
+        "point": 0.992586,
+        "ci95": [
+          0.988988,
+          0.995244
+        ]
+      },
+      "cascade_f1_on_unseen_plus_benign": 0.99582,
+      "cascade_benign_fpr": 0.000796,
+      "cascade_roc_auc": 0.99966,
+      "gray_zone_escalation_on_unseen_pct": 1.02,
+      "elapsed_sec": 44.86
+    },
+    "F2_Time_Blind": {
+      "removed_from_train_count": 2346,
+      "unseen_test_attack_count": 624,
+      "held_out_benign_count": 3768,
+      "stage1_only_unseen_recall": 0.99679,
+      "cascade_unseen_recall_cp95": {
+        "k": 623,
+        "n": 624,
+        "point": 0.998397,
+        "ci95": [
+          0.991104,
+          0.999959
+        ]
+      },
+      "cascade_f1_on_unseen_plus_benign": 0.9968,
+      "cascade_benign_fpr": 0.000796,
+      "cascade_roc_auc": 0.99989,
+      "gray_zone_escalation_on_unseen_pct": 0.16,
+      "elapsed_sec": 52.88
+    },
+    "F3_Error_Stacked_Catalog": {
+      "removed_from_train_count": 1659,
+      "unseen_test_attack_count": 463,
+      "held_out_benign_count": 3768,
+      "stage1_only_unseen_recall": 0.99568,
+      "cascade_unseen_recall_cp95": {
+        "k": 461,
+        "n": 463,
+        "point": 0.99568,
+        "ci95": [
+          0.984484,
+          0.999476
+        ]
+      },
+      "cascade_f1_on_unseen_plus_benign": 0.99353,
+      "cascade_benign_fpr": 0.001062,
+      "cascade_roc_auc": 0.99851,
+      "gray_zone_escalation_on_unseen_pct": 0.0,
+      "elapsed_sec": 53.68
+    },
+    "F4_Boolean_Tautology_Inference": {
+      "removed_from_train_count": 6663,
+      "unseen_test_attack_count": 1828,
+      "held_out_benign_count": 3768,
+      "stage1_only_unseen_recall": 0.97484,
+      "cascade_unseen_recall_cp95": {
+        "k": 1790,
+        "n": 1828,
+        "point": 0.979212,
+        "ci95": [
+          0.971578,
+          0.985248
+        ]
+      },
+      "cascade_f1_on_unseen_plus_benign": 0.9895,
+      "cascade_benign_fpr": 0.0,
+      "cascade_roc_auc": 0.99767,
+      "gray_zone_escalation_on_unseen_pct": 1.64,
+      "elapsed_sec": 46.19
+    }
+  }
+}

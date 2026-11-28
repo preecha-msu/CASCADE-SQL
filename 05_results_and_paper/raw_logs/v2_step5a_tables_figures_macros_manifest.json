@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-11-28T18:18:33.598151+00:00",
+  "macros_file": "05_results_and_paper/manuscript/metrics_v2_macros.tex",
+  "macros_sha256": "961564d9bc4de2aa7a133e790d87648c8ff902f94802ff88331a5bdfecaf578e",
+  "tables_v2_written": [
+    "tab1_v2_dataset_provenance.tex",
+    "tab2_v2_reconciled_sota_and_finops.tex",
+    "tab3_v2_external_ood_and_lofo.tex",
+    "tab4_v2_adaptive_whitebox_advtrain.tex",
+    "tab5_v2_seeds_calibration_failmodes.tex"
+  ],
+  "figures_v2_written": [
+    "fig1_v2_clean_architecture.pdf",
+    "fig2_v2_calibration_and_adaptive_b1000.pdf"
+  ]
+}
