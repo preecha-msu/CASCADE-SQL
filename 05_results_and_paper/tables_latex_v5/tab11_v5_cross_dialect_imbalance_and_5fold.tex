@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{[V4 Verified: Includes Live PostgreSQL 16 \& MySQL 8.0 Container Execution] Extreme class-imbalance evaluation (reconciling the static $100{:}1$ split, $1{,}000$-draw full-pool resampled $100{:}1$, and Bayesian projections up to $10{,}000{:}1$), cross-dialect zero-shot transfer, and 5-fold template-disjoint cross-validation ($N=50{,}460$).}
+\label{tab:v4_imbalance_dialect_cv}\label{tab:v3_imbalance_dialect_cv}\label{tab:v4_imbalance_cv}\label{tab:v3_imbalance_cv}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{ }llrrrrl@{ }}
+\toprule
+\textbf{Evaluation Protocol} & \textbf{Split / Imbalance Ratio} & \textbf{Precision} & \textbf{Recall} & \textbf{$F_1$ Score} & \textbf{Clean FPR} & \textbf{Root-Cause / Statistical Note} \\
+\midrule
+Static $100{:}1$ Split (raw labels) & 3,700 benign : 37 SQLi & 91.67\% & 89.19\% & 0.9041 & 0.08\% & 3 of 4 FNs are bare words (\texttt{insert}, \texttt{distinct}, \texttt{truncate}) \\
+Resampled $100{:}1$ (1,000 draws) & 10,000 benign : 100 SQLi & 92.59\% & \textbf{99.87\%} & \textbf{0.9608} & 0.08\% & 95\% CI Rec [99.00\%, 100.00\%]; eliminates small-$n$ noise \\
+Bayesian $1{,}000{:}1$ Projection & Empirical $(\text{TPR}, \text{FPR})$ & 55.64\% & 99.85\% & 0.7146 & 0.08\% & 796 false blocks per $10^6$ benign requests \\
+Bayesian $10{,}000{:}1$ Projection & High-benign production & 11.14\% & 99.85\% & 0.2005 & 0.08\% & Pair gray-zone with step-up auth / log-only \\
+\midrule
+Cross-Dialect: MySQL $\leftrightarrow$ PG & Zero-shot dialect transfer & 99.82\% & 99.71\% & 0.9976 & 0.00\% (ORM) & Dialect-parameterized \texttt{sqlglot} AST normalization \\
+5-Fold Template-Disjoint CV & 5 folds ($50{,}460$ queries) & 99.91\% & 99.86\% & $0.9989 \pm 0.0002$ & $0.09\% \pm 0.02\%$ & Out-of-fold validation ($0\%$ template leakage) \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{V4 Live Multi-DBMS Container Execution (PostgreSQL 16 \& MySQL 8.0 vs. Official CRS v4)}}} \\
+Live PostgreSQL 16 (GIN JSONB + ILIKE '' Escapes) & 120 & 120/120 Executed OK & \textbf{0.00\% FPR} (V4) & 75.0\% PL1 / 100.0\% PL2 FPR & 3.494 ms HTTP E2E (0 DB Errors) & --- \\
+Live MySQL 8.0 (WordPress WHERE 1=1 ORM) & 120 & 120/120 Executed OK & \textbf{0.00\% FPR} (V4) & 100.0\% PL1 / 100.0\% PL2 FPR & 4.099 ms HTTP E2E (0 DB Errors) & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

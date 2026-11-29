@@ -1,0 +1,19 @@
+{
+  "version": "5.0.0-init",
+  "release_tag": "CASCADE-SQL_V5",
+  "branched_from_v4_commit": "035ca3fb8c88aadf12140a60bae3f0a7128d73c6",
+  "branched_from_v4_zip_sha256": "88a6216688b09d50b30d84a72fa3f94c3d3282317c9cf1283a0add5c8c662551",
+  "timestamp_utc": "2026-11-29T17:47:28.509026+00:00",
+  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v5",
+  "git_branch": "v5-main",
+  "seeded_v5_tables": 14,
+  "seeded_v5_figures": 10,
+  "isolation_policy": "Strict V5 Isolation \u2014 Read-Only Clone from V4; Zero Touch on V4 (v34-main), V3 (v3-main), V2 (v2-main), and V1 (main)",
+  "v5_target_packages": {
+    "manuscript_pdf": "CASCADE-SQL_Manuscript_V5.pdf",
+    "response_pdf": "CASCADE-SQL_Response_to_Reviewers_V5.pdf",
+    "manuscript_archive": "05_results_and_paper/CASCADE-SQL_manuscript_V5.zip",
+    "full_archive": "CASCADE-SQL_V5.zip",
+    "manifest": "05_results_and_paper/raw_logs/cascade_sql_v5_manifest.json"
+  }
+}

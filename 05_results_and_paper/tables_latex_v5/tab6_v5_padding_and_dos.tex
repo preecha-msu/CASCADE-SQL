@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{[V4 Verified: Includes V4 Slice-Verified 4 KB Padding \& Dual-Bound DoS Guard] Prefix-padding truncation-bypass defense ($N=1{,}000$ per tier, $W=256$~B, $S=192$~B) comparing CASCADE-SQL against Truncated and Strided 4L Transformer INT8 under identical windowing, alongside pre-parser Algorithmic DoS guard resilience ($B_{\max}=8{,}192$~B, $D_{\max}=32$).}
+\label{tab:v4_padding_and_dos}\label{tab:v3_padding_and_dos}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{ }lrrrrl@{ }}
+\toprule
+\textbf{Adversarial Prefix / DoS Profile} & \textbf{Win.\ $K$} & \textbf{Single-Win} & \textbf{Strided Cascade} & \textbf{4L Transf.\ (Trunc / Strided)} & \textbf{Mean Latency: Cascade vs.\ Strided Transf.} \\
+\midrule
+0\,B Benign Prefix + Tail SQLi & 1.1 & 99.30\% & \textbf{99.30\%} & 97.40\% / 97.40\% & \textbf{0.83\,ms} vs.\ 0.80\,ms (0.96$\times$) \\
+256\,B Benign Prefix + Tail SQLi & 2.2 & 0.00\% & \textbf{90.50\%} & 0.00\% / 96.50\% & \textbf{2.28\,ms} vs.\ 2.01\,ms (0.88$\times$) \\
+512\,B Benign Prefix + Tail SQLi & 3.4 & 0.00\% & \textbf{95.10\%} & 0.00\% / 98.30\% & \textbf{3.25\,ms} vs.\ 2.61\,ms (0.80$\times$) \\
+1,024\,B Benign Prefix + Tail SQLi & 6.2 & 0.00\% & \textbf{96.10\%} & 0.00\% / 98.20\% & \textbf{4.80\,ms} vs.\ 4.32\,ms (0.90$\times$) \\
+2,048\,B Benign Prefix + Tail SQLi & 11.4 & 0.00\% & \textbf{96.10\%} & 0.00\% / 98.30\% & \textbf{7.96\,ms} vs.\ 7.76\,ms (0.98$\times$) \\
+4,096\,B Benign Prefix + Tail SQLi & 22.2 & 0.00\% & \textbf{96.30\%} & 0.00\% / 98.20\% & \textbf{16.75\,ms} vs.\ 17.75\,ms (1.06$\times$) \\
+DoS: 12 KB Union/Comment Flood (12,451\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0008\,ms} vs.\ 38.78\,ms (unguarded) \\
+DoS: 32 KB Obfuscated Flood (32,154\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0011\,ms} vs.\ 55.58\,ms (unguarded) \\
+DoS: 64 KB Megapayload DoS (64,888\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0015\,ms} vs.\ 104.08\,ms (unguarded) \\
+DoS: 200-Depth Nested Paren Bomb (428\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0225\,ms} vs.\ 3.52\,ms (unguarded) \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{V4 Multi-Window Slice AST Verification \& Pre/Post-Decode DoS Guard}}} \\
+V4 4,096-Byte Comment Prefix Padding ($N=200$) & 4,096 B & \textbf{100.0\%} & 100.0\% (Fixed-256) & 13.179 ms & $p_{95}=14.723$ ms (Slice AST Confirmed) \\
+V4 Nested DoS Bomb ($D=96 > D_{\max}=32$) & 96 Levels & \textbf{100.0\% Blocked} & Deterministic $O(L)$ & \textbf{0.0023 ms} & vs. 0.617 ms Raw sqlglot \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

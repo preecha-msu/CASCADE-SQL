@@ -1,0 +1,20 @@
+% Auto-generated V4 Production Routing Algorithm
+\begin{algorithm}[t]
+\caption{\textsc{CASCADE-SQL} V4 Production-Hardened Routing with Bounded 4-Layer Decoding, Context-Safe AST Gates, and Lazy Stage-2 Slice Verification}
+\label{alg:v4_routing}\label{tab:v4_algorithm}\label{alg:v3_routing}\label{tab:v3_algorithm}
+\small
+\textbf{Input:} Raw query/payload $q_{\text{raw}}$, SQL dialect $d \in \{\texttt{postgresql}, \texttt{mysql}\}$, thresholds $(\tau_{\text{low}}{=}0.02, \tau_{\text{high}}{=}0.65, \tau_2{=}0.50)$, bounds $(B_{\text{raw}}{=}16{,}384, B_{\max}{=}8{,}192, D_{\max}{=}32, D_{\text{dec}}{=}4, W{=}256, S{=}192)$.\\
+\textbf{Output:} Verdict $\hat{y} \in \{0\text{ (ALLOW)}, 1\text{ (BLOCK)}\}$ and telemetry route tag.
+\begin{enumerate}
+  \item \textbf{Pre-Decode Ceiling \& Bounded 4-Layer Canonicalizer:} If $|q_{\text{raw}}|_B > B_{\text{raw}}$, \textbf{return} $(1, \texttt{dos\_guard\_block})$. Iteratively apply up to $D_{\text{dec}}=4$ layers of SQL-\texttt{LIKE}-safe URL unquoting, HTML entity unescaping, hex/Unicode escape decoding, and Unicode NFKC normalization until fixed point $q_{\text{dec}}$.
+  \item \textbf{Post-Decode Structural DoS Guard:} If $|q_{\text{dec}}|_B > B_{\max}$ or parenthesis depth $\text{depth}(q_{\text{dec}}) > D_{\max}$, \textbf{return} $(1, \texttt{dos\_guard\_block})$.
+  \item \textbf{Context-Safe M1/M2 Mitigations:}
+    \begin{itemize}
+      \item \textit{M1 (Apostrophe Canonicalization):} Strip benign lexical apostrophes (\texttt{O'Reilly}) in bare parameters lacking SQL control operators, and SQL-escaped doubled quotes (\texttt{''}) in single-statement AST-verified SQL, yielding $q_{\text{score}}$.
+      \item \textit{M2 (Dialect-Aware \texttt{JSONB} AST Gate):} If $q_{\text{dec}}$ invokes PostgreSQL \texttt{JSONB} operators (\texttt{@>}, \texttt{->>}, \texttt{?|}, \texttt{?\&}), normalize existence operators and verify via \texttt{sqlglot}; \textbf{return} $(0, \texttt{m2\_verified\_benign})$ if tautology/union-free single statement, else $(1, \texttt{m2\_exploit\_block})$.
+    \end{itemize}
+  \item \textbf{Stage-1 Strided INT8 Fast-Path:} Slice $q_{\text{score}}$ into $K$ overlapping byte windows $\{w_k\}_{k=1}^K$ ($W{=}256, S{=}192$) and compute $p_1 = \max_k f_{\text{S1,INT8}}(w_k)$. If $p_1 \ge \tau_{\text{high}}$ and $K = 1$, \textbf{return} $(1, \texttt{fast\_sqli})$. If $p_1 \le \tau_{\text{low}}$ and $\neg\text{MicroGate}(q_{\text{dec}})$, \textbf{return} $(0, \texttt{fast\_benign})$.
+  \item \textbf{Deferred Stage-2 Structural AST \& Slice Verification:} Lazily initialize $f_{\text{S2,INT8}}$ on first gray-zone escalation; compute $p_2 = f_{\text{S2,INT8}}(\text{AST}(q_{\text{score}}, d))$. If $K > 1$, $p_2 < \tau_2$, and $p_1 \ge 0.992$, evaluate $p_2^* = f_{\text{S2,INT8}}(\text{AST}(w_{k^*}, d))$ on $k^* = \arg\max_k f_{\text{S1,INT8}}(w_k)$ and set $p_2 \leftarrow \max(p_2, p_2^*)$.
+  \item \textbf{Final Decision:} \textbf{return} $(\mathbb{I}[p_2 \ge \tau_2], \texttt{escalated\_stage2})$.
+\end{enumerate}
+\end{algorithm}
