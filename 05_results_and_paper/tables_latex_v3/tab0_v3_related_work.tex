@@ -1,23 +1,22 @@
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\caption{Multi-dimensional comparison of SQLi defense paradigms across syntactic rigor, prefix-padding truncation safety, adaptive threat evaluation, external OOD testing, and single-vCPU serverless footprint.}
+\caption{Architectural and methodological comparison of SQL injection defense paradigms across deployment and adversarial dimensions.}
 \label{tab:v3_related_work}
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lllllll}
+\begin{tabular}{@{ }lllllll@{ }}
 \toprule
-\textbf{Study / System} & \textbf{Defense Paradigm} & \textbf{Split Hygiene} & \textbf{External OOD / LOFO} & \textbf{Padding Safe} & \textbf{Adaptive / White-Box} & \textbf{1-vCPU Latency / Size} \\
+\textbf{Defense Paradigm / Work} & \textbf{Representation} & \textbf{AST Context} & \textbf{Long-Input Mode} & \textbf{1-Core CPU Latency} & \textbf{White-Box / DB Audit} & \textbf{External OOD / CSIC} \\
 \midrule
-Boyd \& Keromytis \cite{boyd2004sqlrand}, Su \& Wassermann \cite{su2006essence} & Instruction-Set / Parse-Tree & Synthetic Suites & No & Yes (Full Parse) & Non-Adaptive & App-Source Refactor Required \\
-Noiumkar \cite{noiumkar2012iptables} & Network \texttt{iptables} Rules & Live Packet Traces & No & Packet MTU Bound & Signature Only & Kernel Sub-ms / Rule Chain \\
-LibInjection \cite{galbreath2013libinj}, OWASP CRS v4 \cite{owaspcrs2024} & Lexical 5-Token / Regex WAF & Public Rule Suites & High ORM FPR & Yes (Stream) & Bypassed by WAF-A-MoLE \cite{demetrio2020wafamole} & $0.043$--$0.089$~ms / Rule Text \\
-Kar et al.\ (\texttt{SQLiGoT}) \cite{kar2016sqligot} & Token-Graph SVM & Random Split & No & Full Graph (Slow) & Static Obfuscation & Multi-ms CPU / Graph Matrix \\
-Tang et al.~\cite{tang2020sqli_mlp}, Crespo-Mart\'inez et al.~\cite{crespo2023sqliv} & MLP / Flow Classifiers & Random Split & No & Fixed Feature Window & Non-Adaptive & Sub-ms--ms / Tabular Features \\
-Monolithic 4-L Transformer (ONNX INT8, V2 Baseline) & Quantized Subword Attention & Template-Disjoint & Evaluated in V2 & Truncated ($256$~B) & Grey-Box Tested & $10.62$~ms / $3,148.1$~KB \\
+Signature WAF (OWASP CRS v4 PL1/PL2) & Regex rules + score & None & Full scan & 0.10--0.11\,ms & Rule bypass known & CSIC + 3 OOD \\
+Pure AST Validator (\texttt{sqlglot} wrapped) & Dialect SQL AST & Explicit AST & Full scan & 0.45\,ms & Apostrophe FP (18.8\%) & Evaluated \\
+Character CNN / BiLSTM [6, 7] & Fixed char tensor & None & Truncated ($L\le 256$) & 0.70--11.67\,ms & Prefix-pad bypass & Single-corpus \\
+Token/AST Graph SVM (SQLiGoT) & Token graph & Graph degrees & Full parse per query & Multi-ms CPU & Static black-box & In-domain split \\
+Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\le 128/512$) & 2.66--50.57\,ms & High compute/RAM & Evaluated in V3 \\
 \midrule
-\textbf{CASCADE-SQL (Hardened V2, Ours)} & \textbf{DoS Guard + Strided CNN-BiLSTM + Dialect AST Cascade} & \textbf{0\% AST Template Overlap ($50,460$)} & \textbf{3 Unseen OOD + 4 LOFO Suites} & \textbf{Yes ($W=256, S=192$ up to $8$~KB)} & \textbf{Grey-Box $B=1,000$ + White-Box + Adv.\ Train} & \textbf{$0.698$~ms ($\le 256$~B) / $721.8$~KB INT8} \\
+\textbf{CASCADE-SQL (Ours, V3)} & \textbf{Strided bytes + AST} & \textbf{Selective Stage-2} & \textbf{Strided ($W{=}256, S{=}192$)} & \textbf{0.73\,ms (p99 2.09\,ms)} & \textbf{HotFlip + SQLite DB} & \textbf{CSIC + 3 OOD + Cross-Src} \\
 \bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}

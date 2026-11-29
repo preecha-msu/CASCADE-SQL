@@ -30,3 +30,6 @@ CASCADE-SQL_V2.zip
 terraform.tfstate*
 .terraform/
 CASCADE-SQL_V3.zip
+02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_fp32.onnx
+02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx
+02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_fp32.onnx

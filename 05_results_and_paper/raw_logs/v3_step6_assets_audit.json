@@ -1,0 +1,29 @@
+{
+  "timestamp_utc": "2026-11-29T11:02:14.117177+00:00",
+  "macros_count": 87,
+  "algorithm_file": "alg1_v3_routing.tex",
+  "data_tables_12": [
+    "tab0_v3_related_work.tex",
+    "tab10_v3_shap_ast_attributions.tex",
+    "tab11_v3_cross_dialect_imbalance_and_5fold.tex",
+    "tab1_v3_dataset_provenance.tex",
+    "tab2_v3_reconciled_sota_and_finops.tex",
+    "tab3_v3_external_ood_and_lofo.tex",
+    "tab4_v3_adaptive_whitebox_advtrain.tex",
+    "tab5_v3_seeds_calibration_failmodes.tex",
+    "tab6_v3_padding_and_dos.tex",
+    "tab7_v3_live_http_concurrency.tex",
+    "tab8_v3_latency_and_coldstart_breakdown.tex",
+    "tab9_v3_ablation_and_quantization.tex"
+  ],
+  "figures_8": [
+    "fig1_v3_clean_architecture.pdf",
+    "fig2_v3_latency_and_coldstart.pdf",
+    "fig3_v3_pareto_and_finops.pdf",
+    "fig4_v3_prefix_padding_scaling.pdf",
+    "fig5_v3_calibration_and_adaptive_b1000.pdf",
+    "fig6_v3_live_http_concurrency.pdf",
+    "fig7_v3_shap_and_dos_resilience.pdf",
+    "fig8_v3_cv_and_threshold_heatmap.pdf"
+  ]
+}

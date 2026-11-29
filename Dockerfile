@@ -3,4 +3,4 @@ WORKDIR /workspace
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-CMD ["python", "reproduce_v2_all.py"]
+CMD ["python", "reproduce_v3_all.py"]

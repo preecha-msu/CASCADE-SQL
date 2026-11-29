@@ -1,19 +1,23 @@
-import subprocess, sys
+#!/usr/bin/env python3
+"""Single-command V3 reproduction pipeline regenerating all V3 raw logs, macros, Algorithm 1, 12 tables, 8 vector PDFs, and V3 archives."""
+import subprocess
+import sys
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parent
 STEPS = [
-    'tools/v2_step1_forensic_audit.py',
-    'tools/v2_step1_2_verify_bibtex.py',
-    'tools/v2_step2_reconcile_and_baselines.py',
-    'tools/v2_step3_external_ood_and_lofo.py',
-    'tools/v2_step4a_stronger_attacks_and_adv_training.py',
-    'tools/v2_step4b_seeds_calibration_failmode_errors.py',
-    'tools/v2_step5a_build_macros_tables_figs.py',
-    'tools/v2_step5_2a_write_main_and_tables.py',
-    'tools/v2_step5_2b_write_response_and_repro.py',
-    'tools/v2_step5_2c_audit_compile_and_package.py',
+    "tools/v3_step1_forensic_audit.py",
+    "tools/v3_step2_fair_baselines_and_ablation.py",
+    "tools/v3_step3_dataset_shortcut_csic_and_taxonomy.py",
+    "tools/v3_step4_gradient_whitebox_adaptive_semantic_mitigation.py",
+    "tools/v3_step5_systems_memory_concurrency_decoder_calibration.py",
+    "tools/v3_step5b_fix_proxy_isolation.py",
+    "tools/v3_step6_generate_macros_tables_figures.py",
+    "tools/v3_step7_8_finalize_manuscript_audit_and_package.py",
 ]
-if __name__ == '__main__':
-    for i, s in enumerate(STEPS, 1):
-        print(f'[{i}/{len(STEPS)}] {s}', flush=True)
-        subprocess.run([sys.executable, '-u', str(ROOT / s)], cwd=str(ROOT), check=True)
+
+if __name__ == "__main__":
+    for i, step in enumerate(STEPS, 1):
+        print(f"=== [{i}/{len(STEPS)}] Executing {step} ===", flush=True)
+        subprocess.run([sys.executable, "-u", str(ROOT / step)], cwd=str(ROOT), check=True)
+    print("[SUCCESS] Complete CASCADE-SQL V3 suite reproduced and verified.")

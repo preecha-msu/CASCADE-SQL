@@ -1,25 +1,26 @@
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\caption{Top-10 global structural AST feature attributions in Stage-2 ONNX UINT8 computed via \texttt{shap.KernelExplainer} (30 benign background templates, 60 gray-zone SQLi payloads; base value $0.001109$, max local additivity error $1.1054e-02$).}
-\label{tab:v3_shap_ast}
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4.5pt}
+\caption{Stage-2 structural AST feature attributions (KernelSHAP on escalated gray-zone queries) and complete forensic error taxonomy across held-out test ($12/9{,}920$ errors) and OOD-2 ($42/775$ FNs).}
+\label{tab:v3_shap_ast}\label{tab:v3_shap_and_errors}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{rlrrl}
+\begin{tabular}{@{ }llrl@{ }}
 \toprule
-\textbf{Rank} & \textbf{Stage-2 \texttt{sqlglot} Structural Feature} & \textbf{Mean $|\phi_j|$} & \textbf{Mean Signed $\phi_j$} & \textbf{Dominant Contribution} \\
+\textbf{Feature / Forensic Error Category} & \textbf{Pattern / Scope} & \textbf{|SHAP| / Score} & \textbf{Security \& Linguistic Interpretation} \\
 \midrule
-1 & \texttt{line\_comment\_count} & 0.563674 & +0.563674 & SQLi ($+$) \\
-2 & \texttt{tautology\_pattern\_flag} & 0.086562 & +0.086562 & SQLi ($+$) \\
-3 & \texttt{max\_paren\_depth\_norm} & 0.072373 & +0.072373 & SQLi ($+$) \\
-4 & \texttt{norm\_byte\_length} & 0.045915 & +0.045109 & SQLi ($+$) \\
-5 & \texttt{shannon\_entropy\_norm} & 0.038528 & -0.031085 & Context ($-$) \\
-6 & \texttt{semicolon\_stacked\_count} & 0.032272 & -0.032272 & Context ($-$) \\
-7 & \texttt{comparison\_op\_count} & 0.024123 & -0.024123 & Context ($-$) \\
-8 & \texttt{union\_select\_flag} & 0.020289 & +0.020289 & SQLi ($+$) \\
-9 & \texttt{uppercase\_transition\_ratio} & 0.012740 & -0.012253 & Context ($-$) \\
-10 & \texttt{char\_encode\_func\_flag} & 0.010419 & +0.010419 & SQLi ($+$) \\
+SHAP Rank \#1: \texttt{line\_comment\_count} & Structural AST invariant & 0.5637 & Separates obfuscated tautologies / unions from ORM SQL \\
+SHAP Rank \#2: \texttt{tautology\_pattern\_flag} & Structural AST invariant & 0.0866 & Separates obfuscated tautologies / unions from ORM SQL \\
+SHAP Rank \#3: \texttt{max\_paren\_depth\_norm} & Structural AST invariant & 0.0724 & Separates obfuscated tautologies / unions from ORM SQL \\
+SHAP Rank \#4: \texttt{norm\_byte\_length} & Structural AST invariant & 0.0459 & Separates obfuscated tautologies / unions from ORM SQL \\
+SHAP Rank \#5: \texttt{shannon\_entropy\_norm} & Structural AST invariant & 0.0385 & Separates obfuscated tautologies / unions from ORM SQL \\
+SHAP Rank \#6: \texttt{semicolon\_stacked\_count} & Structural AST invariant & 0.0323 & Separates obfuscated tautologies / unions from ORM SQL \\
+\midrule
+Error Audit: Held-Out Test FPs ($3/3{,}768$) & Unescaped \texttt{'estic o'neil'} / DDL & 0.66--0.81 & Apostrophe inside raw parameter induces quote-imbalance FP \\
+Error Audit: Test FNs — Corpus Noise ($7/9$) & Bare words: \texttt{insert}, \texttt{distinct}, \texttt{truncate} & $\le 0.014$ & Non-exploitable single keywords mislabeled in public corpus \\
+Error Audit: Test FNs — Genuine Probes ($2/9$) & \texttt{1;SELECT *} / minimal comment probe & $\le 0.038$ & Clean-label ceiling $F_1 = 0.9996$ after noise exclusion \\
+Error Audit: OOD-2 FNs ($42/775$) & Oracle \texttt{UTL\_INADDR}, T-SQL \texttt{WAITFOR} & $\le 0.049$ & Out-of-scope dialects (Oracle/MSSQL) \& bare quote polyglots \\
 \bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}

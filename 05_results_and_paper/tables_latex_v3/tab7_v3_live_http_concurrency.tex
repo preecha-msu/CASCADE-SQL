@@ -1,18 +1,19 @@
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\caption{Live end-to-end HTTP ASGI proxy benchmark (\texttt{FastAPI}/\texttt{Uvicorn} + \texttt{OpenTelemetry} fronting a 10,000-row indexed relational SQL backend, $3,200$ live requests). At $C=100$, tail latency ($p_{99}=815.90$~ms) is dominated by Python ASGI HTTP/JSON socket queueing ($147.77$~ms mean) rather than CASCADE-SQL inference ($2.55$~ms mean).}
+\caption{Live HTTP ASGI reverse-proxy concurrency scaling comparing 1-Worker Uvicorn against a 4-Worker stateless process pool ($800$ live HTTP requests/tier, zero 5xx errors). Multi-worker deployment cuts $C=100$ tail $p_{99}$ by $1.27\times$ ($647.06 \to 508.25$~ms) while pure CASCADE-SQL ONNX inference remains $1.05$~ms mean ($2.73$~ms $p_{99}$).}
 \label{tab:v3_live_http_concurrency}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{rrrrrrr}
+\begin{tabular}{@{ }lrrrrrr@{ }}
 \toprule
-\textbf{Concurrency} & \textbf{Throughput (RPS)} & \textbf{E2E Mean / $p_{99}$ (ms)} & \textbf{AI Engine (ms)} & \textbf{HTTP/JSON Queue (ms)} & \textbf{SQL DB (ms)} & \textbf{5xx Errors} \\
+\textbf{Concurrency} & \textbf{RPS (1W / 4W)} & \textbf{E2E Mean ms (1W / 4W)} & \textbf{E2E p95 ms (1W / 4W)} & \textbf{E2E p99 ms (1W / 4W)} & \textbf{Pure AI Mean / p99 ms} & \textbf{5xx Err.} \\
 \midrule
-$C = 1$ & 251.0 & 3.94 / 8.77 & \textbf{1.175} & 2.15 & 0.540 & 0.00\% \\
-$C = 10$ & 519.9 & 19.05 / 31.62 & \textbf{2.366} & 14.42 & 2.164 & 0.00\% \\
-$C = 50$ & 527.5 & 89.16 / 165.46 & \textbf{2.676} & 82.91 & 3.476 & 0.00\% \\
-$C = 100$ & 549.0 & 154.56 / 815.90 & \textbf{2.553} & 147.77 & 4.148 & 0.00\% \\
+$C = 1$ & 455.2 / \textbf{409.0} & 2.17 / \textbf{2.42} & 3.41 / \textbf{3.70} & 3.96 / \textbf{4.12} & \textbf{0.994 / 2.396} & 0.00\% \\
+$C = 10$ & 1015.2 / \textbf{1326.5} & 9.42 / \textbf{6.94} & 16.50 / \textbf{8.79} & 20.09 / \textbf{10.86} & \textbf{1.058 / 3.114} & 0.00\% \\
+$C = 50$ & 625.7 / \textbf{787.1} & 76.65 / \textbf{59.84} & 213.74 / \textbf{139.55} & 354.40 / \textbf{202.08} & \textbf{0.996 / 2.421} & 0.00\% \\
+$C = 100$ & 616.4 / \textbf{666.6} & 151.83 / \textbf{139.14} & 440.46 / \textbf{336.00} & 647.06 / \textbf{508.25} & \textbf{1.045 / 2.725} & 0.00\% \\
 \bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}

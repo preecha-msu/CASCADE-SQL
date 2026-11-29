@@ -1,0 +1,19 @@
+{
+  "title": "CASCADE-SQL V3: Reproducible Artifact for Pareto-Efficient Cascaded SQL Injection Defense",
+  "upload_type": "software",
+  "version": "3.0.0",
+  "creators": [
+    {
+      "name": "Noiumkar, Preecha",
+      "affiliation": "Mahasarakham University"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "SQL Injection",
+    "Serverless Security",
+    "ONNX Runtime",
+    "Adversarial Machine Learning",
+    "CSIC 2010"
+  ]
+}

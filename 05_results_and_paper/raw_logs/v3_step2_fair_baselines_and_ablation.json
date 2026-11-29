@@ -1,0 +1,1375 @@
+{
+  "timestamp_utc": "2026-11-29T02:15:01.948860+00:00",
+  "wall_time_sec": 2683.22,
+  "reconciled_ablation_and_stage_breakdown": {
+    "engine_verified_parameters": {
+      "MAX_SQL_BYTES": 8192,
+      "MAX_PAREN_DEPTH": 32,
+      "MAX_LEN_S1": 256,
+      "STRIDE_S1": 192,
+      "tau_low": 0.05,
+      "tau_high": 0.65,
+      "tau_stage2": 0.5
+    },
+    "ablation_variants_strided_reconciled": {
+      "full_cascade_strided_int8": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6143,
+          "fp": 3,
+          "fn": 9,
+          "tn": 3765,
+          "accuracy": 0.99879,
+          "precision": 0.999512,
+          "precision_boot95": [
+            0.998862,
+            1.0
+          ],
+          "recall": 0.998537,
+          "recall_cp95": {
+            "k": 6143,
+            "n": 6152,
+            "point": 0.998537,
+            "ci95": [
+              0.997225,
+              0.999331
+            ]
+          },
+          "f1": 0.999024,
+          "f1_boot95": [
+            0.998455,
+            0.999514
+          ],
+          "fpr": 0.000796,
+          "fpr_cp95": {
+            "k": 3,
+            "n": 3768,
+            "point": 0.000796,
+            "ci95": [
+              0.000164,
+              0.002325
+            ]
+          },
+          "fnr": 0.001463,
+          "roc_auc": 0.999764,
+          "pr_auc": 0.999886
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6129,
+          "n": 6152,
+          "point": 0.996261,
+          "ci95": [
+            0.994395,
+            0.997629
+          ]
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.7265,
+          "std_ms": 0.2433,
+          "p50_ms": 0.6604,
+          "p95_ms": 1.01,
+          "p99_ms": 2.0869
+        },
+        "escalation_count": 267,
+        "escalation_rate_pct": 2.6915,
+        "mcnemar_vs_full_strided": {
+          "b": 0,
+          "c": 0,
+          "chi2_cc": 0.0,
+          "p_value": 1.0,
+          "method": "identical"
+        },
+        "wilcoxon_latency_p_value": 1.0
+      },
+      "single_window_256_int8": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6143,
+          "fp": 2,
+          "fn": 9,
+          "tn": 3766,
+          "accuracy": 0.998891,
+          "precision": 0.999675,
+          "precision_boot95": [
+            0.999187,
+            1.0
+          ],
+          "recall": 0.998537,
+          "recall_cp95": {
+            "k": 6143,
+            "n": 6152,
+            "point": 0.998537,
+            "ci95": [
+              0.997225,
+              0.999331
+            ]
+          },
+          "f1": 0.999105,
+          "f1_boot95": [
+            0.998614,
+            0.999594
+          ],
+          "fpr": 0.000531,
+          "fpr_cp95": {
+            "k": 2,
+            "n": 3768,
+            "point": 0.000531,
+            "ci95": [
+              6.4e-05,
+              0.001916
+            ]
+          },
+          "fnr": 0.001463,
+          "roc_auc": 0.999766,
+          "pr_auc": 0.999887
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6127,
+          "n": 6152,
+          "point": 0.995936,
+          "ci95": [
+            0.994007,
+            0.997369
+          ]
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.6849,
+          "std_ms": 0.0986,
+          "p50_ms": 0.655,
+          "p95_ms": 0.89,
+          "p99_ms": 1.122
+        },
+        "escalation_count": 15,
+        "escalation_rate_pct": 0.1512,
+        "mcnemar_vs_full_strided": {
+          "b": 0,
+          "c": 1,
+          "chi2_cc": 0.0,
+          "p_value": 1.0,
+          "method": "exact_binomial_two_sided"
+        },
+        "wilcoxon_latency_p_value": 2.6925293478201586e-295
+      },
+      "full_cascade_strided_fp32": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6143,
+          "fp": 5,
+          "fn": 9,
+          "tn": 3763,
+          "accuracy": 0.998589,
+          "precision": 0.999187,
+          "precision_boot95": [
+            0.998375,
+            0.999837
+          ],
+          "recall": 0.998537,
+          "recall_cp95": {
+            "k": 6143,
+            "n": 6152,
+            "point": 0.998537,
+            "ci95": [
+              0.997225,
+              0.999331
+            ]
+          },
+          "f1": 0.998862,
+          "f1_boot95": [
+            0.998292,
+            0.999431
+          ],
+          "fpr": 0.001327,
+          "fpr_cp95": {
+            "k": 5,
+            "n": 3768,
+            "point": 0.001327,
+            "ci95": [
+              0.000431,
+              0.003094
+            ]
+          },
+          "fnr": 0.001463,
+          "roc_auc": 0.999764,
+          "pr_auc": 0.999886
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6129,
+          "n": 6152,
+          "point": 0.996261,
+          "ci95": [
+            0.994395,
+            0.997629
+          ]
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.7122,
+          "std_ms": 0.1284,
+          "p50_ms": 0.6699,
+          "p95_ms": 1.0031,
+          "p99_ms": 1.2367
+        },
+        "escalation_count": 15,
+        "escalation_rate_pct": 0.1512,
+        "mcnemar_vs_full_strided": {
+          "b": 2,
+          "c": 0,
+          "chi2_cc": 0.5,
+          "p_value": 0.5,
+          "method": "exact_binomial_two_sided"
+        },
+        "wilcoxon_latency_p_value": 2.400625230298685e-10
+      },
+      "stage1_only_strided_int8": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6141,
+          "fp": 5,
+          "fn": 11,
+          "tn": 3763,
+          "accuracy": 0.998387,
+          "precision": 0.999186,
+          "precision_boot95": [
+            0.998375,
+            0.999837
+          ],
+          "recall": 0.998212,
+          "recall_cp95": {
+            "k": 6141,
+            "n": 6152,
+            "point": 0.998212,
+            "ci95": [
+              0.996803,
+              0.999107
+            ]
+          },
+          "f1": 0.998699,
+          "f1_boot95": [
+            0.998047,
+            0.999349
+          ],
+          "fpr": 0.001327,
+          "fpr_cp95": {
+            "k": 5,
+            "n": 3768,
+            "point": 0.001327,
+            "ci95": [
+              0.000431,
+              0.003094
+            ]
+          },
+          "fnr": 0.001788,
+          "roc_auc": 0.999766,
+          "pr_auc": 0.999887
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6117,
+          "n": 6152,
+          "point": 0.994311,
+          "ci95": [
+            0.992096,
+            0.996034
+          ]
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.7116,
+          "std_ms": 0.1304,
+          "p50_ms": 0.6672,
+          "p95_ms": 1.0263,
+          "p99_ms": 1.2447
+        },
+        "escalation_count": 0,
+        "escalation_rate_pct": 0.0,
+        "mcnemar_vs_full_strided": {
+          "b": 5,
+          "c": 1,
+          "chi2_cc": 1.5,
+          "p_value": 0.21875,
+          "method": "exact_binomial_two_sided"
+        },
+        "wilcoxon_latency_p_value": 0.5626198380023943
+      },
+      "stage2_always_int8": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6143,
+          "fp": 5,
+          "fn": 9,
+          "tn": 3763,
+          "accuracy": 0.998589,
+          "precision": 0.999187,
+          "precision_boot95": [
+            0.998375,
+            0.999837
+          ],
+          "recall": 0.998537,
+          "recall_cp95": {
+            "k": 6143,
+            "n": 6152,
+            "point": 0.998537,
+            "ci95": [
+              0.997225,
+              0.999331
+            ]
+          },
+          "f1": 0.998862,
+          "f1_boot95": [
+            0.998289,
+            0.999431
+          ],
+          "fpr": 0.001327,
+          "fpr_cp95": {
+            "k": 5,
+            "n": 3768,
+            "point": 0.001327,
+            "ci95": [
+              0.000431,
+              0.003094
+            ]
+          },
+          "fnr": 0.001463,
+          "roc_auc": 0.999794,
+          "pr_auc": 0.999892
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6133,
+          "n": 6152,
+          "point": 0.996912,
+          "ci95": [
+            0.995181,
+            0.99814
+          ]
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.715,
+          "std_ms": 0.1639,
+          "p50_ms": 0.6868,
+          "p95_ms": 0.9425,
+          "p99_ms": 1.1546
+        },
+        "escalation_count": 9920,
+        "escalation_rate_pct": 100.0,
+        "mcnemar_vs_full_strided": {
+          "b": 8,
+          "c": 6,
+          "chi2_cc": 0.0714,
+          "p_value": 0.79052734375,
+          "method": "exact_binomial_two_sided"
+        },
+        "wilcoxon_latency_p_value": 5.52525802801688e-40
+      }
+    },
+    "stage_wise_component_breakdown_strided": {
+      "dos_lexical_guard": {
+        "count": 9920,
+        "mean_ms": 0.0047,
+        "std_ms": 0.0067,
+        "p50_ms": 0.004,
+        "p95_ms": 0.0085,
+        "p99_ms": 0.0144
+      },
+      "stage1_strided_onnx_int8": {
+        "count": 9920,
+        "mean_ms": 0.6982,
+        "std_ms": 0.1262,
+        "p50_ms": 0.6561,
+        "p95_ms": 0.9951,
+        "p99_ms": 1.193
+      },
+      "stage2_amortized_across_all_queries": {
+        "count": 9920,
+        "mean_ms": 0.0236,
+        "std_ms": 0.1436,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.9035
+      },
+      "stage2_ast_feature_extraction_on_escalated": {
+        "count": 267,
+        "mean_ms": 0.314,
+        "std_ms": 0.1265,
+        "p50_ms": 0.2849,
+        "p95_ms": 0.5078,
+        "p99_ms": 0.7633
+      },
+      "stage2_onnx_int8_verifier_on_escalated": {
+        "count": 267,
+        "mean_ms": 0.5575,
+        "std_ms": 0.0901,
+        "p50_ms": 0.528,
+        "p95_ms": 0.7865,
+        "p99_ms": 0.9322
+      },
+      "stage2_total_on_escalated": {
+        "count": 267,
+        "mean_ms": 0.877,
+        "std_ms": 0.1328,
+        "p50_ms": 0.8598,
+        "p95_ms": 1.0814,
+        "p99_ms": 1.3131
+      },
+      "end_to_end_full_strided_cascade": {
+        "count": 9920,
+        "mean_ms": 0.7265,
+        "std_ms": 0.2433,
+        "p50_ms": 0.6604,
+        "p95_ms": 1.01,
+        "p99_ms": 2.0869
+      }
+    },
+    "reconciled_imbalanced_100_1": {
+      "n": 3737,
+      "tp": 33,
+      "fp": 3,
+      "fn": 4,
+      "tn": 3697,
+      "accuracy": 0.998127,
+      "precision": 0.916667,
+      "precision_boot95": [
+        0.820513,
+        1.0
+      ],
+      "recall": 0.891892,
+      "recall_cp95": {
+        "k": 33,
+        "n": 37,
+        "point": 0.891892,
+        "ci95": [
+          0.745824,
+          0.969748
+        ]
+      },
+      "f1": 0.90411,
+      "f1_boot95": [
+        0.828524,
+        0.972973
+      ],
+      "fpr": 0.000811,
+      "fpr_cp95": {
+        "k": 3,
+        "n": 3700,
+        "point": 0.000811,
+        "ci95": [
+          0.000167,
+          0.002368
+        ]
+      },
+      "fnr": 0.108108,
+      "roc_auc": 0.991709,
+      "pr_auc": 0.925687
+    }
+  },
+  "subword_transformer_ort_and_strided_parity": {
+    "model_params": 1358465,
+    "onnx_int8_size_bytes": 3131530,
+    "onnx_int8_sha256": "166ceff25bc48a0e1f833918fe8139b0b15353f6127506628b2dcb639e009c85",
+    "ort_configuration_sweep": {
+      "int8_static_pad256_ort_basic": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6100,
+          "fp": 14,
+          "fn": 52,
+          "tn": 3754,
+          "accuracy": 0.993347,
+          "precision": 0.99771,
+          "precision_boot95": [
+            0.996566,
+            0.998777
+          ],
+          "recall": 0.991547,
+          "recall_cp95": {
+            "k": 6100,
+            "n": 6152,
+            "point": 0.991547,
+            "ci95": [
+              0.98893,
+              0.993681
+            ]
+          },
+          "f1": 0.994619,
+          "f1_boot95": [
+            0.993391,
+            0.995888
+          ],
+          "fpr": 0.003715,
+          "fpr_cp95": {
+            "k": 14,
+            "n": 3768,
+            "point": 0.003715,
+            "ci95": [
+              0.002033,
+              0.006226
+            ]
+          },
+          "fnr": 0.008453,
+          "roc_auc": 0.997475,
+          "pr_auc": 0.99892
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 8.0154,
+          "std_ms": 3.9081,
+          "p50_ms": 6.6093,
+          "p95_ms": 18.1145,
+          "p99_ms": 24.9604
+        }
+      },
+      "int8_static_pad256_ort_all": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6100,
+          "fp": 14,
+          "fn": 52,
+          "tn": 3754,
+          "accuracy": 0.993347,
+          "precision": 0.99771,
+          "precision_boot95": [
+            0.996566,
+            0.998777
+          ],
+          "recall": 0.991547,
+          "recall_cp95": {
+            "k": 6100,
+            "n": 6152,
+            "point": 0.991547,
+            "ci95": [
+              0.98893,
+              0.993681
+            ]
+          },
+          "f1": 0.994619,
+          "f1_boot95": [
+            0.993391,
+            0.995888
+          ],
+          "fpr": 0.003715,
+          "fpr_cp95": {
+            "k": 14,
+            "n": 3768,
+            "point": 0.003715,
+            "ci95": [
+              0.002033,
+              0.006226
+            ]
+          },
+          "fnr": 0.008453,
+          "roc_auc": 0.997477,
+          "pr_auc": 0.99892
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 7.4255,
+          "std_ms": 3.8196,
+          "p50_ms": 5.9408,
+          "p95_ms": 18.3953,
+          "p99_ms": 21.8798
+        }
+      },
+      "int8_static_pad128_ort_all": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6099,
+          "fp": 14,
+          "fn": 53,
+          "tn": 3754,
+          "accuracy": 0.993246,
+          "precision": 0.99771,
+          "precision_boot95": [
+            0.996565,
+            0.998777
+          ],
+          "recall": 0.991385,
+          "recall_cp95": {
+            "k": 6099,
+            "n": 6152,
+            "point": 0.991385,
+            "ci95": [
+              0.988746,
+              0.99354
+            ]
+          },
+          "f1": 0.994537,
+          "f1_boot95": [
+            0.993264,
+            0.995845
+          ],
+          "fpr": 0.003715,
+          "fpr_cp95": {
+            "k": 14,
+            "n": 3768,
+            "point": 0.003715,
+            "ci95": [
+              0.002033,
+              0.006226
+            ]
+          },
+          "fnr": 0.008615,
+          "roc_auc": 0.997512,
+          "pr_auc": 0.998908
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 2.6386,
+          "std_ms": 0.3137,
+          "p50_ms": 2.5562,
+          "p95_ms": 2.9821,
+          "p99_ms": 4.2473
+        }
+      },
+      "int8_dynamic_len_cap256_ort_all": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6100,
+          "fp": 14,
+          "fn": 52,
+          "tn": 3754,
+          "accuracy": 0.993347,
+          "precision": 0.99771,
+          "precision_boot95": [
+            0.996566,
+            0.998777
+          ],
+          "recall": 0.991547,
+          "recall_cp95": {
+            "k": 6100,
+            "n": 6152,
+            "point": 0.991547,
+            "ci95": [
+              0.98893,
+              0.993681
+            ]
+          },
+          "f1": 0.994619,
+          "f1_boot95": [
+            0.993391,
+            0.995888
+          ],
+          "fpr": 0.003715,
+          "fpr_cp95": {
+            "k": 14,
+            "n": 3768,
+            "point": 0.003715,
+            "ci95": [
+              0.002033,
+              0.006226
+            ]
+          },
+          "fnr": 0.008453,
+          "roc_auc": 0.997539,
+          "pr_auc": 0.998933
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.511,
+          "std_ms": 0.3477,
+          "p50_ms": 0.4466,
+          "p95_ms": 1.0681,
+          "p99_ms": 1.9867
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6127,
+          "n": 6152,
+          "point": 0.995936,
+          "ci95": [
+            0.994007,
+            0.997369
+          ]
+        }
+      },
+      "int8_strided_multi_window_dynamic_ort_all": {
+        "metrics": {
+          "n": 9920,
+          "tp": 6100,
+          "fp": 15,
+          "fn": 52,
+          "tn": 3753,
+          "accuracy": 0.993246,
+          "precision": 0.997547,
+          "precision_boot95": [
+            0.996246,
+            0.99869
+          ],
+          "recall": 0.991547,
+          "recall_cp95": {
+            "k": 6100,
+            "n": 6152,
+            "point": 0.991547,
+            "ci95": [
+              0.98893,
+              0.993681
+            ]
+          },
+          "f1": 0.994538,
+          "f1_boot95": [
+            0.993308,
+            0.995845
+          ],
+          "fpr": 0.003981,
+          "fpr_cp95": {
+            "k": 15,
+            "n": 3768,
+            "point": 0.003981,
+            "ci95": [
+              0.00223,
+              0.006557
+            ]
+          },
+          "fnr": 0.008453,
+          "roc_auc": 0.997473,
+          "pr_auc": 0.998921
+        },
+        "latency": {
+          "count": 9920,
+          "mean_ms": 0.5463,
+          "std_ms": 0.4358,
+          "p50_ms": 0.4602,
+          "p95_ms": 1.0778,
+          "p99_ms": 2.789
+        },
+        "adversarial_6152_recall_cp95": {
+          "k": 6127,
+          "n": 6152,
+          "point": 0.995936,
+          "ci95": [
+            0.994007,
+            0.997369
+          ]
+        }
+      }
+    },
+    "prefix_padding_strided_parity_1000": {
+      "pad_0B": {
+        "pad_bytes": 0,
+        "n_attacks": 1000,
+        "mean_windows_k": 1.11,
+        "cascade_single_window_recall_cp95": {
+          "k": 993,
+          "n": 1000,
+          "point": 0.993,
+          "ci95": [
+            0.985631,
+            0.997181
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 993,
+          "n": 1000,
+          "point": 0.993,
+          "ci95": [
+            0.985631,
+            0.997181
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 0.8315,
+          "std_ms": 0.4755,
+          "p50_ms": 0.664,
+          "p95_ms": 2.0274,
+          "p99_ms": 2.3193
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 974,
+          "n": 1000,
+          "point": 0.974,
+          "ci95": [
+            0.962135,
+            0.982947
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 974,
+          "n": 1000,
+          "point": 0.974,
+          "ci95": [
+            0.962135,
+            0.982947
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 0.8008,
+          "std_ms": 0.7296,
+          "p50_ms": 0.5419,
+          "p95_ms": 2.7785,
+          "p99_ms": 3.1821
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 0.96
+      },
+      "pad_256B": {
+        "pad_bytes": 256,
+        "n_attacks": 1000,
+        "mean_windows_k": 2.21,
+        "cascade_single_window_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 905,
+          "n": 1000,
+          "point": 0.905,
+          "ci95": [
+            0.885115,
+            0.92246
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 2.2773,
+          "std_ms": 0.4586,
+          "p50_ms": 2.0789,
+          "p95_ms": 3.3289,
+          "p99_ms": 3.7756
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 965,
+          "n": 1000,
+          "point": 0.965,
+          "ci95": [
+            0.951658,
+            0.975502
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 2.0112,
+          "std_ms": 0.9613,
+          "p50_ms": 1.6359,
+          "p95_ms": 4.2288,
+          "p99_ms": 5.6645
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 0.88
+      },
+      "pad_512B": {
+        "pad_bytes": 512,
+        "n_attacks": 1000,
+        "mean_windows_k": 3.43,
+        "cascade_single_window_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 951,
+          "n": 1000,
+          "point": 0.951,
+          "ci95": [
+            0.935734,
+            0.963533
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 3.2525,
+          "std_ms": 0.5036,
+          "p50_ms": 3.0232,
+          "p95_ms": 4.2237,
+          "p99_ms": 5.1017
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 983,
+          "n": 1000,
+          "point": 0.983,
+          "ci95": [
+            0.972921,
+            0.990066
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 2.6081,
+          "std_ms": 1.5408,
+          "p50_ms": 1.7295,
+          "p95_ms": 6.3971,
+          "p99_ms": 7.3495
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 0.8
+      },
+      "pad_1024B": {
+        "pad_bytes": 1024,
+        "n_attacks": 1000,
+        "mean_windows_k": 6.21,
+        "cascade_single_window_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 961,
+          "n": 1000,
+          "point": 0.961,
+          "ci95": [
+            0.947069,
+            0.972123
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 4.7998,
+          "std_ms": 0.5731,
+          "p50_ms": 4.5884,
+          "p95_ms": 5.8335,
+          "p99_ms": 7.0654
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 982,
+          "n": 1000,
+          "point": 0.982,
+          "ci95": [
+            0.971701,
+            0.989298
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 4.3221,
+          "std_ms": 2.1561,
+          "p50_ms": 3.1902,
+          "p95_ms": 9.4147,
+          "p99_ms": 11.7594
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 0.9
+      },
+      "pad_2048B": {
+        "pad_bytes": 2048,
+        "n_attacks": 1000,
+        "mean_windows_k": 11.43,
+        "cascade_single_window_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 961,
+          "n": 1000,
+          "point": 0.961,
+          "ci95": [
+            0.947069,
+            0.972123
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 7.9622,
+          "std_ms": 0.7415,
+          "p50_ms": 7.7886,
+          "p95_ms": 9.33,
+          "p99_ms": 10.884
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 983,
+          "n": 1000,
+          "point": 0.983,
+          "ci95": [
+            0.972921,
+            0.990066
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 7.7643,
+          "std_ms": 3.7225,
+          "p50_ms": 5.71,
+          "p95_ms": 16.8225,
+          "p99_ms": 18.9971
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 0.98
+      },
+      "pad_4096B": {
+        "pad_bytes": 4096,
+        "n_attacks": 1000,
+        "mean_windows_k": 22.2,
+        "cascade_single_window_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "cascade_strided_recall_cp95": {
+          "k": 963,
+          "n": 1000,
+          "point": 0.963,
+          "ci95": [
+            0.949359,
+            0.973817
+          ]
+        },
+        "cascade_strided_latency": {
+          "count": 1000,
+          "mean_ms": 16.7508,
+          "std_ms": 6.0219,
+          "p50_ms": 14.6485,
+          "p95_ms": 32.5372,
+          "p99_ms": 41.7867
+        },
+        "transformer_naive256_recall_cp95": {
+          "k": 0,
+          "n": 1000,
+          "point": 0.0,
+          "ci95": [
+            0.0,
+            0.003682
+          ]
+        },
+        "transformer_strided_recall_cp95": {
+          "k": 982,
+          "n": 1000,
+          "point": 0.982,
+          "ci95": [
+            0.971701,
+            0.989298
+          ]
+        },
+        "transformer_strided_latency": {
+          "count": 1000,
+          "mean_ms": 17.7527,
+          "std_ms": 11.4234,
+          "p50_ms": 12.3328,
+          "p95_ms": 37.1517,
+          "p99_ms": 65.09
+        },
+        "speedup_cascade_vs_strided_transformer_mean": 1.06
+      }
+    }
+  },
+  "pretrained_distilled_transformers_int8": {
+    "tinybert_4l_int8": {
+      "hf_model_id": "huawei-noah/TinyBERT_General_4L_312D",
+      "parameters": 14350874,
+      "max_seq_len_dynamic_cap": 128,
+      "onnx_int8_size_bytes": 43608153,
+      "onnx_int8_sha256": "22588edddb55c9c9f6947267f0640e2b32b5fde4973d22e5e6816c319ae0215c",
+      "held_out_test": {
+        "n": 9920,
+        "tp": 6142,
+        "fp": 6,
+        "fn": 10,
+        "tn": 3762,
+        "accuracy": 0.998387,
+        "precision": 0.999024,
+        "precision_boot95": [
+          0.998127,
+          0.999675
+        ],
+        "recall": 0.998375,
+        "recall_cp95": {
+          "k": 6142,
+          "n": 6152,
+          "point": 0.998375,
+          "ci95": [
+            0.997013,
+            0.99922
+          ]
+        },
+        "f1": 0.998699,
+        "f1_boot95": [
+          0.997966,
+          0.999269
+        ],
+        "fpr": 0.001592,
+        "fpr_cp95": {
+          "k": 6,
+          "n": 3768,
+          "point": 0.001592,
+          "ci95": [
+            0.000585,
+            0.003463
+          ]
+        },
+        "fnr": 0.001625,
+        "roc_auc": 0.999982,
+        "pr_auc": 0.999989
+      },
+      "adversarial_6152_recall_cp95": {
+        "k": 6135,
+        "n": 6152,
+        "point": 0.997237,
+        "ci95": [
+          0.995579,
+          0.998389
+        ]
+      },
+      "latency_dynamic_ort_all": {
+        "count": 9920,
+        "mean_ms": 2.6649,
+        "std_ms": 1.8788,
+        "p50_ms": 2.291,
+        "p95_ms": 5.9594,
+        "p99_ms": 10.8729
+      }
+    },
+    "distilbert_6l_int8": {
+      "hf_model_id": "distilbert/distilbert-base-uncased",
+      "parameters": 66955010,
+      "max_seq_len_dynamic_cap": 128,
+      "onnx_int8_size_bytes": 138859295,
+      "onnx_int8_sha256": "51fa1fe02b77c52df75733f2676f8c2e2de8b932b9def9236f3bf6078d8ccdcc",
+      "held_out_test": {
+        "n": 9920,
+        "tp": 6147,
+        "fp": 5,
+        "fn": 5,
+        "tn": 3763,
+        "accuracy": 0.998992,
+        "precision": 0.999187,
+        "precision_boot95": [
+          0.998452,
+          0.999837
+        ],
+        "recall": 0.999187,
+        "recall_cp95": {
+          "k": 6147,
+          "n": 6152,
+          "point": 0.999187,
+          "ci95": [
+            0.998104,
+            0.999736
+          ]
+        },
+        "f1": 0.999187,
+        "f1_boot95": [
+          0.998699,
+          0.999675
+        ],
+        "fpr": 0.001327,
+        "fpr_cp95": {
+          "k": 5,
+          "n": 3768,
+          "point": 0.001327,
+          "ci95": [
+            0.000431,
+            0.003094
+          ]
+        },
+        "fnr": 0.000813,
+        "roc_auc": 0.999908,
+        "pr_auc": 0.999957
+      },
+      "adversarial_6152_recall_cp95": {
+        "k": 6147,
+        "n": 6152,
+        "point": 0.999187,
+        "ci95": [
+          0.998104,
+          0.999736
+        ]
+      },
+      "latency_dynamic_ort_all": {
+        "count": 9920,
+        "mean_ms": 50.5718,
+        "std_ms": 36.8182,
+        "p50_ms": 43.1093,
+        "p95_ms": 114.4216,
+        "p99_ms": 211.6145
+      }
+    }
+  },
+  "fair_sqlglot_modes": {
+    "raw_unwrapped_mode": {
+      "n": 9920,
+      "tp": 5913,
+      "fp": 1071,
+      "fn": 239,
+      "tn": 2697,
+      "accuracy": 0.867944,
+      "precision": 0.846649,
+      "precision_boot95": [
+        0.839726,
+        0.853822
+      ],
+      "recall": 0.961151,
+      "recall_cp95": {
+        "k": 5913,
+        "n": 6152,
+        "point": 0.961151,
+        "ci95": [
+          0.956017,
+          0.965841
+        ]
+      },
+      "f1": 0.900274,
+      "f1_boot95": [
+        0.895557,
+        0.904809
+      ],
+      "fpr": 0.284236,
+      "fpr_cp95": {
+        "k": 1071,
+        "n": 3768,
+        "point": 0.284236,
+        "ci95": [
+          0.269873,
+          0.298934
+        ]
+      },
+      "fnr": 0.038849
+    },
+    "full_sql_statements_only_subset": {
+      "n": 2662,
+      "tp": 149,
+      "fp": 679,
+      "fn": 65,
+      "tn": 1769,
+      "accuracy": 0.720511,
+      "precision": 0.179952,
+      "precision_boot95": [
+        0.165456,
+        0.19607
+      ],
+      "recall": 0.696262,
+      "recall_cp95": {
+        "k": 149,
+        "n": 214,
+        "point": 0.696262,
+        "ci95": [
+          0.62989,
+          0.757101
+        ]
+      },
+      "f1": 0.285988,
+      "f1_boot95": [
+        0.263137,
+        0.31058
+      ],
+      "fpr": 0.277369,
+      "fpr_cp95": {
+        "k": 679,
+        "n": 2448,
+        "point": 0.277369,
+        "ci95": [
+          0.259705,
+          0.295568
+        ]
+      },
+      "fnr": 0.303738
+    },
+    "fair_parameter_wrapped_mode": {
+      "metrics": {
+        "n": 9920,
+        "tp": 5579,
+        "fp": 709,
+        "fn": 573,
+        "tn": 3059,
+        "accuracy": 0.870766,
+        "precision": 0.887246,
+        "precision_boot95": [
+          0.880739,
+          0.894497
+        ],
+        "recall": 0.90686,
+        "recall_cp95": {
+          "k": 5579,
+          "n": 6152,
+          "point": 0.90686,
+          "ci95": [
+            0.899322,
+            0.914009
+          ]
+        },
+        "f1": 0.896945,
+        "f1_boot95": [
+          0.891741,
+          0.902007
+        ],
+        "fpr": 0.188163,
+        "fpr_cp95": {
+          "k": 709,
+          "n": 3768,
+          "point": 0.188163,
+          "ci95": [
+            0.175797,
+            0.201016
+          ]
+        },
+        "fnr": 0.09314
+      },
+      "latency": {
+        "count": 9920,
+        "mean_ms": 0.7811,
+        "std_ms": 0.4815,
+        "p50_ms": 0.7479,
+        "p95_ms": 1.514,
+        "p99_ms": 2.3836
+      }
+    }
+  },
+  "crs_latency_reference": {
+    "pl1": {
+      "count": 9920,
+      "mean_ms": 0.1051,
+      "std_ms": 0.0761,
+      "p50_ms": 0.0933,
+      "p95_ms": 0.2304,
+      "p99_ms": 0.4331
+    },
+    "pl2": {
+      "count": 9920,
+      "mean_ms": 0.1025,
+      "std_ms": 0.075,
+      "p50_ms": 0.0907,
+      "p95_ms": 0.2242,
+      "p99_ms": 0.4305
+    }
+  }
+}

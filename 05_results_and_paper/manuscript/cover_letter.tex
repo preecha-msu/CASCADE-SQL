@@ -1,21 +1,40 @@
 \documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath,amssymb,xurl}
 \usepackage{hyperref}
-\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\usepackage{parskip}
+
 \begin{document}
 \noindent\textbf{Preecha Noiumkar}\\
-Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand (\texttt{preecha.n@msu.ac.th})
-\vspace{0.8em}
+Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
+Email: \texttt{preecha.n@msu.ac.th}
+
+\vspace{0.6em}
+\noindent November 29, 2026
+
+\vspace{0.6em}
 \noindent\textbf{Editor-in-Chief}, \textit{Computers \& Security} (Elsevier)
-\vspace{0.8em}
+
+\vspace{0.6em}
+\noindent\textbf{Subject:} Submission of Original Research Manuscript (V3) --- \textit{CASCADE-SQL: A Pareto-Efficient Cascaded Multi-Model HTTP Inspection Proxy for SQL Injection Defense in Serverless Applications}
+
+\vspace{0.6em}
 \noindent Dear Editor-in-Chief,
 
-Please consider our manuscript \textbf{``CASCADE-SQL: A Pareto-Efficient Cascaded Multi-Model HTTP Inspection Proxy for SQL Injection Defense in Serverless Applications''} for publication in \textit{Computers \& Security}.
+I am pleased to submit our manuscript entitled \textbf{``CASCADE-SQL: A Pareto-Efficient Cascaded Multi-Model HTTP Inspection Proxy for SQL Injection Defense in Serverless Applications''} for consideration in \textit{Computers \& Security}.
 
-This work addresses inline SQLi inspection for legacy and dynamic ORM endpoints in stateless serverless containers, demonstrating: (1) a strided multi-window CNN-BiLSTM + dialect-aware \texttt{sqlglot} AST cascade (721.8~KB INT8 ONNX) that eliminates 256-byte prefix-padding truncation bypasses and runs $15.20\times$ faster than an ONNX INT8 4-layer Subword Transformer ($0.698$ vs.\ $10.62$~ms); (2) rigorous evaluation across 50,460 template-disjoint queries, three external OOD corpora, four Leave-One-Attack-Family-Out retraining splits ($97.92\%$--$99.84\%$ recall), 5-seed stability, and 15-bin calibration ($\text{ECE}=0.00088$); and (3) grey-box ($B=1,000$) and white-box router-aware evaluations with leak-free adversarial fine-tuning reducing evasion ASR to $1.0\%$.
+This work addresses two concrete security-engineering problems in inline HTTP SQLi defense for serverless applications: (1) eliminating fixed-window prefix-padding truncation bypasses via bounded strided byte-window filtering ($W=256$~B, $S=192$~B) paired with selective dialect-aware AST verification ($0.727$~ms mean single-core latency, $91.0$~MiB peak RSS, $3.67\times$ faster than TinyBERT-4L INT8), and (2) conducting bias-controlled evaluation across AST-template-disjoint splits, cross-source transfer ($\text{AUROC}=0.9898$), authentic HTTP CSIC 2010 traffic, external OOD/LOFO benchmarks, live SQLite semantic exploitability verification, and differentiable HotFlip white-box attacks with zero-retraining fast-allow mitigations.
 
-\textbf{Suggested Reviewers:} Dr.\ Luca Demetrio (University of Genoa, WAF-A-MoLE); Prof.\ Dennis Appelt (University of Luxembourg, ML-driven WAF testing); Prof.\ Konrad Rieck (TU Berlin, security ML methodology).
+\textbf{Suggested Relevant Expertise Domains for Peer Review:} (1) Adversarial Machine Learning for Web/WAF Security (e.g., evolutionary and gradient-based WAF testing), (2) Bias-Controlled Security ML Evaluation (following Arp et al., USENIX Security), and (3) Low-Latency Serverless / Edge Security Systems.
 
-\noindent Sincerely,\\[1em] \textbf{Preecha Noiumkar}
+This manuscript is original, solely authored, not under consideration elsewhere, and backed by a 100\% reproducible artifact (\texttt{v3-main}, tag \texttt{v3.0.0}).
+
+\vspace{0.8em}
+\noindent Sincerely,\\[1.0em]
+\textbf{Preecha Noiumkar}\\
+Mahasarakham University (\texttt{preecha.n@msu.ac.th})
 \end{document}

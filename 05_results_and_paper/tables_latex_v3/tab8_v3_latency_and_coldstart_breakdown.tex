@@ -1,25 +1,23 @@
-\begin{table}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\caption{Stage-wise execution decomposition and initialization cold-start profile on a single CPU thread (\texttt{intra\_op\_num\_threads=1}, \texttt{Intel Core i5-13420H}, $N=9,920$).}
-\label{tab:v3_latency_breakdown}
-\renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4.5pt}
+\caption{Reconciled strided-mode component latency breakdown ($N=9{,}920$), process Resident Set Size (RSS) memory footprint inside a $256\,\text{MiB}$ serverless container limit, and Eager vs.\ Lazy Stage-2 OS process cold-start initialization ($n=12$ spawns).}
+\label{tab:v3_latency_breakdown}\label{tab:v3_latency_coldstart}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrr}
+\begin{tabular}{@{ }llrrrrl@{ }}
 \toprule
-\textbf{Pipeline Stage / Startup Metric} & \textbf{Invocation Scope} & \textbf{Mean (ms)} & \textbf{$p_{50}$ (ms)} & \textbf{$p_{95}$ (ms)} & \textbf{$p_{99}$ / SD (ms)} \\
+\textbf{Pipeline Component / Lifecycle Phase} & \textbf{Scope} & \textbf{Mean} & \textbf{p50} & \textbf{p95} & \textbf{p99} & \textbf{Memory RSS / Share} \\
 \midrule
-Pre-Parser Bounded DoS Guard ($L_{\max}=8\,$KB, $D_{\max}=64$) & 100\% of Incoming Traffic & 0.0038 & --- & --- & $O(1)$ / $O(L_{\max})$ \\
-Stage-1 Character CNN-BiLSTM (ONNX UINT8) & 100\% of Safe-Bound Queries & 0.6295 & --- & --- & Fast Filter \\
-Stage-2 \texttt{sqlglot} AST + 4H Self-Attention (When Escalated) & Gray-Zone Queries ($\tau_{\text{low}} < p_1 < \tau_{\text{high}}$) & 1.8007 & --- & --- & Conditional \\
-Stage-2 Amortized Cost Across Full Test Stream & Weighted by Escalation Rate $\rho$ & 0.00272 & --- & --- & Amortized \\
+Canonical Multi-Decode ($D_{\text{dec}}{=}4$) & Encoded HTTP params & 0.0305\,ms & 0.0260\,ms & 0.0520\,ms & 0.0890\,ms & $+9.0$\,pp NFKC fullwidth recall \\
+DoS Bounds Guard ($B_{\max}{=}8\text{KB}, D_{\max}{=}32$) & All queries ($100\%$) & 0.0047\,ms & 0.0040\,ms & 0.0085\,ms & 0.0144\,ms & 0.65\% of mean latency \\
+Stage-1 Strided CNN-BiLSTM (INT8) & All queries ($100\%$) & 0.6982\,ms & 0.6561\,ms & 0.9951\,ms & 1.1930\,ms & 96.10\% of mean (97.31\% fast-exit) \\
+Stage-2 AST Extraction + INT8 Verifier & Escalated ($n{=}267, 2.69\%$) & 0.8770\,ms & 0.8598\,ms & 1.0814\,ms & 1.3131\,ms & Amortized: 0.0236\,ms (3.25\%) \\
+\textbf{Full Hardened Strided CASCADE-SQL} & \textbf{All test queries ($N{=}9{,}920$)} & \textbf{0.7265\,ms} & \textbf{0.6604\,ms} & \textbf{1.0100\,ms} & \textbf{2.0869\,ms} & \textbf{Peak 4KB stress RSS: 91.0\,MiB (35.6\%)} \\
 \midrule
-\textbf{End-to-End CASCADE-SQL (Single-Window 256B Mode)} & Standard Fast Mode ($N=9,920$) & \textbf{0.654} & 0.621 & 0.842 & 1.106 ($p_{99}$) \\
-\textbf{End-to-End CASCADE-SQL (Strided $W=256, S=192$)} & Default Hardened Mode ($N=9,920$) & \textbf{0.698} & 0.627 & 0.980 & 2.060 ($p_{99}$) \\
-\midrule
-Warm Worker Model-Session Initialization & Load Stage-1 + Stage-2 INT8 ONNX & 20.43 & --- & --- & $\pm 1.73$ (SD) \\
-\textbf{Full Fresh OS Process Cold-Start} & Spawn Python + Imports + ONNX + 1st Query & \textbf{473.62} & --- & --- & $\pm 48.50$ (SD) \\
+OS Process Cold Start: Eager Init & Load ORT + \texttt{sqlglot} + S1 + S2 & 1806.7\,ms & --- & --- & --- & Loaded RSS: 70.8\,MiB (185.2\,MiB free) \\
+OS Process Cold Start: \textbf{Lazy Stage-2 Init} & Load ORT + S1 only at boot & \textbf{296.4\,ms} & --- & --- & --- & \textbf{$-83.6\%$ cold start; RSS: 59.0\,MiB} \\
 \bottomrule
 \end{tabular}%
 }
-\end{table}
+\end{table*}

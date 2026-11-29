@@ -1,12 +1,17 @@
 \documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xurl}
 \begin{document}
 \section*{Highlights}
 \begin{itemize}
-  \item Strided multi-window cascade stops 256B prefix-padding SQLi truncation bypasses.
-  \item Evaluated on 50,460 template-disjoint queries plus 3 external OOD SQL benchmarks.
-  \item Runs 15.2x faster than ONNX INT8 Transformers (0.698 vs 10.62 ms) at 721.8 KB.
-  \item Leave-one-family-out retraining achieves 97.9%--99.8% recall on unseen SQLi types.
-  \item Adversarial fine-tuning cuts B=1,000 grey-box and white-box evasion ASR to 1.0%.
+  \item Strided byte windowing (W=256, S=192) stops prefix-padding SQLi bypasses.
+  \item Zero-leakage AST-template, cross-source, OOD, CSIC 2010, and LOFO audits.
+  \item Runs 3.67x faster than TinyBERT INT8 (0.727 vs 2.665 ms) in 91 MiB peak RSS.
+  \item Gradient HotFlip white-box \& live SQLite execution verify real evasion risk.
+  \item Threshold/micro-gate mitigations cut white-box ASR from 10.0\% to 0.5\%--1.0\%.
 \end{itemize}
 \end{document}
