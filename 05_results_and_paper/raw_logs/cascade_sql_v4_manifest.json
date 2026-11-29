@@ -1,0 +1,21 @@
+{
+  "version": "4.0.0-init",
+  "release_tag": "CASCADE-SQL_V4",
+  "branched_from_v3_commit": "888ddf23901255e501635dda5f622d9f6956a66b",
+  "branched_from_v3_zip_sha256": "596341ef1f50afd1ca1325a010e0fb229581f40eb19a1c1588b863c1532859ff",
+  "timestamp_utc": "2026-11-29T12:06:52.226087+00:00",
+  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v4",
+  "git_branch": "v34-main",
+  "isolation_policy": "Strict V4 Isolation \u2014 Read-Only Clone from V3; Zero Touch on V3 (v3-main), V2 (v2-main), and V1 (main)",
+  "v4_planned_scope": [
+    "Production-hardened Docker container & docker-compose (PostgreSQL 16 + MySQL 8.0 + Coraza CRS parity)",
+    "Live Google Cloud Run (us-central1, 1 vCPU, 256 MiB) deployment, cold-start, memory & real billing telemetry",
+    "Integrated canonical decoder + lexical micro-gate + apostrophe/JSONB false-positive mitigations",
+    "Full real-world HTTP benchmark & zero-conflict V4 manuscript update"
+  ],
+  "v4_target_packages": {
+    "full_archive": "CASCADE-SQL_V4.zip",
+    "manuscript_archive": "05_results_and_paper/CASCADE-SQL_manuscript_V4.zip",
+    "manifest": "05_results_and_paper/raw_logs/cascade_sql_v4_manifest.json"
+  }
+}
