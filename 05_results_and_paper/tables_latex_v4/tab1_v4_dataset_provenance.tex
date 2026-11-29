@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Template-disjoint corpus provenance ($0\%$ canonical AST template overlap across splits) and external OOD / HTTP CSIC 2010 evaluation benchmarks.}
+\label{tab:v4_provenance}\label{tab:v3_provenance}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{ }llrrrrl@{ }}
+\toprule
+\textbf{Corpus / Benchmark Suite} & \textbf{Source Provenance} & \textbf{Total} & \textbf{Benign ($y{=}0$)} & \textbf{SQLi ($y{=}1$)} & \textbf{SQLi \%} & \textbf{Evaluation Role in V3} \\
+\midrule
+Train: \texttt{modified\_sql\_corpus} & Public SQL/ORM + SQLi & 21,332 & 13,661 & 7,671 & 35.96\% & Primary training + Single-source CS-1 \\
+Train: \texttt{hf\_kaveny\_sqli} & Public SQLi payload repository & 13,221 & 0 & 13,221 & 100.00\% & Attack diversity + Cross-source CS-2 \\
+\textbf{Train Split Total (70\%)} & Combined (42,667 AST templates) & \textbf{34,553} & \textbf{13,661} & \textbf{20,892} & \textbf{60.46\%} & Stage-1 \& Stage-2 parameter fitting \\
+Validation Split (10\%) & Template-isolated calibration & 5,987 & 2,095 & 3,892 & 65.01\% & Router threshold grid $(\tau_{\text{low}}, \tau_{\text{high}})$ \\
+Held-Out Test Split (20\%) & \texttt{modified} (5,845) + \texttt{kaveny} (4,075) & 9,920 & 3,768 & 6,152 & 62.02\% & Primary Pareto \& strided ablation \\
+\midrule
+OOD-1: Spider + WikiSQL & Unseen multi-table analytical schemas & 3,000 & 3,000 & 0 & 0.00\% & Zero-shot complex benign SQL FPR \\
+OOD-2: PayloadsAllTheThings & Modern field polyglot SQLi repository & 775 & 0 & 775 & 100.00\% & External attack recall \& FN taxonomy \\
+OOD-3: WordPress + PG JSONB & WooCommerce ORM + JSONB operators & 2,000 & 2,000 & 0 & 0.00\% & Dialect operator stress test (\texttt{@>}, \texttt{->>}) \\
+HTTP CSIC 2010 Benchmark & Authentic RFC-2616 HTTP GET/POST & 3,217 & 2,500 & 717 & 22.29\% & Real HTTP query/body benchmark \\
+Live SQLite Web-App Logs & Executed e-commerce SQL + live exploits & 1,200 & 800 & 400 & 33.33\% & End-to-end live DB query log check \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

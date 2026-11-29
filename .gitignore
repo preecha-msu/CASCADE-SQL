@@ -34,3 +34,8 @@ CASCADE-SQL_V3.zip
 02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx
 02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_fp32.onnx
 CASCADE-SQL_V4.zip
+.docker_wheels/
+Dockerfile.local
+.docker_tmp/
+02_models_colab/exported_onnx/*fp32*.onnx
+02_models_colab/exported_onnx/v3_pretrained_distilbert*.onnx

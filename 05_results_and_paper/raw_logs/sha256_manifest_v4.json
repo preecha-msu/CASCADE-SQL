@@ -1,0 +1,53 @@
+{
+  "status": "CASCADE_SQL_V4_COMPLETE_AND_VERIFIED",
+  "version": "4.0.0",
+  "branch": "v34-main",
+  "timestamp_utc": "2026-11-29T14:16:02.631611+00:00",
+  "manuscript_pdf_audit": {
+    "pdf_file": "CASCADE-SQL_Manuscript_V4.pdf",
+    "pages": 27,
+    "size_bytes": 1048407,
+    "sha256": "41fd1e7d2ff91754696ec8948d59fc0ad583a19d5bc65d5db8962ab8c29210ae",
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "overfull_boxes_gt_3pt": 0,
+    "max_overfull_pt": 0.0,
+    "tounicode_cmap_embedded": true
+  },
+  "response_pdf_audit": {
+    "pdf_file": "CASCADE-SQL_Response_to_Reviewers_V4.pdf",
+    "pages": 3,
+    "size_bytes": 269385,
+    "sha256": "b9de09000e3ea0f20d2d55f19ffb0c97f11ba07451f2701fb464c4b858247153",
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "overfull_boxes_gt_3pt": 0,
+    "max_overfull_pt": 0.0,
+    "tounicode_cmap_embedded": true
+  },
+  "v4_raw_logs_sha256": {
+    "v4_step2_production_mitigations_audit.json": "6e04afea84f4486391b3d15a0ecced66f46211c7c7392afec3d1d3f2ca7b3542",
+    "v4_step3_docker_multidb_and_crs_audit.json": "b968dee32b02d363e37ef5f7c8138c3177492a3bb18df1b5f245e1b8d4da17fc",
+    "v4_step4_gcp_cloudrun_live_billing_audit.json": "5ccb24bb2231a79bda1297ef2f0432f9a1e67574c8d0050b24ff4f1504c38ee6"
+  },
+  "isolation_audit": {
+    "v1_zip_sha256": "3c191977f7edc55d7bd0c0f7530f3f4c763fd54f66d710c254ff3c7aff538ad2",
+    "v2_zip_sha256": "e23aaabd8e2cc1dae8ee705b3135c2ae21510adedaf221f3a69caed699c5c499",
+    "v3_zip_sha256": "596341ef1f50afd1ca1325a010e0fb229581f40eb19a1c1588b863c1532859ff",
+    "v1_v2_v3_strictly_untouched": true
+  },
+  "zip_packages": {
+    "manuscript_v4_zip": {
+      "path": "05_results_and_paper/CASCADE-SQL_manuscript_V4.zip",
+      "entries": 29,
+      "size_bytes": 384070,
+      "sha256": "289c815ef5d7bfbc37cb193aa501a05ef009bf2561d20f56d88e0be2dddbd3df"
+    },
+    "full_project_v4_zip": {
+      "path": "CASCADE-SQL_V4.zip",
+      "entries": 307,
+      "size_bytes": 501573174,
+      "sha256": "c07c46290e7c766ebfc9cebe97c1c581ee542869827146e5baf41b84cab6fc76"
+    }
+  }
+}

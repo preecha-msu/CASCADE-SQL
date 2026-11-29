@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Zero-shot external generalization (OOD-1..3, authentic HTTP CSIC 2010, live SQLite web-app logs), cross-source shortcut elimination (CS-1/CS-2), and Leave-One-Attack-Family-Out (LOFO) retraining.}
+\label{tab:v4_ood_and_lofo}\label{tab:v3_ood_and_lofo}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{ }llrrrl@{ }}
+\toprule
+\textbf{Evaluation Suite / Protocol} & \textbf{Target Metric ($N$)} & \textbf{CASCADE-SQL [95\% CI]} & \textbf{CRS v4 PL1 / PL2} & \textbf{AUROC} & \textbf{Key Diagnostic / Failure Mode} \\
+\midrule
+OOD-1: Spider / WikiSQL Benign & Benign FPR ($3{,}000$) & \textbf{0.13\%} [0.04, 0.34] & 0.00\% / 47.10\% & --- & Complex unseen multi-table joins \\
+OOD-2: PayloadsAllTheThings SQLi & Attack Recall ($775$) & \textbf{94.58\%} [92.74, 96.07] & 52.39\% / 90.58\% & --- & 42 FNs: Oracle/T-SQL \& minimal polyglots \\
+OOD-3a: WordPress \texttt{WHERE 1=1} & Benign FPR ($300$) & \textbf{0.00\%} [0.00, 1.22] & 0.00\% / 100.00\% & --- & Stage-2 AST resolves ORM tautology \\
+OOD-3b: PG \texttt{JSONB @>} + Prose & Benign FPR ($2{,}000$) & 13.30\% [11.84, 14.87] & 0.00\% / 43.80\% & --- & Unseen JSONB operators trigger FP \\
+\textbf{HTTP CSIC 2010} [22] & $F_1$ / Recall ($3{,}217$) & \textbf{0.7937} (69.73\% Rec, 1.72\% FPR) & 0.4514 / 0.5486 & 0.9084 & $+31.9$\,pp recall over CRS PL2 \\
+Live SQLite Web-App Logs & $F_1$ / Recall ($1{,}200$) & \textbf{0.8696} (100\% Rec, 15.0\% FPR) & 0.8889 / 0.6667 & 0.9797 & Unescaped \texttt{O'Reilly} search param FPs \\
+\midrule
+Cross-Source CS-1 (\texttt{modified} only) & Unseen \texttt{kaveny}+Spider ($6{,}075$) & 99.16\% Prec, 0.65\% FPR & --- & \textbf{0.9898} & High AUROC refutes source-artifact shortcut \\
+Cross-Source CS-2 (\texttt{kaveny} SQLi) & Unseen \texttt{modified}+Spider ($4{,}077$) & 99.23\% Prec, 0.30\% FPR & --- & \textbf{0.8898} & Domain logit shift requires threshold tuning \\
+\midrule
+LOFO-F1..F4 (4 Held-Out Families) & Unseen Attack Family Recall & \textbf{97.92\%--99.84\%} & S1: 95.1\%--99.2\% & 0.996+ & Zero training examples of target family \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

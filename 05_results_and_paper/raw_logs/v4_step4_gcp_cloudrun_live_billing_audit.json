@@ -1,0 +1,191 @@
+{
+  "status": "V4_STEP4_LIVE_GCP_CLOUD_RUN_VERIFIED",
+  "timestamp_utc": "2026-11-29T13:40:46.705904+00:00",
+  "wall_time_sec": 507.36,
+  "gcp_deployment_metadata": {
+    "project_id": "cascade-sql-v4-msu-2026",
+    "project_number": "905137767540",
+    "billing_account_id": "014BE8-E138F6-C89A60",
+    "region": "us-central1",
+    "service_name": "cascade-sql-v4-proxy",
+    "service_https_url": "https://cascade-sql-v4-proxy-jbcowo5e7a-uc.a.run.app",
+    "auth_mode": "public_unauthenticated",
+    "cpu_allocation": "1 vCPU (request-scoped CPU throttling enabled)",
+    "memory_limit": "256 MiB",
+    "max_concurrency_per_instance": 25
+  },
+  "true_cloud_run_cold_start_ms": {
+    "eager_https_rtt_mean_ms": 5120.87,
+    "lazy_https_rtt_mean_ms": 4160.45,
+    "cold_start_saving_ms": 960.42,
+    "eager_trials_rtt_ms": [
+      4508.26,
+      4862.56,
+      5991.79
+    ],
+    "lazy_trials_rtt_ms": [
+      3938.79,
+      3995.74,
+      4546.82
+    ],
+    "gcp_monitoring_container_startup_latency_ms": 5050.4
+  },
+  "live_cloud_run_concurrency_tiers": {
+    "C_1": {
+      "concurrency": 1,
+      "requests": 200,
+      "sustained_https_rps": 3.04,
+      "http_error_pct": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "in_cloud_ai_latency_ms": {
+        "mean": 3.525,
+        "p50": 1.492,
+        "p95": 2.309,
+        "p99": 5.802
+      },
+      "in_cloud_server_total_ms": {
+        "mean": 3.566,
+        "p50": 1.516,
+        "p95": 2.384,
+        "p99": 5.856
+      },
+      "wan_https_rtt_thailand_to_us_central1_ms": {
+        "mean": 328.78,
+        "p50": 320.06,
+        "p95": 399.27
+      }
+    },
+    "C_10": {
+      "concurrency": 10,
+      "requests": 500,
+      "sustained_https_rps": 30.14,
+      "http_error_pct": 0.0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "in_cloud_ai_latency_ms": {
+        "mean": 2.242,
+        "p50": 1.653,
+        "p95": 5.809,
+        "p99": 9.269
+      },
+      "in_cloud_server_total_ms": {
+        "mean": 2.274,
+        "p50": 1.683,
+        "p95": 5.936,
+        "p99": 9.289
+      },
+      "wan_https_rtt_thailand_to_us_central1_ms": {
+        "mean": 327.66,
+        "p50": 320.24,
+        "p95": 401.5
+      }
+    },
+    "C_25": {
+      "concurrency": 25,
+      "requests": 1000,
+      "sustained_https_rps": 76.27,
+      "http_error_pct": 0.0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "in_cloud_ai_latency_ms": {
+        "mean": 2.374,
+        "p50": 1.434,
+        "p95": 4.031,
+        "p99": 37.735
+      },
+      "in_cloud_server_total_ms": {
+        "mean": 2.397,
+        "p50": 1.452,
+        "p95": 4.067,
+        "p99": 37.767
+      },
+      "wan_https_rtt_thailand_to_us_central1_ms": {
+        "mean": 324.5,
+        "p50": 317.39,
+        "p95": 382.66
+      }
+    },
+    "C_50": {
+      "concurrency": 50,
+      "requests": 1000,
+      "sustained_https_rps": 152.03,
+      "http_error_pct": 0.0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "in_cloud_ai_latency_ms": {
+        "mean": 2.474,
+        "p50": 1.352,
+        "p95": 4.513,
+        "p99": 23.945
+      },
+      "in_cloud_server_total_ms": {
+        "mean": 2.509,
+        "p50": 1.366,
+        "p95": 4.718,
+        "p99": 23.975
+      },
+      "wan_https_rtt_thailand_to_us_central1_ms": {
+        "mean": 315.75,
+        "p50": 303.48,
+        "p95": 399.35
+      }
+    }
+  },
+  "live_cloud_run_2000_mixed_accuracy": {
+    "test_benign": {
+      "n": 1080,
+      "blocked": 1,
+      "rate_pct": 0.09
+    },
+    "test_sqli": {
+      "n": 120,
+      "blocked": 115,
+      "rate_pct": 95.83
+    },
+    "csic_benign": {
+      "n": 300,
+      "blocked": 12,
+      "rate_pct": 4.0
+    },
+    "csic_sqli": {
+      "n": 100,
+      "blocked": 80,
+      "rate_pct": 80.0
+    },
+    "jsonb_benign": {
+      "n": 100,
+      "blocked": 0,
+      "rate_pct": 0.0
+    },
+    "apos_benign": {
+      "n": 100,
+      "blocked": 0,
+      "rate_pct": 0.0
+    },
+    "ood2_sqli": {
+      "n": 200,
+      "blocked": 169,
+      "rate_pct": 84.5
+    }
+  },
+  "gcp_cloud_monitoring_and_real_billing": {
+    "total_https_requests_dispatched": 4728,
+    "gcp_monitored_request_count": 4721,
+    "gcp_billable_container_instance_seconds": 83.6884,
+    "gcp_peak_memory_utilization_pct_of_256mib": 49.42,
+    "gcp_peak_memory_mib": 126.51,
+    "mean_in_cloud_ai_inference_ms": 2.4722,
+    "mean_in_cloud_asgi_server_ms": 2.5025,
+    "c1_pure_ai_compute_cost_per_1m_usd": 0.0609,
+    "c1_full_asgi_compute_cost_per_1m_usd": 0.0616,
+    "concurrent_measured_compute_cost_per_1m_usd": 0.4365,
+    "total_billable_with_gcp_request_fee_per_1m_usd": 0.8365,
+    "gross_experiment_compute_value_usd": 0.002061,
+    "net_billed_after_always_free_tier_usd": 0.0
+  }
+}

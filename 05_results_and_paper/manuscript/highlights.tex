@@ -1,17 +1,12 @@
-\documentclass[11pt,a4paper]{article}
-\input{glyphtounicode}
-\pdfgentounicode=1
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,xurl}
 \begin{document}
 \section*{Highlights}
 \begin{itemize}
-  \item Strided byte windowing (W=256, S=192) stops prefix-padding SQLi bypasses.
-  \item Zero-leakage AST-template, cross-source, OOD, CSIC 2010, and LOFO audits.
-  \item Runs 3.67x faster than TinyBERT INT8 (0.727 vs 2.665 ms) in 91 MiB peak RSS.
-  \item Gradient HotFlip white-box \& live SQLite execution verify real evasion risk.
-  \item Threshold/micro-gate mitigations cut white-box ASR from 10.0\% to 0.5\%--1.0\%.
+  \item Cascaded INT8 SQLi proxy verified on Docker and live Google Cloud Run (256 MiB).
+  \item Held-out F1 reaches 0.9990 at 0.70 ms latency with 0.00% apostrophe/JSONB FPR.
+  \item Outperforms containerized OWASP ModSecurity CRS v4 (0.9012 vs 0.6029 mixed F1).
+  \item Lazy Stage-2 cuts Cloud Run scale-from-zero cold start by 960 ms (-18.8% RTT).
+  \item Cloud Monitoring confirms 126.5 MiB peak RAM and $0.44/1M metered compute cost.
 \end{itemize}
 \end{document}
