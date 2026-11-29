@@ -1,19 +1,68 @@
 {
-  "version": "3.0.0-init",
+  "version": "3.0.0",
   "release_tag": "CASCADE-SQL_V3",
-  "branched_from_v2_commit": "ab64015e9e8498f60ab92eb8ddf44f4a2fdc561c",
-  "source_v2_zip_sha256": "e23aaabd8e2cc1dae8ee705b3135c2ae21510adedaf221f3a69caed699c5c499",
-  "frozen_v1_commit": "d01c1a70a73a11e556a6fe120f7a3d8580874196",
-  "timestamp_utc": "2026-11-29T00:29:13.069014+00:00",
-  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v3",
   "git_branch": "v3-main",
-  "isolation_policy": "Strict V3 Isolation \u2014 Seeded 100% from V2 with Zero Modification to V2 or V1 Files, Branches, or Tags",
-  "v3_target_packages": {
+  "branched_from_v2_commit": "ab64015e9e8498f60ab92eb8ddf44f4a2fdc561c",
+  "frozen_v1_commit": "d01c1a70a73a11e556a6fe120f7a3d8580874196",
+  "timestamp_utc": "2026-11-29T00:34:35.505800+00:00",
+  "source_migration": {
+    "v3_tables_on_disk": 12,
+    "v3_figures_on_disk": 9,
+    "embedded_v3_tables_in_main": 12,
+    "embedded_v3_figures_in_main": 8
+  },
+  "pdf_verification": {
+    "compiled_pdfs": [
+      "CASCADE-SQL_Manuscript_V3.pdf",
+      "CASCADE-SQL_Response_to_Reviewers_V3.pdf"
+    ],
     "manuscript_pdf": "CASCADE-SQL_Manuscript_V3.pdf",
-    "response_pdf": "CASCADE-SQL_Response_to_Reviewers_V3.pdf",
-    "full_archive": "CASCADE-SQL_V3.zip",
-    "manuscript_archive": "05_results_and_paper/CASCADE-SQL_manuscript_V3.zip",
-    "manifest": "05_results_and_paper/raw_logs/cascade_sql_v3_manifest.json",
-    "sha256_manifest": "05_results_and_paper/raw_logs/sha256_manifest_v3.json"
+    "pages": 22,
+    "size_bytes": 951930,
+    "sha256": "793a35a593042ffa7635411d98c1d642b804d5d3b6e93aa1615aacc478ca08b8",
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "overfull_boxes_gt_3pt": 0,
+    "max_overfull_pt": 0.0
+  },
+  "manuscript_v3_zip": {
+    "path": "05_results_and_paper/CASCADE-SQL_manuscript_V3.zip",
+    "entries": 30,
+    "size_bytes": 1442461,
+    "sha256": "4b13a2ffde541b0b1d6ccd76e5c5bb4ed47b82f5871716005f09f4bbdd93027d"
+  },
+  "artifacts_sha256": {
+    "05_results_and_paper/manuscript/cover_letter.tex": "73d659419018dc155012888b30e4ff0d31428d03a95f01732e4d0b13c7c8d218",
+    "05_results_and_paper/manuscript/declaration_of_interests.tex": "889f6f130eadda78633aefb8122e16d8e33affd107a302b7f4d4fce8390488fd",
+    "05_results_and_paper/manuscript/highlights.tex": "c605db5f018c86b0576cf3f8917e7d39e89f4ededeb9311c6775bcd05bbac089",
+    "05_results_and_paper/manuscript/main.pdf": "793a35a593042ffa7635411d98c1d642b804d5d3b6e93aa1615aacc478ca08b8",
+    "05_results_and_paper/manuscript/main.tex": "aa27236008d6896a024f4050b6f5a45027596edde05c32374c53499cbcdbe107",
+    "05_results_and_paper/manuscript/metrics_v3_macros.tex": "49a3dd1ac12b301a752a904f936bfa875b5af8c68e74f86558225328d4df628c",
+    "05_results_and_paper/manuscript/references.bib": "08a49683c978a1b40fda4367293ba68022a36cb3c2b90755b1ec7291644e510b",
+    "05_results_and_paper/manuscript/response_to_reviewers_v3.pdf": "6b32f1f92c8d08b2f392194971f744bf9a55c059bed356c90ca0d7201b74c25e",
+    "05_results_and_paper/manuscript/response_to_reviewers_v3.tex": "061aa63200893607ba3f70af1087fa8c6246451bca2f6c2fbfb1c315e6eb33e4",
+    "05_results_and_paper/tables_latex_v3/tab0_v3_related_work.tex": "82561e6b6f1ef8b0e0e86d32623ea3b647e52bfdae53e781628303ddd33dacd9",
+    "05_results_and_paper/tables_latex_v3/tab10_v3_shap_ast_attributions.tex": "7466764f096bedf93d6b1dd6072d489a155fe81dbcbb1536531a53a8fed08fd6",
+    "05_results_and_paper/tables_latex_v3/tab11_v3_cross_dialect_imbalance_and_5fold.tex": "c9c040d0f32a9c027a560b132c74562ec31e3a2452bc66bc4c3f3be3fc1b46b2",
+    "05_results_and_paper/tables_latex_v3/tab1_v3_dataset_provenance.tex": "6286626a5bb862b53c4b39a61157adff9e970caa5330a91f1e263ed520105317",
+    "05_results_and_paper/tables_latex_v3/tab2_v3_reconciled_sota_and_finops.tex": "c0f088987a0d87391c55f212785d5bdd4c77a8fb2720566291644f821d7f005b",
+    "05_results_and_paper/tables_latex_v3/tab3_v3_external_ood_and_lofo.tex": "87ab0c2dd2f26a72ccea8320a837d4de09248663eec0e37c7fee0823c8311bb8",
+    "05_results_and_paper/tables_latex_v3/tab4_v3_adaptive_whitebox_advtrain.tex": "6e2ed607e130dcdafaeac54c3a8d2baaff9a596e809c62aeff582d22afc5372f",
+    "05_results_and_paper/tables_latex_v3/tab5_v3_seeds_calibration_failmodes.tex": "38aa841e96e87cadd57babe183e8450be3e62720b7a547e6f2f7e430e5d049bc",
+    "05_results_and_paper/tables_latex_v3/tab6_v3_padding_and_dos.tex": "c4c110ced4bbb695a7a82e7f4c6f670721fe0f6a0bcd083771cf9bd2da3aedc5",
+    "05_results_and_paper/tables_latex_v3/tab7_v3_live_http_concurrency.tex": "9a6bb44e9b26f12639bdc9f498e78066dfe2f4048deba723547c5e3c3dc268e2",
+    "05_results_and_paper/tables_latex_v3/tab8_v3_latency_and_coldstart_breakdown.tex": "b162ed17c16e4c5a173f85c9d35eb8027cc51d7eb41bc15e9e1cbb45f71a66a0",
+    "05_results_and_paper/tables_latex_v3/tab9_v3_ablation_and_quantization.tex": "f39a64ebb0fc82ae033d33abe3b0feb90c4012ac98894e4b9053cea234ab85dc",
+    "05_results_and_paper/figures_pdf_v3/fig1_v3_clean_architecture.pdf": "4878033d58c17ddcbb2b3e65fae38b569c0cb64a2a678016002a534129df8142",
+    "05_results_and_paper/figures_pdf_v3/fig2_v3_calibration_and_adaptive_b1000.pdf": "691e2072a01a73c1fc085ccb2f4c02699f5f49cb7a5591e3ff18a7c8cacaeb24",
+    "05_results_and_paper/figures_pdf_v3/fig2_v3_latency_and_coldstart.pdf": "ec7246e505e26cdb52d6b5ab2742e4a17946c7d24c65f21289d347c651bf3724",
+    "05_results_and_paper/figures_pdf_v3/fig3_v3_pareto_and_finops.pdf": "2245dba51471d71bcdb2e474520e0e4f6f2b9d2c11bbbe17ff5b6a758dea78b0",
+    "05_results_and_paper/figures_pdf_v3/fig4_v3_prefix_padding_scaling.pdf": "c8bdb1cedfd9c0397ab30a1530c24aac7dc752d97dd959b349e4480c45dac20a",
+    "05_results_and_paper/figures_pdf_v3/fig5_v3_calibration_and_adaptive_b1000.pdf": "691e2072a01a73c1fc085ccb2f4c02699f5f49cb7a5591e3ff18a7c8cacaeb24",
+    "05_results_and_paper/figures_pdf_v3/fig6_v3_live_http_concurrency.pdf": "a77b9490036ba3dbbdf09fae0b7d7d5f72c3e64682a7069dd414ef363791c995",
+    "05_results_and_paper/figures_pdf_v3/fig7_v3_shap_and_dos_resilience.pdf": "05ba005888d71d042560b3c9589e64154c155e2e01b4ff67ebdbd1f7fea19211",
+    "05_results_and_paper/figures_pdf_v3/fig8_v3_cv_and_threshold_heatmap.pdf": "adc2ec9797f11d4f4a7a35bfea4beae7f8311daf78fed2f6be651712bf3a0a85",
+    "CASCADE-SQL_Manuscript_V3.pdf": "793a35a593042ffa7635411d98c1d642b804d5d3b6e93aa1615aacc478ca08b8",
+    "CASCADE-SQL_Response_to_Reviewers_V3.pdf": "6b32f1f92c8d08b2f392194971f744bf9a55c059bed356c90ca0d7201b74c25e"
   }
 }

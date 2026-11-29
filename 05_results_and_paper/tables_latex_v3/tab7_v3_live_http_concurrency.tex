@@ -1,7 +1,7 @@
 \begin{table}[!htbp]
 \centering
 \caption{Live end-to-end HTTP ASGI proxy benchmark (\texttt{FastAPI}/\texttt{Uvicorn} + \texttt{OpenTelemetry} fronting a 10,000-row indexed relational SQL backend, $3,200$ live requests). At $C=100$, tail latency ($p_{99}=815.90$~ms) is dominated by Python ASGI HTTP/JSON socket queueing ($147.77$~ms mean) rather than CASCADE-SQL inference ($2.55$~ms mean).}
-\label{tab:v2_live_http_concurrency}
+\label{tab:v3_live_http_concurrency}
 \renewcommand{\arraystretch}{1.15}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{rrrrrrr}
