@@ -1,8 +1,9 @@
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Multi-seed initialization stability ($5$ random seeds), probability calibration (15-bin ECE \& Brier score), and Stage-2 timeout/parser failure-mode policies ($N=9,920$).}
 \label{tab:v2_seeds_calibration_failmodes}
-\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
 \textbf{Evaluation Dimension / Fault Policy} & \textbf{F1-Score} & \textbf{Recall} & \textbf{Benign FPR} & \textbf{Availability / ECE} \\
@@ -14,5 +15,6 @@ Stage-2 Fault $\rightarrow$ \textbf{Fail-Closed} (Block Gray) & 0.9982 & \textbf
 Stage-2 Fault $\rightarrow$ \textbf{Fallback Stage-1} ($p_1 \ge 0.5$) & 0.9987 & 99.82\% & 0.13\% & 99.87\% Pass \\
 Stage-2 Fault $\rightarrow$ \textbf{Fail-Open} (Allow Gray) & 0.9986 & 99.79\% & \textbf{0.11\%} & 99.89\% Pass \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

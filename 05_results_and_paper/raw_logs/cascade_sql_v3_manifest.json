@@ -1,0 +1,19 @@
+{
+  "version": "3.0.0-init",
+  "release_tag": "CASCADE-SQL_V3",
+  "branched_from_v2_commit": "ab64015e9e8498f60ab92eb8ddf44f4a2fdc561c",
+  "source_v2_zip_sha256": "e23aaabd8e2cc1dae8ee705b3135c2ae21510adedaf221f3a69caed699c5c499",
+  "frozen_v1_commit": "d01c1a70a73a11e556a6fe120f7a3d8580874196",
+  "timestamp_utc": "2026-11-29T00:29:13.069014+00:00",
+  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v3",
+  "git_branch": "v3-main",
+  "isolation_policy": "Strict V3 Isolation \u2014 Seeded 100% from V2 with Zero Modification to V2 or V1 Files, Branches, or Tags",
+  "v3_target_packages": {
+    "manuscript_pdf": "CASCADE-SQL_Manuscript_V3.pdf",
+    "response_pdf": "CASCADE-SQL_Response_to_Reviewers_V3.pdf",
+    "full_archive": "CASCADE-SQL_V3.zip",
+    "manuscript_archive": "05_results_and_paper/CASCADE-SQL_manuscript_V3.zip",
+    "manifest": "05_results_and_paper/raw_logs/cascade_sql_v3_manifest.json",
+    "sha256_manifest": "05_results_and_paper/raw_logs/sha256_manifest_v3.json"
+  }
+}

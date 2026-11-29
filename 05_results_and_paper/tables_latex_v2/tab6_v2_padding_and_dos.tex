@@ -1,8 +1,9 @@
-\begin{table*}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Prefix-padding truncation bypass mitigation ($W=256$~B, $S=192$~B; $n=1,000$ per tier) and pre-parser Algorithmic Complexity DoS guard performance. Sub-millisecond latency applies strictly to standard unpadded queries ($\le 256$~B), whereas multi-kilobyte padded queries scale linearly $O(K)$ up to $24.03$~ms at $4,096$~B prior to the $8,192$~B DoS ceiling.}
 \label{tab:v2_padding_and_dos}
-\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrl}
 \toprule
 \textbf{Adversarial Length / Stress Profile} & \textbf{Windows ($K$)} & \textbf{Single-256B Recall} & \textbf{Strided Cascade Recall} & \textbf{Mean / $p_{99}$ Latency (ms)} \\
@@ -19,5 +20,6 @@
 64 KB Megapayload DoS (64,888~B) & Guard Reject & --- & \textbf{100.0\%} & 0.0015 vs.\ 104.08 (Unguarded) \\
 200-Depth Nested Paren Bomb (428~B) & Guard Reject & --- & \textbf{100.0\%} & 0.0225 vs.\ 3.52 (Unguarded) \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}

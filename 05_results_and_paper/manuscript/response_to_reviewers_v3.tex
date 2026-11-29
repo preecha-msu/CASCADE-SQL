@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\begin{document}
+\section*{Point-by-Point Response to Reviewer Assessment (\textit{Computers \& Security} --- V2)}
+\textbf{Manuscript:} \textit{CASCADE-SQL: A Pareto-Efficient Cascaded Multi-Model HTTP Inspection Proxy for SQL Injection Defense in Serverless Applications}\\
+\textbf{Author:} Preecha Noiumkar (Mahasarakham University, \texttt{preecha.n@msu.ac.th})
+
+\subsection*{1. Internal Metric Discrepancies Reconciled (100\% Auto-Bound via \texttt{metrics\_v2\_macros.tex})}
+\begin{itemize}
+  \item \textbf{Latency (0.636 vs.\ 1.729 ms), F1 (0.9991 vs.\ 0.9990), and Adv.\ Recall (99.63\% vs.\ 99.59\%):} Side-by-side benchmarking on an idle \texttt{13th Gen Intel Core i5-13420H} (Table~2) reconciles both modes: \emph{Single-Window (256B)} runs in \textbf{0.654~ms} (\textbf{0.9991 F1}, \textbf{99.59\%} Adv.\ Recall), whereas \emph{Hardened Strided ($W=256, S=192$)} runs in \textbf{0.698~ms} ($p_{99}=2.060$~ms, \textbf{0.9990 F1}, \textbf{99.63\%} Adv.\ Recall; $b=0, c=1, p=1.0$).
+  \item \textbf{WAF-A-MoLE Discordant Pairs $(b,c)$ \& Query Count:} Exact $N \times B$ oracle queries and discordant pairs $(b,c)$ are reported in Tables~2 and~4 (earlier $N=400, B=100$: $(b=58, c=2) \Rightarrow \chi^2_{\text{cc}}=50.42, p=1.24\times 10^{-12}$; extended $N=200, B=1,000$: $(b=6, c=0)$, exact $p=0.0313$).
+  \item \textbf{Sub-Millisecond Scope vs.\ 24.03 ms at 4,096 B:} Title, Abstract, Section~5.4, Limitations, and Table~6 explicitly bound sub-millisecond claims to standard queries ($\le 256$~B) and report $O(K)$ linear scaling ($24.03$~ms at $4$~KB).
+\end{itemize}
+
+\subsection*{2. Fair Speed Trade-Offs \& Non-Strawman ONNX INT8 FinOps}
+\begin{itemize}
+  \item \textbf{CRS v4 Speed Acknowledged:} Sections~1 and~5.1 state directly that OWASP CRS v4 ($0.043$--$0.089$~ms) and pure \texttt{sqlglot} validation ($0.135$~ms) run $5\times$--$16\times$ faster than CASCADE-SQL, framing CASCADE-SQL as a Pareto trade-off.
+  \item \textbf{Quantized ONNX INT8 Transformer Added:} Against a dynamically quantized \textbf{ONNX INT8 4-layer Subword Transformer} ($10.62$~ms, $3,148.1$~KB), CASCADE-SQL achieves a fair \textbf{$15.20\times$ speedup} and \textbf{$93.42\%$ analytical Cloud Run compute savings} ($\$0.0172$ vs.\ $\$0.2614$ per $10^6$ requests).
+\end{itemize}
+
+\subsection*{3. Dataset Provenance, 3 External OOD Suites, LOFO, Tuned CRS v4 \& Exact CIs}
+\begin{itemize}
+  \item \textbf{Provenance \& CIs (Tables~1--2):} Documented exact source counts (\texttt{modified\_sql\_corpus}: $30,843$; \texttt{hf\_kaveny\_sqli}: $19,617$), all 16 CRS rule IDs (\texttt{942100}--\texttt{942500}), PL1 low-FPR tuning ($2.04\%$ test FPR, $0.8275$ F1), and exact Clopper-Pearson + $1,000$-round bootstrap $95\%$ CIs.
+  \item \textbf{External OOD \& LOFO (Table~3):} Zero-shot tests achieve \textbf{0.13\% FPR} on $3,000$ unseen Spider/WikiSQL queries, \textbf{94.58\% recall} on $775$ \texttt{PayloadsAllTheThings} attacks, and \textbf{0.00\% FPR} $[0.00\%, 1.22\%]$ on $300$ WordPress \texttt{WHERE 1=1} queries (while disclosing $13.30\%$ OOD FPR on unseen PostgreSQL \texttt{JSONB}/homograph stress). Four Leave-One-Attack-Family-Out retraining runs achieve \textbf{97.92\%--99.84\%} unseen-family recall.
+\end{itemize}
+
+\subsection*{4--7. Stronger Attacks ($B \to 1,000$, White-Box), Systems Rigor, 5-Seed, ECE \& Verified BibTeX}
+\begin{itemize}
+  \item \textbf{Adaptive, White-Box \& Adversarial Retraining (Table~4, Fig.~2b):} Audited 10 \texttt{sqlmap} tamper scripts ($98.00\%$ worst single script; $97.80\%$ simultaneous 10-script worst case), $B=1,000$ grey-box WAF-A-MoLE ($94.50\%$ recall, $5.5\%$ ASR), and white-box router-aware attacks targeting $\tau_{\text{low}}=0.05$ ($96.00\%$ recall, $4.0\%$ ASR: $7$ Fast-Allow escapes, $1$ Stage-2 evasion). Leak-free adversarial fine-tuning reduces both ASRs to \textbf{1.0\%}.
+  \item \textbf{Systems, 5-Seed, ECE, Fault Policies, Error Catalog \& Crossref BibTeX (Tables~5--7, Fig.~1, Fig.~2a):} Added 5-seed runs ($0.9990 \pm 0.0003$ F1), 15-bin calibration ($\text{ECE}=0.00088$), Stage-2 \emph{Fail-Closed}/\emph{Fail-Open} analysis, fresh OS process cold-start ($473.6 \pm 48.5$~ms vs.\ $20.43$~ms session load), HTTP ASGI queueing discussion, Prepared Statements scope, FP/FN error catalog, clean Figure~1, \texttt{Dockerfile}, and 36 Crossref-verified BibTeX entries (\texttt{0} mismatches).
+\end{itemize}
+\end{document}

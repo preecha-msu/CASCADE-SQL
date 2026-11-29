@@ -1,9 +1,9 @@
-\begin{table*}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Reconciled evaluation across all defense paradigms on identical hardware (\texttt{13th Gen Intel(R) Core(TM) i5-13420H}, 1-thread \texttt{CPUExecutionProvider}, $N=9,920$). Discordant pairs $(b,c)$ compare \textbf{CASCADE-SQL (Strided Hardened)} against each baseline via exact/continuity-corrected McNemar tests.}
 \label{tab:v2_reconciled_sota}
-\scriptsize
-\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrrl}
 \toprule
 \textbf{Defense Architecture (Runtime)} & \textbf{Size (KB)} & \textbf{F1 [95\% Boot CI]} & \textbf{FPR [95\% Exact CI]} & \textbf{Adv. Rec.} & \textbf{Mean / $p_{99}$ (ms)} & \textbf{Cost / $10^6$} & \textbf{Pairs $(b,c)$} & \textbf{McNemar $p$} \\
@@ -17,5 +17,6 @@ Pure \texttt{sqlglot} AST Validator & Parser & 0.8990 [0.8942, 0.9043] & 18.15\%
 \textbf{CASCADE-SQL (Single-Window 256B)} & \textbf{721.8} & \textbf{0.9991} [0.9986, 0.9996] & \textbf{0.05\%} [0.01, 0.19]\% & 99.59\% & \textbf{0.654} / \textbf{1.106} & \textbf{\$0.0161} & (0, 1) & $1.0000$ \\
 \textbf{CASCADE-SQL (Strided $W=256, S=192$)} & \textbf{721.8} & \textbf{0.9990} [0.9984, 0.9995] & \textbf{0.08\%} [0.02, 0.23]\% & \textbf{99.63\%} & \textbf{0.698} / \textbf{2.060} & \textbf{\$0.0172} & Ref. & Ref. \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}

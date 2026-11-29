@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Exact corpus provenance, class composition, and query-length characteristics across strictly template-disjoint splits ($0\%$ canonical template overlap).}
+\label{tab:v2_provenance}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Corpus Source / Split} & \textbf{Total Rows} & \textbf{Benign ($y=0$)} & \textbf{SQLi ($y=1$)} & \textbf{Unique Templates} & \textbf{Queries $>256\,$B} \\
+\midrule
+\texttt{modified\_sql\_corpus} (Public SQL/ORM + SQLi) & 30,843 & 19,524 & 11,319 & --- & --- \\
+\texttt{hf\_kaveny\_sqli} (Public SQLi Payloads) & 19,617 & 0 & 19,617 & --- & --- \\
+\midrule
+Train Split ($70\%$ template-isolated) & 34,553 & 13,661 & 20,892 & 29,013 & 911 \\
+Validation Split ($10\%$ router calibration) & 5,987 & 2,095 & 3,892 & 5,120 & 177 \\
+Held-Out Test Split ($20\%$ frozen evaluation) & 9,920 & 3,768 & 6,152 & 8,534 & 254 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

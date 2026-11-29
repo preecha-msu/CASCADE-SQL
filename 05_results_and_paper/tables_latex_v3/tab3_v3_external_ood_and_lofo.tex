@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\caption{Out-of-Distribution (OOD) zero-shot generalization ($0\%$ source/template overlap with training) and Leave-One-Attack-Family-Out (LOFO) retraining results with exact Clopper-Pearson $95\%$ confidence intervals.}
+\label{tab:v2_ood_and_lofo}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+\textbf{Evaluation Protocol / Unseen Suite} & \textbf{Metric} & \textbf{Samples ($n$)} & \textbf{CASCADE-SQL [95\% Exact CI]} & \textbf{OWASP CRS v4 [95\% Exact CI]} \\
+\midrule
+\multicolumn{5}{l}{\textit{Part A: Zero-Shot External Out-of-Distribution (OOD) Corpora}} \\
+OOD-1: Spider / WikiSQL Unseen Schemas & Benign FPR ($\downarrow$) & 3,000 & \textbf{0.13\%} [0.04\%, 0.34\%] & 47.10\% [45.30\%, 48.90\%] \\
+OOD-2: PayloadsAllTheThings Field SQLi & Attack Recall ($\uparrow$) & 775 & \textbf{94.58\%} [92.74\%, 96.07\%] & 90.58\% [88.30\%, 92.54\%] \\
+OOD-3a: WordPress \texttt{WP\_Query WHERE 1=1} & Benign FPR ($\downarrow$) & 300 & \textbf{0.00\%} [0.00\%, 1.22\%] & 100.00\% [98.78\%, 100.00\%] \\
+\midrule
+\multicolumn{5}{l}{\textit{Part B: Leave-One-Attack-Family-Out (LOFO — Zero Training Examples of Target Attack Family)}} \\
+LOFO-F1: Unseen Union-Based Attacks & Zero-Shot Recall / AUROC & 3,237 & \textbf{99.26\%} [98.90\%, 99.52\%] / 0.9997 & Stage-1 Only: 98.61\% \\
+LOFO-F2: Unseen Time-Based Blind & Zero-Shot Recall / AUROC & 624 & \textbf{99.84\%} [99.11\%, 100.00\%] / 0.9999 & Stage-1 Only: 99.68\% \\
+LOFO-F3: Unseen Error / Stacked / System & Zero-Shot Recall / AUROC & 463 & \textbf{99.57\%} [98.45\%, 99.95\%] / 0.9985 & Stage-1 Only: 99.57\% \\
+LOFO-F4: Unseen Boolean Tautology & Zero-Shot Recall / AUROC & 1,828 & \textbf{97.92\%} [97.16\%, 98.52\%] / 0.9977 & Stage-1 Only: 97.48\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Reconciled evaluation across all defense paradigms on identical hardware (\texttt{13th Gen Intel(R) Core(TM) i5-13420H}, 1-thread \texttt{CPUExecutionProvider}, $N=9,920$). Discordant pairs $(b,c)$ compare \textbf{CASCADE-SQL (Strided Hardened)} against each baseline via exact/continuity-corrected McNemar tests.}
+\label{tab:v2_reconciled_sota}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+\textbf{Defense Architecture (Runtime)} & \textbf{Size (KB)} & \textbf{F1 [95\% Boot CI]} & \textbf{FPR [95\% Exact CI]} & \textbf{Adv. Rec.} & \textbf{Mean / $p_{99}$ (ms)} & \textbf{Cost / $10^6$} & \textbf{Pairs $(b,c)$} & \textbf{McNemar $p$} \\
+\midrule
+OWASP CRS v4 (PL2, Th=5, 16 rules) & Rule & 0.8659 [0.8607, 0.8712] & 28.66\% [27.22, 30.14]\% & 95.53\% & 0.093 / 0.356 & --- & (1702, 4) & $< 10^{-99}$ \\
+OWASP CRS v4 (PL1 Tuned Low-FPR) & Rule & 0.8275 [0.8199, 0.8352] & 2.04\% [1.62, 2.55]\% & 73.98\% & 0.045 / 0.214 & --- & --- & $< 10^{-99}$ \\
+Pure \texttt{sqlglot} AST Validator & Parser & 0.8990 [0.8942, 0.9043] & 18.15\% [16.93, 19.42]\% & 89.32\% & 0.135 / 0.970 & \$0.0033 & (1246, 4) & $< 10^{-99}$ \\
+4-L Subword Transformer (ONNX FP32) & 5,413.0 & 0.9976 [0.9967, 0.9984] & 0.19\% [0.07, 0.38]\% & --- & 13.309 / 26.814 & \$0.3361 & --- & --- \\
+4-L Subword Transformer (ONNX INT8) & 3,148.1 & 0.9976 [0.9967, 0.9984] & 0.19\% [0.07, 0.38]\% & 99.69\% & 10.617 / 25.609 & \$0.2614 & (21, 3) & $0.0003$ \\
+\midrule
+\textbf{CASCADE-SQL (Single-Window 256B)} & \textbf{721.8} & \textbf{0.9991} [0.9986, 0.9996] & \textbf{0.05\%} [0.01, 0.19]\% & 99.59\% & \textbf{0.654} / \textbf{1.106} & \textbf{\$0.0161} & (0, 1) & $1.0000$ \\
+\textbf{CASCADE-SQL (Strided $W=256, S=192$)} & \textbf{721.8} & \textbf{0.9990} [0.9984, 0.9995] & \textbf{0.08\%} [0.02, 0.23]\% & \textbf{99.63\%} & \textbf{0.698} / \textbf{2.060} & \textbf{\$0.0172} & Ref. & Ref. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

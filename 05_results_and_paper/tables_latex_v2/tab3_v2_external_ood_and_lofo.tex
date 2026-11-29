@@ -1,8 +1,9 @@
-\begin{table*}[htbp]
+\begin{table}[!htbp]
 \centering
 \caption{Out-of-Distribution (OOD) zero-shot generalization ($0\%$ source/template overlap with training) and Leave-One-Attack-Family-Out (LOFO) retraining results with exact Clopper-Pearson $95\%$ confidence intervals.}
 \label{tab:v2_ood_and_lofo}
-\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrr}
 \toprule
 \textbf{Evaluation Protocol / Unseen Suite} & \textbf{Metric} & \textbf{Samples ($n$)} & \textbf{CASCADE-SQL [95\% Exact CI]} & \textbf{OWASP CRS v4 [95\% Exact CI]} \\
@@ -18,5 +19,6 @@ LOFO-F2: Unseen Time-Based Blind & Zero-Shot Recall / AUROC & 624 & \textbf{99.8
 LOFO-F3: Unseen Error / Stacked / System & Zero-Shot Recall / AUROC & 463 & \textbf{99.57\%} [98.45\%, 99.95\%] / 0.9985 & Stage-1 Only: 99.57\% \\
 LOFO-F4: Unseen Boolean Tautology & Zero-Shot Recall / AUROC & 1,828 & \textbf{97.92\%} [97.16\%, 98.52\%] / 0.9977 & Stage-1 Only: 97.48\% \\
 \bottomrule
-\end{tabular}
-\end{table*}
+\end{tabular}%
+}
+\end{table}

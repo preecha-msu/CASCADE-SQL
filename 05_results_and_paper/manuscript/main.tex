@@ -3,8 +3,26 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{multirow}
-\usepackage{url}
+\usepackage{array}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{titlesec}
+\usepackage[protrusion=true,expansion=false]{microtype}
+
+\raggedbottom
+\Urlmuskip=0mu plus 2mu\relax
+\setlength{\emergencystretch}{4em}
+\relpenalty=500
+\binoppenalty=700
+\hfuzz=1.5pt
+\hbadness=10000
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\titlespacing*{\section}{0pt}{1.35ex plus 0.3ex minus 0.2ex}{0.70ex plus 0.15ex}
+\titlespacing*{\subsection}{0pt}{1.05ex plus 0.25ex minus 0.15ex}{0.50ex plus 0.1ex}
 
 \IfFileExists{metrics_v2_macros.tex}{\input{metrics_v2_macros.tex}}{\input{05_results_and_paper/manuscript/metrics_v2_macros.tex}}
 \newcommand{\InputVTwoTable}[1]{%
@@ -36,7 +54,7 @@
 }
 
 \begin{abstract}
-Parameterized queries remain the primary defense against SQL injection (SQLi); however, legacy endpoints, dynamic \texttt{ORDER BY}/identifier clauses, and complex Object-Relational Mapping (ORM) raw filters continue to expose serverless cloud applications to injection attacks. Deploying secondary inspection proxies in stateless Function-as-a-Service (FaaS) environments imposes a strict three-way Pareto trade-off among false-positive rates (FPR), single-vCPU latency, and adversarial robustness. Deterministic Web Application Firewalls (WAFs) such as OWASP Core Rule Set (CRS) v4 execute in $0.043$--$0.089$~ms but suffer $28.66\%$ FPR on held-out queries ($2.04\%$ when tuned to Paranoia Level~1, at the cost of reduced recall), whereas standalone 4-layer Subword Transformers quantized to ONNX INT8 achieve strong F1 ($0.9976$) but require \VTwoTfIntEightMeanMs{}~ms per query on a single CPU thread. This study presents \textbf{CASCADE-SQL}, a 721.8~KB dynamically quantized UINT8 ONNX HTTP inspection proxy combining: (1) a bounded pre-parser Denial-of-Service (DoS) guard, (2) a strided multi-window character CNN-BiLSTM fast filter ($W=256$~B, $S=192$~B) that eliminates fixed-length prefix-padding truncation bypasses, and (3) a dialect-aware \texttt{sqlglot} Abstract Syntax Tree (AST) + Self-Attention verifier invoked selectively on uncertain gray-zone inputs ($\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65$). Across \VTwoTotalCorpus{} template-disjoint PostgreSQL and MySQL queries ($0\%$ canonical template overlap), the hardened strided cascade achieves \VTwoStridedFOne{} F1 (95\% CI: \VTwoStridedFOneCI{}, 5-seed stability: $\VTwoFiveSeedFOne{}$) and \VTwoStridedFprPct{} FPR (\VTwoStridedFprCPCI{}) at \VTwoStridedMeanMs{}~ms mean latency ($p_{99}=\VTwoStridedPNNMs{}$~ms) for standard unpadded queries---running $\VTwoSpeedupVsTfIntEight{}$ faster and reducing analytical Cloud Run vCPU-second costs by \VTwoSavingsVsTfIntEightPct{} compared to an optimized ONNX INT8 Transformer. Zero-shot evaluations on three external Out-of-Distribution (OOD) benchmarks yield \VTwoOODOneFprPct{} FPR on $3,000$ unseen Spider/WikiSQL queries, $0.00\%$ FPR ($[0.00\%, 1.22\%]$) on $300$ WordPress \texttt{WHERE 1=1} queries, and \VTwoOODTwoRecallPct{} recall on $775$ PayloadsAllTheThings attacks, while Leave-One-Attack-Family-Out (LOFO) retraining achieves $97.92\%$--$99.84\%$ recall on unseen attack classes. Under $200,000$-query grey-box WAF-A-MoLE ($B=1,000$) and router-aware white-box ($B=200$) attacks, frozen recall degrades to \VTwoGreyBoxBOneKRecallPct{} and \VTwoWhiteBoxRecallPct{}, respectively, while adversarial fine-tuning reduces both attack success rates to \VTwoAdvTrainAsrPct{}.
+Parameterized queries remain the foundational defense against SQL injection (SQLi); however, legacy endpoints, dynamic \texttt{ORDER BY}/identifier clauses, and complex Object-Relational Mapping (ORM) raw filters continue to expose serverless cloud microservices to injection attacks. Deploying inline SQLi inspection inside stateless Function-as-a-Service (FaaS) containers imposes an acute three-way Pareto trade-off among false-positive rates (FPR), single-vCPU latency, and adversarial robustness. Deterministic Web Application Firewalls (WAFs) such as OWASP Core Rule Set (CRS) v4 execute in $0.043$--$0.089$~ms ($5\times$--$16\times$ faster than neural inference) but suffer $28.66\%$ FPR on held-out SQL queries ($2.04\%$ when tuned to Paranoia Level~1, at the expense of detection recall), whereas standalone 4-layer Subword Transformers quantized to ONNX INT8 achieve strong clean F1 ($0.9976$) but require \VTwoTfIntEightMeanMs{}~ms per query on a single CPU thread. This study presents \textbf{CASCADE-SQL}, a 721.8~KB dynamically quantized UINT8 ONNX HTTP inspection proxy combining: (1) an $O(1)$/$O(L_{\max})$ pre-parser Denial-of-Service (DoS) guard, (2) a strided multi-window character CNN-BiLSTM fast filter ($W=256$~B, $S=192$~B) that eliminates fixed-length prefix-padding truncation bypasses, and (3) a dialect-aware \texttt{sqlglot} Abstract Syntax Tree (AST) + 4-head Self-Attention verifier invoked selectively on gray-zone inputs ($\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65$). Across \VTwoTotalCorpus{} template-disjoint PostgreSQL and MySQL queries ($0\%$ canonical template overlap), the hardened strided cascade achieves \VTwoStridedFOne{} F1 (95\% CI: \VTwoStridedFOneCI{}, 5-seed stability: $\VTwoFiveSeedFOne{}$) and \VTwoStridedFprPct{} FPR (\VTwoStridedFprCPCI{}) at \VTwoStridedMeanMs{}~ms mean latency ($p_{99}=\VTwoStridedPNNMs{}$~ms) for standard unpadded queries---running $\VTwoSpeedupVsTfIntEight{}$ faster and reducing analytical Cloud Run vCPU-second costs by \VTwoSavingsVsTfIntEightPct{} relative to an optimized ONNX INT8 Transformer. Zero-shot evaluations on three external Out-of-Distribution (OOD) benchmarks yield \VTwoOODOneFprPct{} FPR on $3,000$ unseen Spider/WikiSQL queries, $0.00\%$ FPR ($[0.00\%, 1.22\%]$) on $300$ WordPress \texttt{WHERE 1=1} queries, and \VTwoOODTwoRecallPct{} recall on $775$ PayloadsAllTheThings attacks, while Leave-One-Attack-Family-Out (LOFO) retraining achieves $97.92\%$--$99.84\%$ recall on unseen SQLi classes. Under $200,000$-query grey-box WAF-A-MoLE ($B=1,000$) and router-aware white-box ($B=200$) attacks, frozen recall degrades to \VTwoGreyBoxBOneKRecallPct{} and \VTwoWhiteBoxRecallPct{}, respectively, while leak-free adversarial fine-tuning reduces both attack success rates to \VTwoAdvTrainAsrPct{}.
 \end{abstract}
 
 \begin{keyword}
@@ -46,99 +64,209 @@ SQL Injection \sep Serverless Security \sep Cascaded Neural Networks \sep Prefix
 \end{frontmatter}
 
 \section{Introduction}
-Prepared statements and parameterized query APIs structurally separate SQL code from user-supplied literals and represent the foundational first line of defense against SQL injection (SQLi) \cite{halfond2006,su2006essence}. Nevertheless, SQLi remains prevalent in modern cloud-native deployments due to four operational patterns where parameterization alone cannot be applied directly: (i) dynamic table, column, and \texttt{ORDER BY}/\texttt{GROUP BY} identifiers unsupported by bind parameters; (ii) legacy monolithic services lifted into serverless containers without source refactoring; (iii) programmatic ORM escape hatches (e.g., Django \texttt{RawSQL}, SQLAlchemy \texttt{text()}, and dynamic PostgreSQL \texttt{JSONB} filter builders); and (iv) multi-tenant API gateways enforcing defense-in-depth across heterogeneous downstream services \cite{alghawazi2022sqli_review,crespo2023sqliv}.
+\label{sec:intro}
+Prepared statements and parameterized query APIs structurally separate SQL commands from user-supplied literals and represent the primary countermeasure against SQL injection (SQLi) \cite{halfond2006,su2006essence}. Nevertheless, SQLi remains a persistent vulnerability across cloud-native microservices due to four recurring architectural patterns where bind parameters cannot be applied directly: (i) dynamic table, schema, and \texttt{ORDER BY}/\texttt{GROUP BY} identifiers unsupported by prepared statement placeholders; (ii) legacy monolithic services migrated into serverless containers without source-code refactoring; (iii) programmatic ORM escape hatches (e.g., Django \texttt{RawSQL}, SQLAlchemy \texttt{text()}, and dynamic PostgreSQL \texttt{JSONB} query builders); and (iv) multi-tenant HTTP API gateways enforcing defense-in-depth across polyglot downstream databases \cite{alghawazi2022sqli_review,crespo2023sqliv}.
 
-When deploying inline SQLi inspection within stateless serverless runtimes such as Google Cloud Run or AWS Lambda \cite{jonas2019serverless,shahrad2020serverless}, defenders confront an acute systems-security trade-off:
+Deploying inline SQLi inspection inside stateless serverless runtimes such as Google Cloud Run or AWS Lambda \cite{jonas2019serverless,shahrad2020serverless} exposes a fundamental three-way Pareto tension:
 \begin{itemize}
-  \item \textbf{Deterministic Rule \& Lexical WAFs:} Signature engines such as OWASP ModSecurity CRS v4 \cite{owaspcrs2024}, network-layer rule chains \cite{noiumkar2012iptables}, and lexical tokenizers such as LibInjection \cite{galbreath2013libinj} execute in $0.04$--$0.17$~ms ($4\times$--$16\times$ faster than neural inference). However, at default Paranoia Level~2 (PL2), CRS v4 incurs high false-positive rates on analytical SQL, CTEs, and WordPress ORM queries containing \texttt{WHERE 1=1}; relaxing rules to Paranoia Level~1 (PL1) lowers false alarms but sacrifices detection recall against obfuscated payloads \cite{appelt2018mlwaf,demetrio2020wafamole}.
-  \item \textbf{Monolithic Sequence \& Transformer Classifiers:} Deep sequence detectors \cite{tang2020sqli_mlp,sanh2019distilbert} achieve strong clean accuracy but exhibit three deployment bottlenecks: (1) even after dynamic INT8 ONNX quantization \cite{jacob2018quantization,onnxruntime2021}, a 4-layer Subword Transformer requires \VTwoTfIntEightMeanMs{}~ms per query on a single serverless vCPU; (2) fixed-length input truncation (256 tokens/bytes) enables trivial \emph{prefix-padding bypasses} where attackers prepend benign text so the malicious tail is clipped before inference; and (3) unguarded syntax-tree parsers suffer Algorithmic Complexity Denial-of-Service (DoS) on multi-kilobyte floods or deeply nested parentheses.
+  \item \textbf{Deterministic Rule \& Lexical WAFs:} Signature engines such as OWASP ModSecurity CRS v4 \cite{owaspcrs2024}, network packet-filtering chains \cite{noiumkar2012iptables}, and 5-token lexical analyzers such as LibInjection \cite{galbreath2013libinj} execute in $0.04$--$0.17$~ms, roughly $4\times$--$16\times$ faster than neural inference. However, at default Paranoia Level~2 (PL2), CRS v4 incurs prohibitive false-positive rates on analytical CTEs, window functions, and WordPress ORM queries containing \texttt{WHERE 1=1}; relaxing rules to Paranoia Level~1 (PL1) lowers false alarms but sacrifices recall against obfuscated attacks \cite{appelt2018mlwaf,demetrio2020wafamole}.
+  \item \textbf{Monolithic Sequence \& Transformer Classifiers:} Deep sequence detectors \cite{tang2020sqli_mlp,sanh2019distilbert} attain high accuracy on clean benchmarks but exhibit three operational bottlenecks: (1) even after dynamic INT8 ONNX quantization \cite{jacob2018quantization,onnxruntime2021}, a 4-layer Subword Transformer requires \VTwoTfIntEightMeanMs{}~ms per query on a single serverless vCPU; (2) fixed-length input truncation (256 tokens/bytes) creates severe \emph{prefix-padding bypasses} where attackers prepend benign SQL/text so the malicious tail is clipped prior to inference; and (3) unguarded syntax-tree parsers suffer Algorithmic Complexity Denial-of-Service (DoS) under multi-kilobyte floods or deeply nested parentheses.
 \end{itemize}
 
-Rather than claiming universal superiority across every axis, this study frames serverless SQLi inspection as a \textbf{Pareto trade-off} among detection fidelity, single-vCPU latency, and adversarial resilience. Figure~\ref{fig:v2_arch} illustrates the \textbf{CASCADE-SQL} pipeline.
+Rather than claiming universal dominance across every axis, this work formulates serverless SQLi defense as a \textbf{Pareto trade-off} among detection fidelity, single-vCPU latency, and adversarial resilience. Figure~\ref{fig:v2_arch} presents the unified architectural pipeline and evaluation campaign of \textbf{CASCADE-SQL}.
 
-\begin{figure*}[htbp]
+\begin{figure}[!htbp]
   \centering
-  \IncludeVTwoFig{width=0.98\textwidth}{fig1_v2_clean_architecture.pdf}
-  \caption{CASCADE-SQL architectural pipeline: (1) bounded $O(1)$ byte-length ($8$~KB) and $O(L_{\max})$ parenthesis-depth DoS guard, (2) Stage-1 strided multi-window character CNN-BiLSTM ($W=256$~B, $S=192$~B, INT8), (3) calibrated probability router $(\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65)$, and (4) Stage-2 dialect-aware \texttt{sqlglot} AST + Self-Attention verifier invoked selectively on gray-zone queries.}
+  \IncludeVTwoFig{width=0.95\textwidth}{fig1_v2_clean_architecture.pdf}
+  \caption{CASCADE-SQL unified architectural framework and V2 Pareto evaluation campaign: (Phase 1--2) canonical AST template-isolated corpus and offline UINT8 ONNX quantization, (Pre-Parser Layer) bounded $8$~KB and $64$-depth DoS guard with per-parameter URL decoding, and (Phase 3) strided multi-window CNN-BiLSTM fast filtering coupled with selective \texttt{sqlglot} AST + Self-Attention verification.}
   \label{fig:v2_arch}
-\end{figure*}
+\end{figure}
 
-The primary contributions of this work are:
+The primary contributions of this study are:
 \begin{enumerate}
-  \item \textbf{Prefix-Padding Truncation Defense \& Bounded Pre-Parser Guard:} Demonstrates that fixed-window neural detectors drop to $0.00\%$ recall when $256$--$4,096$~B of benign prefix precedes a tail SQLi payload, resolving this flaw via strided multi-window max-pooling ($W=256$~B, $S=192$~B) paired with a deterministic DoS guard ($8,192$~B cap, parenthesis depth $\le 64$). Standard unpadded queries ($\le 256$~B) execute in \VTwoStridedMeanMs{}~ms mean latency (\VTwoSingleWinMeanMs{}~ms in single-window mode), scaling linearly $O(K)$ on multi-kilobyte inputs.
-  \item \textbf{Zero-Leakage, External OOD, and LOFO Evaluation:} Following Arp et al.~\cite{arp2022dos_donts} and Pendlebury et al.~\cite{pendlebury2019tesseract}, all \VTwoTotalCorpus{} primary queries are partitioned by canonical \texttt{sqlglot} AST templates ($0\%$ template overlap). Generalization is further verified across three external Out-of-Distribution (OOD) corpora (Spider/WikiSQL, PayloadsAllTheThings, and WordPress/Django queries) and four Leave-One-Attack-Family-Out (LOFO) retraining experiments.
-  \item \textbf{High-Budget Adaptive ($B \le 1,000$), White-Box, and Adversarial Retraining Analysis:} Evaluates 10 individual \texttt{sqlmap} tamper scripts (reporting worst-case recall), evolutionary grey-box WAF-A-MoLE mutations up to $B=1,000$ queries/payload ($200,000$ oracle queries), and a white-box router-aware attack targeting $\tau_{\text{low}}$, alongside leak-free adversarial fine-tuning that reduces evasion rates from $4.0\%$--$5.5\%$ to \VTwoAdvTrainAsrPct{}.
+  \item \textbf{Prefix-Padding Truncation Defense \& Bounded Pre-Parser Guard:} Demonstrates that fixed 256-byte neural detectors collapse to $0.00\%$ recall under $256$--$4,096$~B benign prefix padding, resolving this vulnerability via strided multi-window max-pooling ($W=256$~B, $S=192$~B) paired with an $O(1)$/$O(L_{\max})$ pre-parser DoS guard ($8,192$~B ceiling, parenthesis depth $\le 64$). Standard unpadded queries ($\le 256$~B) execute in \VTwoStridedMeanMs{}~ms mean latency (\VTwoSingleWinMeanMs{}~ms in single-window fast mode), while multi-kilobyte padded inputs scale linearly $O(K)$.
+  \item \textbf{Zero-Leakage, External OOD, Cross-Dialect, and LOFO Rigor:} Following Arp et al.~\cite{arp2022dos_donts} and Pendlebury et al.~\cite{pendlebury2019tesseract}, all \VTwoTotalCorpus{} primary queries are isolated into $42,667$ canonical \texttt{sqlglot} AST templates ($0\%$ cross-split template overlap) and validated via 5-fold group cross-validation, 5-seed initialization stability, 100:1 imbalanced traffic, three unseen external OOD suites (Spider/WikiSQL, PayloadsAllTheThings, WordPress/Django), and four Leave-One-Attack-Family-Out (LOFO) retraining splits.
+  \item \textbf{High-Budget Adaptive ($B \le 1,000$), White-Box, Calibration, and SHAP Verification:} Evaluates 10 \texttt{sqlmap} tamper scripts (worst-case recall), $200,000$-query grey-box WAF-A-MoLE evolutions ($B=1,000$), white-box router-aware threshold depression ($B=200$), leak-free adversarial fine-tuning (\VTwoAdvTrainAsrPct{} ASR), 15-bin probability calibration ($\text{ECE}=\VTwoCascadeECE{}$), Stage-2 fault policies, and KernelSHAP structural AST attributions.
 \end{enumerate}
 
 \section{Related Work}
-Classical SQLi countermeasures enforced structural query integrity at the application boundary through randomized SQL keywords (\texttt{SQLrand}) \cite{boyd2004sqlrand}, parse-tree comparison \cite{buehrer2005parse}, formal syntactic command-token tracking \cite{su2006essence}, and network-layer \texttt{iptables}-style packet-filtering chains \cite{noiumkar2012iptables}. In serverless microservices where application binaries cannot always be instrumented, inline HTTP proxies rely on OWASP CRS v4 \cite{owaspcrs2024} or LibInjection \cite{galbreath2013libinj}. However, Appelt et al.~\cite{appelt2018mlwaf} and Demetrio et al.~\cite{demetrio2020wafamole} demonstrated that evolutionary comment/encoding mutations evade static signatures while analytical SQL triggers excessive false alarms.
+\label{sec:related}
+Table~\ref{tab:v2_related_work} contrasts CASCADE-SQL against representative SQLi defense families across split hygiene, external OOD validation, prefix-padding safety, adaptive security, and 1-vCPU footprint. Classical defenses enforced syntactic structure via instruction-set randomization (\texttt{SQLrand}) \cite{boyd2004sqlrand}, parse-tree validation \cite{buehrer2005parse}, formal command-token tracking \cite{su2006essence}, and kernel-level \texttt{iptables} filtering rules \cite{noiumkar2012iptables}. Where legacy or serverless applications cannot be refactored at the driver layer, inline proxies rely on OWASP ModSecurity CRS v4 \cite{owaspcrs2024} or LibInjection \cite{galbreath2013libinj}; however, Appelt et al.~\cite{appelt2018mlwaf} and Demetrio et al.~\cite{demetrio2020wafamole} showed that evolutionary comment/encoding mutations evade static signatures while complex analytical SQL induces high false-alarm rates.
 
-Supervised ML SQLi detectors span token-graph SVMs (\texttt{SQLiGoT}) \cite{kar2016sqligot}, neural networks \cite{tang2020sqli_mlp}, network-flow classifiers \cite{sharafaldin2018cicids,gimenez2010csic,crespo2023sqliv}, and distilled Transformers \cite{sanh2019distilbert,alghawazi2022sqli_review}. Yet Arp et al.~\cite{arp2022dos_donts} highlighted pervasive evaluation pitfalls in security ML, including template leakage across random splits, uncalibrated baselines, lack of external OOD validation, and reliance on non-adaptive attacks \cite{demetrio2021adv_waf,pendlebury2019tesseract}. Early-exit cascades (\texttt{Viola-Jones} \cite{viola2001cascade}, \texttt{BranchyNet} \cite{teerapittayanon2016branchynet}, \texttt{DeeBERT} \cite{xin2020deebert}) also require calibrated probabilities \cite{guo2017calibration} so router thresholds remain meaningful. CASCADE-SQL integrates strided byte-windowing, dialect-aware AST verification \cite{sqlglot2024}, calibration auditing, and white-box router evaluation.
+Supervised ML approaches evolved from token-graph SVMs (\texttt{SQLiGoT}) \cite{kar2016sqligot} and MLPs \cite{tang2020sqli_mlp} to network-flow classifiers \cite{sharafaldin2018cicids,gimenez2010csic,crespo2023sqliv} and distilled Transformers \cite{sanh2019distilbert,alghawazi2022sqli_review}. Yet Arp et al.~\cite{arp2022dos_donts} documented widespread evaluation pitfalls in security ML, including random-split template leakage, uncalibrated rule/FP32 strawman baselines, absence of external OOD corpora, and omission of white-box/adaptive attacks \cite{demetrio2021adv_waf,pendlebury2019tesseract}. Early-exit cascades (\texttt{Viola-Jones} \cite{viola2001cascade}, \texttt{BranchyNet} \cite{teerapittayanon2016branchynet}, \texttt{DeeBERT} \cite{xin2020deebert}) further require calibrated probabilities \cite{guo2017calibration} so router thresholds remain reliable under distribution shift. CASCADE-SQL directly resolves these methodological and systems gaps.
 
-\section{Threat Model, Deployment Scope, and Architecture}
+\InputVTwoTable{tab0_v2_related_work.tex}
+
+\section{Threat Model, Deployment Scope, and Cascaded Architecture}
+\label{sec:method}
 \subsection{Deployment Scope and Complementarity to Parameterized Queries}
-CASCADE-SQL operates as an inline HTTP/JSON application-layer inspection proxy for legacy non-parameterized endpoints, dynamic identifier clauses (\texttt{ORDER BY}, dynamic schema/table routing), and raw ORM filters. Endpoints utilizing strict parameterized queries with static SQL templates do not require proxy inspection. Unlike native PostgreSQL (\texttt{pgwire}) or MySQL TCP wire-protocol proxies, the HTTP testbed expects URL-decoded individual parameters or SQL statements; passing unsplit raw URL query strings containing multiple \texttt{\&} delimiters without key-value decoding can induce bitwise-operator false positives.
+CASCADE-SQL operates as an inline HTTP/JSON application-layer inspection proxy (deployed as a serverless sidecar or API gateway filter) positioned ahead of PostgreSQL and MySQL backends. Endpoints employing strict parameterized queries with static SQL templates do not require proxy inspection; CASCADE-SQL specifically protects legacy non-parameterized endpoints, dynamic identifier clauses (\texttt{ORDER BY}, dynamic table/schema routing), and raw ORM filters. Unlike native PostgreSQL (\texttt{pgwire}) or MySQL TCP wire-protocol proxies, HTTP payloads must be URL-decoded per key-value field prior to inspection so raw URL query delimiters (\texttt{\&}) are not misinterpreted as SQL bitwise operators.
 
-\subsection{Attacker Capabilities and Cascaded Routing}
-We evaluate three progressively stronger adversaries: (1) \emph{Obfuscation \& Truncation Adversaries} using 10 \texttt{sqlmap} tamper scripts \cite{sqlmap2024}, Algorithmic DoS floods ($12$--$64$~KB, 200-depth nested parentheses), and $256$--$4,096$~B benign prefix padding; (2) \emph{High-Budget Grey-Box Adversaries} observing Stage-1 scores over up to $B=1,000$ WAF-A-MoLE queries/payload; and (3) \emph{White-Box Router-Aware Adversaries} knowing $(\tau_{\text{low}}, \tau_{\text{high}}, \tau_2)$, stride $(W,S)$, and both stage probabilities.
+\subsection{Adversarial Threat Model}
+Three progressively stronger threat tiers are evaluated: (1) \emph{Obfuscation, Truncation \& DoS Adversaries} applying 10 \texttt{sqlmap} tamper scripts \cite{sqlmap2024}, MySQL versioned comments (\texttt{/*!50000...*/}), PostgreSQL typecasts, $12$--$64$~KB floods, $200$-level nested parentheses, and $256$--$4,096$~B benign prefix padding; (2) \emph{High-Budget Grey-Box Adversaries} observing Stage-1 confidence scores across up to $B=1,000$ evolutionary WAF-A-MoLE queries per payload ($200,000$ oracle queries); and (3) \emph{White-Box Router-Aware Adversaries} possessing complete knowledge of $(\tau_{\text{low}}, \tau_{\text{high}}, \tau_2)$, window stride $(W,S)$, and both Stage-1 and Stage-2 probability outputs.
 
-Inputs exceeding $L_{\max}=8,192$~B or parenthesis depth $D_{\max}=64$ are blocked immediately by the DoS guard. Remaining inputs are segmented into $K = \max(1, \lceil (L - W)/S \rceil + 1)$ overlapping windows ($W=256$~B, $S=192$~B). Stage-1 (145,249 parameters, UINT8 ONNX) computes $p_1^{\max}(x) = \max_{1 \le k \le K} p_1(w_k)$:
+\subsection{Bounded Multi-Window Routing, AST Verification, and Calibration}
+Let $x$ be a decoded input string with UTF-8 byte length $L = |x|_{\text{UTF-8}}$ and maximum parenthesis nesting depth $\text{depth}(x)$. The deterministic pre-parser guard enforces $L_{\max}=8,192$~B and $D_{\max}=64$ before slicing safe-bound inputs into $K = \max(1, \lceil (L - W)/S \rceil + 1)$ overlapping byte windows $\{w_k\}_{k=1}^{K}$ ($W=256$~B, $S=192$~B, $64$~B overlap). Stage-1 (145,249 parameters: 48-D byte embedding, parallel $k \in \{3,5\}$ 1D convolutions, GELU, max-pooling, and BiLSTM, quantized to UINT8 ONNX) evaluates each window and aggregates $p_1^{\max}(x) = \max_{1 \le k \le K} p_1(w_k)$:
 \begin{equation}
   \hat{y}(x) =
   \begin{cases}
-    0 \text{ (Fast Allow)}, & \text{if } p_1^{\max}(x) \le \tau_{\text{low}}, \\
-    1 \text{ (Fast Block)}, & \text{if } p_1^{\max}(x) \ge \tau_{\text{high}} \text{ and } K = 1, \\
-    \mathbb{I}\!\left[p_2(x, d) \ge \tau_2 \;\lor\; p_1^{\max}(x) \ge 0.90\right], & \text{otherwise (Stage-2 AST Verifier)}.
+    0 \text{ (Fast Allow)}, \& \text{if } p_1^{\max}(x) \le \tau_{\text{low}}, \\
+    1 \text{ (Fast Block)}, \& \text{if } p_1^{\max}(x) \ge \tau_{\text{high}} \text{ and } K = 1, \\
+    \mathbb{I}\!\left[p_2(x, d) \ge \tau_2 \;\lor\; p_1^{\max}(x) \ge 0.90\right], \& \text{otherwise (Stage-2)}.
   \end{cases}
+  \label{eq:cascade_router}
 \end{equation}
-Stage-2 (106,177 parameters, UINT8 ONNX) parses $x$ under dialect $d \in \{\text{PostgreSQL}, \text{MySQL}\}$ via \texttt{sqlglot} \cite{sqlglot2024} to fuse 24 structural AST features \cite{lundberg2017shap} with 128 hotspot-centered tokens. On Stage-2 timeout or parser faults, configurable \emph{Fail-Closed} ($\hat{y}=1$ on gray-zone) or \emph{Stage-1 Fallback} ($p_1^{\max} \ge 0.50$) policies preserve availability and security.
+Escalated inputs undergo canonical comment unwrapping before Stage-2 (106,177 parameters, UINT8 ONNX) parses $x$ under dialect $d \in \{\text{PostgreSQL}, \text{MySQL}\}$ via \texttt{sqlglot} \cite{sqlglot2024} to fuse 128 hotspot-centered structural token IDs (processed via two 4-head Self-Attention blocks) with a 24-dimensional AST anomaly vector $\mathbf{f}_{\text{struct}} \in \mathbb{R}^{24}$ including normalized byte length, nesting depth, Shannon character entropy $H(x) = -\sum_{c} p(c)\log_2 p(c)$, tautology subtrees, union-select transitions, stacked statements, and catalog/time-delay probes.
 
-\section{Dataset Provenance and Experimental Setup}
-Table~\ref{tab:v2_provenance} documents exact provenance across \VTwoTotalCorpus{} deduplicated queries from \texttt{modified\_sql\_corpus} ($19,524$ benign, $11,319$ SQLi) and \texttt{hf\_kaveny\_sqli} ($19,617$ SQLi), partitioned into $42,667$ isolated canonical AST templates ($0\%$ cross-split template overlap). Training ran on an \VTwoGpuModel{} GPU ($4.0$~GB VRAM, CUDA~12.4, PyTorch~2.6.0), and CPU benchmarks ran single-threaded (\texttt{intra\_op\_num\_threads=1}) on a \texttt{\VTwoCpuModel{}} ($63.7$~GB RAM, Windows~11, Python~3.13.9). Proportions use exact two-sided $95\%$ Clopper-Pearson intervals \cite{clopper1934confidence,hanley1983ifnothing}, composite metrics use $1,000$-round stratified bootstrap $95\%$ CIs \cite{saito2015prauc}, and paired tests report discordant pairs $(b,c)$ with exact/continuity-corrected McNemar \cite{mcnemar1947} and Wilcoxon signed-rank $p$-values \cite{wilcoxon1945}.
+\begin{table}[!htbp]
+\centering
+\caption{Algorithm 1: Bounded Pre-Parser DoS Guard and Strided Cascaded Inference.}
+\label{tab:algo_cascade}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{0.93\textwidth}}
+\toprule
+\textbf{Input:} Decoded query/parameter $x$, dialect $d$, byte cap $L_{\max}=8192$, depth cap $D_{\max}=64$, window $(W=256, S=192)$, thresholds $(\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65, \tau_2=0.50)$, fault policy $\pi \in \{\text{FailClosed}, \text{FallbackS1}, \text{FailOpen}\}$. \\
+\textbf{Output:} Decision $\hat{y} \in \{0, 1\}$ and audit route tag. \\
+\midrule
+1: \textbf{if} $|x|_{\text{UTF-8}} > L_{\max}$ \textbf{or} $\text{MaxParenDepth}(x) > D_{\max}$ \textbf{then return} $(1, \texttt{dos\_guard\_block})$ \\
+2: Slice $x$ into $K = \max(1, \lceil (|x|_{\text{UTF-8}} - W)/S \rceil + 1)$ overlapping windows $\{w_1, \dots, w_K\}$ \\
+3: Compute $p_1^{\max} \leftarrow \max_{1 \le k \le K} \text{Stage1\_ONNX\_INT8}(w_k)$ \\
+4: \textbf{if} $p_1^{\max} \le \tau_{\text{low}}$ \textbf{then return} $(0, \texttt{fast\_allow})$ \\
+5: \textbf{if} $p_1^{\max} \ge \tau_{\text{high}}$ \textbf{and} $K = 1$ \textbf{then return} $(1, \texttt{fast\_block})$ \\
+6: \textbf{try:} $(\mathbf{t}_{128}, \mathbf{f}_{24}) \leftarrow \text{ExtractHotspotAST}(\text{UnwrapComments}(x), d)$; $p_2 \leftarrow \text{Stage2\_INT8}(\mathbf{t}_{128}, \mathbf{f}_{24})$ \\
+7: \hspace{1.4em}\textbf{return} $(\mathbb{I}[p_2 \ge \tau_2 \lor p_1^{\max} \ge 0.90], \texttt{escalated\_stage2})$ \\
+8: \textbf{except} \texttt{TimeoutOrParserFault}: \textbf{return} $\text{ApplyFaultPolicy}(\pi, p_1^{\max})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Router thresholds $(\tau_{\text{low}}, \tau_{\text{high}})$ are calibrated exclusively on $\mathcal{D}_{\text{val}}$ via constrained expected-latency minimization:
+\begin{equation}
+  \begin{aligned}
+    (\tau_{\text{low}}^*, \tau_{\text{high}}^*) &= \arg\min_{0 < \tau_{\text{low}} < \tau_{\text{high}} < 1} \Big(\bar{T}_1 + \rho(\tau_{\text{low}}, \tau_{\text{high}})\bar{T}_2\Big) \\
+    &\text{s.t.} \quad \text{FPR}_{\text{val}} \le \epsilon_{\text{FPR}}, \quad \text{FNR}_{\text{val}} \le \epsilon_{\text{FNR}},
+  \end{aligned}
+  \label{eq:router_opt}
+\end{equation}
+where $\rho(\tau_{\text{low}}, \tau_{\text{high}})$ denotes the validation gray-zone escalation fraction, yielding $(\tau_{\text{low}}^*=0.05, \tau_{\text{high}}^*=0.65, \tau_2=0.50)$. Table~\ref{tab:algo_cascade} summarizes the complete runtime execution procedure.
+
+\section{Dataset Provenance and Experimental Protocol}
+\label{sec:setup}
+Table~\ref{tab:v2_provenance} documents exact provenance across \VTwoTotalCorpus{} deduplicated queries integrating \texttt{modified\_\allowbreak{}sql\_\allowbreak{}corpus} ($19,524$ benign SQL/ORM inputs and $11,319$ SQLi payloads) and \texttt{hf\_\allowbreak{}kaveny\_\allowbreak{}sqli} ($19,617$ SQLi payloads). Every query is normalized into a literal-masked canonical \texttt{sqlglot} AST template ($42,667$ unique templates) and partitioned via group-isolated splitting into Train ($34,553$), Validation ($5,987$), and Held-Out Test ($9,920$) with strictly $0.00\%$ cross-split template overlap.
 
 \InputVTwoTable{tab1_v2_dataset_provenance.tex}
 
+Model training ran on an \VTwoGpuModel{} GPU ($4.0$~GB VRAM, CUDA~12.4, PyTorch~2.6.0), while all CPU latency and FinOps evaluations executed single-threaded (\texttt{intra\_\allowbreak{}op\_\allowbreak{}num\_\allowbreak{}threads=\allowbreak{}1}) on {\small\texttt{\VTwoCpuModel{}}} ($12$ logical cores, $63.7$~GB RAM, Windows~11, Python~3.13.9) to match 1-vCPU serverless containers. Proportions report exact two-sided $95\%$ Clopper-Pearson intervals \cite{clopper1934confidence,hanley1983ifnothing}, composite metrics report $1,000$-round stratified bootstrap $95\%$ CIs \cite{saito2015prauc}, and paired tests report discordant pairs $(b,c)$ alongside exact/continuity-corrected McNemar \cite{mcnemar1947} and Wilcoxon signed-rank $p$-values \cite{wilcoxon1945}.
+
 \section{Empirical Results and Analysis}
-\subsection{Reconciled Baselines, Fair CRS Tuning, and Analytical FinOps}
-Table~\ref{tab:v2_reconciled_sota} reconciles Single-Window mode (\VTwoSingleWinMeanMs{}~ms, F1 \VTwoSingleWinFOne{}, obfuscated recall \VTwoSingleWinAdvRecallPct{}) with Hardened Strided mode (\VTwoStridedMeanMs{}~ms, $p_{99}=\VTwoStridedPNNMs{}$~ms, F1 \VTwoStridedFOne{}, obfuscated recall \VTwoStridedAdvRecallPct{}; $b=0, c=1, p=1.0$). OWASP CRS v4 executes faster ($0.043$--$0.089$~ms) but incurs $28.66\%$ FPR at PL2 (F1 $0.8659$) or drops to $0.8275$ F1 when tuned to PL1 ($2.04\%$ FPR). Pure \texttt{sqlglot} validation runs in $0.135$~ms ($0.00\%$ ORM FPR) but suffers $18.15\%$ FPR on unquoted parameter fragments. Against a dynamically quantized \textbf{ONNX INT8 4-layer Subword Transformer} (\VTwoTfIntEightMeanMs{}~ms, \VTwoTfIntEightSizeKB{}~KB, F1 $0.9976$), Hardened CASCADE-SQL runs $\VTwoSpeedupVsTfIntEight{}$ faster, improves clean-test accuracy ($b=21, c=3, p=0.0003$), and reduces analytical Cloud Run vCPU/GiB-second compute cost by \VTwoSavingsVsTfIntEightPct{} (\VTwoCostStridedUSD{} vs.\ \VTwoCostTfIntEightUSD{} per $10^6$ requests).
+\label{sec:results}
+\subsection{Reconciled Baselines, Latency Breakdown, and Analytical FinOps}
+Tables~\ref{tab:v2_reconciled_sota} and~\ref{tab:v2_latency_breakdown} together with Figures~\ref{fig:v2_lat_cold} and~\ref{fig:v2_pareto_finops} evaluate all defense paradigms on the identical hardware session ($N=9,920$):
+\begin{itemize}
+  \item \textbf{Single-Window vs.\ Strided Multi-Window Reconciliation:} Single-window fast mode (\texttt{256B}) achieves \VTwoSingleWinMeanMs{}~ms mean latency ($p_{99}=\VTwoSingleWinPNNMs{}$~ms, F1 \VTwoSingleWinFOne{}, obfuscated recall \VTwoSingleWinAdvRecallPct{}), while default Hardened Strided mode ($W=256, S=192$) achieves \VTwoStridedMeanMs{}~ms ($p_{99}=\VTwoStridedPNNMs{}$~ms, F1 \VTwoStridedFOne{}, obfuscated recall \VTwoStridedAdvRecallPct{}; $b=0, c=1, p=1.0$). Table~\ref{tab:v2_latency_breakdown} and Figure~\ref{fig:v2_lat_cold}(b) further separate warm worker ONNX session loading ($20.43 \pm 1.38$~ms) from full fresh OS process cold start ($\VTwoFullProcColdMs{}$~ms).
+  \item \textbf{Fair OWASP CRS v4 Tuning \& Pure \texttt{sqlglot} Baseline:} CRS v4 executes $7.8\times$--$16.2\times$ faster ($0.089$~ms at PL2; $0.043$~ms at PL1) than CASCADE-SQL, but incurs $28.66\%$ test FPR at PL2 (F1 $0.8659$) or drops to $0.8275$ F1 when tuned to PL1 ($2.04\%$ FPR). Pure non-ML \texttt{sqlglot} validation runs in $0.135$~ms ($0.00\%$ ORM SQL FPR) but suffers $18.15\%$ FPR on unquoted parameter fragments ($b=1246, c=4, p < 10^{-99}$).
+  \item \textbf{Quantized ONNX INT8 Transformer \& FinOps Pareto Frontier:} Against a dynamically quantized \textbf{ONNX INT8 4-layer Subword Transformer} (\VTwoTfIntEightMeanMs{}~ms, \VTwoTfIntEightSizeKB{}~KB, F1 $0.9976$), Hardened CASCADE-SQL ($721.8$~KB) runs $\VTwoSpeedupVsTfIntEight{}$ faster, achieves superior clean-test accuracy ($b=21, c=3, p=0.0003$), and cuts analytical Cloud Run Tier-1 vCPU/GiB-second compute costs by \VTwoSavingsVsTfIntEightPct{} (\VTwoCostStridedUSD{} vs.\ \VTwoCostTfIntEightUSD{} per $10^6$ requests; Figure~\ref{fig:v2_pareto_finops}).
+\end{itemize}
 
 \InputVTwoTable{tab2_v2_reconciled_sota_and_finops.tex}
+\InputVTwoTable{tab8_v2_latency_and_coldstart_breakdown.tex}
 
-\subsection{External OOD Corpora and Leave-One-Attack-Family-Out (LOFO)}
-Table~\ref{tab:v2_ood_and_lofo} confirms generalization beyond primary splits: zero-shot evaluation achieves \VTwoOODOneFprPct{} FPR ($4/3,000$) on unseen Spider/WikiSQL schemas (vs.\ CRS $47.10\%$), \VTwoOODTwoRecallPct{} recall ($733/775$) on \texttt{PayloadsAllTheThings} field SQLi (vs.\ CRS $90.58\%$), and \VTwoWPWhereOneFprPct{} FPR ($0/300$, $[0.00\%, 1.22\%]$) on WordPress \texttt{WP\_Query WHERE 1=1} statements (vs.\ CRS $100.00\%$). Stress-testing unseen PostgreSQL \texttt{JSONB @>} + dense SQL-homograph prose yields $13.30\%$ OOD FPR ($266/2,000$), motivating domain adaptation. Across four LOFO retraining splits ($0$ training examples of the target family), CASCADE-SQL achieves $99.26\%$ (Union), $99.84\%$ (Time-blind), $99.57\%$ (Error/Stacked), and $97.92\%$ (Boolean tautology) unseen-family recall.
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig2_v2_latency_and_coldstart.pdf}
+  \caption{(a) Single-vCPU per-query latency quantiles ($p_{50}$, Mean, $p_{99}$) across rule, parser, quantized Transformer, and CASCADE-SQL modes ($N=9,920$); (b) warm Python worker ONNX INT8 session load versus full fresh OS subprocess cold-start time.}
+  \label{fig:v2_lat_cold}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig3_v2_pareto_and_finops.pdf}
+  \caption{(a) Accuracy--latency Pareto frontier illustrating CASCADE-SQL's operating point relative to rule WAFs and quantized Transformers; (b) analytical serverless vCPU/GiB-second compute cost per $10^6$ requests.}
+  \label{fig:v2_pareto_finops}
+\end{figure}
+
+\subsection{External OOD, LOFO, Cross-Dialect, 100:1 Skew, and 5-Fold CV}
+Tables~\ref{tab:v2_ood_and_lofo} and~\ref{tab:v2_imbalance_dialect_cv} alongside Figure~\ref{fig:v2_cv_heatmap} verify generalization across unseen schemas, dialects, attack families, and extreme class imbalance:
+\begin{enumerate}
+  \item \textbf{Three External OOD Benchmarks:} Zero-shot evaluation yields \VTwoOODOneFprPct{} FPR ($4/3,000$) on unseen Spider/WikiSQL queries (vs.\ CRS $47.10\%$), \VTwoOODTwoRecallPct{} recall ($733/775$) on external \texttt{Payloads\-All\-The\-Things} SQLi payloads (vs.\ CRS $90.58\%$), and \VTwoWPWhereOneFprPct{} FPR ($0/300$, $[0.00\%, 1.22\%]$) on WordPress \texttt{WP\_\allowbreak{}Query} (\texttt{WHERE 1=1}) statements (vs.\ CRS $100.00\%$). Stress-testing unseen PostgreSQL \texttt{JSONB @>} operators mixed with dense SQL-homograph prose exposes $13.30\%$ OOD FPR ($266/2,000$), highlighting where domain adaptation is needed.
+  \item \textbf{Leave-One-Attack-Family-Out (LOFO):} Excluding an entire Halfond attack family from training and retraining both stages from scratch yields $99.26\%$ (Union), $99.84\%$ (Time-blind), $99.57\%$ (Error/Stacked), and $97.92\%$ (Boolean tautology) zero-shot recall (AUROC $0.9977$--$0.9999$).
+  \item \textbf{100:1 Skew, Cross-Dialect Transfer, and 5-Fold GroupKFold CV:} Under 100:1 realistic benign-to-attack skew ($N=3,737$), CASCADE-SQL sustains $94.87\%$ precision ($0.9737$ F1) versus $3.32\%$ precision for CRS v4 (Table~\ref{tab:v2_imbalance_dialect_cv}). Across 5-fold template-disjoint cross-validation ($N=50,460$), CASCADE-SQL achieves $0.9989 \pm 0.0002$ F1 and a broad high-F1 plateau around $(\tau_{\text{low}}=0.05, \tau_{\text{high}}=0.65)$ (Figure~\ref{fig:v2_cv_heatmap}).
+\end{enumerate}
 
 \InputVTwoTable{tab3_v2_external_ood_and_lofo.tex}
+\InputVTwoTable{tab11_v2_cross_dialect_imbalance_and_5fold.tex}
 
-\subsection{High-Budget Adaptive ($B \le 1,000$), White-Box, and Adversarial Retraining}
-Across 10 \texttt{sqlmap} tamper scripts ($n=1,000$), mean recall is \VTwoSqlmapMeanPct{}, worst-case single-script recall is \VTwoSqlmapWorstSinglePct{} (\texttt{space2ctrl\_whitespace}), and 10-script simultaneous worst-case recall is \VTwoSqlmapJointWorstPct{}. In Table~\ref{tab:v2_adaptive_whitebox_advtrain} and Figure~\ref{fig:v2_cal_adv}(b), evolutionary grey-box WAF-A-MoLE ($N=200$) plateaus at $B=1,000$ ($200,000$ queries) with \VTwoGreyBoxBOneKRecallPct{} recall (\VTwoGreyBoxBOneKAsrPct{} ASR vs.\ $8.5\%$ Stage-1 standalone; $(b=6, c=0), p=0.0313$; on the earlier $N=400, B=100$ run, $(b=58, c=2)$ gave $\chi^2_{\text{cc}}=50.42, p=1.24\times 10^{-12}$). A white-box router-aware attack ($B=200$) achieves \VTwoWhiteBoxAsrPct{} ASR ($8/200$: $7$ Fast-Allow bypasses with $p_1^{\max} \le 0.05$ and $1$ Stage-2 evasion). Leak-free adversarial fine-tuning cuts both $B=1,000$ grey-box and $B=200$ white-box ASRs to \VTwoAdvTrainAsrPct{} (clean test F1 $0.9984$, FPR $0.32\%$).
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig8_v2_cv_and_threshold_heatmap.pdf}
+  \caption{(a) Out-of-fold F1, Recall, and ROC-AUC stability across 5-fold group-isolated cross-validation ($N=50,460$); (b) validation F1 sensitivity surface across router thresholds $(\tau_{\text{low}}, \tau_{\text{high}})$.}
+  \label{fig:v2_cv_heatmap}
+\end{figure}
+
+\subsection{Prefix-Padding Truncation Recovery and High-Budget Adaptive Security}
+Table~\ref{tab:v2_padding_and_dos} and Figure~\ref{fig:v2_padding} demonstrate that naive 256-byte truncation drops from $99.70\%$ recall at $0$~B prefix to $0.00\%$ recall across $256$--$4,096$~B benign prefixes, whereas strided multi-window scanning ($W=256, S=192$) maintains $99.10\%$--$100.00\%$ recall while scaling linearly in latency ($1.80$~ms at $512$~B up to $24.03$~ms at $4,096$~B).
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig4_v2_prefix_padding_scaling.pdf}
+  \caption{(a) Elimination of 256-byte prefix-padding truncation bypasses via strided multi-window max-pooling ($n=1,000$ per tier); (b) corresponding $O(K)$ linear latency scaling across multi-kilobyte padded inputs.}
+  \label{fig:v2_padding}
+\end{figure}
+
+Across 10 \texttt{sqlmap} tamper scripts ($n=1,000$), CASCADE-SQL achieves \VTwoSqlmapMeanPct{} mean recall, \VTwoSqlmapWorstSinglePct{} worst-case single-script recall (\texttt{space2ctrl\_\allowbreak{}whitespace}), and \VTwoSqlmapJointWorstPct{} simultaneous 10-script worst-case recall. In Table~\ref{tab:v2_adaptive_whitebox_advtrain} and Figure~\ref{fig:v2_cal_adv}(b), evolutionary grey-box WAF-A-MoLE ($N=200$) plateaus at $B=1,000$ ($200,000$ queries) at \VTwoGreyBoxBOneKRecallPct{} recall (\VTwoGreyBoxBOneKAsrPct{} ASR vs.\ $8.5\%$ Stage-1 standalone; $(b=6, c=0), p=0.0313$; on the earlier $N=400, B=100$ sample, $(b=58, c=2)$ yielded $\chi^2_{\text{cc}}=50.42$, $p=1.24\times 10^{-12}$). White-box router-aware attacks ($B=200$) achieve \VTwoWhiteBoxAsrPct{} ASR ($8/200$: $7$ Fast-Allow escapes depressing $p_1^{\max} \le 0.05$ and $1$ Stage-2 evasion). Leak-free adversarial fine-tuning reduces both $B=1,000$ grey-box and $B=200$ white-box ASRs to \VTwoAdvTrainAsrPct{} (clean test F1 $0.9984$, FPR $0.32\%$).
 
 \InputVTwoTable{tab4_v2_adaptive_whitebox_advtrain.tex}
 
-\begin{figure*}[htbp]
+\begin{figure}[!htbp]
   \centering
-  \IncludeVTwoFig{width=0.98\textwidth}{fig2_v2_calibration_and_adaptive_b1000.pdf}
-  \caption{(a) 15-bin probability calibration reliability diagram ($N=9,920$, $\text{ECE}=\VTwoStageOneECE{}$); (b) evolutionary grey-box WAF-A-MoLE recall up to $B=1,000$ and recovery after adversarial fine-tuning.}
+  \IncludeVTwoFig{width=0.95\textwidth}{fig5_v2_calibration_and_adaptive_b1000.pdf}
+  \caption{(a) 15-bin probability calibration reliability diagram ($N=9,920$, Stage-1 $\text{ECE}=\VTwoStageOneECE{}$); (b) evolutionary grey-box WAF-A-MoLE recall up to $B=1,000$ queries/payload and recovery via adversarial fine-tuning.}
   \label{fig:v2_cal_adv}
-\end{figure*}
+\end{figure}
 
-\subsection{Multi-Seed Stability, Calibration, Failure Modes, Error Analysis, and Systems Scaling}
-Table~\ref{tab:v2_seeds_calibration_failmodes} reports 5-seed stability ($\VTwoFiveSeedFOne{}$ F1), probability calibration ($\text{ECE}=\VTwoCascadeECE{}$ full cascade; $0.02370$ OOD SQL), and Stage-2 fault policies (\emph{Fail-Closed} preserves $99.87\%$ recall and $99.63\%$ benign availability). Inspecting all $12$ test errors ($3$ FPs, $9$ FNs) shows FPs stem from unescaped apostrophes (\texttt{estic o'neil}), long \texttt{CREATE TABLE} DDL, and short fragments (\texttt{us}), while FNs such as standalone \texttt{distinct}, \texttt{insert}, and \texttt{truncate} reflect single-keyword label noise in \texttt{modified\_sql\_corpus}. Tables~\ref{tab:v2_padding_and_dos}--\ref{tab:v2_live_http_concurrency} confirm linear $O(K)$ latency scaling on long padded queries ($24.03$~ms at $4,096$~B), distinguish warm ONNX session load ($20.43$~ms) from full OS process cold start ($\VTwoFullProcColdMs{}$~ms), and show that at $C=100$ concurrency ($549.0$~RPS, $p_{99}=815.90$~ms, Little's Law \cite{little1961law} verified), HTTP/JSON ASGI queueing ($147.77$~ms) dominates AI inference ($2.55$~ms).
+\subsection{Ablation, Multi-Seed, Calibration, Fault Modes, SHAP, and Live HTTP Proxy}
+Tables~\ref{tab:v2_seeds_calibration_failmodes}, \ref{tab:v2_ablation}, and~\ref{tab:v2_shap_ast} alongside Figure~\ref{fig:v2_shap_dos} validate internal architectural mechanics:
+\begin{itemize}
+  \item \textbf{Quantization Parity \& Component Ablation (Table~\ref{tab:v2_ablation}):} Dynamic UINT8 ONNX quantization yields $0$ discordant predictions against FP32 across all $9,920$ test queries ($p=1.0000$) while significantly accelerating inference (Wilcoxon $p < 10^{-80}$). Removing canonical comment unwrapping degrades obfuscated SQLi recall from $99.59\%$ to $97.74\%$ (McNemar $p < 10^{-4}$).
+  \item \textbf{5-Seed Stability, Calibration, Fault Policies \& Error Catalog (Table~\ref{tab:v2_seeds_calibration_failmodes}):} Five random seeds yield $\VTwoFiveSeedFOne{}$ F1, full-cascade calibration achieves $\text{ECE}=\VTwoCascadeECE{}$ ($0.02370$ OOD SQL), and a Stage-2 \emph{Fail-Closed} fault policy retains $99.87\%$ recall with $99.63\%$ benign availability. Inspecting all $12$ test errors ($3$ FPs, $9$ FNs) shows FPs arise from unescaped apostrophes (\texttt{estic o'neil}), long \texttt{CREATE TABLE} DDL, and \texttt{us}, while FNs (\texttt{distinct}, \texttt{insert}, \texttt{truncate}) stem from isolated single-keyword label noise in \texttt{modified\_\allowbreak{}sql\_\allowbreak{}corpus}.
+  \item \textbf{SHAP Attributions, Pre-Parser DoS Guard \& Live HTTP Concurrency (Tables~\ref{tab:v2_padding_and_dos}, \ref{tab:v2_live_http_concurrency}, \ref{tab:v2_shap_ast}; Figures~\ref{fig:v2_http_conc}--\ref{fig:v2_shap_dos}):} KernelSHAP \cite{lundberg2017shap} confirms structural syntax anomalies govern Stage-2 gray-zone decisions, while the pre-parser guard blocks $64$~KB floods and $200$-depth parenthesis bombs in $0.0008$--$0.0015$~ms (Figure~\ref{fig:v2_shap_dos}). Under live \texttt{FastAPI}/\texttt{Uvicorn} HTTP load ($3,200$ requests, Little's Law \cite{little1961law} verified), CASCADE-SQL sustains $549.0$~RPS at $0.00\%$ 5xx errors; at $C=100$, tail latency ($p_{99}=815.90$~ms) reflects single-worker Python ASGI HTTP/JSON socket queueing ($147.77$~ms mean) rather than AI inference ($2.55$~ms mean; Figure~\ref{fig:v2_http_conc}).
+\end{itemize}
 
 \InputVTwoTable{tab5_v2_seeds_calibration_failmodes.tex}
+\InputVTwoTable{tab9_v2_ablation_and_quantization.tex}
+\InputVTwoTable{tab10_v2_shap_ast_attributions.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig7_v2_shap_and_dos_resilience.pdf}
+  \caption{(a) Top-8 global Stage-2 structural AST feature attributions via \texttt{shap.KernelExplainer}; (b) pre-parser DoS guard processing latency versus unguarded AST parsing on megapayload and recursion bombs.}
+  \label{fig:v2_shap_dos}
+\end{figure}
+
 \InputVTwoTable{tab6_v2_padding_and_dos.tex}
 \InputVTwoTable{tab7_v2_live_http_concurrency.tex}
 
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVTwoFig{width=0.95\textwidth}{fig6_v2_live_http_concurrency.pdf}
+  \caption{(a) Live HTTP ASGI proxy sustained throughput (RPS) and end-to-end $p_{99}$ latency across concurrency tiers $C \in \{1, 10, 50, 100\}$; (b) OpenTelemetry span decomposition showing Python ASGI HTTP/JSON queueing overhead versus CASCADE-SQL AI inference.}
+  \label{fig:v2_http_conc}
+\end{figure}
+
 \section{Limitations}
-Five boundaries constrain deployment: (1) frozen recall drops to $94.5\%$--$96.0\%$ under high-budget grey-box ($B=1,000$) and white-box comment-stuffing attacks unless paired with 403 rate-limiting and adversarial retraining; (2) sub-millisecond latency holds strictly for standard queries ($\le 256$~B), rising to $24.03$~ms at $4$~KB; (3) unseen PostgreSQL \texttt{JSONB @>} + homograph prose ($13.30\%$ FPR) and unsplit raw URL query strings (\texttt{\&}) require domain adaptation and per-parameter decoding; (4) evaluation uses an HTTP/ASGI proxy and analytical Cloud Run vCPU-second formulas rather than native \texttt{pgwire}/MySQL TCP wire protocols or multi-region cloud billing invoices; and (5) CASCADE-SQL complements rather than replaces parameterized queries.
+\label{sec:limitations}
+Five practical boundaries govern deployment: (1) frozen recall drops to $94.5\%$--$96.0\%$ under high-budget grey-box ($B=1,000$) and white-box comment-stuffing attacks unless paired with 403 rate-limiting and periodic adversarial fine-tuning; (2) sub-millisecond inference holds strictly for standard queries ($\le 256$~B), scaling linearly to $24.03$~ms at $4,096$~B; (3) unseen PostgreSQL \texttt{JSONB @>} + SQL-homograph prose ($13.30\%$ OOD FPR) and unsplit raw URL query strings (\texttt{\&}) require domain adaptation and per-parameter decoding; (4) evaluation employs an HTTP/ASGI proxy and analytical Cloud Run vCPU-second formulas rather than native \texttt{pgwire}/MySQL TCP wire-protocol proxying or multi-region production billing invoices; and (5) CASCADE-SQL complements rather than replaces parameterized queries.
 
 \section{Conclusion}
-Combining a pre-parser DoS guard, strided multi-window character filtering, and selective dialect-aware AST verification establishes a practical Pareto trade-off for serverless SQLi defense---eliminating 256-byte prefix-padding bypasses and running $\VTwoSpeedupVsTfIntEight{}$ faster than quantized ONNX INT8 Transformers across template-disjoint, external OOD, and LOFO benchmarks.
+\label{sec:conclusion}
+Pairing a bounded pre-parser DoS guard with strided multi-window character filtering and selective dialect-aware AST verification establishes an effective Pareto trade-off for serverless SQLi defense---eliminating 256-byte prefix-padding bypasses and executing $\VTwoSpeedupVsTfIntEight{}$ faster than quantized ONNX INT8 Transformers across template-disjoint, external OOD, Cross-Dialect, and LOFO benchmarks.
 
 \section*{Responsible Disclosure and Ethics Statement}
-All SQLi payloads and mutation operators derive strictly from public benchmarks and open-source frameworks (\texttt{WAF-A-MoLE} \cite{demetrio2020wafamole} and \texttt{sqlmap} \cite{sqlmap2024}), introducing no offensive capabilities beyond public tools. Experiments ran solely in isolated local testbeds without human subjects or PII.
+All SQLi payloads and evolutionary mutation operators derive strictly from public benchmarks and open-source penetration-testing tools (\texttt{WAF-A-MoLE} \cite{demetrio2020wafamole} and \texttt{sqlmap} \cite{sqlmap2024}), introducing no offensive exploit primitives beyond existing public frameworks. All experiments ran exclusively in isolated local testbeds without human participants or personally identifiable information.
 
 \section*{Data and Code Availability}
-Source code, \texttt{Dockerfile}, single-command reproduction (\texttt{reproduce\_v2\_all.py}), splits, external OOD suites, UINT8 ONNX models, raw JSON logs, and SHA-256 manifests are available at \url{https://github.com/preecha-msu/CASCADE-SQL} (branch \texttt{v2-main}, tag \texttt{v2.0.0}).
+Source code, \texttt{Dockerfile}, single-command reproduction (\texttt{reproduce\_\allowbreak{}v2\_\allowbreak{}all.py}), template-isolated splits, external OOD suites, UINT8 ONNX models, raw JSON logs, and SHA-256 manifests reproducing all 12 data tables and 8 figures are available at \url{https://github.com/preecha-msu/CASCADE-SQL} (branch \texttt{v2-main}, tag \texttt{v2.0.0}).
 
 \section*{CRediT Authorship Contribution Statement}
 \textbf{Preecha Noiumkar:} Conceptualization, Methodology, Software, Data Curation, Formal Analysis, Investigation, Resources, Visualization, Writing -- Original Draft, Writing -- Review \& Editing, Project Administration, Funding Acquisition.
@@ -152,6 +280,7 @@ During preparation of this work, the author used a generative AI assistant for \
 \section*{Funding and Acknowledgments}
 This research project was financially supported by Mahasarakham University.
 
+\sloppy
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
 \end{document}
