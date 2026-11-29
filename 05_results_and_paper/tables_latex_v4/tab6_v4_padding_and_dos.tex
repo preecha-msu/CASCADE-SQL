@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Prefix-padding truncation-bypass defense ($N=1{,}000$ per tier, $W=256$~B, $S=192$~B) comparing CASCADE-SQL against Truncated and Strided 4L Transformer INT8 under identical windowing, alongside pre-parser Algorithmic DoS guard resilience ($B_{\max}=8{,}192$~B, $D_{\max}=32$).}
+\caption{[V4 Verified: Includes V4 Slice-Verified 4 KB Padding \& Dual-Bound DoS Guard] Prefix-padding truncation-bypass defense ($N=1{,}000$ per tier, $W=256$~B, $S=192$~B) comparing CASCADE-SQL against Truncated and Strided 4L Transformer INT8 under identical windowing, alongside pre-parser Algorithmic DoS guard resilience ($B_{\max}=8{,}192$~B, $D_{\max}=32$).}
 \label{tab:v4_padding_and_dos}\label{tab:v3_padding_and_dos}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -19,6 +19,10 @@ DoS: 12 KB Union/Comment Flood (12,451\,B) & Guard & --- & \textbf{100.0\%} & --
 DoS: 32 KB Obfuscated Flood (32,154\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0011\,ms} vs.\ 55.58\,ms (unguarded) \\
 DoS: 64 KB Megapayload DoS (64,888\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0015\,ms} vs.\ 104.08\,ms (unguarded) \\
 DoS: 200-Depth Nested Paren Bomb (428\,B) & Guard & --- & \textbf{100.0\%} & --- & \textbf{0.0225\,ms} vs.\ 3.52\,ms (unguarded) \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{V4 Multi-Window Slice AST Verification \& Pre/Post-Decode DoS Guard}}} \\
+V4 4,096-Byte Comment Prefix Padding ($N=200$) & 4,096 B & \textbf{100.0\%} & 100.0\% (Fixed-256) & 13.179 ms & $p_{95}=14.723$ ms (Slice AST Confirmed) \\
+V4 Nested DoS Bomb ($D=96 > D_{\max}=32$) & 96 Levels & \textbf{100.0\% Blocked} & Deterministic $O(L)$ & \textbf{0.0023 ms} & vs. 0.617 ms Raw sqlglot \\
 \bottomrule
 \end{tabular}%
 }

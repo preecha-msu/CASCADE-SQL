@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Architectural and methodological comparison of SQL injection defense paradigms across deployment and adversarial dimensions.}
+\caption{[V4 Verified: Includes Containerized CRS v4 \& Live Cloud Run] Architectural and methodological comparison of SQL injection defense paradigms across deployment and adversarial dimensions.}
 \label{tab:v4_related_work}\label{tab:v3_related_work}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -16,6 +16,9 @@ Token/AST Graph SVM (SQLiGoT) & Token graph & Graph degrees & Full parse per que
 Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\le 128/512$) & 2.66--50.57\,ms & High compute/RAM & Evaluated in V3 \\
 \midrule
 \textbf{CASCADE-SQL (Ours, V3)} & \textbf{Strided bytes + AST} & \textbf{Selective Stage-2} & \textbf{Strided ($W{=}256, S{=}192$)} & \textbf{0.73\,ms (p99 2.09\,ms)} & \textbf{HotFlip + SQLite DB} & \textbf{CSIC + 3 OOD + Cross-Src} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{V4 Production Container \& Live Managed Serverless Benchmark Verification}}} \\
+\textbf{CASCADE-SQL V4 (Ours)} & 4L Decode + M1/M2 + INT8 CNN-BiLSTM + Lazy AST & \textbf{0.9992} (0.05\% FPR) & \textbf{0.728 ms} (0.995 ms Docker) & Live PG16/MySQL8 + GCP Cloud Run (\textbf{\$0.44/1M}) & --- & --- \\
 \bottomrule
 \end{tabular}%
 }

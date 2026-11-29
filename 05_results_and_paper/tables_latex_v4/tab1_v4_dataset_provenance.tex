@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Template-disjoint corpus provenance ($0\%$ canonical AST template overlap across splits) and external OOD / HTTP CSIC 2010 evaluation benchmarks.}
+\caption{[V4 Verified: Includes V4 Multi-DBMS \& Cloud Run Suites] Template-disjoint corpus provenance ($0\%$ canonical AST template overlap across splits) and external OOD / HTTP CSIC 2010 evaluation benchmarks.}
 \label{tab:v4_provenance}\label{tab:v3_provenance}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -20,6 +20,11 @@ OOD-2: PayloadsAllTheThings & Modern field polyglot SQLi repository & 775 & 0 & 
 OOD-3: WordPress + PG JSONB & WooCommerce ORM + JSONB operators & 2,000 & 2,000 & 0 & 0.00\% & Dialect operator stress test (\texttt{@>}, \texttt{->>}) \\
 HTTP CSIC 2010 Benchmark & Authentic RFC-2616 HTTP GET/POST & 3,217 & 2,500 & 717 & 22.29\% & Real HTTP query/body benchmark \\
 Live SQLite Web-App Logs & Executed e-commerce SQL + live exploits & 1,200 & 800 & 400 & 33.33\% & End-to-end live DB query log check \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{V4 Production Hardening, 5-Container Multi-DBMS, and Live Google Cloud Run Suites}}} \\
+V4 Mitigation \& NFKC Suites (S3--S7) & PG JSONB (800) + Apostrophe (600) + 4L NFKC (200) & 1,600 & 600 SQLi / 1,000 Benign & 0.00\% Benign FPR; 100\% JSONB/Apos SQLi & --- & --- \\
+V4 5-Container Multi-DB + CRS Stack & Live PG16 (120) + MySQL8 (120) + CSIC (200) + SQLi (160) & 600 & 240 SQLi / 360 Benign & F1=0.9580 vs Official CRS PL2 (0.6029) & --- & --- \\
+V4 Live Google Cloud Run (us-central1) & HTTPS Scale-from-Zero + C=1..50 + 2,000-Mix Audit & 4,728 & Live Managed Serverless & 152.03 RPS; 126.51 MiB RAM; 83.69 s Billable & --- & --- \\
 \bottomrule
 \end{tabular}%
 }

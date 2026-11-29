@@ -1,53 +1,82 @@
 {
-  "status": "CASCADE_SQL_V4_COMPLETE_AND_VERIFIED",
+  "status": "CASCADE_SQL_V4_ALL_10_FIGS_14_TABS_VERIFIED",
   "version": "4.0.0",
   "branch": "v34-main",
-  "timestamp_utc": "2026-11-29T14:16:02.631611+00:00",
+  "timestamp_utc": "2026-11-29T14:53:37.064174+00:00",
+  "forensic_gate": {
+    "v4_figures_on_disk": 10,
+    "v4_figures_embedded_in_main_tex": 10,
+    "stale_v1_v2_v3_copied_figures": 0,
+    "v4_tables_on_disk": 14,
+    "v4_tables_embedded_in_main_tex": 14,
+    "unchanged_v3_tables_remaining": 0,
+    "v1_v2_v3_strictly_untouched": true
+  },
+  "figures_v4_sha16": {
+    "fig10_v4_docker_multidb_crs_and_cloudrun.pdf": "3e6a06035da838be",
+    "fig1_v4_clean_architecture.pdf": "4b8a85eeb35a6a63",
+    "fig2_v4_latency_and_coldstart.pdf": "2510c1071e4c2d6e",
+    "fig3_v4_pareto_and_finops.pdf": "9372f6dda98c4744",
+    "fig4_v4_prefix_padding_scaling.pdf": "04ecfc5995dd720d",
+    "fig5_v4_calibration_and_adaptive_b1000.pdf": "ccfe2a144ddfd6f4",
+    "fig6_v4_live_http_concurrency.pdf": "466e8a6d3ac06400",
+    "fig7_v4_shap_and_dos_resilience.pdf": "e3bb0e797dd7a2b9",
+    "fig8_v4_cv_and_threshold_heatmap.pdf": "aa2514b44b9f8ed8",
+    "fig9_v4_ood_lofo_and_mitigations.pdf": "1e745208fd95cf20"
+  },
+  "tables_v4_written": [
+    "alg1_v4_routing.tex",
+    "tab0_v4_related_work.tex",
+    "tab10_v4_shap_ast_attributions.tex",
+    "tab11_v4_cross_dialect_imbalance_and_5fold.tex",
+    "tab12_v4_docker_cloudrun_and_mitigations.tex",
+    "tab1_v4_dataset_provenance.tex",
+    "tab2_v4_reconciled_sota_and_finops.tex",
+    "tab3_v4_external_ood_and_lofo.tex",
+    "tab4_v4_adaptive_whitebox_advtrain.tex",
+    "tab5_v4_seeds_calibration_failmodes.tex",
+    "tab6_v4_padding_and_dos.tex",
+    "tab7_v4_live_http_concurrency.tex",
+    "tab8_v4_latency_and_coldstart_breakdown.tex",
+    "tab9_v4_ablation_and_quantization.tex"
+  ],
   "manuscript_pdf_audit": {
-    "pdf_file": "CASCADE-SQL_Manuscript_V4.pdf",
-    "pages": 27,
-    "size_bytes": 1048407,
-    "sha256": "41fd1e7d2ff91754696ec8948d59fc0ad583a19d5bc65d5db8962ab8c29210ae",
+    "pdf": "CASCADE-SQL_Manuscript_V4.pdf",
+    "pages": 28,
+    "size_bytes": 1028260,
+    "sha256": "76ebe3acfd75f8cc8812313dfdf50c741d9c1ea4169e21ffcbb4b7aeea745691",
     "undefined_references": 0,
     "undefined_citations": 0,
     "overfull_boxes_gt_3pt": 0,
     "max_overfull_pt": 0.0,
-    "tounicode_cmap_embedded": true
+    "tounicode_embedded": true
   },
   "response_pdf_audit": {
-    "pdf_file": "CASCADE-SQL_Response_to_Reviewers_V4.pdf",
+    "pdf": "CASCADE-SQL_Response_to_Reviewers_V4.pdf",
     "pages": 3,
-    "size_bytes": 269385,
-    "sha256": "b9de09000e3ea0f20d2d55f19ffb0c97f11ba07451f2701fb464c4b858247153",
+    "size_bytes": 269426,
+    "sha256": "de1a12a40186dd0ffeb08d459c4b2c9613873ebfe70e0392c4679f58bce89bb3",
     "undefined_references": 0,
     "undefined_citations": 0,
     "overfull_boxes_gt_3pt": 0,
     "max_overfull_pt": 0.0,
-    "tounicode_cmap_embedded": true
+    "tounicode_embedded": true
   },
   "v4_raw_logs_sha256": {
-    "v4_step2_production_mitigations_audit.json": "6e04afea84f4486391b3d15a0ecced66f46211c7c7392afec3d1d3f2ca7b3542",
-    "v4_step3_docker_multidb_and_crs_audit.json": "b968dee32b02d363e37ef5f7c8138c3177492a3bb18df1b5f245e1b8d4da17fc",
+    "v4_step2_production_mitigations_audit.json": "9be4c84dbf0ecfc6db93b390f16456a5392f068b0ee974b6b49a6f300b7baede",
+    "v4_step3_docker_multidb_and_crs_audit.json": "81340d6b927ba68b5f49fcbc1831d338c3a78a09b51a9075fb6658a5f6c40f3b",
     "v4_step4_gcp_cloudrun_live_billing_audit.json": "5ccb24bb2231a79bda1297ef2f0432f9a1e67574c8d0050b24ff4f1504c38ee6"
-  },
-  "isolation_audit": {
-    "v1_zip_sha256": "3c191977f7edc55d7bd0c0f7530f3f4c763fd54f66d710c254ff3c7aff538ad2",
-    "v2_zip_sha256": "e23aaabd8e2cc1dae8ee705b3135c2ae21510adedaf221f3a69caed699c5c499",
-    "v3_zip_sha256": "596341ef1f50afd1ca1325a010e0fb229581f40eb19a1c1588b863c1532859ff",
-    "v1_v2_v3_strictly_untouched": true
   },
   "zip_packages": {
     "manuscript_v4_zip": {
-      "path": "05_results_and_paper/CASCADE-SQL_manuscript_V4.zip",
-      "entries": 29,
-      "size_bytes": 384070,
-      "sha256": "289c815ef5d7bfbc37cb193aa501a05ef009bf2561d20f56d88e0be2dddbd3df"
+      "entries": 30,
+      "size_bytes": 338558,
+      "sha256": "f81e61919852f1afbefab8315a02692909707644f2b3b3969091df261efe252d"
     },
     "full_project_v4_zip": {
-      "path": "CASCADE-SQL_V4.zip",
-      "entries": 307,
-      "size_bytes": 501573174,
-      "sha256": "c07c46290e7c766ebfc9cebe97c1c581ee542869827146e5baf41b84cab6fc76"
+      "entries": 313,
+      "size_bytes": 501435251,
+      "sha256": "24d9af779cb7455643420257ab280bdf236433bac56b8c1eb7efb8960015efd1"
     }
   }
 }

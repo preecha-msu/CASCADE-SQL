@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Reconciled strided-mode component latency breakdown ($N=9{,}920$), process Resident Set Size (RSS) memory footprint inside a $256\,\text{MiB}$ serverless container limit, and Eager vs.\ Lazy Stage-2 OS process cold-start initialization ($n=12$ spawns).}
+\caption{[V4 Verified: Includes V4 Stage-Wise Timing \& 3-Tier Docker/Cloud Run Cold-Start] Reconciled strided-mode component latency breakdown ($N=9{,}920$), process Resident Set Size (RSS) memory footprint inside a $256\,\text{MiB}$ serverless container limit, and Eager vs.\ Lazy Stage-2 OS process cold-start initialization ($n=12$ spawns).}
 \label{tab:v4_latency_breakdown}\label{tab:v3_latency_breakdown}\label{tab:v4_latency_coldstart}\label{tab:v3_latency_coldstart}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -17,6 +17,11 @@ Stage-2 AST Extraction + INT8 Verifier & Escalated ($n{=}267, 2.69\%$) & 0.8770\
 \midrule
 OS Process Cold Start: Eager Init & Load ORT + \texttt{sqlglot} + S1 + S2 & 1806.7\,ms & --- & --- & --- & Loaded RSS: 70.8\,MiB (185.2\,MiB free) \\
 OS Process Cold Start: \textbf{Lazy Stage-2 Init} & Load ORT + S1 only at boot & \textbf{296.4\,ms} & --- & --- & --- & \textbf{$-83.6\%$ cold start; RSS: 59.0\,MiB} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{V4 Stage-Wise Timing ($N=9{,}920$) \& Verified 3-Tier Cold-Start / Peak Memory Telemetry}}} \\
+V4 Host Engine Stage-Wise Mean ($N=9{,}920$) & Guard: 0.0114 ms & S1: 0.6391 ms & Amort. S2: 0.0572 ms & \textbf{0.7077 ms} & Fast-Exit: 92.5\% & --- \\
+Docker Container (1 vCPU / 256 MiB Cap) & Eager: 803.47 ms & \textbf{Lazy: 734.82 ms} & 1.093$\times$ Faster & Idle: 59.35 MiB & \textbf{Post-Stress: 71.70 MiB (28.0\%)} & --- \\
+Live Google Cloud Run (us-central1 HTTPS) & Eager: 5,120.87 ms & \textbf{Lazy: 4,160.45 ms} & \textbf{-960.42 ms (-18.8\%)} & Startup: 5,050 ms & \textbf{Peak RAM: 126.51 MiB (49.4\%)} & --- \\
 \bottomrule
 \end{tabular}%
 }

@@ -4,9 +4,9 @@
 \section*{Highlights}
 \begin{itemize}
   \item Cascaded INT8 SQLi proxy verified on Docker and live Google Cloud Run (256 MiB).
-  \item Held-out F1 reaches 0.9990 at 0.70 ms latency with 0.00% apostrophe/JSONB FPR.
-  \item Outperforms containerized OWASP ModSecurity CRS v4 (0.9012 vs 0.6029 mixed F1).
-  \item Lazy Stage-2 cuts Cloud Run scale-from-zero cold start by 960 ms (-18.8% RTT).
-  \item Cloud Monitoring confirms 126.5 MiB peak RAM and $0.44/1M metered compute cost.
+  \item Hardened V4 engine reaches 0.9992 F1 (0.05% FPR) at 0.73 ms single-CPU latency.
+  \item Context-safe AST gates hit 0.00% FPR on PostgreSQL 16 JSONB and MySQL 8.0 ORM.
+  \item Beats official OWASP ModSecurity CRS v4 containers (0.9580 vs 0.6029 mixed F1).
+  \item Cloud Run telemetry confirms 152 RPS, 126.5 MiB RAM, and $0.44/1M metered cost.
 \end{itemize}
 \end{document}

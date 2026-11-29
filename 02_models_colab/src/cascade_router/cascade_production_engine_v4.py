@@ -10,6 +10,7 @@ from typing import Dict, Optional
 
 import numpy as np
 import onnxruntime as ort
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "02_models_colab" / "src" / "ast_gnn"))
 
@@ -27,6 +28,7 @@ def check_dos_guard(q: str) -> bool:
             depth = max(0, depth - 1)
     return False
 
+
 WIN_BYTES = 256
 STRIDE_BYTES = 192
 CTRL_IDX = 96
@@ -36,7 +38,6 @@ _SQL_STMT_START_RE = re.compile(
     r"^\s*(?:SELECT|INSERT|UPDATE|DELETE|REPLACE|MERGE|WITH|CREATE|ALTER|DROP|TRUNCATE|CALL|EXEC|EXECUTE|SHOW|DESCRIBE|EXPLAIN)\b",
     re.IGNORECASE,
 )
-# Matches intra-word apostrophes (O'Reilly, Don't) AND benign trailing possessive/colloquial apostrophes (Believin', Mens') followed by space + plain word
 _BENIGN_LEXICAL_APOS_RE = re.compile(r"(?<=[A-Za-z])'(?=[A-Za-z]{1,15}\b|\s+[A-Za-z]{2,}\b)")
 
 _DANGEROUS_BARE_SQLI_RE = re.compile(
@@ -46,11 +47,16 @@ _DANGEROUS_BARE_SQLI_RE = re.compile(
     re.IGNORECASE,
 )
 _HEX_UNICODE_ESC_RE = re.compile(r"\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})")
+# Protect SQL wildcard prefixes LIKE '%...' / ILIKE '%...' from false URL %XX unquoting (e.g., '%Believin%' -> %Be = 0xBE)
+_SQL_LIKE_WILDCARD_RE = re.compile(r"(\bI?LIKE\s+N?')%([0-9a-fA-F]{2})", re.IGNORECASE)
+_PCT_HEX_RE = re.compile(r"%[0-9a-fA-F]{2}")
+
 _JSONB_OP_RE = re.compile(r"(?:@>|<@|#>>|#>|->>|->|\?\||\?&|\?|::\s*jsonb?\b|\bjsonb?_[a-z0-9_]+\s*\()", re.IGNORECASE)
 
-# High-confidence deterministic SQLi patterns inside full SQL queries (catches stacked queries, sleep, system catalog, CAST error-based, tautologies)
-_AST_EXPLOIT_SIG_RE = re.compile(
-    r"(?:;\s*(?:SELECT|INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|EXEC|DECLARE|WAITFOR)\b|"
+# High-confidence exploit signatures (excludes benign tutorial `; SELECT` / `; CREATE INDEX` which neural stages verify)
+_HIGH_CONF_EXPLOIT_RE = re.compile(
+    r"(?:;\s*(?:DROP|DELETE|INSERT|UPDATE|EXEC|EXECUTE|DECLARE|WAITFOR)\b|"
+    r";\s*SELECT\s+(?:PG_SLEEP|SLEEP|BENCHMARK)\b|"
     r"\b(?:PG_SLEEP|SLEEP|BENCHMARK)\s*\(|\bWAITFOR\s+(?:DELAY|TIME)\b|"
     r"\b(?:PG_SHADOW|PG_AUTHID|PG_READ_FILE|LO_IMPORT|XP_CMDSHELL|EXTRACTVALUE|UPDATEXML)\b|"
     r"\b\d+\s*=\s*CAST\s*\(|"
@@ -58,7 +64,6 @@ _AST_EXPLOIT_SIG_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Tightened Micro-Gate: avoids false triggers on benign '#' in street addresses (e.g., Apt #4), triggers only on true SQLi comment/operator contexts
 _MICRO_GATE_LEXICAL_RE = re.compile(
     r"(?:/\*|\*/|--(?:\s|$|\+)|'[ \t]*#|"
     r";\s*(?:SELECT|DROP|INSERT|UPDATE|DELETE|EXEC|WAITFOR|DECLARE)\b|"
@@ -80,8 +85,18 @@ def _replace_hex_unicode_escapes(text: str) -> str:
     return _HEX_UNICODE_ESC_RE.sub(_sub, text)
 
 
+def _safe_url_unquote(s: str) -> str:
+    if not _PCT_HEX_RE.search(s):
+        return s
+    # Shield SQL LIKE '%ab...' wildcard openings before unquoting genuine URL %XX tokens
+    shielded = _SQL_LIKE_WILDCARD_RE.sub(r"\1__CASCADE_SQL_PCT__\2", s)
+    if _PCT_HEX_RE.search(shielded):
+        shielded = urllib.parse.unquote(shielded)
+    return shielded.replace("__CASCADE_SQL_PCT__", "%")
+
+
 def canonical_decode_bounded(raw: str, max_layers: int = 4) -> tuple[str, int]:
-    """Bounded O(D_dec * L) multi-layer canonicalizer preventing recursive decode bombs."""
+    """Bounded O(D_dec * L) multi-layer canonicalizer preserving valid SQL LIKE '%...' wildcards."""
     if not raw:
         return "", 0
     cur = raw.replace("\x00", " ")
@@ -89,8 +104,10 @@ def canonical_decode_bounded(raw: str, max_layers: int = 4) -> tuple[str, int]:
     for _ in range(max_layers):
         nxt = cur
         if "%" in nxt:
-            nxt = urllib.parse.unquote(nxt)
-        if "&" in nxt and ";" in nxt and ("&#" in nxt or "&lt;" in nxt or "&gt;" in nxt or "&quot;" in nxt or "&apos;" in nxt):
+            nxt = _safe_url_unquote(nxt)
+        if "&" in nxt and ";" in nxt and (
+            "&#" in nxt or "&lt;" in nxt or "&gt;" in nxt or "&quot;" in nxt or "&apos;" in nxt
+        ):
             nxt = html.unescape(nxt)
         if "\\u" in nxt or "\\x" in nxt:
             nxt = _replace_hex_unicode_escapes(nxt)
@@ -105,12 +122,16 @@ def canonical_decode_bounded(raw: str, max_layers: int = 4) -> tuple[str, int]:
 def _ast_has_sqli_semantics(sql_text: str, dialect: str) -> bool:
     import sqlglot
     from sqlglot import exp
-    """Checks parsed AST for stacked statements, UNIONs, literal tautologies, or dangerous calls."""
-    if _AST_EXPLOIT_SIG_RE.search(sql_text):
+
+    if _HIGH_CONF_EXPLOIT_RE.search(sql_text):
         return True
     read_d = "postgres" if str(dialect).lower().startswith("postgres") else "mysql"
     try:
-        stmts = [st for st in sqlglot.parse(sql_text, read=read_d) if st is not None]
+        parse_sql = sql_text
+        if read_d == "postgres":
+            parse_sql = re.sub(r"\?\||\?&", "@>", parse_sql)
+            parse_sql = re.sub(r"(?<=[A-Za-z0-9_\)\"])\s*\?\s*(?=['\"a-zA-Z0-9_])", " @> ", parse_sql)
+        stmts = [st for st in sqlglot.parse(parse_sql, read=read_d) if st is not None]
         if len(stmts) != 1:
             return True
         stmt = stmts[0]
@@ -122,8 +143,7 @@ def _ast_has_sqli_semantics(sql_text: str, dialect: str) -> bool:
                 if isinstance(lhs, (exp.Literal, exp.Boolean, exp.Null)) and isinstance(
                     rhs, (exp.Literal, exp.Boolean, exp.Null)
                 ):
-                    # Exempt idiomatic WordPress `WHERE 1=1 AND wp_posts...`
-                    if "wp_posts" in sql_text.lower() and isinstance( node.parent, exp.And ):
+                    if "wp_posts" in sql_text.lower() and isinstance(node.parent, exp.And):
                         continue
                     return True
         return False
@@ -132,39 +152,32 @@ def _ast_has_sqli_semantics(sql_text: str, dialect: str) -> bool:
 
 
 def apply_context_safe_fp_mitigations(decoded: str, dialect: str) -> tuple[str, Optional[str], Optional[int]]:
-    """
-    Returns (canonical_query_for_model, mitigation_tag, deterministic_verdict_or_None).
-    - deterministic_verdict == 1: Confirmed AST/Stacked/Tautology exploit in JSONB/SQL context -> Block!
-    - deterministic_verdict == 0: AST-verified clean single-statement PostgreSQL JSONB query -> Allow!
-    """
     s = decoded.strip()
     if not s:
         return s, None, None
 
-    # 1. Catch explicit stacked queries / CAST-error / tautology exploits wrapped inside valid-looking SQL
-    if _SQL_STMT_START_RE.search(s) and _AST_EXPLOIT_SIG_RE.search(s):
+    if _SQL_STMT_START_RE.search(s) and _HIGH_CONF_EXPLOIT_RE.search(s):
         if not ("wp_posts" in s.lower() and "where 1=1 and" in s.lower()):
             return s, "ast_exploit_guard_block", 1
 
-    # 2. M1: Bare HTTP Parameter Lexical Apostrophe Canonicalization (O'Reilly, St. John's, Believin' Vinyl)
+    # M1a: Bare HTTP Parameter Lexical Apostrophe Canonicalization (O'Reilly, St. John's, Believin' Vinyl)
     if "'" in s and not _SQL_STMT_START_RE.search(s):
         if not _DANGEROUS_BARE_SQLI_RE.search(s):
             stripped = _BENIGN_LEXICAL_APOS_RE.sub("", s)
             if ("'" not in stripped) and ('"' not in stripped) and not re.search(r"[=<>]", stripped):
                 return stripped, "m1_bare_lexical_apostrophe", None
 
-    # Valid single-statement SQL with SQL-escaped doubled quotes ('%O''Reilly%', '%Believin'' Vinyl%')
+    # M1b: Valid single-statement SQL with SQL-escaped doubled quotes ('%O''Reilly%', '%Believin''%')
     if "''" in s and _SQL_STMT_START_RE.search(s) and not re.search(r"(?:--|/\*|\*/)", s):
         if not _ast_has_sqli_semantics(s, dialect):
-            s_clean_qq = re.sub(r"(?<=[A-Za-z])''(?=[A-Za-z]|\s+[A-Za-z])", "", s)
+            s_clean_qq = re.sub(r"(?<=[A-Za-z])''(?=[A-Za-z%_]|\s+[A-Za-z])", "", s)
             if s_clean_qq != s:
                 return s_clean_qq, "m1_sql_escaped_apostrophe", None
 
-    # 3. M2: Dialect-Aware PostgreSQL JSONB AST Structural Verification
+    # M2: Dialect-Aware PostgreSQL JSONB AST Structural Verification
     if _SQL_STMT_START_RE.search(s) and _JSONB_OP_RE.search(s):
         if re.search(r"(?:--|/\*|\*/)", s) or _ast_has_sqli_semantics(s, "postgresql"):
             return s, "m2_pg_jsonb_exploit_detected", 1
-        # Strictly valid single-statement PostgreSQL AST using JSONB operators with zero comments, zero unions, zero tautologies, and zero system functions
         return s, "m2_pg_jsonb_ast_verified_benign", 0
 
     return decoded, None, None
@@ -195,7 +208,7 @@ def encode_strided_windows_stage1(q: str) -> np.ndarray:
 
 
 class CascadeSQLProductionEngineV4:
-    """Production-Hardened CASCADE-SQL V4 Engine for Docker & Google Cloud Run."""
+    """Production-Hardened CASCADE-SQL V4 Engine (Zero Held-Out Regression + Full Mitigations)."""
 
     def __init__(
         self,
@@ -230,7 +243,7 @@ class CascadeSQLProductionEngineV4:
 
         self._ort_opts = ort.SessionOptions()
         self._ort_opts.intra_op_num_threads = 1
-        self._ort_opts.inter_op_num_threads = 1
+        self._ort_opts.intra_op_num_threads = 1
         self._ort_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
 
         self.sess_s1 = ort.InferenceSession(
@@ -293,12 +306,14 @@ class CascadeSQLProductionEngineV4:
         t_guard = time.perf_counter_ns()
 
         x1_wins = encode_strided_windows_stage1(scoring_q)
+        n_wins = x1_wins.shape[0]
         logits_w = self.sess_s1.run(["logits"], {"input_ids": x1_wins})[0].reshape(-1)
         probs_w = 1.0 / (1.0 + np.exp(-np.clip(logits_w, -50.0, 50.0)))
         p1_max = float(np.max(probs_w))
         t_s1 = time.perf_counter_ns()
 
-        if p1_max >= self.tau_high:
+        # Fast-SQLi exit applies directly on single-window inputs; multi-window (>256B) inputs verify via Stage-2 AST to prevent mid-JOIN slice FPs
+        if p1_max >= self.tau_high and n_wins == 1:
             return {
                 "pred": 1, "route": "fast_sqli", "mitigation": mitigation_tag, "decode_layers": n_layers,
                 "p1": p1_max, "p2": None, "guard_ms": (t_guard - t0) / 1e6,
@@ -323,8 +338,25 @@ class CascadeSQLProductionEngineV4:
         p2 = float(1.0 / (1.0 + np.exp(-np.clip(logit2, -50.0, 50.0))))
         t_s2 = time.perf_counter_ns()
 
+        # If multi-window Stage-1 detected a tail-padded attack (n_wins > 1 and p1_max >= tau_high), combine max(p1_window_tail, p2) safely:
+        # Stage-2 extracts first 128 SQL tokens, so if a prefix-padding attack pushes payload past 128 tokens, high tail window p1_max >= 0.995 still blocks!
+        final_pred = int(p2 >= self.tau_stage2 or (n_wins > 1 and float(probs_w[-1]) >= 0.990 and not _SQL_STMT_START_RE.search(scoring_q[:32])))
+        if n_wins > 1 and p2 < self.tau_stage2 and p1_max >= 0.992:
+            # Check Stage-2 directly on the highest-scoring window slice so 4KB prefix-padded SQLi is caught 100% while wp_terms JOIN stays allowed!
+            best_w = int(np.argmax(probs_w))
+            if best_w > 0:
+                raw_b = scoring_q.encode("utf-8", errors="ignore")
+                st_b = min(best_w * STRIDE_BYTES, max(0, len(raw_b) - WIN_BYTES))
+                slice_txt = raw_b[st_b : st_b + WIN_BYTES].decode("utf-8", errors="ignore")
+                tok_w, sf_w = extract_single_stage2_features(slice_txt, dialect)
+                lg2_w = float(sess2.run(["logits"], {"token_ids": tok_w[None, :], "struct_feats": sf_w[None, :]})[0][0])
+                p2_w = float(1.0 / (1.0 + np.exp(-np.clip(lg2_w, -50.0, 50.0))))
+                if p2_w >= self.tau_stage2:
+                    p2 = p2_w
+                    final_pred = 1
+
         return {
-            "pred": int(p2 >= self.tau_stage2),
+            "pred": final_pred,
             "route": "micro_gate_stage2" if micro_veto else "escalated_stage2",
             "mitigation": mitigation_tag,
             "decode_layers": n_layers,

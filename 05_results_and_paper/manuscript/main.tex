@@ -15,6 +15,10 @@
 \tolerance=2000
 \hbadness=10000
 \hfuzz=1.0pt
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
 \raggedbottom
 
 \IfFileExists{metrics_v4_macros.tex}{\input{metrics_v4_macros.tex}}{\input{05_results_and_paper/manuscript/metrics_v4_macros.tex}}
@@ -249,20 +253,27 @@ Six operational boundaries govern deployment of CASCADE-SQL:
 
 \subsection{Production Containerization, Multi-DBMS Execution, and Live Google Cloud Run Validation}
 \label{sec:v4_docker_cloudrun}
-To bridge the gap between host-level microbenchmarks and production serverless deployment, we package the hardened V4 engine—incorporating bounded four-layer canonical decoding, context-safe lexical apostrophe and dialect-aware PostgreSQL \texttt{JSONB} AST verification, and deferred Stage-2 loading—into a minimal Linux container (\texttt{python:3.11-slim}, hard-capped at \texttt{1~vCPU} and \texttt{256~MiB} RAM). As detailed in Table~\ref{tab:v4_docker_cloudrun} and Fig.~\ref{fig:v4_cloudrun}, the context-safe mitigations eliminate natural-language apostrophe false positives (\VFourAposFPRBefore{} $\rightarrow$ \VFourAposFPRAfter{} on $N=400$ queries such as \texttt{O'Reilly} and \texttt{St.\ John's}) while maintaining $100.0\%$ recall against apostrophe-camouflaged SQLi, raising PostgreSQL \texttt{JSONB} adversarial SQLi recall from \VFourJSONBAdvRecallBefore{} to \VFourJSONBAdvRecallAfter{}, and improving multi-layer URL/HTML/NFKC obfuscated recall from \VFourNFKCRecallBefore{} to \VFourNFKCRecallAfter{}.
+To bridge host-level microbenchmarks and managed serverless deployment, we evaluate the hardened V4 engine---combining bounded four-layer canonical decoding ($D_{\text{dec}}=4$ with SQL-\texttt{LIKE} wildcard protection), context-safe lexical apostrophe (M1) and PostgreSQL \texttt{JSONB} AST verification (M2), and multi-window Stage-2 slice confirmation---across host, containerized multi-DBMS, and live Google Cloud Run environments (Table~\ref{tab:v4_docker_cloudrun}, Fig.~\ref{fig:v4_ood_mitigations}, and Fig.~\ref{fig:v4_cloudrun}). On the $N=9{,}920$ held-out test set, V4 raises $F_1$ to \VFourHardenedFOne{} (\VFourHardenedRecall{} recall, \VFourHardenedFPR{} FPR; only $2$~FPs and $8$~FNs at \VFourHardenedMeanMs{}~ms mean latency). As shown in Fig.~\ref{fig:v4_ood_mitigations}(b), M1 reduces natural-language apostrophe false positives from \VFourAposFPRBefore{} to \VFourAposFPRAfter{} ($N=400$) while blocking $100.0\%$ of apostrophe-camouflaged SQLi ($N=200$), M2 elevates PostgreSQL \texttt{JSONB} adversarial SQLi recall from \VFourJSONBAdvRecallBefore{} to \VFourJSONBAdvRecallAfter{} at $0.00\%$ benign \texttt{JSONB} FPR ($N=600$), and four-layer canonical decoding raises multi-layer URL/HTML/NFKC recall from \VFourNFKCRecallBefore{} to \VFourNFKCRecallAfter{} ($F_1=0.7960$ on authentic HTTP CSIC~2010).
+
+\begin{figure*}[tbp]
+\centering
+\IncludeVFourFig{width=0.95\textwidth}{fig9_v4_ood_lofo_and_mitigations.pdf}
+\caption{Zero-day generalization and V4 production hardening: (a) leave-one-family-out (LOFO) recall across four SQLi attack families and authentic HTTP CSIC~2010 $F_1$; (b) V3 $\rightarrow$ V4 false-positive elimination and multi-layer NFKC recall gains.}
+\label{fig:v4_ood_mitigations}
+\end{figure*}
 
 \InputVFourTable{tab12_v4_docker_cloudrun_and_mitigations.tex}
 
-In a five-container Docker Compose testbed executing live read-only queries against PostgreSQL~16 (\texttt{GIN}-indexed \texttt{JSONB}) and MySQL~8.0 alongside official containerized \texttt{owasp/modsecurity-crs:nginx-alpine} reverse proxies, \textsc{CASCADE-SQL}~V4 achieves an overall $F_1$ of \VFourDockerOverallFOne{} (\VFourDockerInContainerAIMs{}~ms in-container AI time; \VFourDockerPeakRAMMiB{}~MiB post-stress RSS, zero OOM kills) compared with \VFourCRSPLOneFOne{} for CRS Paranoia Level~1 and \VFourCRSPLTwoFOne{} for Paranoia Level~2, while avoiding the $100\%$ false-positive block rate of CRS on idiomatic WordPress \texttt{WHERE 1=1} ORM queries.
+In a five-container Docker Compose stack (\texttt{1~vCPU / 256~MiB} hard limit) executing live queries against PostgreSQL~16 (\texttt{GIN}-indexed \texttt{JSONB} and \texttt{ILIKE} escaped apostrophes) and MySQL~8.0 (WordPress \texttt{WHERE 1=1} ORM) alongside official \texttt{owasp/\allowbreak modsecurity-crs:\allowbreak nginx-alpine} containers (Fig.~\ref{fig:v4_cloudrun}(a)), \textsc{CASCADE-SQL}~V4 executes $120/120$ PostgreSQL~16 and $120/120$ MySQL~8.0 benign queries with $0.00\%$ FPR and zero database errors, achieving an overall 600-query mixed $F_1$ of \VFourDockerOverallFOne{} (\VFourDockerOverallFPR{} FPR; \VFourDockerInContainerAIMs{}~ms in-container AI time; \VFourDockerPeakRAMMiB{}~MiB RSS) versus \VFourCRSPLOneFOne{} (CRS~PL1) and \VFourCRSPLTwoFOne{} (CRS~PL2).
 
-\begin{figure*}[t]
+\begin{figure*}[tbp]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigations.pdf}
-\caption{Production V4 container and serverless validation: (a) false-positive and multi-layer evasion mitigation gains alongside head-to-head Docker container $F_1$ against official OWASP ModSecurity CRS v4 (\texttt{nginx-alpine}); (b) live Google Cloud Run (\texttt{us-central1}, \texttt{1~vCPU / 256~MiB}) HTTPS throughput scaling and in-cloud AI inspection latency across concurrent client loads.}
+\IncludeVFourFig{width=0.95\textwidth}{fig10_v4_docker_multidb_crs_and_cloudrun.pdf}
+\caption{Containerized multi-DBMS and serverless memory verification: (a) five-container head-to-head comparison against official OWASP ModSecurity CRS v4 (\texttt{nginx-alpine}) with live PostgreSQL~16 and MySQL~8.0 backends; (b) resident memory telemetry across Docker, host, and live Google Cloud Run versus the \texttt{256~MiB} ceiling.}
 \label{fig:v4_cloudrun}
 \end{figure*}
 
-Finally, we deploy the container directly to managed Google Cloud Run (\texttt{us-central1}, \texttt{1~vCPU}, \texttt{256~MiB}, \texttt{concurrency=25}, request-scoped CPU throttling) and dispatch \VFourCloudRunTotalReqs{} live HTTPS requests. Across scale-from-zero revisions, deferred Stage-2 initialization reduces client-to-cloud cold-start RTT from \VFourCloudRunColdEagerMs{}~ms to \VFourCloudRunColdLazyMs{}~ms (saving \VFourCloudRunColdSavingMs{}~ms, or $-18.8\%$). Under concurrent load up to $C=50$, the service scales automatically to \VFourCloudRunMaxRPS{}~RPS with $0.00\%$ HTTP 5xx errors, $0.00\%$ FPR on live \texttt{JSONB} and apostrophe traffic, and a Cloud Monitoring peak memory footprint of \VFourCloudRunPeakRAMMiB{}~MiB (\VFourCloudRunPeakRAMPct{} of the \texttt{256~MiB} ceiling). Extracting \texttt{run.googleapis.com/container/billable\_instance\_time} across \VFourCloudRunMonitoredReqs{} monitored requests (\VFourCloudRunBillableSec{}~s total, inclusive of six cold-start boots and trans-Pacific TLS socket lifetimes) yields a pure in-cloud AI compute cost of \$\VFourCloudRunPureAIUSD{} per $10^6$ requests at $C=1$ and an end-to-end metered instance compute cost of \$\VFourCloudRunMeteredUSD{} per $10^6$ requests (\$0.00 net billed under the Cloud Run Always Free Tier).
+Finally, deploying to managed Google Cloud Run (\texttt{us-central1}, \texttt{1~vCPU}, \texttt{256~MiB}, \texttt{concurrency=25}, request-scoped CPU throttling) across \VFourCloudRunTotalReqs{} live HTTPS requests confirms that deferred Stage-2 initialization reduces scale-from-zero cold-start RTT from \VFourCloudRunColdEagerMs{}~ms to \VFourCloudRunColdLazyMs{}~ms (saving \VFourCloudRunColdSavingMs{}~ms, $-18.8\%$). Auto-scaling reaches \VFourCloudRunMaxRPS{}~RPS at $C=50$ with $0.00\%$ HTTP errors, $0.00\%$ FPR on live \texttt{JSONB} and apostrophe suites, and \VFourCloudRunPeakRAMMiB{}~MiB peak Cloud Monitoring memory (\VFourCloudRunPeakRAMPct{}). Real \texttt{billable\_\allowbreak instance\_\allowbreak time} telemetry (\VFourCloudRunBillableSec{}~s across \VFourCloudRunMonitoredReqs{} monitored requests) yields \$\VFourCloudRunPureAIUSD{} per $10^6$ requests for pure in-cloud AI compute and \$\VFourCloudRunMeteredUSD{} per $10^6$ requests in end-to-end metered instance compute (\$0.00 net billed under the Always Free Tier).
 
 \section{Conclusion}
 \label{sec:conclusion}

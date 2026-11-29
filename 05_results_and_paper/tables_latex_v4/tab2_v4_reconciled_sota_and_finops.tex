@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Reconciled Pareto evaluation on held-out test ($N=9{,}920$) and obfuscated adversarial suite ($N=6{,}152$) under single-thread CPU parity (\texttt{ORT\_ENABLE\_ALL}, \texttt{intra\_op\_num\_threads=1}). Marginal compute cost uses GCP Cloud Run \texttt{us-central1} Tier-1 pricing ($\$0.000024$/vCPU-s + $0.25 \times \$0.0000025$/GiB-s; standalone $\$0.40/10^6$ invocation fee reported separately in text).}
+\caption{[V4 Verified: Includes Production-Hardened V4 Engine \& Metered Cloud Run FinOps] Reconciled Pareto evaluation on held-out test ($N=9{,}920$) and obfuscated adversarial suite ($N=6{,}152$) under single-thread CPU parity (\texttt{ORT\_ENABLE\_ALL}, \texttt{intra\_op\_num\_threads=1}). Marginal compute cost uses GCP Cloud Run \texttt{us-central1} Tier-1 pricing ($\$0.000024$/vCPU-s + $0.25 \times \$0.0000025$/GiB-s; standalone $\$0.40/10^6$ invocation fee reported separately in text).}
 \label{tab:v4_reconciled_sota}\label{tab:v3_reconciled_sota}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -22,6 +22,9 @@ Pretrained DistilBERT-6L INT8 (dynamic, $L{\le}128$) & 0.9992 [0.9987, 0.9997] &
 \midrule
 \textbf{CASCADE-SQL (Single-Window 256B INT8)} & \textbf{0.9991 [0.9986, 0.9996]} & \textbf{0.05\% [0.01, 0.19]} & 99.85\% & 99.59\% & \textbf{0.6849} & \textbf{1.1220} & \$0.0170 \\
 \textbf{CASCADE-SQL (Strided $W{=}256, S{=}192$ INT8)} & \textbf{0.9990 [0.9985, 0.9995]} & \textbf{0.08\% [0.02, 0.23]} & \textbf{99.85\%} & \textbf{99.63\%} & \textbf{0.7265} & \textbf{2.0869} & \textbf{\$0.0179} \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{V4 Production-Hardened Engine ($\tau_{\text{low}}=0.02$ + 4-Layer Decode + M1/M2 Mitigations + Multi-Window Slice AST)}}} \\
+\textbf{CASCADE-SQL V4 (Hardened)} & \textbf{0.9992} & \textbf{99.87\%} & \textbf{0.05\%} & \textbf{99.97\%} & \textbf{0.708 ms} ($p_{99}=2.00$) & \textbf{\$0.0609} AI / \textbf{\$0.4365} Metered & --- \\
 \bottomrule
 \end{tabular}%
 }

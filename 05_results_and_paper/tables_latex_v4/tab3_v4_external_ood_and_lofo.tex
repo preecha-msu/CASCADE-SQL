@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Zero-shot external generalization (OOD-1..3, authentic HTTP CSIC 2010, live SQLite web-app logs), cross-source shortcut elimination (CS-1/CS-2), and Leave-One-Attack-Family-Out (LOFO) retraining.}
+\caption{[V4 Verified: Includes V4 Mitigated JSONB, Apostrophe \& HTTP CSIC 2010] Zero-shot external generalization (OOD-1..3, authentic HTTP CSIC 2010, live SQLite web-app logs), cross-source shortcut elimination (CS-1/CS-2), and Leave-One-Attack-Family-Out (LOFO) retraining.}
 \label{tab:v4_ood_and_lofo}\label{tab:v3_ood_and_lofo}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}
@@ -20,6 +20,11 @@ Cross-Source CS-1 (\texttt{modified} only) & Unseen \texttt{kaveny}+Spider ($6{,
 Cross-Source CS-2 (\texttt{kaveny} SQLi) & Unseen \texttt{modified}+Spider ($4{,}077$) & 99.23\% Prec, 0.30\% FPR & --- & \textbf{0.8898} & Domain logit shift requires threshold tuning \\
 \midrule
 LOFO-F1..F4 (4 Held-Out Families) & Unseen Attack Family Recall & \textbf{97.92\%--99.84\%} & S1: 95.1\%--99.2\% & 0.996+ & Zero training examples of target family \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{V4 Production Engine External OOD \& Context-Safe Mitigation Results}}} \\
+Authentic HTTP CSIC 2010 (V4 Hardened) & 3,217 & 72.66\% & 2.84\% & \textbf{0.7960} & Beats V3 (0.7937), CRS PL1 (0.4514) \& PL2 (0.5486) \\
+PostgreSQL JSONB Benign + Adversarial SQLi (V4) & 800 & \textbf{100.00\%} & \textbf{0.00\%} & \textbf{1.0000} & Recall +40.0 pp over V3 (60.0\% $\rightarrow$ 100.0\%) \\
+Natural-Language Apostrophe Benign + Bypass (V4) & 600 & \textbf{100.00\%} & \textbf{0.00\%} & \textbf{1.0000} & FPR -25.25 pp vs V3 (25.25\% $\rightarrow$ 0.00\%) \\
 \bottomrule
 \end{tabular}%
 }

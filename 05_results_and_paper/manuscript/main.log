@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  29 NOV 2026 21:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  29 NOV 2026 21:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -428,7 +428,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip61
 ) (metrics_v4_macros.tex)
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 34
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 38
 .
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
@@ -436,24 +436,24 @@ File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 38.
+LaTeX Font Info:    ... okay on input line 38.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mki
 i
@@ -480,13 +480,13 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 g
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-LaTeX Info: Redefining \microtypecontext on input line 34.
-Package microtype Info: Applying patch `item' on input line 34.
-Package microtype Info: Applying patch `toc' on input line 34.
-Package microtype Info: Applying patch `eqnum' on input line 34.
-Package microtype Info: Applying patch `footnote' on input line 34.
-Package microtype Info: Applying patch `verbatim' on input line 34.
-LaTeX Info: Redefining \microtypesetup on input line 34.
+LaTeX Info: Redefining \microtypecontext on input line 38.
+Package microtype Info: Applying patch `item' on input line 38.
+Package microtype Info: Applying patch `toc' on input line 38.
+Package microtype Info: Applying patch `eqnum' on input line 38.
+Package microtype Info: Applying patch `footnote' on input line 38.
+Package microtype Info: Applying patch `verbatim' on input line 38.
+LaTeX Info: Redefining \microtypesetup on input line 38.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -509,13 +509,13 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 Package color Info: Driver file: pdftex.def on input line 149.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 34.
+Package hyperref Info: Link coloring ON on input line 38.
 (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
-0.
+4.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -525,36 +525,36 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
-0.
+4.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
-0.
+4.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-50.
+54.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-50.
+54.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 50.
+(Font)              <12> on input line 54.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 50.
+(Font)              <8> on input line 54.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 50.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
+(Font)              <6> on input line 54.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 54.
 
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
@@ -563,7 +563,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 54.
 
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -573,27 +573,27 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 57.
+(Font)              <10> on input line 61.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 57.
+(Font)              <7> on input line 61.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 57.
+(Font)              <5> on input line 61.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 57.
+(hyperref)                removing `\<def>-command' on input line 61.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\cnotenum' on input line 57.
+(hyperref)                removing `\cnotenum' on input line 61.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 57.
+(hyperref)                removing `\<def>-command' on input line 61.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\@corref' on input line 57.
+(hyperref)                removing `\@corref' on input line 61.
 
 [1
 
@@ -604,150 +604,157 @@ ta/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/ACER/AppDat
 a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/ACER/AppData/Loc
 al/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 6
-5.
+9.
 
 (C:\Users\ACER\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [2{C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}
 ]
-<../figures_pdf_v4/fig1_v4_clean_architecture.pdf, id=126, 802.197pt x 303.534p
-t>
+<../figures_pdf_v4/fig1_v4_clean_architecture.pdf, id=126, 991.83347pt x 552.72
+096pt>
 File: ../figures_pdf_v4/fig1_v4_clean_architecture.pdf Graphic file (type pdf)
 <use ../figures_pdf_v4/fig1_v4_clean_architecture.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig1_v4_clean_architecture.pdf  used
- on input line 73.
-(pdftex.def)             Requested size: 370.49881pt x 140.18774pt.
- [3 <../figures_pdf_v4/fig1_v4_clean_architecture.pdf>]
-(../tables_latex_v4/tab0_v4_related_work.tex) [4]
-(../tables_latex_v4/alg1_v4_routing.tex
+ on input line 77.
+(pdftex.def)             Requested size: 370.49881pt x 206.46863pt.
+ [3]
+(../tables_latex_v4/tab0_v4_related_work.tex) [4 <../figures_pdf_v4/fig1_v4_cle
+an_architecture.pdf>] [5] (../tables_latex_v4/alg1_v4_routing.tex
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 2.
+put line 3.
 Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/10'.
+(microtype)             in font `T1/lmr/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
-) [5] [6]
-(../tables_latex_v4/tab1_v4_dataset_provenance.tex) [7{C:/Users/ACER/AppData/Lo
-cal/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 6.
+) [6{C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.e
+nc}] [7]
+(../tables_latex_v4/tab1_v4_dataset_provenance.tex) [8]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 134.
- [8]
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 138.
+ [9]
 (../tables_latex_v4/tab2_v4_reconciled_sota_and_finops.tex)
-<../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf, id=269, 729.94772pt x 274.461
-24pt>
+<../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf, id=286, 805.08751pt x 283.884
+35pt>
 File: ../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf Graphic file (type pdf)
 <use ../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf  used 
-on input line 143.
-(pdftex.def)             Requested size: 370.49881pt x 139.30748pt.
- [9] [10 <../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf>]
+on input line 147.
+(pdftex.def)             Requested size: 370.49881pt x 130.64468pt.
+ [10 <../figures_pdf_v4/fig3_v4_pareto_and_finops.pdf>]
 (../tables_latex_v4/tab3_v4_external_ood_and_lofo.tex)
-<../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf, id=296, 715.7120
-4pt x 267.56273pt>
+<../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf, id=314, 807.5854
+3pt x 283.18033pt>
 File: ../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf Graphic file
  (type pdf)
 <use ../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b10
-00.pdf  used on input line 161.
-(pdftex.def)             Requested size: 358.79929pt x 134.13622pt.
+00.pdf  used on input line 165.
+(pdftex.def)             Requested size: 358.79929pt x 125.81392pt.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 166.
+(hyperref)                removing `math shift' on input line 170.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 166.
+(hyperref)                removing `math shift' on input line 170.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 166.
+(hyperref)                removing `math shift' on input line 170.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 166.
+(hyperref)                removing `math shift' on input line 170.
 
-[11 <../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf>]
+[11] [12 <../figures_pdf_v4/fig5_v4_calibration_and_adaptive_b1000.pdf>]
 (../tables_latex_v4/tab5_v4_seeds_calibration_failmodes.tex)
 (../tables_latex_v4/tab11_v4_cross_dialect_imbalance_and_5fold.tex)
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 177.
+(hyperref)                removing `math shift' on input line 181.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 177.
+(hyperref)                removing `math shift' on input line 181.
 
-[12] [13] (../tables_latex_v4/tab4_v4_adaptive_whitebox_advtrain.tex)
-<../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf, id=341, 751.76733pt x 289
-.25941pt>
+[13] [14] (../tables_latex_v4/tab4_v4_adaptive_whitebox_advtrain.tex)
+<../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf, id=374, 811.66335pt x 283
+.18033pt>
 File: ../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf Graphic file (type pd
 f)
 <use ../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf  u
-sed on input line 190.
-(pdftex.def)             Requested size: 370.49881pt x 142.5593pt.
-<../figures_pdf_v4/fig7_v4_shap_and_dos_resilience.pdf, id=342, 729.74696pt x 2
-67.56273pt>
+sed on input line 194.
+(pdftex.def)             Requested size: 370.49881pt x 129.26205pt.
+<../figures_pdf_v4/fig7_v4_shap_and_dos_resilience.pdf, id=375, 803.66092pt x 2
+83.15901pt>
 File: ../figures_pdf_v4/fig7_v4_shap_and_dos_resilience.pdf Graphic file (type 
 pdf)
 <use ../figures_pdf_v4/fig7_v4_shap_and_dos_resilience.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig7_v4_shap_and_dos_resilience.pdf 
- used on input line 197.
-(pdftex.def)             Requested size: 370.49881pt x 135.84686pt.
-<../figures_pdf_v4/fig8_v4_cv_and_threshold_heatmap.pdf, id=343, 715.72772pt x 
-267.5784pt>
+ used on input line 201.
+(pdftex.def)             Requested size: 370.49881pt x 130.53989pt.
+<../figures_pdf_v4/fig8_v4_cv_and_threshold_heatmap.pdf, id=376, 801.5818pt x 2
+83.49667pt>
 File: ../figures_pdf_v4/fig8_v4_cv_and_threshold_heatmap.pdf Graphic file (type
  pdf)
 <use ../figures_pdf_v4/fig8_v4_cv_and_threshold_heatmap.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig8_v4_cv_and_threshold_heatmap.pdf
-  used on input line 204.
-(pdftex.def)             Requested size: 370.49881pt x 138.51279pt.
- [14]
-[15 <../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf> <../figures_pdf_v4/fi
-g7_v4_shap_and_dos_resilience.pdf>] [16 <../figures_pdf_v4/fig8_v4_cv_and_thres
-hold_heatmap.pdf>] (../tables_latex_v4/tab6_v4_padding_and_dos.tex)
+  used on input line 208.
+(pdftex.def)             Requested size: 370.49881pt x 131.03728pt.
+ [15 <../figures_pdf_v4/fig2_v4_latency_and_coldstart.pdf>] [16 <../figures_pdf
+_v4/fig7_v4_shap_and_dos_resilience.pdf> <../figures_pdf_v4/fig8_v4_cv_and_thre
+shold_heatmap.pdf>] (../tables_latex_v4/tab6_v4_padding_and_dos.tex)
 (../tables_latex_v4/tab7_v4_live_http_concurrency.tex)
 (../tables_latex_v4/tab8_v4_latency_and_coldstart_breakdown.tex)
 (../tables_latex_v4/tab9_v4_ablation_and_quantization.tex)
 (../tables_latex_v4/tab10_v4_shap_ast_attributions.tex)
-<../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf, id=417, 686.83414pt x 26
-0.46295pt>
+<../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf, id=459, 803.68242pt x 28
+3.18033pt>
 File: ../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf Graphic file (type p
 df)
 <use ../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf  
-used on input line 226.
-(pdftex.def)             Requested size: 370.49881pt x 140.50482pt.
-<../figures_pdf_v4/fig6_v4_live_http_concurrency.pdf, id=418, 713.3687pt x 260.
-28354pt>
+used on input line 230.
+(pdftex.def)             Requested size: 370.49881pt x 130.54971pt.
+<../figures_pdf_v4/fig6_v4_live_http_concurrency.pdf, id=460, 803.59647pt x 283
+.10191pt>
 File: ../figures_pdf_v4/fig6_v4_live_http_concurrency.pdf Graphic file (type pd
 f)
 <use ../figures_pdf_v4/fig6_v4_live_http_concurrency.pdf>
 Package pdftex.def Info: ../figures_pdf_v4/fig6_v4_live_http_concurrency.pdf  u
-sed on input line 233.
-(pdftex.def)             Requested size: 370.49881pt x 135.18538pt.
- [17] [18 <../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf>] [19 <../figur
+sed on input line 237.
+(pdftex.def)             Requested size: 370.49881pt x 130.5222pt.
+ [17] [18] [19 <../figures_pdf_v4/fig4_v4_prefix_padding_scaling.pdf> <../figur
 es_pdf_v4/fig6_v4_live_http_concurrency.pdf>]
+<../figures_pdf_v4/fig9_v4_ood_lofo_and_mitigations.pdf, id=521, 813.18619pt x 
+283.1886pt>
+File: ../figures_pdf_v4/fig9_v4_ood_lofo_and_mitigations.pdf Graphic file (type
+ pdf)
+<use ../figures_pdf_v4/fig9_v4_ood_lofo_and_mitigations.pdf>
+Package pdftex.def Info: ../figures_pdf_v4/fig9_v4_ood_lofo_and_mitigations.pdf
+  used on input line 260.
+(pdftex.def)             Requested size: 370.49881pt x 129.02817pt.
+
 (../tables_latex_v4/tab12_v4_docker_cloudrun_and_mitigations.tex
 
 LaTeX Font Warning: Font shape `T1/lmtt/bx/it' in size <12> not available
-(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 32.
+(Font)              Font shape `T1/lmtt/b/sl' tried instead on input line 33.
 
-)
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/12'.
-(microtype)             Ignoring protrusion settings for this character.
- [20]
-<../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigations.pdf, id=465, 803.625
-44pt x 290.2741pt>
-File: ../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigations.pdf Graphic fil
-e (type pdf)
-<use ../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigations.pdf>
-Package pdftex.def Info: ../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigati
-ons.pdf  used on input line 260.
-(pdftex.def)             Requested size: 370.49881pt x 133.82889pt.
- [21 <../figures_pdf_v4/fig9_v4_docker_cloudrun_and_mitigations.pdf>]
-[22] (main.bbl [23] [24] [25] [26]) [27] (main.aux)
+) [20]
+<../figures_pdf_v4/fig10_v4_docker_multidb_crs_and_cloudrun.pdf, id=533, 808.83
+112pt x 283.1886pt>
+File: ../figures_pdf_v4/fig10_v4_docker_multidb_crs_and_cloudrun.pdf Graphic fi
+le (type pdf)
+<use ../figures_pdf_v4/fig10_v4_docker_multidb_crs_and_cloudrun.pdf>
+Package pdftex.def Info: ../figures_pdf_v4/fig10_v4_docker_multidb_crs_and_clou
+drun.pdf  used on input line 271.
+(pdftex.def)             Requested size: 370.49881pt x 129.71954pt.
+ [21 <../figures_pdf_v4/fig9_v4_ood_lofo_and_mitigations.pdf>] [22 <../figures_
+pdf_v4/fig10_v4_docker_multidb_crs_and_cloudrun.pdf>] [23] (main.bbl
+[24] [25] [26] [27]) [28] (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -756,11 +763,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: C03526415B94D8CF0B14A2B98800C600;5775.
  ) 
 Here is how much of TeX's memory you used:
- 14331 strings out of 467871
- 235555 string characters out of 5418860
- 686151 words of memory out of 5000000
- 42422 multiletter control sequences out of 15000+600000
- 751450 words of font info for 289 fonts, out of 8000000 for 9000
+ 14359 strings out of 467871
+ 236584 string characters out of 5418860
+ 697217 words of memory out of 5000000
+ 42448 multiletter control sequences out of 15000+600000
+ 746315 words of font info for 291 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,14n,79p,2518b,720s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb
@@ -772,29 +779,28 @@ Here is how much of TeX's memory you used:
 /Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/
 Users/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/U
 sers/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Use
-rs/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users
-/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/A
-CER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/ACE
-R/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/ACER/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/ACER/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/ACER/AppDa
-ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/ACER/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/ACER/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/ACER/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/lm/lmri7.pfb><C:/Users/ACER/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/ACER/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/ACER/AppData/Local/P
-rograms/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/ACER/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/ACER/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/ACER/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/ACER/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/lm/lmtko10.pfb><C:/Users/ACER/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/ACER/AppData/Local/Programs/
-MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/ACER/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (27 pages, 1048407 bytes).
+rs/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users
+/ACER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/A
+CER/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/ACE
+R/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/ACER/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/ACER/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/ACER/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/ACER/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Users/ACER/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmri7.pfb><C:/Users/ACER/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/ACER/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/ACER/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/ACER/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/ACER/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/ACER/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/lm/lmtko10.pfb><C:/Users/ACER/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/ACER/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Users/ACER/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/lm/lmtti10.pfb><C:/Users/ACER/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (28 pages, 1028260 bytes).
 PDF statistics:
- 720 PDF objects out of 1000 (max. 8388607)
- 134 named destinations out of 1000 (max. 500000)
- 68798 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 803 PDF objects out of 1000 (max. 8388607)
+ 142 named destinations out of 1000 (max. 500000)
+ 63683 words of extra memory for PDF output out of 74296 (max. 10000000)
 
