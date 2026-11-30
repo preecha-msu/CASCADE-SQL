@@ -1,13 +1,41 @@
 \documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,hyperref,parskip}
-\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{../manuscript/metrics_v5_macros.tex}}
+\usepackage{amsmath,amssymb}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\hfuzz=0.0pt
+
+\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{05_results_and_paper/manuscript/metrics_v5_macros.tex}}
+
 \begin{document}
-\textbf{Preecha Noiumkar}\\Research Center of Information Technology for the Future, Department of Information Technology, Faculty of Informatics, Mahasarakham University\\Email: \texttt{preecha.n@msu.ac.th}\par\vspace{0.6em}
-\textbf{Editor-in-Chief}, \textit{Computers \& Security} (Elsevier)\par\vspace{0.6em}
-Dear Editor-in-Chief,\par
-Please find enclosed our manuscript entitled \textbf{``Fast-Allow Score Suppression and Truncation Bypasses in Cascaded SQL Injection Detectors: Empirical Analysis and Zero-Retraining Structural Mitigations''} for consideration in \textit{Computers \& Security}. On the deduplicated held-out benchmark ($N=9{,}920$), our frozen \textbf{CASCADE-SQL} system achieves $F_1 = \FinalFOne$ ($\mathrm{FPR} = \FinalFPRPct$) at $\FinalHostMeanMs$~ms single-thread host latency ($\HostSpeedupVsTinyBERT$ faster than TinyBERT-4L INT8 and $\HostSpeedupVsDistilBERT$ faster than DistilBERT-6L INT8), and $\ContCascadeAIMs$~ms pure AI latency ($\ContCascadeRSSMiB$~MiB peak RSS) inside a $1.0$-vCPU / $256$~MiB Linux container, while reducing both unconstrained and gate-aware adaptive white-box HotFlip evasion to $0.00\%$.\par\vspace{0.8em}
-Sincerely,\\\textbf{Preecha Noiumkar}
+\sloppy
+\setlength{\emergencystretch}{4em}
+\textbf{Date:} November 30, 2026\\[4pt]
+\textbf{To:} The Editors-in-Chief, \textit{Computers \& Security} (Elsevier)\\[4pt]
+\textbf{Subject:} Submission of Revised Manuscript: \textit{``CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints''}
+
+Dear Editors,
+
+Please find enclosed our revised manuscript for consideration in \textit{Computers \& Security}. In this revision, every empirical metric, ratio, confidence interval, and test statistic across the manuscript, tables, and figures is generated from a single SHA-256-locked master log (\texttt{v6\_\allowbreak{}ssot\_\allowbreak{}master.json}) under a strict Zero-Estimation / 100\% Real Execution protocol.
+
+Key contributions and candidly documented operational boundaries include:
+\begin{itemize}
+  \item \textbf{Cascade Fast-Allow Evasion \& Mitigation Analysis:} We demonstrate how comment-based HotFlip ($\SSOTWBUnmitASRPct{}$ unmitigated ASR) and comment-free syntactic dilution carriers exploit early-exit fast-allow thresholds, showing that an $O(L)$ lexical micro-gate $\mathcal{G}(x)$ eliminates comment HotFlip ($\SSOTWBFrozenASRPct{}$ ASR) and cuts worst-case non-comment dilution from $\SSOTNCJointUnguardedASRPct{}$ to $\SSOTNCJointFrozenASRPct{}$ raw ($\le \SSOTNCCOneValidASRPct{}$ live SQLite-executable ASR).
+  \item \textbf{Dual-Protocol Prefix-Padding Parity:} Across $0$--$4{,}096$~B prefixes under both block-comment and benign SQL projection protocols, we restore head-to-head Strided 4L Subword Transformer parity, explain the $128$~B single-window dilution dip ($\SSOTPadOneTwoEightRecPct{}$), and verify $\SSOTPadFourKRecPct{}$ recall at $4{,}096$~B ($\SSOTPadFourKCasMs{}$~ms).
+  \item \textbf{Same-Hardware Serverless Container Parity:} On $\SSOTHeldOutN{}$ AST-template-disjoint queries, CASCADE-SQL achieves $F_1=\SSOTFrozenFOne{}$ ($\SSOTFrozenFPRPct{}$ FPR) in $\SSOTLatMeanMs{}$~ms on host and $\SSOTContCascadeAIMs{}$~ms pure AI ($\SSOTContCascadeHTTPMs{}$~ms HTTP; $\SSOTContCascadeRSSMiB{}$~MiB RSS) inside an identical $1.0$-vCPU / $256$~MiB Linux container where DistilBERT-6L INT8 ($\SSOTContDistilRSSMiB{}$~MiB) is OOM-terminated.
+\end{itemize}
+
+This work is original, has not been published elsewhere, and is not under consideration by any other venue. All code, quantized ONNX models, and SHA-256 manifests are publicly archived at \url{https://github.com/preecha-msu/CASCADE-SQL}.
+
+Sincerely,\\[8pt]
+\textbf{Preecha Noiumkar}\\
+Department of Information Technology, Faculty of Informatics\\
+Mahasarakham University, Maha Sarakham 44150, Thailand\\
+Email: \texttt{preecha.n@msu.ac.th} \quad ORCID: \texttt{0009-0000-5964-4896}
 \end{document}

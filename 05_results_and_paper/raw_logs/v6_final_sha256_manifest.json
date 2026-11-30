@@ -1,0 +1,72 @@
+{
+  "status": "CASCADE_SQL_REVIEWER_AUDIT_COMPLETE_ZERO_CONTRADICTION",
+  "timestamp_utc": "2026-11-30T10:48:27.942437+00:00",
+  "manuscript_page_count": 17,
+  "supplementary_page_count": 3,
+  "undefined_references_or_citations_count": 0,
+  "overfull_hbox_count": 0,
+  "max_overfull_hbox_pt": 0.0,
+  "forbidden_metadata_or_overclaim_leaks": [],
+  "highlights_max_char_len": 79,
+  "sha256_artifacts": {
+    "v6_ssot_master_json": "677e9ba4bb8253ea09a1e696f916cf03476704610d5e4cc93395647c706375fe",
+    "v6_step1_core_recomputed_json": "2bab3f8f17296e6d79fcdaa80f9cc9212417c2ee4923c2d72f04efc5a890c9ae",
+    "v6_step2_crs_padding_verified_json": "effef51a840ccbba57e34e0e9ec5534115e3ee1e75c4d827e3bea1e6d6377609",
+    "v6_step3_adaptive_and_latency_verified_json": "12935727cb80f6e3d2e35758afe33c9393ab59b7abf2e6aa9cf637a0ae0b7f41",
+    "metrics_v5_macros_tex": "c39c8b31f8ada7c6713f57ab1849684e71bb9de6a836e97226e5dfc898502823",
+    "main_tex": "7dc7f24e3b9ff06bebcc338b7172776cd9c2fa6dd09f763208eeed248da569c4",
+    "supplementary_tex": "e76d87d3a8ecc54d225df12e65f82d3bf4ab17b6cfc43bc3273f8facac1d181e",
+    "CASCADE_SQL_Manuscript_V5_pdf": "b44d13ffc64058453cd82c8e9440d20c8a60a6d4678ec81a688817259f38b144",
+    "CASCADE_SQL_Supplementary_V5_pdf": "1ca6c2f6195426fcdbfa253b856e9eff81d6bca8c70f261793e77b0efaa35b1b",
+    "CASCADE_SQL_Highlights_V5_pdf": "5c46d134c0427c415c1f6a181023271872cdc5818d071a285d4694f2b5494d93",
+    "CASCADE_SQL_Response_to_Reviewers_V5_pdf": "2b8b201aa2aaef859594a78e7884feb844247782c0d4dbb665e694394ca7a77a",
+    "CASCADE_SQL_Overleaf_V5_zip": "b8f7364658fcab5b819cadef75e2d05ebcda72a9c2de93431ddd3d92030fe187",
+    "CASCADE_SQL_Cover_Letter_V5_pdf": "e68b710f540e6525395a4e18de21ab8f4b2ec834e1ca2bcfb57e4beea26b1200",
+    "reproduce_v5_all_py": "05d82d326a29e37fe4a8a0ab00633be77a2632e0dec0b76bd060ab448214c5c0",
+    "CASCADE_SQL_V5_zip": "80eb36c8a4396d84babe568e688f00e2e8ddc77aaf3b26f0c2128a39ff784417"
+  },
+  "all_5_pdfs_layout_audit": {
+    "main": {
+      "pages": 17,
+      "overfull_hbox_count": 0,
+      "max_overfull_hbox_pt": 0.0,
+      "overfull_locations": [],
+      "overfull_vbox_count": 0,
+      "undefined_count": 0
+    },
+    "supplementary": {
+      "pages": 3,
+      "overfull_hbox_count": 0,
+      "max_overfull_hbox_pt": 0.0,
+      "overfull_locations": [],
+      "overfull_vbox_count": 0,
+      "undefined_count": 0
+    },
+    "highlights": {
+      "pages": 1,
+      "overfull_hbox_count": 0,
+      "max_overfull_hbox_pt": 0.0,
+      "overfull_locations": [],
+      "overfull_vbox_count": 0,
+      "undefined_count": 0
+    },
+    "response_to_reviewers_v5": {
+      "pages": 2,
+      "overfull_hbox_count": 0,
+      "max_overfull_hbox_pt": 0.0,
+      "overfull_locations": [],
+      "overfull_vbox_count": 0,
+      "undefined_count": 0
+    },
+    "cover_letter": {
+      "pages": 1,
+      "overfull_hbox_count": 0,
+      "max_overfull_hbox_pt": 0.0,
+      "overfull_locations": [],
+      "overfull_vbox_count": 0,
+      "undefined_count": 0
+    }
+  },
+  "ssot_macro_invocations_in_main_tex": 247,
+  "legacy_v5_macro_invocations_remaining": 0
+}

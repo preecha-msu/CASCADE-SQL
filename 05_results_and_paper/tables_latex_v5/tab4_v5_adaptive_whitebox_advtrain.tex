@@ -1,33 +1,27 @@
 \begin{table*}[!htbp]
 \centering
-\caption{ Adversarial evaluation across (A) guided WAF-A-MoLE budgets ($N=500$ verified SQLi seeds, up to $500{,}000$ oracle queries) with live SQLite exploitability verification, (B) differentiable byte-embedding gradient white-box attack (Constrained HotFlip, $N=200$), (C) architectural fast-allow mitigations, and (D) post-fine-tuning adaptive attacks with unseen 2026 grammar/LLM operators.}
-\label{tab:v5_adaptive_whitebox_advtrain}\label{tab:v5_adaptive_whitebox_advtrain}
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3.8pt}
+\caption{Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite-executable ASR.}
+\label{tab:v5_adaptive_whitebox_advtrain}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{ }llrrrrl@{ }}
+\begin{tabular}{llccccc}
 \toprule
-\textbf{Threat Regime / Defense Policy} & \textbf{Budget / Attack Mechanism} & \textbf{Stage-1 Rec.} & \textbf{Cascade Rec. [95\% CI]} & \textbf{Raw ASR} & \textbf{SQLite Valid ASR} & \textbf{Statistical / Architectural Diagnostic} \\
+\textbf{Threat Model / Audit Suite} & \textbf{Defense / Carrier Condition} & \textbf{Evade $\boldsymbol{\mathcal{G}}$} & \textbf{Raw ASR [95\% CI]} & \textbf{SQLite-Valid ASR} & \textbf{Recall / Detection} & \textbf{Stage-2 $\boldsymbol{\rho}$ / McNemar} \\
 \midrule
-WAF-A-MoLE Grey-Box ($N{=}500$) & $B=0$ (unmutated verified seeds) & 100.00\% & 100.00\% [99.26, 100.0] & 0.00\% & 0.00\% & Baseline ($436/500$ SQLite-executable) \\
-WAF-A-MoLE Grey-Box ($N{=}500$) & $B=50$ ($25{,}000$ queries) & 95.80\% & 99.20\% [97.96, 99.78] & 0.80\% & 0.23\% & Discordant $(b{=}18, c{=}0), p=0.0001$ \\
-WAF-A-MoLE Grey-Box ($N{=}500$) & $B=100$ ($50{,}000$ queries) & 93.80\% & 99.00\% [97.68, 99.67] & 1.00\% & 0.23\% & Novelty rate $63.2\%$ ($B{\le}100$) $\to 43.4\%$ ($B{>}500$) \\
-WAF-A-MoLE Grey-Box ($N{=}500$) & $B=500$ ($250{,}000$ queries) & 91.20\% & 94.80\% [92.47, 96.58] & 5.20\% & 0.69\% & Discordant $(b{=}18, c{=}0), p=0.000008$ \\
-WAF-A-MoLE Grey-Box ($N{=}500$) & $B=1{,}000$ ($500{,}000$ queries) & 91.00\% & \textbf{93.60\%} [91.08, 95.58] & 6.40\% & \textbf{0.69\%} & $(b{=}13, c{=}0)$, exact McNemar $p=2.44{\times}10^{-4}$ \\
+\multicolumn{7}{l}{\textit{\textbf{Panel A: First-Order Gradient HotFlip ($N=200$ Seeds on RTX 2050) \& Comment-Free Syntactic Dilution Carriers ($N=200$ Comment-Free Seeds)}}} \\
+Unconstrained Comment HotFlip & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) / $\tau_{\mathrm{low}}{=}0.01$ Only & 0/200 & 5.00\% [2.42, 9.00] & 5.00\% & 95.00\% & $\rho=12.5\%$ (No $\mathcal{G}$) \\
+Unconstrained Comment HotFlip & \textbf{Frozen CASCADE-SQL ($\tau_{\mathrm{low}}{=}0.02 + \mathcal{G}$)} & 0/200 & \textbf{0.00\%} [0.00, 1.83] & \textbf{0.00\%} & \textbf{100.00\%} & $\rho=17.5\%$ (Caught by $\mathcal{G}$+S2) \\
+Whitespace-Only Carrier HotFlip & Frozen CASCADE-SQL (Restricted Perturbation) & 90/200 & 0.00\% [0.00, 1.83] & 0.00\% & 100.00\% & $\rho=17.0\%$ (Low grad.\ leverage) \\
+Non-Comment C1 (String Literal) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 2/200 & $89.50\% \rightarrow \mathbf{19.50\%}$ [14.25, 25.68] & \textbf{4.50\%} (9/200) & $10.5\% \rightarrow \mathbf{80.50\%}$ & $\rho=89.5\%$ \\
+Non-Comment C2 (Long Alias/Ident.) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 62/200 & $75.00\% \rightarrow \mathbf{34.50\%}$ [27.94, 41.53] & --- (Fragment) & $25.0\% \rightarrow \mathbf{65.50\%}$ & $\rho=70.0\%$ \\
+Non-Comment C3 (128\,B Projection) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 58/200 & $95.00\% \rightarrow \mathbf{33.00\%}$ [26.53, 39.98] & \textbf{2.50\%} (5/200) & $5.0\% \rightarrow \mathbf{67.00\%}$ & $\rho=71.5\%$ \\
+\textbf{Joint Worst-Case (C1 $\cup$ C2 $\cup$ C3)} & Unguarded ($99.50\%$) $\rightarrow$ \textbf{Frozen V5} & 74/200 & $99.50\% \rightarrow \mathbf{42.50\%}$ [35.56, 49.67] & $\le \mathbf{4.50\%}$ & $0.5\% \rightarrow \mathbf{57.50\%}$ & $(b{=}114,c{=}0), p{=}9.6{\times}10^{-35}$ \\
 \midrule
-\textbf{Gradient White-Box HotFlip} ($N{=}200$) & $\nabla_{e_t} z_1(x)$ Taylor byte-flip ($\tau_{\text{low}}{=}0.05$) & --- & 90.00\% [84.98, 93.78] & \textbf{10.00\%} & \textbf{9.00\%} & 19/20 escape via $p_1 \le \tau_{\text{low}}$; 35 rescued by Stage-2 \\
-\quad + Mitigation 1: Lower $\tau_{\text{low}} = 0.01$ & Architectural threshold tightening & --- & \textbf{99.00\%} [96.43, 99.88] & \textbf{1.00\%} & $\le$1.00\% & $\rho{=}0.51\%$, $+0.002$\,ms latency, 0 extra clean FPs \\
-\quad + Mitigation 2: Lexical Micro-Gate & Force Stage-2 on comment/quote tokens & --- & \textbf{99.50\%} [97.25, 99.99] & \textbf{0.50\%} & $\le$0.50\% & $\rho{=}8.96\%$, $+0.056$\,ms latency, $20\times$ ASR reduction \\
-\midrule
-Post-AdvTrain: Seen WAF-A-MoLE & $B=200$ on unseen test templates & --- & 99.00\% [96.43, 99.88] & 1.00\% & --- & Clean test $F_1 = 0.9985$ preserved \\
-Post-AdvTrain: \textbf{Unseen 2026 Grammar/LLM} & COALESCE / sci-float / CASE-WHEN ($B{=}200$) & --- & \textbf{99.50\%} [97.25, 99.99] & \textbf{0.50\%} & --- & 0\% operator overlap with fine-tuning set \\
-Post-AdvTrain: \textbf{Adaptive HotFlip} & Fresh $\nabla_{e_t} z_1^{\text{FT}}(x)$ on fine-tuned weights & --- & \textbf{93.00\%} [88.53, 96.12] & \textbf{7.00\%} & --- & True adaptive gradient re-attack \\
-\midrule
-\multicolumn{7}{l}{\textit{\textbf{V4 Bounded 4-Layer Canonicalizer \& Context-Safe Camouflage Evasion Audit}}} \\
-Multi-Layer URL/HTML/Hex/NFKC SQLi (V4, $D_{\text{dec}}=4$) & 200 & 67.00\% (V3) & \textbf{84.50\%} (V4) & \textbf{+17.50 pp} & Bounded $O(D_{\text{dec}}\cdot L)$ Fixed-Point Decode & --- \\
-Apostrophe-Camouflaged SQLi Bypass Suite (V4) & 200 & 100.00\% (V3) & \textbf{100.00\%} (V4) & 0.00\% Bypass & Zero Security Degradation from M1 Rule & --- \\
+\multicolumn{7}{l}{\textit{\textbf{Panel B: Stage-2 Comment-Feature Zeroing ($N=9{,}920$), High-Budget Black-Box WAF-A-MoLE ($N=500, B=1{,}000$), Obfuscated \& Decoder Suites}}} \\
+Stage-2 Comment-Zeroing Ablation & Mask \texttt{feat[3:6]=0} \& \texttt{COMMENT=0} on $N{=}9{,}920$ & --- & --- ($F_1 = 0.9989$) & --- & \textbf{99.85\%} (0.11\% FPR) & $(b{=}0,c{=}0), p=1.0000$ \\
+Black-Box WAF-A-MoLE ($B=1{,}000$) & Stage-1 Only ($91.00\%$) $\rightarrow$ \textbf{Cascade ($500\text{k}$ q.)} & --- & \textbf{6.40\%} [4.42, 8.92] & \textbf{0.69\%} (3/436) & \textbf{93.60\%} (99.31\% valid) & $(b{=}13,c{=}0), p=2.44{\times}10^{-4}$ \\
+Obfuscated Mutation Suite ($N=6{,}152$) & Pure Stage-1 ($99.43\%$) $\rightarrow$ \textbf{Frozen V5} & --- & \textbf{0.26\%} [0.15, 0.42] & --- & \textbf{99.74\%} & $(b{=}19,c{=}0), p=3.81{\times}10^{-6}$ \\
+Canonical Decoder ($D_{\mathrm{dec}}: 0 \rightarrow 4$) & 1-Layer Encoded ($N{=}100$) / 1--4L ($N{=}400$) & --- & $14.0\% \rightarrow \mathbf{0.00\%}$ & --- & $86.0\% \rightarrow \mathbf{100.0\%}$ & Monotonic across $D_{\mathrm{dec}}$ \\
 \bottomrule
 \end{tabular}%
 }
-\par\vspace{3pt}\noindent{\footnotesize \textbf{Gate-Aware Adaptive White-Box HotFlip (Tram\`{e}r et al., $N=200$ on RTX 2050):} When an adaptive white-box attacker knows both $\tau_{\mathrm{low}}=0.02$ and the micro-gate $\mathcal{G}(x)$ and restricts perturbations to gate-invisible whitespace carriers ($90/200$ avoid triggering $\mathcal{G}$), both raw and live-SQLite-verified ASR remain \textbf{0.00\%} [95\% CI: 0.00\%, 1.83\%].}
 \end{table*}

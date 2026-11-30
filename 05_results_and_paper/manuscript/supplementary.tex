@@ -1,47 +1,70 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=2.0cm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xurl,hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{../manuscript/metrics_v5_macros.tex}}
-\title{\textbf{Supplementary Reproducibility Appendix}\\CASCADE-SQL: Complete CRS Threshold Sweep and Canonical Decoder Depth Audit}
-\author{Preecha Noiumkar\\Research Center of Information Technology for the Future,\\Department of Information Technology, Faculty of Informatics, Mahasarakham University}
-\date{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3.5em}
+\hfuzz=0.0pt
+
+\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{05_results_and_paper/manuscript/metrics_v5_macros.tex}}
+\newcommand{\InputVFiveTable}[1]{%
+  \IfFileExists{tables_latex_v5/#1}{\input{tables_latex_v5/#1}}{%
+    \IfFileExists{../tables_latex_v5/#1}{\input{../tables_latex_v5/#1}}{\input{05_results_and_paper/tables_latex_v5/#1}}%
+  }%
+}
+\newcommand{\IncludeVFiveFig}[2]{%
+  \IfFileExists{figures_pdf_v5/#2}{\includegraphics[#1]{figures_pdf_v5/#2}}{%
+    \IfFileExists{../figures_pdf_v5/#2}{\includegraphics[#1]{../figures_pdf_v5/#2}}{\includegraphics[#1]{05_results_and_paper/figures_pdf_v5/#2}}%
+  }%
+}
+
 \begin{document}
-\sloppy\setlength{\emergencystretch}{4em}
-\maketitle
-All 14 primary tables (Algorithm~1 and Tables~0--12) and all 10 vector figures (Figures~1--10) are embedded directly in the full-length main manuscript. This appendix provides the complete 13-point continuous OWASP CRS v4 anomaly-threshold sweep ($\theta \in [1,25]$) and the 5-level canonical decoder depth table ($D_{\mathrm{dec}} \in \{0,\dots,4\}$).
+\begin{center}
+  {\LARGE \textbf{Supplementary Material: CASCADE-SQL}}\\[6pt]
+  {\normalsize Preecha Noiumkar --- Faculty of Informatics, Mahasarakham University}
+\end{center}
+\vspace{8pt}
 
-\section*{S1. Complete 13-Point OWASP CRS v4 Anomaly Threshold Sweep ($N=9{,}920$)}
-\begin{table}[!htbp]\centering\small
-\begin{tabular}{lcccc}\toprule\textbf{Operating Point} & \textbf{Recall (TPR)} & \textbf{FPR} & \textbf{Precision} & $\boldsymbol{F_1}$ \\\midrule
-OWASP CRS v4 ($\theta = 1$) & 95.06\% & 28.48\% & 84.50\% & 0.8947 \\
-OWASP CRS v4 ($\theta = 3$) & 95.06\% & 28.48\% & 84.50\% & 0.8947 \\
-OWASP CRS v4 ($\theta = 4$) & 93.22\% & 28.45\% & 84.25\% & 0.8851 \\
-OWASP CRS v4 ($\theta = 5$) & 91.16\% & 6.42\% & 95.86\% & 0.9345 \\
-OWASP CRS v4 ($\theta = 7$) & 88.22\% & 5.10\% & 96.58\% & 0.9221 \\
-OWASP CRS v4 ($\theta = 8$) & 80.88\% & 0.74\% & 99.44\% & 0.8921 \\
-OWASP CRS v4 ($\theta = 9$) & 79.71\% & 0.72\% & 99.45\% & 0.8850 \\
-OWASP CRS v4 ($\theta = 10$) & 78.06\% & 0.00\% & 100.00\% & 0.8768 \\
-OWASP CRS v4 ($\theta = 12$) & 71.86\% & 0.00\% & 100.00\% & 0.8363 \\
-OWASP CRS v4 ($\theta = 14$) & 55.15\% & 0.00\% & 100.00\% & 0.7109 \\
-OWASP CRS v4 ($\theta = 15$) & 53.23\% & 0.00\% & 100.00\% & 0.6948 \\
-OWASP CRS v4 ($\theta = 18$) & 21.28\% & 0.00\% & 100.00\% & 0.3509 \\
-OWASP CRS v4 ($\theta = 20$) & 17.13\% & 0.00\% & 100.00\% & 0.2925 \\
-OWASP CRS v4 ($\theta = 25$) & 0.15\% & 0.00\% & 100.00\% & 0.0029 \\
-\midrule
-\textbf{CASCADE-SQL (Frozen Final)} & \textbf{\VFiveStridedRecallPct} & \textbf{\VFiveStridedFPRPct} & \textbf{99.93\%} & \textbf{\VFiveStridedFOne} \\
-\bottomrule\end{tabular}\end{table}
+\section*{S1. Interleaved Latency Stability, Multi-Seed Calibration, and Imbalance Prior-Shift}
+Supplementary Figure~S1 illustrates the exact additive single-thread host latency breakdown alongside the 10-trial counterbalanced (ABBA) latency stability series ($\delta = +\SSOTCliffsDeltaDFourDZero{}$ between $D_{\mathrm{dec}}=4$ and $D_{\mathrm{dec}}=0$). Supplementary Tables~S1 and~S2 report 5-seed weight initialization stability, Stage-2 fault policies, dual-annotator label-noise verification ($\kappa=\SSOTKappa{}$, conducted by the author and a blinded faculty SQL-security colleague), empirical $100{:}1$ evaluation ($\SSOTImbStaticPrecPct{}$ precision, $F_1=\SSOTImbStaticFOne{}$), and exact-count Bayesian prior-shift projections ($100{:}1$ to $10{,}000{:}1$).
 
-\section*{S2. Monotonic Multi-Layer Canonical Decoder Depth Sweep ($N=400$)}
-\begin{table}[!htbp]\centering\small
-\begin{tabular}{lcccccc}\toprule\textbf{Depth} & \textbf{1-Layer} & \textbf{2-Layer} & \textbf{3-Layer} & \textbf{4-Layer} & \textbf{Overall Recall} & \textbf{Mean (ms)} \\\midrule
-$D_{\mathrm{dec}} = 0$ & 86.0\% & 100.0\% & 100.0\% & 100.0\% & 96.50\% & 1.1188 \\
-$D_{\mathrm{dec}} = 1$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6785 \\
-$D_{\mathrm{dec}} = 2$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6853 \\
-$D_{\mathrm{dec}} = 3$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6847 \\
-$D_{\mathrm{dec}} = 4$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6781 \\
-\bottomrule\end{tabular}\end{table}
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.96\textwidth}{fig2_v5_latency_and_coldstart.pdf}
+  \caption{Supplementary Figure S1: (a) Exact additive host latency decomposition; (b) 10-trial counterbalanced ABBA latency stability across $N=1{,}000$ stratified queries.}
+\end{figure}
+
+\InputVFiveTable{tab5_v5_seeds_calibration_failmodes.tex}
+\InputVFiveTable{tab11_v5_cross_dialect_imbalance_and_5fold.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig8_v5_cv_and_threshold_heatmap.pdf}
+  \caption{Supplementary Figure S2: 5-fold AST-template GroupKFold generalization stability and router $(\tau_{\mathrm{low}}, \tau_{\mathrm{high}})$ sensitivity surface.}
+\end{figure}
+
+\section*{S2. Multi-Worker HTTP Proxy Scaling, 5-Container Multi-DBMS Stack, and Cloud Run Telemetry}
+Supplementary Table~S3 (below) and Supplementary Figures~S3--S4 detail our 1-worker vs.\ 4-worker Uvicorn reverse-proxy concurrency scaling ($C \in \{1, 10, 50, 100\}$), frozen-design zero-tuning M1/M2 validation ($N=1{,}400$), 5-container Docker Compose verification with live PostgreSQL~16 and MySQL~8.0 backends alongside official \texttt{owasp/modsecurity-crs} Nginx containers, and live Google Cloud Run (\texttt{us-central1}) auto-scaling and FinOps compute formulas ($C_{\mathrm{comp}} = \$0.024625 \times T_{\mathrm{ms}}$ per $10^6$ requests at $1$~vCPU / $256$~MiB).
+
+\InputVFiveTable{tab7_v5_live_http_concurrency.tex}
+\InputVFiveTable{tab12_v5_docker_cloudrun_and_mitigations.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig6_v5_live_http_concurrency.pdf}
+  \caption{Supplementary Figure S3: Multi-worker FastAPI/Uvicorn local HTTP concurrency scaling and live Cloud Run auto-scaling throughput.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig10_v5_docker_multidb_crs_and_cloudrun.pdf}
+  \caption{Supplementary Figure S4: Five-container PostgreSQL 16 / MySQL 8.0 / Official ModSecurity CRS benchmark and container peak RSS relative to $256$~MiB.}
+\end{figure}
+
 \end{document}

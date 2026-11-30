@@ -169,7 +169,7 @@ def build_fig1_v4_exact_user_style() -> tuple[Path, Path]:
     )
 
     camp_items = [
-        (0.688, "1. Held-Out & Mitig.", "(0.9989 F1, 0.11% FPR,\n84.5% 4-Layer NFKC)"),
+        (0.688, "1. Held-Out & Mitig.", "(0.9989 F1, 0.11% FPR,\n100.0% 4-Layer NFKC)"),
         (0.555, "2. 5-Container Stack", "(0.9580 F1 vs. Official\nCRS v4 PL2 0.6029)"),
         (0.420, "3. Live Cloud Run", "(4,728 HTTPS Reqs,\n$0.4365/1M Metered)"),
         (0.280, "4. Adversarial & XAI", "(B=1,000, HotFlip,\n5-Fold CV, SHAP, DoS)"),

@@ -1,0 +1,53 @@
+{
+  "sync_step": "SYNC_STEP_4_FINAL_NATIVE_V5_COMPILATION_AND_PACKAGING_COMPLETE",
+  "reviewer_v5_checklist_100pct_synced": true,
+  "overleaf_zip": {
+    "entries": 32,
+    "size_kb": 352.1,
+    "sha16": "dc5670aab00e09b3"
+  },
+  "full_v5_zip_mb": 471.71,
+  "pdfs": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "pages": 29,
+      "size_kb": 1092.4,
+      "max_overfull_pt": 0.0,
+      "multiply_defined_labels": 0,
+      "tounicode": true,
+      "sha16": "0e5cbc085f69ca9a"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "pages": 1,
+      "size_kb": 161.7,
+      "max_overfull_pt": 0.0,
+      "multiply_defined_labels": 0,
+      "tounicode": true,
+      "sha16": "25f2784769e9e367"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "pages": 2,
+      "size_kb": 163.4,
+      "max_overfull_pt": 0.0,
+      "multiply_defined_labels": 0,
+      "tounicode": true,
+      "sha16": "ec35fe0e57488005"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "pages": 1,
+      "size_kb": 57.6,
+      "max_overfull_pt": 0.0,
+      "multiply_defined_labels": 0,
+      "tounicode": true,
+      "sha16": "85ad34a4564ef3b3"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "pages": 1,
+      "size_kb": 81.8,
+      "max_overfull_pt": 0.0,
+      "multiply_defined_labels": 0,
+      "tounicode": true,
+      "sha16": "c4dcfee313545e44"
+    }
+  },
+  "v4_untouched_sha16": "88a6216688b09d50"
+}

@@ -1,24 +1,17 @@
-\begin{table*}[!htbp]
-\centering
-\caption{ Reconciled architectural and quantization ablation on held-out test ($N=9{,}920$) and obfuscated adversarial suite ($N=6{,}152$), executed in a single unified strided pass so the Full Hardened Cascade row matches Tables~\ref{tab:v5_reconciled_sota} and \ref{tab:v5_latency_coldstart} identically.}
-\label{tab:v5_ablation}\label{tab:v5_ablation}
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3.8pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{ }lrrrrrrl@{ }}
-\toprule
-\textbf{Architecture / Quantization Variant} & \textbf{Test $F_1$} & \textbf{Clean FPR} & \textbf{Adv.\ Rec.} & \textbf{Esc.\ $\rho$} & \textbf{Mean ms} & \textbf{p99 ms} & \textbf{Exact McNemar vs.\ Full} \\
+\begin{table*}[!htbp]\centering
+\caption{Unified configuration mapping ($\tau_{\mathrm{low}} \rightarrow \rho \rightarrow \text{latency} \rightarrow \text{FPR} \rightarrow \text{recall}$) and strict boundary ablations on held-out test ($N=9{,}920$). Classification parity uses exact two-sided binomial McNemar $(b,c)$ $p$-values; latency comparisons report mean deltas ($\Delta$~ms) and Cliff's $\delta$ rather than large-$N$ Wilcoxon $p$-values.}
+\label{tab:v5_ablation}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccc}\toprule
+\textbf{Configuration / Ablation Variant} & $\boldsymbol{\tau_{\mathrm{low}}}$ & $\boldsymbol{\rho}$ & \textbf{Held-Out $\boldsymbol{F_1}$ [95\% CI]} & \textbf{FPR} & \textbf{Recall} & \textbf{Mean (ms)} & \textbf{Exact McNemar $(b,c), p$} & $\boldsymbol{\Delta}$ \textbf{Latency (ms)} \\\midrule
+\textbf{CASCADE-SQL (Frozen Final: $\tau_{\mathrm{low}}=0.02$, M1+M2+$\mathcal{G}$, INT8)} & 0.02 & 9.30\% & 0.9989 [0.9984, 0.9995] & 0.11\% & 99.85\% & 0.7664 & Reference (4 FP, 9 FN) & Reference \\
+Unguarded Cascade (w/o M1, M2 \& $\mathcal{G}$; $\tau_{\mathrm{low}}=0.05$) & 0.05 & 2.69\% & 0.9990 [0.9985, 0.9995] & 0.08\% & 99.85\% & 0.7238 & (1,2), $p=1.0000$ & $-0.0426$\,ms \\
+Tightened Fast-Allow ($\tau_{\mathrm{low}}=0.01$ + M1+M2+$\mathcal{G}$) & 0.01 & 9.53\% & 0.9990 [0.9985, 0.9996] & 0.11\% & 99.87\% & 0.7753 & (0,1), $p=1.0000$ & $+0.0089$\,ms \\
+w/o Multi-Layer Canonical Decoder ($D_{\mathrm{dec}}=0$) & 0.02 & 9.30\% & 0.9989 [0.9984, 0.9995] & 0.11\% & 99.85\% & 0.7656 & (0,0), $p=1.0000$ & $-0.0008$\,ms ($\delta{=}0.008$) \\
+Fixed Single-Window ($W=256$\,B Head Truncated) & 0.02 & 6.76\% & 0.9991 [0.9985, 0.9996] & 0.05\% & 99.85\% & 0.6935 & (0,2), $p=0.5000$ & $-0.0729$\,ms (0\% @ 256B pad) \\
+\textbf{Pure Stage-1 CNN-BiLSTM Only ($p_1 \ge 0.50$, No Stage-2)} & --- & \textbf{0.00\%} & 0.9987 [0.9980, 0.9993] & 0.13\% & 99.82\% & \textbf{0.6478} & (5,2), $p=0.4531$ & $-0.1186$\,ms ($\delta{=}0.638$) \\
+\textbf{Pure Always-On Stage-2 ($\rho=100\%$ AST Verifier, No M2 Exit)} & --- & \textbf{100.00\%} & 0.9989 [0.9984, 0.9995] & 0.11\% & 99.85\% & 0.6591$^\dagger$ & (6,6), $p=1.0000$ & Standalone S2 (1.407\,ms S1+S2) \\
 \midrule
-\textbf{Full Hardened Cascade (Strided INT8, Default)} & 0.9990 & 0.08\% & 99.63\% & 2.69\% & 0.7265 & 2.0869 & Ref. \\
-Single-Window Truncated Cascade ($W{=}256$, INT8) & 0.9991 & 0.05\% & 99.59\% & 0.15\% & 0.6849 & 1.1220 & $(b{=}0, c{=}1), p=1.000$ \\
-Unquantized Strided Cascade (FP32 Both Stages) & 0.9989 & 0.13\% & 99.63\% & 0.15\% & 0.7122 & 1.2367 & $(b{=}2, c{=}0), p=0.50$ \\
-Stage-1 Only Strided CNN-BiLSTM (w/o Stage-2) & 0.9987 & 0.13\% & 99.43\% & 0.00\% & 0.7116 & 1.2447 & $(b{=}5, c{=}1), p=0.219$ \\
-Stage-2 Always AST Verifier (100\% Escalation) & 0.9989 & 0.13\% & 99.69\% & 100.00\% & 0.7150 & 1.1546 & $(b{=}8, c{=}6), p<10^{-6}$ \\
-\midrule
-\multicolumn{8}{l}{\textit{\textbf{V4 Production Hardening Ablation Progression}}} \\
-+ V4 M1/M2 AST Gates + 4L Decode + Slice S2 & \textbf{0.9992} & \textbf{99.87\%} & \textbf{0.05\%} & 1.018 ms & 0.00\% Apos/JSONB FPR; 100\% JSONB SQLi; 84.5\% NFKC & --- & --- \\
+FP32 Unquantized Cascade (vs.\ Frozen INT8) & 0.02 & 9.30\% & 0.9989 [0.9984, 0.9995] & 0.11\% & 99.85\% & 1.1840 & (0,0), $p=1.0000$ & $+0.4176$\,ms ($1.54\times$ slower) \\
 \bottomrule
-\end{tabular}%
-}
-\par\vspace{3pt}\noindent{\footnotesize \textbf{Unified Configuration Mapping ($N=9{,}920$):} Frozen Final ($\tau_{\mathrm{low}}=0.02$, M1+M2+Micro-gate): $\rho=9.30\%$, 0.7664~ms, $F_1=0.9989$, FPR 0.11\% $|$ w/o Gate ($\tau_{\mathrm{low}}=0.05$): $\rho=2.69\%$, 0.7148~ms $|$ Canonical decoder ablation $D_{\mathrm{dec}}=0 \rightarrow 1..4$: 1-layer encoded recall rises monotonically from 86.0\% to 100.0\%.}
-\end{table*}
+\multicolumn{9}{l}{\scriptsize $^\dagger$Pure standalone Stage-2 executes \texttt{sqlglot} + AST verifier directly without running Stage-1 ($0.6591$\,ms); running Stage-1 followed by Stage-2 on 99.85\% of traffic (with 0.15\% M2 short-circuit) takes $1.4071$\,ms.}
+\end{tabular}}\end{table*}

@@ -1,0 +1,264 @@
+{
+  "audit_status": "V5_DEEP_SYNC_AUDIT_COMPLETE",
+  "v5_ground_truth_targets": {
+    "final_f1": 0.9989,
+    "final_fpr_pct": 0.11,
+    "final_recall_pct": 99.85,
+    "final_rho_pct": 9.3,
+    "final_host_mean_ms": 0.7664,
+    "tinybert_host_with_wordpiece_ms": 3.5522,
+    "distilbert_host_with_wordpiece_ms": 24.17
+  },
+  "macros_file_stale_values": {
+    "v3_v4_old_f1_09992_09990": [
+      "\\newcommand{\\VFiveHardenedFOne}{0.9992}"
+    ],
+    "v4_old_nfkc_67_845": [
+      "\\newcommand{\\VFiveNFKCRecallBefore}{67.0\\%}",
+      "\\newcommand{\\VFiveNFKCRecallAfter}{84.5\\%}"
+    ],
+    "v3_old_hotflip_10pct": [
+      "\\newcommand{\\VFiveAdaptiveHotFlipPostASRPct}{7.00\\%}"
+    ]
+  },
+  "main_tex_stale_or_flagged_hits": {
+    "internal_version_tags": [
+      "L54: v4",
+      "L69: v4",
+      "L69: v4",
+      "L96: v4",
+      "L138: v4",
+      "L138: v4",
+      "L138: v4",
+      "L176: v4",
+      "L268: V4",
+      "L268: V4",
+      "L279: V4",
+      "L284: v4",
+      "L302: v3"
+    ],
+    "overclaim_eliminates": [
+      "L84: eliminate",
+      "L183: eliminating",
+      "L250: eliminating"
+    ]
+  },
+  "tables_audit": {
+    "alg1_v5_routing.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "internal_version_tags": [
+          "L3: V4 -> \\caption{\\textsc{CASCADE-SQL} V4 Production-Hardened Routing with Bounded 4-Layer Decoding, Con"
+        ]
+      }
+    },
+    "tab0_v5_related_work.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "v3_v4_old_f1_09992_09990": [
+          "L21: 0.9992 -> \\textbf{CASCADE-SQL (Ours)} & 4L Decode + M1/M2 + INT8 CNN-BiLSTM + Lazy AST & \\textbf{0.9992} "
+        ],
+        "v3_v4_old_host_ms": [
+          "L21: 0.728 -> \\textbf{CASCADE-SQL (Ours)} & 4L Decode + M1/M2 + INT8 CNN-BiLSTM + Lazy AST & \\textbf{0.9992} "
+        ],
+        "v3_tinybert_no_tok_ms": [
+          "L16: 2.66 -> Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\\le 12",
+          "L16: 50.57 -> Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\\le 12"
+        ],
+        "internal_version_tags": [
+          "L12: v4 -> Signature WAF (OWASP CRS v4 PL1/PL2) & Regex rules + score & None & Full scan & 0.10--0.11\\,ms ",
+          "L18: V3 -> \\textbf{CASCADE-SQL (Ours, V3)} & \\textbf{Strided bytes + AST} & \\textbf{Selective Stage-2} & \\",
+          "L20: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Production Container \\& Live Managed Serverless Benchmark"
+        ]
+      }
+    },
+    "tab10_v5_shap_ast_attributions.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "internal_version_tags": [
+          "L24: V4 -> \\multicolumn{4}{l}{\\textit{\\textbf{V4 Dialect-Aware PostgreSQL JSONB Structural AST Normalizati",
+          "L25: V4 -> V4 M2 \\texttt{JSONB} AST Gate (\\texttt{@>}, \\texttt{->>}, \\texttt{?|}) & 0.0000 (Benign Short-C"
+        ],
+        "overclaim_eliminates": [
+          "L25: Eliminates -> V4 M2 \\texttt{JSONB} AST Gate (\\texttt{@>}, \\texttt{->>}, \\texttt{?|}) & 0.0000 (Benign Short-C"
+        ]
+      }
+    },
+    "tab11_v5_cross_dialect_imbalance_and_5fold.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "internal_version_tags": [
+          "L20: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Live Multi-DBMS Container Execution (PostgreSQL 16 \\& MyS",
+          "L20: v4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Live Multi-DBMS Container Execution (PostgreSQL 16 \\& MyS",
+          "L21: V4 -> Live PostgreSQL 16 (GIN JSONB + ILIKE '' Escapes) & 120 & 120/120 Executed OK & \\textbf{0.00\\% ",
+          "L22: V4 -> Live MySQL 8.0 (WordPress WHERE 1=1 ORM) & 120 & 120/120 Executed OK & \\textbf{0.00\\% FPR} (V4)"
+        ],
+        "overclaim_eliminates": [
+          "L13: eliminates -> Resampled $100{:}1$ (1,000 draws) & 10,000 benign : 100 SQLi & 92.59\\% & \\textbf{99.87\\%} & \\te"
+        ]
+      }
+    },
+    "tab12_v5_docker_cloudrun_and_mitigations.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_v4_old_f1_09992_09990": [
+          "L12: 0.9992 -> Held-Out Test Benchmark & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 9,920 & 99.85 $\\righ"
+        ],
+        "v3_v4_old_csic_all717_only": [
+          "L16: 0.7937 -> Authentic HTTP CSIC 2010 Web Traffic & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 3,217 &"
+        ],
+        "internal_version_tags": [
+          "L4: V4 -> \\caption{Comprehensive V4 production validation across (A) context-safe false-positive and four",
+          "L11: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{Panel A: Production Engine V4 False-Positive \\& Multi-Layer ",
+          "L12: V3 -> Held-Out Test Benchmark & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 9,920 & 99.85 $\\righ",
+          "L12: V4 -> Held-Out Test Benchmark & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 9,920 & 99.85 $\\righ",
+          "L13: V3 -> Natural-Language Apostrophes (\\texttt{O'Reilly}) & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardene",
+          "L13: V4 -> Natural-Language Apostrophes (\\texttt{O'Reilly}) & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardene",
+          "L14: V3 -> PostgreSQL \\texttt{JSONB} (\\texttt{@>}, \\texttt{->>}, \\texttt{?|}) & V3 Baseline $\\rightarrow$ ",
+          "L14: V4 -> PostgreSQL \\texttt{JSONB} (\\texttt{@>}, \\texttt{->>}, \\texttt{?|}) & V3 Baseline $\\rightarrow$ ",
+          "L15: V3 -> Multi-Layer URL / HTML / NFKC SQLi & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 200 & 67.",
+          "L15: V4 -> Multi-Layer URL / HTML / NFKC SQLi & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 200 & 67.",
+          "L16: V3 -> Authentic HTTP CSIC 2010 Web Traffic & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 3,217 &",
+          "L16: V4 -> Authentic HTTP CSIC 2010 Web Traffic & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 3,217 &",
+          "L18: v4 -> \\multicolumn{7}{l}{\\textit{\\textbf{Panel B: 5-Container Docker Stack (\\texttt{1 vCPU / 256 MiB}",
+          "L19: v4 -> 600-Query Mixed Multi-DB Workload & Official ModSecurity CRS v4 (PL1) & 600 & 48.75 & 58.33 & $",
+          "L20: v4 -> 600-Query Mixed Multi-DB Workload & Official ModSecurity CRS v4 (PL2) & 600 & 87.92 & 69.17 & $"
+        ]
+      }
+    },
+    "tab1_v5_dataset_provenance.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "internal_version_tags": [
+          "L24: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Production Hardening, 5-Container Multi-DBMS, and Live Go",
+          "L25: V4 -> V4 Mitigation \\& NFKC Suites (S3--S7) & PG JSONB (800) + Apostrophe (600) + 4L NFKC (200) & 1,6",
+          "L26: V4 -> V4 5-Container Multi-DB + CRS Stack & Live PG16 (120) + MySQL8 (120) + CSIC (200) + SQLi (160) ",
+          "L27: V4 -> V4 Live Google Cloud Run (us-central1) & HTTPS Scale-from-Zero + C=1..50 + 2,000-Mix Audit & 4,"
+        ]
+      }
+    },
+    "tab2_v5_reconciled_sota_and_finops.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_v4_old_f1_09992_09990": [
+          "L21: 0.9992 -> Pretrained DistilBERT-6L INT8 (dynamic, $L{\\le}128$) & 0.9992 [0.9987, 0.9997] & 0.13\\% [0.04, ",
+          "L27: 0.9992 -> \\textbf{CASCADE-SQL (Hardened)} & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0.05\\%} & \\textb"
+        ],
+        "v3_v4_old_host_ms": [
+          "L24: 0.7265 -> \\textbf{CASCADE-SQL (Strided $W{=}256, S{=}192$ INT8)} & \\textbf{0.9990 [0.9985, 0.9995]} & \\te"
+        ],
+        "v3_tinybert_no_tok_ms": [
+          "L20: 2.6649 -> Pretrained TinyBERT-4L INT8 (dynamic, $L{\\le}128$) & 0.9987 [0.9980, 0.9993] & 0.16\\% [0.06, 0.",
+          "L21: 50.57 -> Pretrained DistilBERT-6L INT8 (dynamic, $L{\\le}128$) & 0.9992 [0.9987, 0.9997] & 0.13\\% [0.04, "
+        ],
+        "internal_version_tags": [
+          "L12: v4 -> OWASP CRS v4 (PL1, Th=5, low-FPR) & 0.8275 [0.8199, 0.8352] & 2.04\\% [1.62, 2.55] & 71.46\\% & 7",
+          "L13: v4 -> OWASP CRS v4 (PL2, Th=5, 16 rules) & 0.8659 [0.8607, 0.8712] & 28.66\\% [27.22, 30.14] & 89.76\\%"
+        ]
+      }
+    },
+    "tab3_v5_external_ood_and_lofo.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_v4_old_csic_all717_only": [
+          "L16: 0.7937 -> \\textbf{HTTP CSIC 2010} [22] & $F_1$ / Recall ($3{,}217$) & \\textbf{0.7937} (69.73\\% Rec, 1.72\\",
+          "L25: 0.7937 -> Authentic HTTP CSIC 2010 (V4 Hardened) & 3,217 & 72.66\\% & 2.84\\% & \\textbf{0.7960} & Beats V3 "
+        ],
+        "internal_version_tags": [
+          "L10: v4 -> \\textbf{Evaluation Suite / Protocol} & \\textbf{Target Metric ($N$)} & \\textbf{CASCADE-SQL [95\\%",
+          "L24: V4 -> \\multicolumn{6}{l}{\\textit{\\textbf{V4 Production Engine External OOD \\& Context-Safe Mitigation",
+          "L25: V4 -> Authentic HTTP CSIC 2010 (V4 Hardened) & 3,217 & 72.66\\% & 2.84\\% & \\textbf{0.7960} & Beats V3 ",
+          "L25: V3 -> Authentic HTTP CSIC 2010 (V4 Hardened) & 3,217 & 72.66\\% & 2.84\\% & \\textbf{0.7960} & Beats V3 ",
+          "L26: V4 -> PostgreSQL JSONB Benign + Adversarial SQLi (V4) & 800 & \\textbf{100.00\\%} & \\textbf{0.00\\%} & \\",
+          "L26: V3 -> PostgreSQL JSONB Benign + Adversarial SQLi (V4) & 800 & \\textbf{100.00\\%} & \\textbf{0.00\\%} & \\",
+          "L27: V4 -> Natural-Language Apostrophe Benign + Bypass (V4) & 600 & \\textbf{100.00\\%} & \\textbf{0.00\\%} & ",
+          "L27: V3 -> Natural-Language Apostrophe Benign + Bypass (V4) & 600 & \\textbf{100.00\\%} & \\textbf{0.00\\%} & "
+        ]
+      }
+    },
+    "tab4_v5_adaptive_whitebox_advtrain.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_old_rho_269_or_608": [
+          "L13: 0.23\\% -> WAF-A-MoLE Grey-Box ($N{=}500$) & $B=50$ ($25{,}000$ queries) & 95.80\\% & 99.20\\% [97.96, 99.78",
+          "L14: 0.23\\% -> WAF-A-MoLE Grey-Box ($N{=}500$) & $B=100$ ($50{,}000$ queries) & 93.80\\% & 99.00\\% [97.68, 99.6"
+        ],
+        "v3_old_hotflip_10pct": [
+          "L24: 7.00\\% -> Post-AdvTrain: \\textbf{Adaptive HotFlip} & Fresh $\\nabla_{e_t} z_1^{\\text{FT}}(x)$ on fine-tune"
+        ],
+        "internal_version_tags": [
+          "L26: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Bounded 4-Layer Canonicalizer \\& Context-Safe Camouflage ",
+          "L27: V4 -> Multi-Layer URL/HTML/Hex/NFKC SQLi (V4, $D_{\\text{dec}}=4$) & 200 & 67.00\\% (V3) & \\textbf{84.5",
+          "L27: V3 -> Multi-Layer URL/HTML/Hex/NFKC SQLi (V4, $D_{\\text{dec}}=4$) & 200 & 67.00\\% (V3) & \\textbf{84.5",
+          "L27: V4 -> Multi-Layer URL/HTML/Hex/NFKC SQLi (V4, $D_{\\text{dec}}=4$) & 200 & 67.00\\% (V3) & \\textbf{84.5",
+          "L28: V4 -> Apostrophe-Camouflaged SQLi Bypass Suite (V4) & 200 & 100.00\\% (V3) & \\textbf{100.00\\%} (V4) & ",
+          "L28: V3 -> Apostrophe-Camouflaged SQLi Bypass Suite (V4) & 200 & 100.00\\% (V3) & \\textbf{100.00\\%} (V4) & ",
+          "L28: V4 -> Apostrophe-Camouflaged SQLi Bypass Suite (V4) & 200 & 100.00\\% (V3) & \\textbf{100.00\\%} (V4) & "
+        ]
+      }
+    },
+    "tab5_v5_seeds_calibration_failmodes.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_v4_old_f1_09992_09990": [
+          "L21: 0.9992 -> CASCADE-SQL Residual Errors (Test $N=9{,}920$) & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0"
+        ],
+        "internal_version_tags": [
+          "L20: V4 -> \\multicolumn{6}{l}{\\textit{\\textbf{V4 Production Engine Calibration \\& Reduced Residual Error A",
+          "L21: V3 -> CASCADE-SQL Residual Errors (Test $N=9{,}920$) & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0"
+        ]
+      }
+    },
+    "tab6_v5_padding_and_dos.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "internal_version_tags": [
+          "L23: V4 -> \\multicolumn{6}{l}{\\textit{\\textbf{V4 Multi-Window Slice AST Verification \\& Pre/Post-Decode Do",
+          "L24: V4 -> V4 4,096-Byte Comment Prefix Padding ($N=200$) & 4,096 B & \\textbf{100.0\\%} & 100.0\\% (Fixed-25",
+          "L25: V4 -> V4 Nested DoS Bomb ($D=96 > D_{\\max}=32$) & 96 Levels & \\textbf{100.0\\% Blocked} & Deterministi"
+        ]
+      }
+    },
+    "tab7_v5_live_http_concurrency.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {}
+    },
+    "tab8_v5_latency_and_coldstart_breakdown.tex": {
+      "uses_footnote_append_instead_of_native_rows": false,
+      "stale_or_flagged_items": {
+        "v3_v4_old_host_ms": [
+          "L16: 0.7265 -> \\textbf{Full Hardened Strided CASCADE-SQL} & \\textbf{All test queries ($N{=}9{,}920$)} & \\textb"
+        ],
+        "v3_old_rho_269_or_608": [
+          "L15: 2.69\\% -> Stage-2 AST Extraction + INT8 Verifier & Escalated ($n{=}267, 2.69\\%$) & 0.8770\\,ms & 0.8598\\,m"
+        ],
+        "internal_version_tags": [
+          "L21: V4 -> \\multicolumn{7}{l}{\\textit{\\textbf{V4 Stage-Wise Timing ($N=9{,}920$) \\& Verified 3-Tier Cold-S",
+          "L22: V4 -> V4 Host Engine Stage-Wise Mean ($N=9{,}920$) & Guard: 0.0157 ms & S1: 0.9242 ms & Amort. S2: 0."
+        ]
+      }
+    },
+    "tab9_v5_ablation_and_quantization.tex": {
+      "uses_footnote_append_instead_of_native_rows": true,
+      "stale_or_flagged_items": {
+        "v3_v4_old_f1_09992_09990": [
+          "L19: 0.9992 -> + V4 M1/M2 AST Gates + 4L Decode + Slice S2 & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0.05"
+        ],
+        "v3_v4_old_host_ms": [
+          "L12: 0.7265 -> \\textbf{Full Hardened Cascade (Strided INT8, Default)} & 0.9990 & 0.08\\% & 99.63\\% & 2.69\\% & 0"
+        ],
+        "v3_old_rho_269_or_608": [
+          "L12: 2.69\\% -> \\textbf{Full Hardened Cascade (Strided INT8, Default)} & 0.9990 & 0.08\\% & 99.63\\% & 2.69\\% & 0",
+          "L23: 2.69\\% -> \\par\\vspace{3pt}\\noindent{\\footnotesize \\textbf{Unified Configuration Mapping ($N=9{,}920$):} F"
+        ],
+        "v4_old_nfkc_67_845": [
+          "L19: 84.5\\% -> + V4 M1/M2 AST Gates + 4L Decode + Slice S2 & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0.05"
+        ],
+        "internal_version_tags": [
+          "L18: V4 -> \\multicolumn{8}{l}{\\textit{\\textbf{V4 Production Hardening Ablation Progression}}} \\\\",
+          "L19: V4 -> + V4 M1/M2 AST Gates + 4L Decode + Slice S2 & \\textbf{0.9992} & \\textbf{99.87\\%} & \\textbf{0.05"
+        ]
+      }
+    }
+  }
+}

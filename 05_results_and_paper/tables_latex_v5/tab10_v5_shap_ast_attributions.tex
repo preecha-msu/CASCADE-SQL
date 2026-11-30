@@ -1,29 +1,26 @@
 \begin{table*}[!htbp]
 \centering
-\caption{ Stage-2 structural AST feature attributions (KernelSHAP on escalated gray-zone queries) and complete forensic error taxonomy across held-out test ($12/9{,}920$ errors) and OOD-2 ($42/775$ FNs).}
-\label{tab:v5_shap_ast}\label{tab:v5_shap_ast}\label{tab:v5_shap_and_errors}\label{tab:v5_shap_and_errors}
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3.8pt}
+\caption{Recomputed Stage-2 Monte-Carlo Shapley feature attributions on the frozen system's exact $N=923$ escalated queries ($\rho=9.30\%$, synchronized 1-to-1 with Figure~\ref{fig:v5_shap_mit}a) and reconciled forensic error taxonomy across Held-Out ($13/9{,}920$ errors: $4$~FPs + $9$~FNs), CSIC 2010, OOD-2, and M2 JSONB.}
+\label{tab:v5_shap_and_errors}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{ }llrl@{ }}
+\begin{tabular}{llrl}
 \toprule
-\textbf{Feature / Forensic Error Category} & \textbf{Pattern / Scope} & \textbf{|SHAP| / Score} & \textbf{Security \& Linguistic Interpretation} \\
+\textbf{Stage-2 Channel / Forensic Error Cohort} & \textbf{Prevalence / Scope} & \textbf{Mean $|\boldsymbol{\phi}|$ / Count} & \textbf{Security \& Structural Interpretation} \\
 \midrule
-SHAP Rank \#1: \texttt{line\_comment\_count} & Structural AST invariant & 0.5637 & Separates obfuscated tautologies / unions from ORM SQL \\
-SHAP Rank \#2: \texttt{tautology\_pattern\_flag} & Structural AST invariant & 0.0866 & Separates obfuscated tautologies / unions from ORM SQL \\
-SHAP Rank \#3: \texttt{max\_paren\_depth\_norm} & Structural AST invariant & 0.0724 & Separates obfuscated tautologies / unions from ORM SQL \\
-SHAP Rank \#4: \texttt{norm\_byte\_length} & Structural AST invariant & 0.0459 & Separates obfuscated tautologies / unions from ORM SQL \\
-SHAP Rank \#5: \texttt{shannon\_entropy\_norm} & Structural AST invariant & 0.0385 & Separates obfuscated tautologies / unions from ORM SQL \\
-SHAP Rank \#6: \texttt{semicolon\_stacked\_count} & Structural AST invariant & 0.0323 & Separates obfuscated tautologies / unions from ORM SQL \\
+Shapley Rank \#1: \texttt{sqlglot\_ast\_token\_sequence} & 100.0\% active in $N{=}923$ & 0.0868 & Contextualizes structural keyword/operator token transitions via self-attention \\
+Shapley Rank \#2: \texttt{norm\_byte\_length} & 100.0\% active in $N{=}923$ & 0.0561 & Scales suspicion with multi-clause payload length relative to bare literals \\
+Shapley Rank \#3: \texttt{max\_paren\_depth\_norm} & 63.3\% active in $N{=}923$ & 0.0481 & Captures nested subqueries, function chains, and boolean grouping \\
+Shapley Rank \#4: \texttt{char\_encode\_func\_flag} & 20.9\% active in $N{=}923$ & 0.0423 & Identifies CHR/CHAR/HEX/SUBSTR obfuscation primitives \\
+Shapley Rank \#5: \texttt{line\_comment\_count} & 9.9\% active in $N{=}923$ & 0.0291 & Flags trailing \texttt{--} or \texttt{\#} truncation markers (active in 9.9\% of routed queries) \\
+Shapley Rank \#6: \texttt{tautology\_pattern\_flag} & 25.7\% active in $N{=}923$ & 0.0269 & Detects constant/reflexive boolean comparisons (\texttt{OR 1=1}, \texttt{'a'='a'}) \\
 \midrule
-Error Audit: Held-Out Test FPs ($3/3{,}768$) & Unescaped \texttt{'estic o'neil'} / DDL & 0.66--0.81 & Apostrophe inside raw parameter induces quote-imbalance FP \\
-Error Audit: Test FNs — Corpus Noise ($7/9$) & Bare words: \texttt{insert}, \texttt{distinct}, \texttt{truncate} & $\le 0.014$ & Non-exploitable single keywords mislabeled in public corpus \\
-Error Audit: Test FNs — Genuine Probes ($2/9$) & \texttt{1;SELECT *} / minimal comment probe & $\le 0.038$ & Clean-label ceiling $F_1 = 0.9996$ after noise exclusion \\
-Error Audit: OOD-2 FNs ($42/775$) & Oracle \texttt{UTL\_INADDR}, T-SQL \texttt{WAITFOR} & $\le 0.049$ & Out-of-scope dialects (Oracle/MSSQL) \& bare quote polyglots \\
-\midrule
-\multicolumn{4}{l}{\textit{\textbf{V4 Dialect-Aware PostgreSQL JSONB Structural AST Normalization Verification}}} \\
-V4 M2 \texttt{JSONB} AST Gate (\texttt{@>}, \texttt{->>}, \texttt{?|}) & 0.0000 (Benign Short-Circuit) & 0.00\% Benign FPR (0/600) & 100.0\% Adversarial Recall (200/200); Eliminates Placeholder Parse Errors in Container \\
+Held-Out Residual FPs ($4/3{,}768 = 0.11\%$) & Multi-clause DDL / complex quotes & $4$ FPs & Rare SQL-like literals escaping M1 single-word contraction pattern \\
+Held-Out Residual FNs ($9/6{,}152 = 0.15\%$) & $8$ bare keywords + $1$ probe$^\dagger$ & $9$ FNs & 8/9 are single non-exploitable words (\texttt{insert}, \texttt{truncate}, \texttt{distinct}) \\
+CSIC 2010 SQLi-Verified FNs ($202/712 = 28.37\%$) & Single-quote/fuzz HTTP probes & $197$ quote/fuzz + $5$ short & Legacy HTTP 500 error-probing (\texttt{'}, \texttt{\textbackslash}) lacking SQL clauses \\
+OOD-2 PayloadsAllTheThings FNs ($40/775 = 5.16\%$) & Vendor-specific procedures & $40$ FNs & Out-of-scope Oracle (\texttt{UTL\_INADDR}) \& T-SQL (\texttt{WAITFOR}) syntax \\
+Frozen-Design M2 \texttt{JSONB} Bypass ($25/250 = 10.0\%$) & \texttt{@>} + unquoted tautology & $25$ FNs (vs.\ $225$ unmit.) & M2 lifts recall $10.0\% \rightarrow 90.0\%$; 25 parser-fallthrough probes evade S1+S2 \\
 \bottomrule
+\multicolumn{4}{l}{\scriptsize $^\dagger$Dual-annotator review ($N=100$ stratified + residual errors, Cohen's $\kappa=0.7132$, conducted by the author and a faculty SQL-security colleague blinded to model predictions) retains all raw labels in reported metrics (theoretical noise-excluded ceiling $F_1=0.9996$).}
 \end{tabular}%
 }
 \end{table*}

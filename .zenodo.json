@@ -1,7 +1,7 @@
 {
-  "title": "CASCADE-SQL V3: Reproducible Artifact for Pareto-Efficient Cascaded SQL Injection Defense",
+  "title": "CASCADE-SQL: Reproducible Artifact for Cascaded Byte-to-AST SQL Injection Defense",
   "upload_type": "software",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "creators": [
     {
       "name": "Noiumkar, Preecha",
@@ -12,7 +12,8 @@
   "keywords": [
     "SQL Injection",
     "Serverless Security",
-    "ONNX Runtime",
+    "Cascaded Neural Networks",
+    "Prefix-Padding Truncation Bypass",
     "Adversarial Machine Learning",
     "CSIC 2010"
   ]

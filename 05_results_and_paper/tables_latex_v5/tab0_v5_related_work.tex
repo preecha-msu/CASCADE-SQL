@@ -1,25 +1,22 @@
 \begin{table*}[!htbp]
 \centering
-\caption{ Architectural and methodological comparison of SQL injection defense paradigms across deployment and adversarial dimensions.}
-\label{tab:v5_related_work}\label{tab:v5_related_work}
-\renewcommand{\arraystretch}{1.13}
-\setlength{\tabcolsep}{3.8pt}
+\caption{Architectural and empirical comparison of inline SQLi defense paradigms across canonicalization, prefix-padding resilience, white-box/non-comment adaptive robustness, and identical $1.0$-vCPU / $256$~MiB container parity.}
+\label{tab:v5_related_work}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{ }lllllll@{ }}
+\begin{tabular}{lcccccc}
 \toprule
-\textbf{Defense Paradigm / Work} & \textbf{Representation} & \textbf{AST Context} & \textbf{Long-Input Mode} & \textbf{1-Core CPU Latency} & \textbf{White-Box / DB Audit} & \textbf{External OOD / CSIC} \\
+\textbf{Defense Paradigm / System} & \textbf{Representation \& Decode} & \textbf{Held-Out $\boldsymbol{F_1}$} & \textbf{4\,KB Projection Pad} & \textbf{Host 1-Thread} & \textbf{1-vCPU AI / HTTP} & \textbf{Evasion Boundary \& 256\,MiB Fit} \\
 \midrule
-Signature WAF (OWASP CRS v4 PL1/PL2) & Regex rules + score & None & Full scan & 0.10--0.11\,ms & Rule bypass known & CSIC + 3 OOD \\
-Pure AST Validator (\texttt{sqlglot} wrapped) & Dialect SQL AST & Explicit AST & Full scan & 0.45\,ms & Apostrophe FP (18.8\%) & Evaluated \\
-Character CNN / BiLSTM [6, 7] & Fixed char tensor & None & Truncated ($L\le 256$) & 0.70--11.67\,ms & Prefix-pad bypass & Single-corpus \\
-Token/AST Graph SVM (SQLiGoT) & Token graph & Graph degrees & Full parse per query & Multi-ms CPU & Static black-box & In-domain split \\
-Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\le 128/512$) & 2.66--50.57\,ms & High compute/RAM & Evaluated \\
+CRS Rule Subset (10-Group Python) / Official Container & Regex + anomaly score & 0.8570 / 0.8851 & Full scan & 0.02--0.03\,ms$^\S$ & --- / 3.76--4.58\,ms & Obfusc.\ brittle (PL1) or 28.45\% FPR (PL2) \\
+Pure Syntax Parser (\texttt{sqlglot} Validator) & Deterministic SQL AST & 0.8990 & Unbounded $O(L^2)$ & 0.1348\,ms & 0.24\,ms / --- & Tautology-blind (18.15\% FPR); fits 256m \\
+Char-BiLSTM + Self-Attention (FP32) & Raw character sequence & 0.9984 & $0.00\%$ @ $\ge 256$\,B & 6.2946\,ms & --- & Fixed-window tail-padding bypass \\
+Strided 4L Subword Transformer (INT8) & Strided subwords ($W=256, S=192$) & 0.9945 & 97.40\% @ 4\,KB & 0.5386\,ms & --- & 56.70\% @ 128\,B dilution; 0.40\% FPR \\
+Pretrained TinyBERT-4L (INT8, $L\le 128$) & WordPiece + 4L Self-Attn & 0.9989 & $0.00\%$ @ $\ge 1$\,KB & 3.5522\,ms & 2.13 / 4.49\,ms & Truncated $\ge 512$\,B; fits 256m (150.6\,MiB) \\
+Pretrained DistilBERT-6L (INT8, $L\le 128$) & WordPiece + 6L Self-Attn & \textbf{0.9993} & $0.00\%$ @ $\ge 1$\,KB & 24.17\,ms & 11.16 / 13.68\,ms & \textbf{OOM-killed @ 256\,MiB} (282.2\,MiB RSS) \\
 \midrule
-\textbf{CASCADE-SQL (Ours, V3)} & \textbf{Strided bytes + AST} & \textbf{Selective Stage-2} & \textbf{Strided ($W{=}256, S{=}192$)} & \textbf{0.73\,ms (p99 2.09\,ms)} & \textbf{HotFlip + SQLite DB} & \textbf{CSIC + 3 OOD + Cross-Src} \\
-\midrule
-\multicolumn{7}{l}{\textit{\textbf{V4 Production Container \& Live Managed Serverless Benchmark Verification}}} \\
-\textbf{CASCADE-SQL (Ours)} & 4L Decode + M1/M2 + INT8 CNN-BiLSTM + Lazy AST & \textbf{0.9992} (0.05\% FPR) & \textbf{0.728 ms} (0.995 ms Docker) & Live PG16/MySQL8 + GCP Cloud Run (\textbf{\$0.44/1M}) & --- & --- \\
+\textbf{CASCADE-SQL (Frozen System)} & \textbf{4L Decode + M1/M2 + Strided INT8 + AST} & \textbf{0.9989} & \textbf{100.00\% @ 4\,KB} & \textbf{0.7664\,ms} & \textbf{1.11 / 3.42\,ms} & \textbf{0\% Comment-HotFlip; 2.5--4.5\% Valid Non-Comm ASR; 99.4\,MiB} \\
 \bottomrule
+\multicolumn{7}{l}{\scriptsize $^\S$Host CRS microbenchmark executes a 10-rule-group Python \texttt{re} subset of CRS 942; full CRS v4 is benchmarked via official \texttt{owasp/modsecurity-crs:nginx-alpine} HTTP containers.}
 \end{tabular}%
 }
 \end{table*}

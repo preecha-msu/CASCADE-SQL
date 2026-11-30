@@ -1,35 +1,25 @@
-% Auto-generated 100% Real V4 Production Table
-\begin{table*}[t]
+\begin{table*}[!htbp]
 \centering
-\caption{Comprehensive V4 production validation across (A) context-safe false-positive and four-layer canonical decoding mitigations, (B) five-container Docker Compose execution (\texttt{1~vCPU / 256~MiB} hard cap) with live PostgreSQL~16 and MySQL~8.0 backends against official \texttt{owasp/modsecurity-crs:nginx-alpine} containers, and (C) live managed Google Cloud Run (\texttt{us-central1}) concurrency scaling and Cloud Monitoring \texttt{billable\_instance\_time} telemetry ($N=4{,}728$ HTTPS requests).}
+\caption{Supplementary Table S3: Frozen-design zero-tuning validation of M1 and M2 AST gates ($N=1{,}400$), 5-container multi-DBMS benchmark (PostgreSQL 16, MySQL 8.0, and official OWASP ModSecurity CRS v4), and live Google Cloud Run (\texttt{us-central1}) telemetry.}
 \label{tab:v5_docker_cloudrun}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrr}
+\begin{tabular}{llcccc}
 \toprule
-\textbf{Validation Tier / Workload Suite} & \textbf{System / Configuration} & \textbf{Samples ($N$)} & \textbf{Recall (\%)} & \textbf{FPR (\%)} & \textbf{$F_1$ / Key Metric} & \textbf{Latency / Memory Telemetry} \\
+\textbf{Validation Suite / Environment} & \textbf{System / Test Condition} & \textbf{Samples ($N$)} & \textbf{Unmitigated / Baseline} & \textbf{Frozen CASCADE-SQL} & \textbf{Latency / Memory / Finding} \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel A: Production Engine V4 False-Positive \& Multi-Layer Encoding Mitigations (Single-Thread Host ONNX INT8)}}} \\
-Held-Out Test Benchmark & V3 Baseline $\rightarrow$ \textbf{V4 Hardened} & 9,920 & 99.85 $\rightarrow$ \textbf{99.87} & 0.08 $\rightarrow$ \textbf{0.05} & $F_1$: 0.9990 $\rightarrow$ \textbf{0.9992} & Mean: \textbf{1.018 ms} ($p_{99}=3.13$ ms) \\
-Natural-Language Apostrophes (\texttt{O'Reilly}) & V3 Baseline $\rightarrow$ \textbf{V4 Hardened} & 400 & --- & 25.25 $\rightarrow$ \textbf{0.00} & Camouflaged SQLi ($N=200$): & \textbf{100.0\%} Recall Blocked \\
-PostgreSQL \texttt{JSONB} (\texttt{@>}, \texttt{->>}, \texttt{?|}) & V3 Baseline $\rightarrow$ \textbf{V4 Hardened} & 600 & --- & 0.00 $\rightarrow$ \textbf{0.00} & \texttt{JSONB} SQLi ($N=200$): & 60.0\% $\rightarrow$ \textbf{100.0\%} Recall \\
-Multi-Layer URL / HTML / NFKC SQLi & V3 Baseline $\rightarrow$ \textbf{V4 Hardened} & 200 & 67.00 $\rightarrow$ \textbf{84.50} & --- & \textbf{$+17.50\text{ pp}$ Gain} & Bounded 4-Layer Canonicalizer \\
-Authentic HTTP CSIC 2010 Web Traffic & V3 Baseline $\rightarrow$ \textbf{V4 Hardened} & 3,217 & 69.74 $\rightarrow$ \textbf{72.66} & 1.72 $\rightarrow$ \textbf{2.84} & $F_1$: 0.7937 $\rightarrow$ \textbf{0.7960} & Full Raw HTTP Query/Body \\
+\multicolumn{6}{l}{\textit{\textbf{Panel A: Frozen-Design Zero-Tuning Unseen Benign \& Direct Gate-Bypass SQLi Audit ($N=1{,}400$)}}} \\
+Unseen External Apostrophe Benign & Contractions, Irish/French names, \texttt{O''Reilly} & 500 & 10.00\% FPR [7.51, 12.97] & \textbf{0.00\% FPR} [0.00, 0.73] & Zero-tuning M1 generalization \\
+Unseen External PG \texttt{JSONB} Benign & \texttt{@>}, \texttt{<@}, \texttt{?|}, \texttt{?\&}, \texttt{->>} operators & 400 & 0.00\% FPR [0.00, 0.92] & \textbf{0.00\% FPR} [0.00, 0.92] & Benign clean in both; safe fallthrough \\
+Direct M1 Apostrophe Gate-Bypass SQLi & Tautologies/stacked SQLi inside prose quotes & 250 & 100.00\% Rec [98.53, 100.00] & \textbf{100.00\% Rec} [98.53, 100.00] & \textbf{0.00\% gate-induced bypass} \\
+Direct M2 \texttt{JSONB} Gate-Bypass SQLi & Tautologies/stacked/\texttt{pg\_sleep} with \texttt{@>} & 250 & 10.00\% Rec [6.58, 14.41] & \textbf{90.00\% Rec} [85.59, 93.42] & Lifts recall $+80$\,pp; 25/250 residual misses \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel B: 5-Container Docker Stack (\texttt{1 vCPU / 256 MiB} Hard Cap + Live PostgreSQL 16 \& MySQL 8.0 vs. Official CRS v4)}}} \\
-600-Query Mixed Multi-DB Workload & Official ModSecurity CRS v4 (PL1) & 600 & 48.75 & 58.33 & $F_1$: 0.4127 & 3.76 ms HTTP (52.4 MiB RSS) \\
-600-Query Mixed Multi-DB Workload & Official ModSecurity CRS v4 (PL2) & 600 & 87.92 & 69.17 & $F_1$: 0.6029 & 4.58 ms HTTP (52.3 MiB RSS) \\
-600-Query Mixed Multi-DB Workload & \textbf{CASCADE-SQL Container} & 600 & \textbf{95.00} & \textbf{2.22} & $F_1$: \textbf{0.9580} & \textbf{3.35 ms} HTTP (\textbf{0.995 ms} AI, 71.7 MiB) \\
-Live PostgreSQL 16 (\texttt{JSONB} + \texttt{ILIKE ''}) & CRS PL1 / PL2 vs \textbf{CASCADE-SQL} & 120 & --- & 75.0 / 100.0 / \textbf{0.00} & \textbf{120/120 Live PG16 OK} & 3.49 ms E2E (0 DB Errors) \\
-Live MySQL 8.0 WordPress (\texttt{WHERE 1=1}) & CRS PL1 \& PL2 vs \textbf{CASCADE-SQL} & 120 & --- & 100.0 / 100.0 / \textbf{0.00} & \textbf{120/120 Live MySQL8 OK} & 4.10 ms E2E (0 DB Errors) \\
-CSIC 2010 Container Subset & CRS PL1 / PL2 vs \textbf{CASCADE-SQL} & 200 & 61.2 / 80.0 / \textbf{85.0} & 0.00 / 7.50 / \textbf{6.67} & $F_1$: \textbf{0.8718} & Beats CRS PL1 (0.7597) \& PL2 (0.8366) \\
+\multicolumn{6}{l}{\textit{\textbf{Panel B: Same-Hardware Linux Container Parity (\texttt{--cpus=1.0 --memory=256m}) \& 5-Container Multi-DBMS Stack}}} \\
+1.0-vCPU Container Parity & CASCADE-SQL vs.\ TinyBERT-4L vs.\ DistilBERT-6L & 1,000 & Tiny: 2.13\,ms $|$ Distil: 11.16\,ms & \textbf{1.11\,ms Pure AI} (3.42\,ms HTTP) & \textbf{99.4\,MiB RSS} (DistilBERT OOM@256m) \\
+5-Container Mixed HTTP Workload & PG16 + MySQL8 + Official ModSec CRS v4 PL1/PL2 & 600 & CRS $F_1$: 0.4127 (PL1) / 0.6029 (PL2) & \textbf{$F_1 = 0.9580$ (0.00\% DB FPR)} & $3.35$\,ms HTTP E2E vs.\ $3.76$--$4.58$\,ms CRS \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel C: Live Google Cloud Run Deployment (\texttt{us-central1}, \texttt{1 vCPU / 256 MiB}, \texttt{concurrency=25}, Real Cloud Monitoring)}}} \\
-Scale-from-Zero Serverless Cold Start & Eager vs \textbf{Lazy Stage-2 Revision} & 6 & --- & --- & \textbf{$-960.4\text{ ms}$ ($-18.8\%$)} & 5,120.9 $\rightarrow$ \textbf{4,160.4 ms} HTTPS RTT \\
-Live HTTPS Concurrency ($C=1 \rightarrow C=50$) & Auto-Scaled Managed Cloud Run & 2,700 & --- & --- & \textbf{3.04 $\rightarrow$ 152.03 RPS} & \textbf{2.474 ms} In-Cloud AI ($0.00\%$ 5xx) \\
-Cloud Run 2,000-Query Verification & JSONB \& Apostrophe / Held-Out Benign & 2,000 & 95.83 (Test SQLi) & \textbf{0.00} / \textbf{0.09} & OOD-2 Recall: 84.50\% & Peak Cloud RAM: \textbf{126.51 MiB} (49.4\%) \\
-GCP Cloud Monitoring FinOps Audit & Pure AI CPU vs Metered Instance Time & 4,721 & --- & --- & \textbf{\$\,0.0609} vs \textbf{\$\,0.4365} / $10^6$ & 83.69 s Billable (\textbf{\$0.00} Net Billed) \\
+\multicolumn{6}{l}{\textit{\textbf{Panel C: Live Managed Serverless Telemetry on Google Cloud Run (\texttt{us-central1}, HTTPS Auto-Scaling)}}} \\
+Live GCP Cloud Run ($C=1 \rightarrow 50$) & Pure In-Cloud AI vs.\ Thailand$\rightarrow$US HTTPS E2E & 4,728 & $3.04 \rightarrow 152.03$\,RPS ($0\%$ 5xx) & \textbf{$2.24$--$3.53$\,ms In-Cloud AI} & $126.5$\,MiB RAM; $\sim 325$\,ms E2E = trans-Pacific RTT \\
 \bottomrule
 \end{tabular}%
 }
-\par\vspace{3pt}\noindent{\footnotesize \textbf{Pre-Registered Zero-Tuning Gate Audit ($N=1{,}400$):} Unseen External Apostrophe Benign ($N=500$): \textbf{0.00\% FPR} [0.00, 0.74] (vs.\ 10.00\% unmitigated) $|$ Unseen External PG JSONB Benign ($N=400$): \textbf{0.00\% FPR} [0.00, 0.92] $|$ Direct M1 Apostrophe Bypass SQLi ($N=250$): \textbf{100.0\% Recall} $|$ Direct M2 JSONB Bypass SQLi ($N=250$): \textbf{90.0\% Recall} (identical to unmitigated baseline; \textbf{0\% gate-induced bypass regression}).}
 \end{table*}
