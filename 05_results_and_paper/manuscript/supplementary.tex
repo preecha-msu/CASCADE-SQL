@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\input{metrics_v5_macros.tex}
+\newcommand{\InputVFiveTable}[1]{\input{../tables_latex_v5/#1}}
+\newcommand{\IncludeVFiveFig}[2]{\includegraphics[#1]{../figures_pdf_v5/#2}}
+
+\title{\textbf{Supplementary Material}\\Fast-Allow Score Suppression and Truncation Bypasses in Cascaded SQL Injection Detectors: Empirical Analysis and Zero-Retraining Structural Mitigations}
+\author{Preecha Noiumkar\\Department of Computer Science, Faculty of Informatics, Mahasarakham University}
+\date{}
+
+\begin{document}
+\maketitle
+
+This Supplementary Material provides extended component ablations, stage-wise and WordPiece tokenization latency decompositions, continuous OWASP CRS v4 anomaly-score operating tables, probability calibration and class-imbalance curves, leave-one-family-out (LOFO) zero-day generalization, containerized/Cloud Run telemetry, and the independent dual-validator label-noise audit supporting the main manuscript.
+
+\section*{S1. Canonical Decoder Depth and Stage-Wise Latency Decomposition}
+\InputVFiveTable{tab9_v5_supp_decoder_ablation.tex}
+\InputVFiveTable{tab10_v5_supp_latency_decomposition.tex}
+
+\begin{figure*}[h!]
+\centering
+\IncludeVFiveFig{width=0.95\textwidth}{fig8_v5_supp_latency_and_configurations.pdf}
+\caption{Supplementary Figure S1: (a) Exact additive stage-wise latency decomposition on held-out test ($N=9{,}920$); (b) configuration sensitivity mapping $\tau_{\mathrm{low}} \rightarrow \rho \rightarrow \text{mean latency}$.}
+\end{figure*}
+
+\clearpage
+\section*{S2. Calibration, Class-Imbalance Profiles, and Continuous OWASP CRS Sweep}
+\InputVFiveTable{tab11_v5_supp_crs_sweep_and_calibration.tex}
+
+\begin{figure*}[h!]
+\centering
+\IncludeVFiveFig{width=0.95\textwidth}{fig7_v5_supp_calibration_and_imbalance.pdf}
+\caption{Supplementary Figure S2: (a) 15-bin uniform ECE, 15-bin equal-mass ACE, and Brier score comparing raw Stage-1 vs.\ full CASCADE-SQL; (b) Bayesian prior-shift precision and $F_1$ across $100{:}1$ to $10{,}000{:}1$ traffic ratios.}
+\end{figure*}
+
+\section*{S3. Zero-Day LOFO Generalization, Container Memory, and Label-Noise Audit}
+\InputVFiveTable{tab12_v5_supp_container_and_cloudrun.tex}
+\InputVFiveTable{tab13_v5_supp_error_and_noise_audit.tex}
+
+\begin{figure*}[h!]
+\centering
+\IncludeVFiveFig{width=0.80\textwidth}{fig9_v5_supp_lofo_generalization.pdf}
+\caption{Supplementary Figure S3: Leave-one-family-out (LOFO) recall across four major SQL injection attack families.}
+\end{figure*}
+
+\begin{figure*}[h!]
+\centering
+\IncludeVFiveFig{width=0.95\textwidth}{fig10_v5_supp_memory_and_cloud_latency.pdf}
+\caption{Supplementary Figure S4: (a) Linux container peak RSS memory footprint relative to the strict 256~MiB serverless ceiling; (b) hardware and HTTP serialization latency decomposition from host CPU to live GCP Cloud Run.}
+\end{figure*}
+
+\end{document}

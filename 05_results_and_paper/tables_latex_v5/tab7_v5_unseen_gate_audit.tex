@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Pre-registered zero-tuning evaluation of context-safe mitigations (M1 intra-word apostrophe normalization and M2 strict AST-verified PostgreSQL JSONB gate) on unseen external benign suites and direct gate-bypass attacks ($N=1{,}400$).}
+\label{tab:v5_gate_audit}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Pre-Registered Unseen / Adversarial Suite} & \textbf{Target Metric} & \textbf{Unmitigated Baseline [95\% CI]} & \textbf{Final Frozen System [95\% CI]} \\
+\midrule
+Unseen External Apostrophe Benign ($N=500$) & FPR (Lower Better) & 10.00\% [7.51, 12.97] & \textbf{0.00\%} [0.00, 0.73] \\
+Unseen External PostgreSQL JSONB Benign ($N=400$) & FPR (Lower Better) & 0.00\% [0.00, 0.92] & \textbf{0.00\%} [0.00, 0.92] \\
+Adversarial M2 JSONB-Wrapped SQLi Bypass ($N=250$) & Recall (Higher Better) & 10.00\% [6.58, 14.41] & \textbf{90.00\%} [85.59, 93.42] \\
+Adversarial M1 Apostrophe-Camouflaged SQLi ($N=250$) & Recall (Higher Better) & 100.00\% [98.53, 100.00] & \textbf{100.00\%} [98.53, 100.00] \\
+\bottomrule
+\end{tabular}
+\end{table*}

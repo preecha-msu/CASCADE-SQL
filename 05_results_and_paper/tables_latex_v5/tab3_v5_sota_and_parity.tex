@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Head-to-head comparison on held-out test ($N=9{,}920$), obfuscated SQLi ($N=6{,}152$), single-thread host latency (including Rust WordPiece tokenization for BERT models), and identical 1.0-vCPU Linux container parity. All 95\% CIs strictly contain point estimates.}
+\label{tab:v5_sota}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Detector / Baseline} & \textbf{Held-Out $\boldsymbol{F_1}$ [95\% CI]} & \textbf{FPR [95\% CP CI]} & \textbf{Recall} & \textbf{Adv.\ Rec.} & \textbf{Host Mean / $p_{99}$ (ms)} & \textbf{1-vCPU AI / HTTP (ms)} & \textbf{Peak RSS} \\
+\midrule
+\textbf{CASCADE-SQL (Final)} & \textbf{0.9989} [0.9984, 0.9995] & 0.11\% [0.03, 0.27] & 99.85\% & 99.74\% & \textbf{0.7664} / 3.64 & \textbf{1.11} / \textbf{3.42} & \textbf{99.4 MiB} \\
+TinyBERT-4L (INT8, $L\le 128$) & 0.9989 [0.9983, 0.9994] & 0.11\% [0.03, 0.27] & 99.85\% & 99.71\% & 3.5522 / 10.78 & 2.13 / 4.49 & 150.6 MiB \\
+DistilBERT-6L (INT8, $L\le 128$) & \textbf{0.9993} [0.9988, 0.9998] & 0.13\% [0.04, 0.31] & \textbf{99.94\%} & \textbf{99.92\%} & 24.17 / 74.7 & 11.16 / 13.68 & 282.2 MiB$^\dagger$ \\
+Char-BiLSTM + Attn (FP32) & 0.9984 [0.9977, 0.9991] & 0.00\% [0.00, 0.10] & 99.69\% & 97.11\% & 6.2946 / 13.30 & --- & --- \\
+OWASP CRS v4 (PL1, $\theta=5$) & 0.8570 [0.8501, 0.8637] & 2.07\% [1.64, 2.58] & 75.93\% & 61.41\% & 0.0194 (regex) & --- / 3.76$^\ddagger$ & 64.2 MiB \\
+OWASP CRS v4 (PL2, $\theta=4$) & 0.8851 [0.8801, 0.8898] & 28.45\% [27.01, 29.92] & 93.22\% & 97.16\% & 0.0317 (regex) & --- / 4.58$^\ddagger$ & 66.8 MiB \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^\dagger$DistilBERT-6L INT8 exceeds a strict 256 MiB container cgroup limit (OOM-killed) and requires a 512 MiB container allocation. $^\ddagger$Official Apache/ModSecurity CRS v4 container E2E latency.}
+\end{tabular}
+\end{table*}

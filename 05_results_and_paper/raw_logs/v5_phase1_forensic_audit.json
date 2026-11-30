@@ -1,0 +1,136 @@
+{
+  "status": "V5_PHASE1_FORENSIC_AUDIT_COMPLETE",
+  "timestamp_utc": "2026-11-29T17:52:46.386351+00:00",
+  "v5_workspace": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v5",
+  "v5_git_branch": "v5-main",
+  "prior_versions_untouched_snapshot": {
+    "V1": {
+      "git_head": "d01c1a70a73a11e556a6fe120f7a3d8580874196",
+      "zip_sha256_prefix": "3c191977f7edc55d"
+    },
+    "V2": {
+      "git_head": "ab64015e9e8498f60ab92eb8ddf44f4a2fdc561c",
+      "zip_sha256_prefix": "e23aaabd8e2cc1da"
+    },
+    "V3": {
+      "git_head": "888ddf23901255e501635dda5f622d9f6956a66b",
+      "zip_sha256_prefix": "596341ef1f50afd1"
+    },
+    "V4": {
+      "git_head": "035ca3fb8c88aadf12140a60bae3f0a7128d73c6",
+      "zip_sha256_prefix": "88a6216688b09d50"
+    }
+  },
+  "environment_capabilities": {
+    "python": "3.13.9",
+    "torch_cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050",
+    "pdflatex_installed": true,
+    "bibtex_installed": true,
+    "docker_installed": false,
+    "gcloud_installed": false
+  },
+  "table_statistical_audit": {
+    "ci_bounds_violations_count": 1,
+    "ci_bounds_violations": [
+      {
+        "file": "tab2_v5_reconciled_sota_and_finops.tex",
+        "line": 16,
+        "point": 0.9985,
+        "ci_low": 0.9968,
+        "ci_high": 0.9983,
+        "snippet": "Char-BiLSTM + Attention (FP32) & 0.9985 [0.9968, 0.9983] & 0.00\\% [0.16, 0.55] & 99.69\\% & 97.11\\% & 6.2946 & 13.2984 & "
+      }
+    ],
+    "mcnemar_entries_audited": [],
+    "internal_version_tag_lines_in_tables": 58
+  },
+  "manuscript_structure_audit": {
+    "main_tex_lines": 304,
+    "figure_blocks_count": 10,
+    "figure_caption_alignment_map": [
+      {
+        "figure_order": 1,
+        "included_file": "fig1_v4_clean_architecture.pdf",
+        "labels": [
+          "fig:v4_arch"
+        ],
+        "caption_preview": "CASCADE-SQL pipeline: (1) bounded multi-layer canonical decoder ($D_{\\text{dec"
+      },
+      {
+        "figure_order": 2,
+        "included_file": "fig3_v4_pareto_and_finops.pdf",
+        "labels": [
+          "fig:v4_pareto"
+        ],
+        "caption_preview": "Pareto trade-off on $N=9{,"
+      },
+      {
+        "figure_order": 3,
+        "included_file": "fig5_v4_calibration_and_adaptive_b1000.pdf",
+        "labels": [
+          "fig:v4_ood_fig"
+        ],
+        "caption_preview": "Generalization across held-out test, authentic HTTP CSIC 2010 requests, external OOD-2 polyglot SQLi, live SQL"
+      },
+      {
+        "figure_order": 4,
+        "included_file": "fig2_v4_latency_and_coldstart.pdf",
+        "labels": [
+          "fig:v4_cal_adv"
+        ],
+        "caption_preview": "(a) 15-bin equal-mass reliability diagram ($\\approx 661$ queries/bin) comparing Stage-1 vs.\\ Full Cascade cali"
+      },
+      {
+        "figure_order": 5,
+        "included_file": "fig7_v4_shap_and_dos_resilience.pdf",
+        "labels": [
+          "fig:v4_shap_mit"
+        ],
+        "caption_preview": "(a) Stage-2 KernelSHAP structural AST feature attributions on escalated gray-zone queries; (b) zero-retraining"
+      },
+      {
+        "figure_order": 6,
+        "included_file": "fig8_v4_cv_and_threshold_heatmap.pdf",
+        "labels": [
+          "fig:v4_adv_seeds"
+        ],
+        "caption_preview": "(a) Post-adversarial-training evaluation under seen WAF-A-MoLE, unseen 2026 grammar/LLM polymorphic operators,"
+      },
+      {
+        "figure_order": 7,
+        "included_file": "fig4_v4_prefix_padding_scaling.pdf",
+        "labels": [
+          "fig:v4_pad_fig"
+        ],
+        "caption_preview": "(a) Tail-appended SQLi recall across $0$--$4{,"
+      },
+      {
+        "figure_order": 8,
+        "included_file": "fig6_v4_live_http_concurrency.pdf",
+        "labels": [
+          "fig:v4_conc_mem"
+        ],
+        "caption_preview": "(a) Live HTTP proxy $p_{99"
+      },
+      {
+        "figure_order": 9,
+        "included_file": "fig9_v4_ood_lofo_and_mitigations.pdf",
+        "labels": [
+          "fig:v4_ood_mitigations"
+        ],
+        "caption_preview": "Zero-day generalization and V4 production hardening: (a) leave-one-family-out (LOFO) recall across four SQLi a"
+      },
+      {
+        "figure_order": 10,
+        "included_file": "fig10_v4_docker_multidb_crs_and_cloudrun.pdf",
+        "labels": [
+          "fig:v4_cloudrun"
+        ],
+        "caption_preview": "Containerized multi-DBMS and serverless memory verification: (a) five-container head-to-head comparison agains"
+      }
+    ],
+    "internal_version_tokens_in_main_tex": 7,
+    "eliminate_word_occurrences": 5
+  }
+}

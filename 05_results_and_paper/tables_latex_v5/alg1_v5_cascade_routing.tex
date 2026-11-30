@@ -1,0 +1,23 @@
+\begin{algorithm}[t]
+\caption{CASCADE-SQL Bounded Canonicalization, Context-Safe Gating, and Two-Stage Strided Routing}
+\label{alg:v5_cascade}
+\begin{algorithmic}[1]
+\Require Raw input string $x$, dialect $d$, thresholds $(\tau_{\mathrm{low}}=0.02, \tau_{\mathrm{high}}=0.65, \tau_2=0.50)$, bounds $(D_{\mathrm{dec}}=4, B_{\max}=8{,}192, D_{\max}=32)$
+\Ensure Binary SQLi decision $\hat{y} \in \{0, 1\}$ and calibrated score $s \in [0, 1]$
+\If{$\mathrm{ByteLen}(x) > 16{,}384$} \Return $(1, 1.0)$ \Comment{Pre-decode byte cap}
+\EndIf
+\State $\tilde{x} \leftarrow \mathrm{CanonicalDecodeBounded}(x, D_{\mathrm{dec}}=4)$ \Comment{NFKC + URL + HTML + Hex/Unicode; preserves \texttt{LIKE '\%...\%'}}
+\If{$\mathrm{ByteLen}(\tilde{x}) > B_{\max} \lor \mathrm{ParenDepth}(\tilde{x}) > D_{\max}$} \Return $(1, 1.0)$ \Comment{$O(L)$ resource-exhaustion guard}
+\EndIf
+\State $(\tilde{x}', v_{\mathrm{ctx}}) \leftarrow \mathrm{ContextSafeMitigations}(\tilde{x}, d)$ \Comment{M1 intra-word apostrophe; M2 strict AST-verified JSONB}
+\If{$v_{\mathrm{ctx}} \in \{0, 1\}$} \Return $(v_{\mathrm{ctx}}, float(v_{\mathrm{ctx}}))$
+\EndIf
+\State $\mathcal{W} \leftarrow \mathrm{StridedWindows}(\tilde{x}', W=256, S=192)$; \quad $p_1 \leftarrow \max_{w \in \mathcal{W}} f_{\theta_1}^{\mathrm{INT8}}(w)$
+\If{$p_1 \ge \tau_{\mathrm{high}} \land |\mathcal{W}| = 1$} \Return $(1, p_1)$ \Comment{Single-window high-confidence SQLi fast-block}
+\ElsIf{$p_1 \le \tau_{\mathrm{low}} \land \mathcal{G}(\tilde{x}) = 0$} \Return $(0, p_1)$ \Comment{Gate-verified fast-allow benign exit}
+\Else
+    \State $p_2 \leftarrow \max_{s \in \mathrm{Slices}(\tilde{x}', 256, 192)} f_{\theta_2}^{\mathrm{AST,INT8}}(s, d)$ \Comment{Multi-slice structural AST verification}
+    \State \Return $(\mathbb{I}[p_2 \ge \tau_2], p_2)$
+\EndIf
+\end{algorithmic}
+\end{algorithm}

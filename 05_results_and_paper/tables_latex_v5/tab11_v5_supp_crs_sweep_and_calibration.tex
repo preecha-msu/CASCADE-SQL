@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Supplementary Table S3: Continuous OWASP CRS v4 anomaly-score threshold sweep on held-out test ($N=9{,}920$) versus CASCADE-SQL operating point.}
+\label{tab:v5_supp_crs_sweep}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Operating Point} & \textbf{Recall (TPR)} & \textbf{FPR} & \textbf{Precision} & $\boldsymbol{F_1}$ \\
+\midrule
+OWASP CRS v4 ($\theta = 3$) & 95.06\% & 28.48\% & 84.50\% & 0.8947 \\
+OWASP CRS v4 ($\theta = 4$) & 93.22\% & 28.45\% & 84.25\% & 0.8851 \\
+OWASP CRS v4 ($\theta = 5$) & 91.16\% & 6.42\% & 95.86\% & 0.9345 \\
+OWASP CRS v4 ($\theta = 8$) & 80.88\% & 0.74\% & 99.44\% & 0.8921 \\
+OWASP CRS v4 ($\theta = 10$) & 78.06\% & 0.00\% & 100.00\% & 0.8768 \\
+OWASP CRS v4 ($\theta = 15$) & 53.23\% & 0.00\% & 100.00\% & 0.6948 \\
+\textbf{CASCADE-SQL (Final, $\tau_{\mathrm{low}}=0.02$)} & \textbf{99.85\%} & \textbf{0.11\%} & \textbf{99.94\%} & \textbf{0.9989} \\
+\bottomrule
+\end{tabular}
+\end{table*}

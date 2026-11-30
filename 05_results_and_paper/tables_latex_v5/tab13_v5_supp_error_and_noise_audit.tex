@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Supplementary Table S5: Held-out error taxonomy ($N=9{,}920$) and independent dual-validator audit of benchmark label noise (Cohen's $\kappa = 0.7132$ on $N=100$ blind samples).}
+\label{tab:v5_supp_noise}
+\footnotesize
+\begin{tabular}{lcl}
+\toprule
+\textbf{Discrepancy Category} & \textbf{Count ($N=9{,}920$)} & \textbf{Forensic Description \& Methodological Treatment} \\
+\midrule
+Held-Out False Positives (FP) & 4 (0.11\%) & Multi-clause administrative DDL/ORM edge patterns; retained in all reported metrics \\
+Consensus Mislabeled Benign in Test Positives & 8 & Bare identifiers / valid SQL fragments labeled positive in upstream corpus ($\kappa=0.7132$); retained in primary F1 \\
+Genuine SQLi False Negatives (FN) & 1 & Subtle semantic/context-dependent probes; retained in all primary metrics \\
+\midrule
+\textbf{Total Raw Discrepancies} & \textbf{13} & Implies benchmark label-noise floor $\approx 0.08\%$ (differences $\le 0.0008$ in $F_1$ lie within noise) \\
+\bottomrule
+\end{tabular}
+\end{table*}

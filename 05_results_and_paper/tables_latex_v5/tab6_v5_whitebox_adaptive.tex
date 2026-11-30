@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{First-order input-embedding white-box HotFlip evaluation on RTX 2050 ($N=200$ seeds per threat model) with live in-memory SQLite semantic exploitability verification under unconstrained and gate-aware adaptive threat models.}
+\label{tab:v5_whitebox}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{White-Box Threat Model} & \textbf{Defense Configuration} & \textbf{Raw Evasion ASR [95\% CI]} & \textbf{SQLite-Valid ASR [95\% CI]} & \textbf{Stage-2 Escalation} \\
+\midrule
+Unconstrained Comment HotFlip ($N=200$) & Unmitigated ($\tau_{\mathrm{low}}=0.05$, No Gate) & 5.00\% [2.42, 9.00] & 5.00\% [2.42, 9.00] & 12.5\% \\
+Unconstrained Comment HotFlip ($N=200$) & Threshold Only ($\tau_{\mathrm{low}}=0.01$, No Gate) & 5.00\% [2.42, 9.00] & 5.00\% [2.42, 9.00] & 12.5\% \\
+Unconstrained Comment HotFlip ($N=200$) & \textbf{Final System ($\tau_{\mathrm{low}}=0.02$ + Micro-Gate)} & 0.00\% [0.00, 1.83] & 0.00\% [0.00, 1.83] & 17.5\% \\
+Gate-Aware Commentless HotFlip ($N=200$) & Unmitigated ($\tau_{\mathrm{low}}=0.05$, No Gate) & 0.00\% [0.00, 1.83] & 0.00\% [0.00, 1.83] & 17.0\% \\
+Gate-Aware Commentless HotFlip ($N=200$) & Threshold Only ($\tau_{\mathrm{low}}=0.01$, No Gate) & 0.00\% [0.00, 1.83] & 0.00\% [0.00, 1.83] & 17.0\% \\
+Gate-Aware Commentless HotFlip ($N=200$) & \textbf{Final System ($\tau_{\mathrm{low}}=0.02$ + Micro-Gate)} & 0.00\% [0.00, 1.83] & 0.00\% [0.00, 1.83] & 17.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
