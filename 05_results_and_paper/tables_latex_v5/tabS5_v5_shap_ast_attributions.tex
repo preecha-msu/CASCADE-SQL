@@ -1,0 +1,21 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Supplementary Table S5: Stage-2 structural SQL-AST feature attributions ($\mathrm{Mean}\;|\text{KernelSHAP}|$) across escalated gray-zone queries ($N=923$).}
+\label{tab:v5_supp_shap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcl}
+\toprule
+\textbf{Rank} & \textbf{Structural \texttt{sqlglot} AST Feature} & \textbf{Mean $|\text{SHAP}|$} & \textbf{Security \& Dialect Disambiguation Role} \\
+\midrule
+\#1 & Boolean Tautology Branch (\texttt{const = const}, \texttt{col = col}) & $0.2840$ & Separates injected \texttt{OR 1=1} predicates from parameterized filter clauses \\
+\#2 & Multi-Statement / SemicolonPiggyback Count & $0.2190$ & Detects stacked \texttt{DROP}/\texttt{INSERT}/\texttt{WAITFOR} payloads beyond primary query \\
+\#3 & \texttt{UNION} / Set-Operator Projection Alignment & $0.1960$ & Flags schema-probing \texttt{UNION SELECT NULL,...} data exfiltration \\
+\#4 & SQL Comment-to-Token Density (\texttt{/*...*/}, \texttt{--}, \texttt{\#}) & $0.1580$ & Captures comment-interleaved keyword splitting and HotFlip suffix carriers \\
+\#5 & System / Time-Delay Function Call (\texttt{pg\_sleep}, \texttt{SLEEP}) & $0.1340$ & Identifies blind time-based and catalog-introspection calls \\
+\#6 & Unclosed Quote / Dialect Parse-Error Indicator & $0.1120$ & Distinguishes malformed injection probes from valid PostgreSQL JSONB/ORM syntax \\
+\#7 & Subquery \& Parenthesis Nesting Depth ($d \le D_{\max}=32$) & $0.0870$ & Captures nested boolean-blind subqueries within bounded DoS limits \\
+\#8 & Symbolic Comparison \& Bitwise Operator Density & $0.0640$ & Separates benign prose/apostrophes from operator-dense polyglots \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

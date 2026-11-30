@@ -1,62 +1,65 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=2.0cm]{geometry}
+\usepackage[margin=1.9cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\input{metrics_v5_macros.tex}
-\newcommand{\InputVFiveTable}[1]{\input{../tables_latex_v5/#1}}
-\newcommand{\IncludeVFiveFig}[2]{\includegraphics[#1]{../figures_pdf_v5/#2}}
+\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{../manuscript/metrics_v5_macros.tex}}
+\newcommand{\InputVFiveTable}[1]{\IfFileExists{tables_latex_v5/#1}{\input{tables_latex_v5/#1}}{\input{../tables_latex_v5/#1}}}
+\newcommand{\IncludeVFiveFig}[2]{\IfFileExists{figures_pdf_v5/#2}{\includegraphics[#1]{figures_pdf_v5/#2}}{\includegraphics[#1]{../figures_pdf_v5/#2}}}
 
-\title{\textbf{Supplementary Material}\\Fast-Allow Score Suppression and Truncation Bypasses in Cascaded SQL Injection Detectors: Empirical Analysis and Zero-Retraining Structural Mitigations}
+\title{\textbf{Supplementary Material}\\CASCADE-SQL: Empirical Analysis of Fast-Allow Score Suppression, Truncation Bypasses, and Zero-Retraining Structural Mitigations in Cascaded SQL Injection Defense}
 \author{Preecha Noiumkar\\Department of Computer Science, Faculty of Informatics, Mahasarakham University}
 \date{}
 
 \begin{document}
+\sloppy\setlength{\emergencystretch}{3em}
 \maketitle
 
-This Supplementary Material provides extended component ablations, stage-wise and WordPiece tokenization latency decompositions, continuous OWASP CRS v4 anomaly-score operating tables, probability calibration and class-imbalance curves, leave-one-family-out (LOFO) zero-day generalization, containerized/Cloud Run telemetry, and the independent dual-validator label-noise audit supporting the main manuscript.
+This Supplementary Material preserves all extended experimental tables (Supplementary Tables~S1--S6) and diagnostic vector figures (Supplementary Figures~S1--S5) in full detail, synchronized from the single frozen master log (\texttt{v5\_master\_metrics.json}).
 
-\section*{S1. Canonical Decoder Depth and Stage-Wise Latency Decomposition}
-\InputVFiveTable{tab9_v5_supp_decoder_ablation.tex}
-\InputVFiveTable{tab10_v5_supp_latency_decomposition.tex}
+\section*{S1. Class Imbalance, Multi-Seed Stability, and 5-Fold Group Cross-Validation}
+\InputVFiveTable{tabS1_v5_imbalance_seeds_cv.tex}
+\begin{figure*}[!htbp]\centering
+\IncludeVFiveFig{width=0.95\textwidth}{figS3_v5_cv_and_threshold_heatmap.pdf}
+\caption{Supplementary Figure S3: (a) 5-fold AST-template GroupKFold stability; (b) $(\tau_{\mathrm{low}}, \tau_{\mathrm{high}})$ router threshold sensitivity heatmap.}
+\end{figure*}
 
-\begin{figure*}[h!]
-\centering
-\IncludeVFiveFig{width=0.95\textwidth}{fig8_v5_supp_latency_and_configurations.pdf}
-\caption{Supplementary Figure S1: (a) Exact additive stage-wise latency decomposition on held-out test ($N=9{,}920$); (b) configuration sensitivity mapping $\tau_{\mathrm{low}} \rightarrow \rho \rightarrow \text{mean latency}$.}
+\section*{S2. Canonical Decoder Depth, Stage-Wise Latency, and Cold-Start Breakdown}
+\InputVFiveTable{tabS2_v5_decoder_ablation.tex}
+\InputVFiveTable{tabS3_v5_latency_and_coldstart.tex}
+\begin{figure*}[!htbp]\centering
+\IncludeVFiveFig{width=0.95\textwidth}{figS1_v5_latency_and_coldstart.pdf}
+\caption{Supplementary Figure S1: (a) Exact additive stage-wise latency breakdown on $N=9{,}920$; (b) eager vs.\ lazy Stage-2 cold-start initialization ($-18.8\%$).}
 \end{figure*}
 
 \clearpage
-\section*{S2. Calibration, Class-Imbalance Profiles, and Continuous OWASP CRS Sweep}
-\InputVFiveTable{tab11_v5_supp_crs_sweep_and_calibration.tex}
-
-\begin{figure*}[h!]
-\centering
-\IncludeVFiveFig{width=0.95\textwidth}{fig7_v5_supp_calibration_and_imbalance.pdf}
-\caption{Supplementary Figure S2: (a) 15-bin uniform ECE, 15-bin equal-mass ACE, and Brier score comparing raw Stage-1 vs.\ full CASCADE-SQL; (b) Bayesian prior-shift precision and $F_1$ across $100{:}1$ to $10{,}000{:}1$ traffic ratios.}
+\section*{S3. Probability Calibration, Continuous CRS Sweep, and SHAP AST Attributions}
+\InputVFiveTable{tabS4_v5_crs_sweep_and_calibration.tex}
+\InputVFiveTable{tabS5_v5_shap_ast_attributions.tex}
+\begin{figure*}[!htbp]\centering
+\IncludeVFiveFig{width=0.95\textwidth}{figS2_v5_calibration_and_imbalance.pdf}
+\caption{Supplementary Figure S2: (a) 15-bin uniform ECE, equal-mass ACE, and Brier score; (b) Bayesian prior-shift precision and $F_1$ across $100{:}1$--$10{,}000{:}1$.}
 \end{figure*}
 
-\section*{S3. Zero-Day LOFO Generalization, Container Memory, and Label-Noise Audit}
-\InputVFiveTable{tab12_v5_supp_container_and_cloudrun.tex}
-\InputVFiveTable{tab13_v5_supp_error_and_noise_audit.tex}
-
-\begin{figure*}[h!]
-\centering
-\IncludeVFiveFig{width=0.80\textwidth}{fig9_v5_supp_lofo_generalization.pdf}
-\caption{Supplementary Figure S3: Leave-one-family-out (LOFO) recall across four major SQL injection attack families.}
+\clearpage
+\section*{S4. Multi-Worker Concurrency, Container Memory, LOFO, and Label-Noise Audit}
+\InputVFiveTable{tabS6_v5_cloud_concurrency_and_noise.tex}
+\begin{figure*}[!htbp]\centering
+\IncludeVFiveFig{width=0.95\textwidth}{figS4_v5_concurrency_and_memory.pdf}
+\caption{Supplementary Figure S4: (a) Multi-worker FastAPI/Uvicorn HTTP throughput ($C=1\dots 100$); (b) Linux container peak RSS memory relative to the $256$~MiB serverless limit.}
 \end{figure*}
-
-\begin{figure*}[h!]
-\centering
-\IncludeVFiveFig{width=0.95\textwidth}{fig10_v5_supp_memory_and_cloud_latency.pdf}
-\caption{Supplementary Figure S4: (a) Linux container peak RSS memory footprint relative to the strict 256~MiB serverless ceiling; (b) hardware and HTTP serialization latency decomposition from host CPU to live GCP Cloud Run.}
+\begin{figure*}[!htbp]\centering
+\IncludeVFiveFig{width=0.76\textwidth}{figS5_v5_lofo_generalization.pdf}
+\caption{Supplementary Figure S5: Leave-one-family-out (LOFO) recall across unseen SQLi attack families.}
 \end{figure*}
 
 \end{document}

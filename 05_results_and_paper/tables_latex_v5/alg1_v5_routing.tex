@@ -1,0 +1,19 @@
+\begin{algorithm}[!htbp]
+\caption{CASCADE-SQL Bounded Canonicalization, Context-Safe AST Gating, and Strided Two-Stage Routing}
+\label{alg:v5_cascade}
+\footnotesize
+\begin{flushleft}
+\textbf{Input:} Raw input $x$, dialect $d$, thresholds $(\tau_{\mathrm{low}}=0.02, \tau_{\mathrm{high}}=0.65, \tau_2=0.50)$, bounds $(D_{\mathrm{dec}}=4, B_{\max}=8{,}192, D_{\max}=32)$.\\
+\textbf{Output:} Binary SQLi decision $\hat{y} \in \{0,1\}$ and calibrated score $s \in [0,1]$.\\[3pt]
+1:\ \ \textbf{if} $\mathrm{ByteLen}(x) > 16{,}384$ \textbf{then return} $(1,\,1.0)$ \hfill $\triangleright$ Pre-decode byte cap\\
+2:\ \ $\tilde{x} \leftarrow \textsc{CanonicalDecodeBounded}(x, D_{\mathrm{dec}}=4)$ \hfill $\triangleright$ NFKC + URL + HTML + Hex/Unicode\\
+3:\ \ \textbf{if} $\mathrm{ByteLen}(\tilde{x}) > B_{\max}$ \textbf{or} $\textsc{ParenDepth}(\tilde{x}) > D_{\max}$ \textbf{then return} $(1,\,1.0)$ \hfill $\triangleright$ $O(L)$ DoS guard\\
+4:\ \ $(\tilde{x}', v_{\mathrm{ctx}}) \leftarrow \textsc{ContextSafeMitigations}(\tilde{x}, d)$ \hfill $\triangleright$ M1 intra-word apostrophe; M2 strict AST JSONB\\
+5:\ \ \textbf{if} $v_{\mathrm{ctx}} \in \{0,1\}$ \textbf{then return} $(v_{\mathrm{ctx}},\,\mathrm{float}(v_{\mathrm{ctx}}))$\\
+6:\ \ $\mathcal{W} \leftarrow \textsc{StridedWindows}(\tilde{x}', W=256, S=192)$; \quad $p_1 \leftarrow \max_{w \in \mathcal{W}} f_{\theta_1}^{\mathrm{INT8}}(w)$\\
+7:\ \ \textbf{if} $p_1 \ge \tau_{\mathrm{high}}$ \textbf{and} $|\mathcal{W}| = 1$ \textbf{then return} $(1,\,p_1)$ \hfill $\triangleright$ High-confidence SQLi fast-block\\
+8:\ \ \textbf{else if} $p_1 \le \tau_{\mathrm{low}}$ \textbf{and} $\mathcal{G}(\tilde{x}) = 0$ \textbf{then return} $(0,\,p_1)$ \hfill $\triangleright$ Gate-verified benign fast-allow\\
+9:\ \ $p_2 \leftarrow \max_{s \in \textsc{Slices}(\tilde{x}', 256, 192)} f_{\theta_2}^{\mathrm{AST,INT8}}(s, d)$ \hfill $\triangleright$ Multi-slice structural AST verifier\\
+10:\ \textbf{return} $(\mathbb{I}[p_2 \ge \tau_2],\,p_2)$
+\end{flushleft}
+\end{algorithm}

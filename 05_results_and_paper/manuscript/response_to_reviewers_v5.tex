@@ -6,25 +6,27 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\input{metrics_v5_macros.tex}
+\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{../manuscript/metrics_v5_macros.tex}}
 
 \title{\textbf{Point-by-Point Response to Reviewer Critique}\\CASCADE-SQL (\textit{Computers \& Security})}
 \author{Preecha Noiumkar}
 \date{November 2026}
 
 \begin{document}
+\sloppy\setlength{\emergencystretch}{4em}
 \maketitle
 
 We sincerely thank the Reviewer for an exceptionally thorough, candid, and constructive assessment. Every statistical discrepancy, figure-caption misalignment, internal versioning artifact, and methodological concern identified in Groups A--E has been resolved via 100\% real execution from a single frozen configuration (\textbf{CASCADE-SQL}).
 
 \subsection*{1. Resolution of Group A (Internal Consistency, CIs, Exact McNemar $p$-Values, and Figure Alignment)}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Single Frozen System \& Single-JSON Macro Pipeline:} All internal version labels (\texttt{V2}, \texttt{V3}, \texttt{V4}, \texttt{v34-main}) have been removed. Every number in the main text, 8 main tables, and 5 supplementary tables is bound to \texttt{metrics\_v5\_macros.tex}, auto-generated from \texttt{v5\_master\_metrics.json}.
+    \item \textbf{Single Frozen System \& Single-JSON Macro Pipeline:} All internal version labels (\texttt{V2}, \texttt{V3}, \texttt{V4}, \texttt{v34-main}) have been removed. Every number in the main text, 8 main tables, and 5 supplementary tables is bound to \texttt{metrics\_\allowbreak{}v5\_\allowbreak{}macros.tex}, auto-generated from \texttt{v5\_\allowbreak{}master\_\allowbreak{}metrics.json}.
     \item \textbf{Unified $\tau_{\mathrm{low}} \rightarrow \rho \rightarrow \text{Latency}$ Table (Table~2):} Explicitly tabulates every configuration side-by-side: our frozen system ($\tau_{\mathrm{low}}=\FinalTauLow, \tau_{\mathrm{high}}=\FinalTauHigh$, M1+M2+Micro-gate) yields $\rho = \FinalRhoPct$ ($\FinalFastExitPct$ fast-exit), host mean latency $\FinalHostMeanMs$~ms, $\mathrm{FPR}=\FinalFPRPct$, and $F_1=\FinalFOne$.
-    \item \textbf{Statistical Bug Fixes Verified Programmatically:} (i) Char-BiLSTM 95\% CIs now strictly contain their point estimates ($F_1 = 0.9985$ $[0.9977, 0.9991]$, $\mathrm{FPR}=0.00\%$ $[0.00\%, 0.10\%]$), enforced via automated \texttt{assert lo <= point <= hi} gates across all 14 tables; (ii) classification parity (exact two-sided binomial McNemar $p$) is strictly separated from latency differences (paired Wilcoxon $p$), resolving the prior $(b=6,c=6) \Rightarrow p=1.0000$ vs.\ latency $p < 10^{-12}$ conflation; (iii) all 6 main figures and 4 supplementary figures were freshly rendered from \texttt{v5\_master\_metrics.json} with 100\% verified captions, legends (Uniform ECE $\FinalECE$ vs.\ Equal-Mass ACE $\FinalACE$), and cross-references.
+    \item \textbf{Statistical Bug Fixes Verified Programmatically:} (i) Char-BiLSTM 95\% CIs now strictly contain their point estimates ($F_1 = 0.9985$ $[0.9977, 0.9991]$, $\mathrm{FPR}=0.00\%$ $[0.00\%, 0.10\%]$), enforced via automated \texttt{assert lo <= point <= hi} gates across all 14 tables; (ii) classification parity (exact two-sided binomial McNemar $p$) is strictly separated from latency differences (paired Wilcoxon $p$), resolving the prior $(b=6,c=6) \Rightarrow p=1.0000$ vs.\ latency $p < 10^{-12}$ conflation; (iii) all 6 main figures and 4 supplementary figures were freshly rendered from \texttt{v5\_\allowbreak{}master\_\allowbreak{}metrics.json} with 100\% verified captions, legends (Uniform ECE $\FinalECE$ vs.\ Equal-Mass ACE $\FinalACE$), and cross-references.
 \end{itemize}
 
 \subsection*{2. Resolution of Group B (Framing, Pre-Registered Gate Security, and Adaptive White-Box Attack)}
@@ -39,7 +41,7 @@ We sincerely thank the Reviewer for an exceptionally thorough, candid, and const
     \item \textbf{CSIC 2010 Filtering \& Multi-Model Comparison + CRS Sweep (Table~4, Figure~5):} We separated CSIC's $717$ anomalies into $712$ SQLi-bearing requests and $5$ non-SQL fuzzing anomalies, benchmarking CASCADE-SQL ($\CSICSQLiCascRecallPct$ recall, $F_1=\CSICSQLiCascFOne$) directly against TinyBERT-4L ($\CSICSQLiTinyRecallPct$ recall), DistilBERT-6L ($\CSICSQLiDistilRecallPct$ recall), and continuous CRS anomaly thresholds $\theta \in [1,25]$.
     \item \textbf{Symmetric Cross-Source vs.\ Trivial Shortcut Controls (Table~4, Figure~6a):} On unseen external Spider/WikiSQL ($3{,}000$) + PayloadsAllTheThings ($775$), length/entropy logistic regression collapses ($F_1=\SymCSTrivLenFOne$, $\mathrm{FPR}=37.87\%$) and char $n$-gram LR reaches $F_1=\SymCSCharLRFOne$, whereas CASCADE-SQL achieves $F_1=\SymCSCasFOne$ ($\mathrm{AUROC}=\SymCSCasAUROC$).
     \item \textbf{Same-Hardware $1.0$-vCPU / $256$~MiB Container Parity \& Cloud Run RTT (Table~3, Supp.\ Table~S4):} Benchmarked inside identical $1.0$-vCPU Linux containers, CASCADE-SQL runs in $\ContCascadeAIMs$~ms pure AI ($\ContCascadeHTTPMs$~ms HTTP E2E, $\ContCascadeRSSMiB$~MiB RSS) vs.\ TinyBERT-4L at $\ContTinyBERTAIMs$~ms ($\ContTinyBERTRSSMiB$~MiB) and DistilBERT-6L at $\ContDistilBERTAIMs$~ms ($\ContDistilBERTRSSMiB$~MiB, OOM-killed at $256$~MiB). Trans-Pacific Thailand$\rightarrow$\texttt{us-central1} RTT, virtualized vCPU scaling, cold starts, and Always-Free billing caveats are explicitly explained.
-    \item \textbf{Concise Q1 Format + Supplement:} The main manuscript has been streamlined to a focused two-column article (8 tables, 6 figures), moving 5 extended tables and 4 figures to \texttt{CASCADE-SQL\_Supplementary\_V5.pdf}, with dual-validator label-noise analysis ($\kappa=\LabelNoiseKappa$) relegated to Footnote~1 and Supplementary Table~S5.
+    \item \textbf{Concise Q1 Format + Supplement:} The main manuscript has been streamlined to a focused two-column article (8 tables, 6 figures), moving 5 extended tables and 4 figures to \texttt{CASCADE-SQL\_\allowbreak{}Supplementary\_\allowbreak{}V5.pdf}, with dual-validator label-noise analysis ($\kappa=\LabelNoiseKappa$) relegated to Footnote~1 and Supplementary Table~S5.
 \end{itemize}
 
 \end{document}

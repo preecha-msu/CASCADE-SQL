@@ -1,12 +1,14 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage[margin=1in]{geometry}
 \begin{document}
 \section*{Highlights}
 \begin{itemize}
-  \item Cascaded INT8 SQLi proxy verified on Docker and live Google Cloud Run (256 MiB).
-  \item Hardened V4 engine reaches 0.9992 F1 (0.05% FPR) at 0.73 ms single-CPU latency.
-  \item Context-safe AST gates hit 0.00% FPR on PostgreSQL 16 JSONB and MySQL 8.0 ORM.
-  \item Beats official OWASP ModSecurity CRS v4 containers (0.9580 vs 0.6029 mixed F1).
-  \item Cloud Run telemetry confirms 152 RPS, 126.5 MiB RAM, and $0.44/1M metered cost.
+  \item Strided 256-B windows mitigate SQLi prefix-padding truncation up to 4,096 B.
+  \item Uncovers a 5.0\% white-box HotFlip fast-allow bypass in cascaded SQLi models.
+  \item Zero-retraining micro-gate cuts unconstrained and adaptive HotFlip ASR to 0\%.
+  \item Pre-registered AST gates hit 0\% unseen benign FPR with 0\% gate-bypass loss.
+  \item Runs in 0.77 ms on host (1.11 ms in 1-vCPU container, 99.4 MiB peak RSS).
 \end{itemize}
 \end{document}

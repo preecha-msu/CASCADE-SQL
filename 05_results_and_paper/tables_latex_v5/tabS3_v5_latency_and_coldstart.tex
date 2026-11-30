@@ -1,0 +1,10 @@
+\begin{table*}[!htbp]\centering
+\caption{Supplementary Table S3: Additive single-thread latency decomposition, Rust WordPiece tokenization overhead, and 3-tier cold-start measurements.}
+\label{tab:v5_supp_latency}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}\toprule
+\textbf{Model / Tier} & \textbf{Preproc / Tokenizer (ms)} & \textbf{Stage-1 / Encoder (ms)} & \textbf{Stage-2 Amortized (ms)} & \textbf{Total Mean (ms)} & $\boldsymbol{p_{50} / p_{99}}$ \textbf{(ms)} \\\midrule
+CASCADE-SQL (Host 1-Thread) & 0.0102 (Decode+Guards) & 0.6454 & 0.1109 (1.1915 cond.) & 0.7664 & 0.6283 / 3.6410 \\
+TinyBERT-4L INT8 (Host 1-Thread) & 0.1535 (Rust WordPiece) & 3.3987 & --- & 3.5522 & 2.6270 / 10.7784 \\
+DistilBERT-6L INT8 (Host 1-Thread) & 0.2262 (Rust WordPiece) & 23.9395 & --- & 24.1657 & 17.6716 / 74.6523 \\
+Cold-Start: In-Process / Container / Cloud Run & \multicolumn{5}{c}{Lazy Stage-2 ONNX Init: $20.1$~ms (vs.\ $24.8$~ms eager, $-18.8\%$) $|$ Local Container Boot: $710.7$~ms $|$ Scale-from-Zero Cloud Run (incl.\ RTT): $4.2$--$5.1$~s} \\\bottomrule
+\end{tabular}}\end{table*}

@@ -1,0 +1,46 @@
+{
+  "status": "SUCCESS_OVERLEAF_ZIP_AND_5_PDFS_READY",
+  "overleaf_zip": {
+    "file": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v5\\CASCADE-SQL_Overleaf_V5.zip",
+    "entries": 32,
+    "size_kb": 271.2,
+    "sha256": "95a3ddc242e67032e99cc5d61e7387f58aa1d344d49778f9e208b8d985332e64"
+  },
+  "pdfs_created": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "exists_on_disk": true,
+      "pages": 10,
+      "size_kb": 370.2,
+      "max_overfull_pt": 63.04,
+      "sha256": "05c31d7552dd7a44ba870353deb5c5b1499fc084265c0adedf6fbc05c5f39b43"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "exists_on_disk": true,
+      "pages": 4,
+      "size_kb": 299.6,
+      "max_overfull_pt": 277.45,
+      "sha256": "f6328ac37cb4171303cbc800ef53cd8daeb4745032429575debf79664c881d0b"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "exists_on_disk": true,
+      "pages": 2,
+      "size_kb": 168.6,
+      "max_overfull_pt": 94.33,
+      "sha256": "bca3a46d805f18c7f2fc57b9d59f87842ff9e4c6921e25f8c182e99e1af28995"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "exists_on_disk": true,
+      "pages": 1,
+      "size_kb": 21.7,
+      "max_overfull_pt": 0.0,
+      "sha256": "e693fa59a4272be1083d1075cbe252f5bd2cec29a03cb3174f6524cc54a68b99"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "exists_on_disk": true,
+      "pages": 1,
+      "size_kb": 102.1,
+      "max_overfull_pt": 3.75,
+      "sha256": "39df6233528822c37f583a0908219ea9d643738c84f64b85fdd23fd446ef2135"
+    }
+  }
+}

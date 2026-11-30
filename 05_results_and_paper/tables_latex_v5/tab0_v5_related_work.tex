@@ -1,0 +1,22 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Architectural and security comparison of inline SQL injection detection paradigms across canonicalization, truncation resilience, dialect safety, adaptive white-box robustness, and serverless container resource constraints.}
+\label{tab:v5_related}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{System / Paradigm} & \textbf{Bounded Multi-Layer Decode} & \textbf{Prefix-Padding Defense} & \textbf{Dialect AST Gate (JSONB/Apos.)} & \textbf{Adaptive White-Box Defense} & \textbf{1-vCPU AI Latency} & \textbf{Fits 256 MiB Container?} \\
+\midrule
+OWASP ModSecurity CRS v4 (PL1 / PL2) & Partial (PL-dependent) & Full scan (regex) & None ($>28\%$ PL2 FPR) & Rule-evasion brittle & $3.76$--$4.58$ ms (HTTP) & Yes ($53$--$60$ MiB) \\
+Lexical Fingerprinting (\texttt{libinjection}) & Single-pass & Token cap (5 tokens) & None (FPs on prose quotes) & Comment/scientific bypass & $<0.10$ ms (in-proc) & Yes ($<30$ MiB) \\
+Standalone Grammar Parser (\texttt{sqlglot}) & None & Full parse ($O(L^2)$ risk) & Syntax only ($18.15\%$ FPR) & Tautology-blind & $0.13$ ms (host) & Yes ($54$ MiB) \\
+Single-Stage Char-BiLSTM + Attention & None / 1-layer & Fixed window ($0\%$ @ $\ge 256$ B) & None & Vulnerable to tail pad & $6.29$ ms (host FP32) & Marginal ($\sim 140$ MiB) \\
+DistilBERT-6L (INT8 ONNX, $L \le 128$) & Subword WordPiece & Truncated ($0\%$ @ $\ge 512$ B) & Implicit contextual & Gradient token-swap risk & $11.16$ ms ($47.2$ ms host) & \textbf{No} (OOM; $282.2$ MiB) \\
+TinyBERT-4L (INT8 ONNX, $L \le 128$) & Subword WordPiece & Truncated ($0\%$ @ $\ge 512$ B) & Implicit contextual & Gradient token-swap risk & $2.13$ ms ($3.51$ ms host) & Yes ($150.6$ MiB) \\
+Unguarded Early-Exit Cascade & 1-layer & Strided Stage-1 only & None & \textbf{Vulnerable} ($5.0\%$ HotFlip) & $0.98$ ms & Yes ($<100$ MiB) \\
+\midrule
+\textbf{CASCADE-SQL (This Work)} & \textbf{Yes ($D_{\mathrm{dec}}=4$ + NFKC)} & \textbf{Strided S1+S2 ($100\%$ @ 4 KB)} & \textbf{Pre-registered M1 \& M2 AST} & \textbf{Micro-Gate ($0.0\%$ Adaptive ASR)} & \textbf{$\ContCascadeAIMs$ ms ($\FinalHostMeanMs$ ms host)} & \textbf{Yes ($\ContCascadeRSSMiB$ MiB RSS)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
