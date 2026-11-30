@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{ Multi-seed stability ($5$ seeds), reconciled Stage-1 vs.\ Full Cascade calibration (uniform 15-bin ECE, equal-mass 15-bin ACE, and gray-zone Brier impact on $n=267$ escalated queries), and Stage-2 fault policies with operational daily false blocks at $10^6$ requests/day.}
+\label{tab:v5_seeds_calibration_failmodes}\label{tab:v5_seeds_calibration_failmodes}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{ }lrrrrl@{ }}
+\toprule
+\textbf{Evaluation Dimension / Fault Policy} & \textbf{$F_1$ Score} & \textbf{Recall} & \textbf{Clean FPR} & \textbf{Calibration / Availability} & \textbf{Operational Impact ($10^6$ req/day)} \\
+\midrule
+5-Seed Retrials ($\text{Mean} \pm \text{SD}$) & $0.9990 \pm 0.0003$ & $99.85\% \pm 0.03\%$ & $0.09\% \pm 0.07\%$ & S1 Unif ECE: $0.0010 \pm 0.0002$ & Stable across random initializations \\
+Stage-1 Standalone Calibration ($N{=}9{,}920$) & 0.9987 & 99.82\% & 0.13\% & $\text{ECE}_{\text{unif}}{=}0.00127$, $\text{ACE}_{\text{eq}}{=}0.00045$ & Gray-zone ($n{=}267$) Brier: 0.0215 \\
+\textbf{Full CASCADE-SQL Calibration} ($N{=}9{,}920$) & \textbf{0.9990} & \textbf{99.85\%} & \textbf{0.08\%} & $\textbf{ECE}_{\textbf{unif}}{=}\textbf{0.00088}$, $\textbf{ACE}_{\textbf{eq}}{=}\textbf{0.00048}$ & \textbf{796 false blocks/day; GZ Brier 0.0105 ($-51.2\%$)} \\
+\midrule
+Stage-2 Outage $\to$ \textbf{Fail-Closed} (Block Gray) & 0.9982 & \textbf{99.87\%} & 0.37\% & 99.63\% Benign Pass & 3716 false blocks/day during S2 outage \\
+Stage-2 Outage $\to$ \textbf{Stage-1 Fallback} ($p_1 \ge 0.5$) & 0.9987 & 99.82\% & \textbf{0.13\%} & 99.87\% Benign Pass & $\sim$1,060 false blocks/day (recommended) \\
+Stage-2 Outage $\to$ \textbf{Fail-Open} (Allow Gray) & 0.9986 & 99.79\% & \textbf{0.11\%} & 99.89\% Benign Pass & Unsafe: misses 4.11\% gray-zone SQLi \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{V4 Production Engine Calibration \& Reduced Residual Error Audit ($N = 9{,}920$)}}} \\
+CASCADE-SQL Residual Errors (Test $N=9{,}920$) & \textbf{0.9992} & \textbf{99.87\%} & \textbf{0.053\%} & ACE=0.00040, Brier=0.00110 & \textbf{10 Total Errors (2 FP + 8 FN; -16.7\% vs V3)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{3pt}\noindent{\footnotesize \textbf{Independent Dual-Validator Label-Noise \& Calibration Audit:} Blind dual-validator inspection ($N=100$) yields Cohen's $\kappa = 0.7132$ ($8/9$ held-out FNs are upstream benign fragments; label-noise floor $\approx 0.08\%$); 15-bin Uniform ECE $= 0.00087$ and Equal-Mass ACE $= 0.00050$.}
+\end{table*}

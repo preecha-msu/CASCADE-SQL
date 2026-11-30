@@ -1,21 +1,24 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Architectural and security comparison of inline SQL injection detection paradigms across canonicalization, truncation resilience, dialect safety, adaptive white-box robustness, and serverless container resource constraints.}
-\label{tab:v5_related}
+\caption{ Architectural and methodological comparison of SQL injection defense paradigms across deployment and adversarial dimensions.}
+\label{tab:v5_related_work}\label{tab:v5_related_work}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
+\begin{tabular}{@{ }lllllll@{ }}
 \toprule
-\textbf{System / Paradigm} & \textbf{Bounded Multi-Layer Decode} & \textbf{Prefix-Padding Defense} & \textbf{Dialect AST Gate (JSONB/Apos.)} & \textbf{Adaptive White-Box Defense} & \textbf{1-vCPU AI Latency} & \textbf{Fits 256 MiB Container?} \\
+\textbf{Defense Paradigm / Work} & \textbf{Representation} & \textbf{AST Context} & \textbf{Long-Input Mode} & \textbf{1-Core CPU Latency} & \textbf{White-Box / DB Audit} & \textbf{External OOD / CSIC} \\
 \midrule
-OWASP ModSecurity CRS v4 (PL1 / PL2) & Partial (PL-dependent) & Full scan (regex) & None ($>28\%$ PL2 FPR) & Rule-evasion brittle & $3.76$--$4.58$ ms (HTTP) & Yes ($53$--$60$ MiB) \\
-Lexical Fingerprinting (\texttt{libinjection}) & Single-pass & Token cap (5 tokens) & None (FPs on prose quotes) & Comment/scientific bypass & $<0.10$ ms (in-proc) & Yes ($<30$ MiB) \\
-Standalone Grammar Parser (\texttt{sqlglot}) & None & Full parse ($O(L^2)$ risk) & Syntax only ($18.15\%$ FPR) & Tautology-blind & $0.13$ ms (host) & Yes ($54$ MiB) \\
-Single-Stage Char-BiLSTM + Attention & None / 1-layer & Fixed window ($0\%$ @ $\ge 256$ B) & None & Vulnerable to tail pad & $6.29$ ms (host FP32) & Marginal ($\sim 140$ MiB) \\
-DistilBERT-6L (INT8 ONNX, $L \le 128$) & Subword WordPiece & Truncated ($0\%$ @ $\ge 512$ B) & Implicit contextual & Gradient token-swap risk & $11.16$ ms ($47.2$ ms host) & \textbf{No} (OOM; $282.2$ MiB) \\
-TinyBERT-4L (INT8 ONNX, $L \le 128$) & Subword WordPiece & Truncated ($0\%$ @ $\ge 512$ B) & Implicit contextual & Gradient token-swap risk & $2.13$ ms ($3.51$ ms host) & Yes ($150.6$ MiB) \\
-Unguarded Early-Exit Cascade & 1-layer & Strided Stage-1 only & None & \textbf{Vulnerable} ($5.0\%$ HotFlip) & $0.98$ ms & Yes ($<100$ MiB) \\
+Signature WAF (OWASP CRS v4 PL1/PL2) & Regex rules + score & None & Full scan & 0.10--0.11\,ms & Rule bypass known & CSIC + 3 OOD \\
+Pure AST Validator (\texttt{sqlglot} wrapped) & Dialect SQL AST & Explicit AST & Full scan & 0.45\,ms & Apostrophe FP (18.8\%) & Evaluated \\
+Character CNN / BiLSTM [6, 7] & Fixed char tensor & None & Truncated ($L\le 256$) & 0.70--11.67\,ms & Prefix-pad bypass & Single-corpus \\
+Token/AST Graph SVM (SQLiGoT) & Token graph & Graph degrees & Full parse per query & Multi-ms CPU & Static black-box & In-domain split \\
+Pretrained TinyBERT / DistilBERT INT8 & WordPiece tokens & Self-attention & Truncated ($L\le 128/512$) & 2.66--50.57\,ms & High compute/RAM & Evaluated \\
 \midrule
-\textbf{CASCADE-SQL (This Work)} & \textbf{Yes ($D_{\mathrm{dec}}=4$ + NFKC)} & \textbf{Strided S1+S2 ($100\%$ @ 4 KB)} & \textbf{Pre-registered M1 \& M2 AST} & \textbf{Micro-Gate ($0.0\%$ Adaptive ASR)} & \textbf{$\ContCascadeAIMs$ ms ($\FinalHostMeanMs$ ms host)} & \textbf{Yes ($\ContCascadeRSSMiB$ MiB RSS)} \\
+\textbf{CASCADE-SQL (Ours, V3)} & \textbf{Strided bytes + AST} & \textbf{Selective Stage-2} & \textbf{Strided ($W{=}256, S{=}192$)} & \textbf{0.73\,ms (p99 2.09\,ms)} & \textbf{HotFlip + SQLite DB} & \textbf{CSIC + 3 OOD + Cross-Src} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{V4 Production Container \& Live Managed Serverless Benchmark Verification}}} \\
+\textbf{CASCADE-SQL (Ours)} & 4L Decode + M1/M2 + INT8 CNN-BiLSTM + Lazy AST & \textbf{0.9992} (0.05\% FPR) & \textbf{0.728 ms} (0.995 ms Docker) & Live PG16/MySQL8 + GCP Cloud Run (\textbf{\$0.44/1M}) & --- & --- \\
 \bottomrule
 \end{tabular}%
 }

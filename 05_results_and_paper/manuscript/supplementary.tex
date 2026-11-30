@@ -1,65 +1,47 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=1.9cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{xurl}
-\usepackage{hyperref}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xurl,hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
-
 \IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{../manuscript/metrics_v5_macros.tex}}
-\newcommand{\InputVFiveTable}[1]{\IfFileExists{tables_latex_v5/#1}{\input{tables_latex_v5/#1}}{\input{../tables_latex_v5/#1}}}
-\newcommand{\IncludeVFiveFig}[2]{\IfFileExists{figures_pdf_v5/#2}{\includegraphics[#1]{figures_pdf_v5/#2}}{\includegraphics[#1]{../figures_pdf_v5/#2}}}
-
-\title{\textbf{Supplementary Material}\\CASCADE-SQL: Empirical Analysis of Fast-Allow Score Suppression, Truncation Bypasses, and Zero-Retraining Structural Mitigations in Cascaded SQL Injection Defense}
-\author{Preecha Noiumkar\\Department of Computer Science, Faculty of Informatics, Mahasarakham University}
+\title{\textbf{Supplementary Reproducibility Appendix}\\CASCADE-SQL: Complete CRS Threshold Sweep and Canonical Decoder Depth Audit}
+\author{Preecha Noiumkar\\Research Center of Information Technology for the Future,\\Department of Information Technology, Faculty of Informatics, Mahasarakham University}
 \date{}
-
 \begin{document}
-\sloppy\setlength{\emergencystretch}{3em}
+\sloppy\setlength{\emergencystretch}{4em}
 \maketitle
+All 14 primary tables (Algorithm~1 and Tables~0--12) and all 10 vector figures (Figures~1--10) are embedded directly in the full-length main manuscript. This appendix provides the complete 13-point continuous OWASP CRS v4 anomaly-threshold sweep ($\theta \in [1,25]$) and the 5-level canonical decoder depth table ($D_{\mathrm{dec}} \in \{0,\dots,4\}$).
 
-This Supplementary Material preserves all extended experimental tables (Supplementary Tables~S1--S6) and diagnostic vector figures (Supplementary Figures~S1--S5) in full detail, synchronized from the single frozen master log (\texttt{v5\_master\_metrics.json}).
+\section*{S1. Complete 13-Point OWASP CRS v4 Anomaly Threshold Sweep ($N=9{,}920$)}
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{lcccc}\toprule\textbf{Operating Point} & \textbf{Recall (TPR)} & \textbf{FPR} & \textbf{Precision} & $\boldsymbol{F_1}$ \\\midrule
+OWASP CRS v4 ($\theta = 1$) & 95.06\% & 28.48\% & 84.50\% & 0.8947 \\
+OWASP CRS v4 ($\theta = 3$) & 95.06\% & 28.48\% & 84.50\% & 0.8947 \\
+OWASP CRS v4 ($\theta = 4$) & 93.22\% & 28.45\% & 84.25\% & 0.8851 \\
+OWASP CRS v4 ($\theta = 5$) & 91.16\% & 6.42\% & 95.86\% & 0.9345 \\
+OWASP CRS v4 ($\theta = 7$) & 88.22\% & 5.10\% & 96.58\% & 0.9221 \\
+OWASP CRS v4 ($\theta = 8$) & 80.88\% & 0.74\% & 99.44\% & 0.8921 \\
+OWASP CRS v4 ($\theta = 9$) & 79.71\% & 0.72\% & 99.45\% & 0.8850 \\
+OWASP CRS v4 ($\theta = 10$) & 78.06\% & 0.00\% & 100.00\% & 0.8768 \\
+OWASP CRS v4 ($\theta = 12$) & 71.86\% & 0.00\% & 100.00\% & 0.8363 \\
+OWASP CRS v4 ($\theta = 14$) & 55.15\% & 0.00\% & 100.00\% & 0.7109 \\
+OWASP CRS v4 ($\theta = 15$) & 53.23\% & 0.00\% & 100.00\% & 0.6948 \\
+OWASP CRS v4 ($\theta = 18$) & 21.28\% & 0.00\% & 100.00\% & 0.3509 \\
+OWASP CRS v4 ($\theta = 20$) & 17.13\% & 0.00\% & 100.00\% & 0.2925 \\
+OWASP CRS v4 ($\theta = 25$) & 0.15\% & 0.00\% & 100.00\% & 0.0029 \\
+\midrule
+\textbf{CASCADE-SQL (Frozen Final)} & \textbf{\VFiveStridedRecallPct} & \textbf{\VFiveStridedFPRPct} & \textbf{99.93\%} & \textbf{\VFiveStridedFOne} \\
+\bottomrule\end{tabular}\end{table}
 
-\section*{S1. Class Imbalance, Multi-Seed Stability, and 5-Fold Group Cross-Validation}
-\InputVFiveTable{tabS1_v5_imbalance_seeds_cv.tex}
-\begin{figure*}[!htbp]\centering
-\IncludeVFiveFig{width=0.95\textwidth}{figS3_v5_cv_and_threshold_heatmap.pdf}
-\caption{Supplementary Figure S3: (a) 5-fold AST-template GroupKFold stability; (b) $(\tau_{\mathrm{low}}, \tau_{\mathrm{high}})$ router threshold sensitivity heatmap.}
-\end{figure*}
-
-\section*{S2. Canonical Decoder Depth, Stage-Wise Latency, and Cold-Start Breakdown}
-\InputVFiveTable{tabS2_v5_decoder_ablation.tex}
-\InputVFiveTable{tabS3_v5_latency_and_coldstart.tex}
-\begin{figure*}[!htbp]\centering
-\IncludeVFiveFig{width=0.95\textwidth}{figS1_v5_latency_and_coldstart.pdf}
-\caption{Supplementary Figure S1: (a) Exact additive stage-wise latency breakdown on $N=9{,}920$; (b) eager vs.\ lazy Stage-2 cold-start initialization ($-18.8\%$).}
-\end{figure*}
-
-\clearpage
-\section*{S3. Probability Calibration, Continuous CRS Sweep, and SHAP AST Attributions}
-\InputVFiveTable{tabS4_v5_crs_sweep_and_calibration.tex}
-\InputVFiveTable{tabS5_v5_shap_ast_attributions.tex}
-\begin{figure*}[!htbp]\centering
-\IncludeVFiveFig{width=0.95\textwidth}{figS2_v5_calibration_and_imbalance.pdf}
-\caption{Supplementary Figure S2: (a) 15-bin uniform ECE, equal-mass ACE, and Brier score; (b) Bayesian prior-shift precision and $F_1$ across $100{:}1$--$10{,}000{:}1$.}
-\end{figure*}
-
-\clearpage
-\section*{S4. Multi-Worker Concurrency, Container Memory, LOFO, and Label-Noise Audit}
-\InputVFiveTable{tabS6_v5_cloud_concurrency_and_noise.tex}
-\begin{figure*}[!htbp]\centering
-\IncludeVFiveFig{width=0.95\textwidth}{figS4_v5_concurrency_and_memory.pdf}
-\caption{Supplementary Figure S4: (a) Multi-worker FastAPI/Uvicorn HTTP throughput ($C=1\dots 100$); (b) Linux container peak RSS memory relative to the $256$~MiB serverless limit.}
-\end{figure*}
-\begin{figure*}[!htbp]\centering
-\IncludeVFiveFig{width=0.76\textwidth}{figS5_v5_lofo_generalization.pdf}
-\caption{Supplementary Figure S5: Leave-one-family-out (LOFO) recall across unseen SQLi attack families.}
-\end{figure*}
-
+\section*{S2. Monotonic Multi-Layer Canonical Decoder Depth Sweep ($N=400$)}
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{lcccccc}\toprule\textbf{Depth} & \textbf{1-Layer} & \textbf{2-Layer} & \textbf{3-Layer} & \textbf{4-Layer} & \textbf{Overall Recall} & \textbf{Mean (ms)} \\\midrule
+$D_{\mathrm{dec}} = 0$ & 86.0\% & 100.0\% & 100.0\% & 100.0\% & 96.50\% & 1.1188 \\
+$D_{\mathrm{dec}} = 1$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6785 \\
+$D_{\mathrm{dec}} = 2$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6853 \\
+$D_{\mathrm{dec}} = 3$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6847 \\
+$D_{\mathrm{dec}} = 4$ & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.00\% & 0.6781 \\
+\bottomrule\end{tabular}\end{table}
 \end{document}

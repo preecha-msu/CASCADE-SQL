@@ -1,0 +1,45 @@
+{
+  "step": "STEP_5_FULL_27PLUS_PAGE_MANUSCRIPT_AND_OVERLEAF_ZIP_COMPLETE",
+  "overleaf_zip_entries": 32,
+  "overleaf_zip_kb": 357.0,
+  "overleaf_zip_sha16": "868de65f9b998df5",
+  "full_v5_zip_mb": 471.53,
+  "pdfs": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "pages": 30,
+      "size_kb": 1042.4,
+      "max_overfull_pt": 0.0,
+      "tounicode": true,
+      "sha16": "9e24c3bc224a709b"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "pages": 1,
+      "size_kb": 161.7,
+      "max_overfull_pt": 0.0,
+      "tounicode": true,
+      "sha16": "2b5fcbc2dfa93b10"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "pages": 2,
+      "size_kb": 168.6,
+      "max_overfull_pt": 0.0,
+      "tounicode": true,
+      "sha16": "5df410ed863a00f2"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "pages": 1,
+      "size_kb": 21.7,
+      "max_overfull_pt": 0.0,
+      "tounicode": false,
+      "sha16": "105a5f018ffa39ac"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "pages": 1,
+      "size_kb": 81.8,
+      "max_overfull_pt": 0.0,
+      "tounicode": true,
+      "sha16": "61e46d40aa8ee4e4"
+    }
+  },
+  "v4_untouched_sha16": "88a6216688b09d50"
+}

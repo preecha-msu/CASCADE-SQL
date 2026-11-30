@@ -32,21 +32,38 @@ I.~S. Crespo-Mart{\'i}nez, A.~Campazas-Vega, {\'A}.~M. Guerrero-Higueras,
 \newblock \href {https://doi.org/10.1016/j.cose.2023.103093}
   {\path{doi:10.1016/j.cose.2023.103093}}.
 
+\bibitem{jonas2019serverless}
+E.~Jonas, J.~Schleier-Smith, V.~Sreekanti, C.-C. Tsai, A.~Khandelwal, Q.~Pu,
+  V.~Shankar, J.~Carreira, K.~Krauth, N.~Yadwadkar, et~al., Cloud programming
+  simplified: A {Berkeley} view on serverless computing, arXiv preprint
+  arXiv:1902.03383 (2019).
+
+\bibitem{shahrad2020serverless}
+M.~Shahrad, R.~Fonseca, I.~Goiri, G.~Chaudhry, P.~Batum, J.~Cooke, E.~Laureano,
+  C.~Tresness, M.~Russinovich, R.~Bianchini, Serverless in the wild:
+  Characterizing and optimizing the serverless workload at a large cloud
+  provider, in: Proceedings of the 2020 USENIX Annual Technical Conference
+  (USENIX ATC 20), 2020, pp. 205--218.
+
 \bibitem{owaspcrs2024}
 {OWASP Foundation}, {OWASP} {ModSecurity} core rule set ({CRS}) v4
   documentation, \url{https://coreruleset.org/} (2024).
-
-\bibitem{boyd2004sqlrand}
-S.~W. Boyd, A.~D. Keromytis, {SQLrand}: Preventing {SQL} injection attacks, in:
-  Applied Cryptography and Network Security (ACNS), Vol. 3089 of Lecture Notes
-  in Computer Science, 2004, pp. 292--302.
-\newblock \href {https://doi.org/10.1007/978-3-540-24852-1_21}
-  {\path{doi:10.1007/978-3-540-24852-1_21}}.
 
 \bibitem{noiumkar2012iptables}
 P.~Noiumkar, The {SQL} injection attacking prevention applying the design
   techniques of {IPTABLES}, Journal of Convergence Information Technology
   (JCIT) 7~(22) (2012).
+
+\bibitem{galbreath2013libinj}
+N.~Galbreath, libinjection: {C/Python} lexical analyzer for {SQL} injection and
+  {XSS} detection, \url{https://github.com/libinjection/libinjection} (2013).
+
+\bibitem{appelt2018mlwaf}
+D.~Appelt, C.~D. Nguyen, A.~Panichella, L.~C. Briand, A machine-learning-driven
+  evolutionary approach for testing web application firewalls, IEEE
+  Transactions on Reliability 67~(3) (2018) 733--757.
+\newblock \href {https://doi.org/10.1109/TR.2018.2805763}
+  {\path{doi:10.1109/TR.2018.2805763}}.
 
 \bibitem{demetrio2020wafamole}
 L.~Demetrio, A.~Valenza, G.~Costa, G.~Lagorio, {WAF-A-MoLE}: Evading web
@@ -55,13 +72,6 @@ L.~Demetrio, A.~Valenza, G.~Costa, G.~Lagorio, {WAF-A-MoLE}: Evading web
   1745--1752.
 \newblock \href {https://doi.org/10.1145/3341105.3373962}
   {\path{doi:10.1145/3341105.3373962}}.
-
-\bibitem{demetrio2021adv_waf}
-L.~Demetrio, S.~E. Coull, B.~Biggio, G.~Lagorio, A.~Armando, F.~Roli,
-  Adversarial {EXEmples}: A survey and experimental evaluation of practical
-  attacks on machine learning for windows malware detection, ACM Transactions
-  on Privacy and Security 24~(4) (2021) 1--31.
-\newblock \href {https://doi.org/10.1145/3473039} {\path{doi:10.1145/3473039}}.
 
 \bibitem{jiao2020tinybert}
 X.~Jiao, Y.~Yin, L.~Shang, X.~Jiang, X.~Chen, L.~Li, F.~Wang, Q.~Liu,
@@ -75,6 +85,75 @@ X.~Jiao, Y.~Yin, L.~Shang, X.~Jiang, X.~Chen, L.~Li, F.~Wang, Q.~Liu,
 V.~Sanh, L.~Debut, J.~Chaumond, T.~Wolf, {DistilBERT}, a distilled version of
   {BERT}: Smaller, faster, cheaper and lighter, arXiv preprint arXiv:1910.01108
   (2019).
+
+\bibitem{arp2022dos_donts}
+D.~Arp, E.~Quiring, F.~Pendlebury, A.~Warnecke, F.~Pierazzi, C.~Wressnegger,
+  L.~Cavallaro, K.~Rieck, Dos and don'ts of machine learning in computer
+  security, in: Proceedings of the 31st USENIX Security Symposium (USENIX
+  Security 22), 2022, pp. 3971--3988.
+
+\bibitem{pendlebury2019tesseract}
+F.~Pendlebury, F.~Pierazzi, R.~Jordaney, J.~Kinder, L.~Cavallaro, {TESSERACT}:
+  Eliminating experimental bias in malware classification across space and
+  time, in: Proceedings of the 28th USENIX Security Symposium (USENIX Security
+  19), 2019, pp. 729--746.
+
+\bibitem{gimenez2010csic}
+C.~T. Gim{\'e}nez, A.~P. Villegas, G.~{\'A}. Mara{\~n}{\'o}n, {HTTP} data set
+  {CSIC} 2010, Information Security Institute of CSIC (Spanish Research
+  National Council) (2010).
+
+\bibitem{ebrahimi2018hotflip}
+J.~Ebrahimi, A.~Rao, D.~Lowd, D.~Dou, {HotFlip}: White-box adversarial examples
+  for text classification, in: Proceedings of the 56th Annual Meeting of the
+  Association for Computational Linguistics (ACL), 2018, pp. 31--36.
+\newblock \href {https://doi.org/10.18653/v1/P18-2006}
+  {\path{doi:10.18653/v1/P18-2006}}.
+
+\bibitem{tramer2020adaptive}
+F.~Tram{\`e}r, N.~Carlini, W.~Brendel, A.~Madry, On adaptive attacks to
+  adversarial example defenses, in: Advances in Neural Information Processing
+  Systems (NeurIPS), Vol.~33, 2020, pp. 1633--1645.
+
+\bibitem{boyd2004sqlrand}
+S.~W. Boyd, A.~D. Keromytis, {SQLrand}: Preventing {SQL} injection attacks, in:
+  Applied Cryptography and Network Security (ACNS), Vol. 3089 of Lecture Notes
+  in Computer Science, 2004, pp. 292--302.
+\newblock \href {https://doi.org/10.1007/978-3-540-24852-1_21}
+  {\path{doi:10.1007/978-3-540-24852-1_21}}.
+
+\bibitem{buehrer2005parse}
+G.~Buehrer, B.~W. Weide, P.~A.~G. Sivilotti, Using parse tree validation to
+  prevent {SQL} injection attacks, in: Proceedings of the 5th International
+  Workshop on Software Engineering and Middleware (SEM), 2005, pp. 106--113.
+\newblock \href {https://doi.org/10.1145/1108473.1108496}
+  {\path{doi:10.1145/1108473.1108496}}.
+
+\bibitem{kar2016sqligot}
+D.~Kar, S.~Panigrahi, S.~Sundararajan, {SQLiGoT}: Detecting {SQL} injection
+  attacks using graph of tokens and {SVM}, Computers \& Security 60 (2016)
+  206--225.
+\newblock \href {https://doi.org/10.1016/j.cose.2016.04.005}
+  {\path{doi:10.1016/j.cose.2016.04.005}}.
+
+\bibitem{tang2020sqli_mlp}
+P.~Tang, W.~Qiu, Z.~Huang, H.~Lian, G.~Liu, Detection of {SQL} injection based
+  on artificial neural network, Knowledge-Based Systems 190 (2020) 105528.
+\newblock \href {https://doi.org/10.1016/j.knosys.2020.105528}
+  {\path{doi:10.1016/j.knosys.2020.105528}}.
+
+\bibitem{jacob2018quantization}
+B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam,
+  D.~Kalenichenko, Quantization and training of neural networks for efficient
+  integer-arithmetic-only inference, in: Proceedings of the IEEE Conference on
+  Computer Vision and Pattern Recognition (CVPR), 2018, pp. 2704--2713.
+\newblock \href {https://doi.org/10.1109/CVPR.2018.00286}
+  {\path{doi:10.1109/CVPR.2018.00286}}.
+
+\bibitem{onnxruntime2021}
+{ONNX Runtime Developers}, {ONNX Runtime}: Cross-platform, high performance
+  {ML} inferencing and training accelerator, \url{https://onnxruntime.ai/}
+  (2021).
 
 \bibitem{viola2001cascade}
 P.~Viola, M.~Jones, Rapid object detection using a boosted cascade of simple
@@ -97,74 +176,17 @@ J.~Xin, R.~Tang, J.~Lee, Y.~Yu, J.~Lin, {DeeBERT}: Dynamic early exiting for
 \newblock \href {https://doi.org/10.18653/v1/2020.acl-main.204}
   {\path{doi:10.18653/v1/2020.acl-main.204}}.
 
-\bibitem{arp2022dos_donts}
-D.~Arp, E.~Quiring, F.~Pendlebury, A.~Warnecke, F.~Pierazzi, C.~Wressnegger,
-  L.~Cavallaro, K.~Rieck, Dos and don'ts of machine learning in computer
-  security, in: Proceedings of the 31st USENIX Security Symposium (USENIX
-  Security 22), 2022, pp. 3971--3988.
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, K.~Q. Weinberger, On calibration of modern neural
+  networks, in: Proceedings of the 34th International Conference on Machine
+  Learning (ICML), Vol.~70, 2017, pp. 1321--1330.
 
-\bibitem{pendlebury2019tesseract}
-F.~Pendlebury, F.~Pierazzi, R.~Jordaney, J.~Kinder, L.~Cavallaro, {TESSERACT}:
-  Eliminating experimental bias in malware classification across space and
-  time, in: Proceedings of the 28th USENIX Security Symposium (USENIX Security
-  19), 2019, pp. 729--746.
-
-\bibitem{ebrahimi2018hotflip}
-J.~Ebrahimi, A.~Rao, D.~Lowd, D.~Dou, {HotFlip}: White-box adversarial examples
-  for text classification, in: Proceedings of the 56th Annual Meeting of the
-  Association for Computational Linguistics (ACL), 2018, pp. 31--36.
-\newblock \href {https://doi.org/10.18653/v1/P18-2006}
-  {\path{doi:10.18653/v1/P18-2006}}.
-
-\bibitem{tramer2020adaptive}
-F.~Tram{\`e}r, N.~Carlini, W.~Brendel, A.~Madry, On adaptive attacks to
-  adversarial example defenses, in: Advances in Neural Information Processing
-  Systems (NeurIPS), Vol.~33, 2020, pp. 1633--1645.
-
-\bibitem{gimenez2010csic}
-C.~T. Gim{\'e}nez, A.~P. Villegas, G.~{\'A}. Mara{\~n}{\'o}n, {HTTP} data set
-  {CSIC} 2010, Information Security Institute of CSIC (Spanish Research
-  National Council) (2010).
-
-\bibitem{jonas2019serverless}
-E.~Jonas, J.~Schleier-Smith, V.~Sreekanti, C.-C. Tsai, A.~Khandelwal, Q.~Pu,
-  V.~Shankar, J.~Carreira, K.~Krauth, N.~Yadwadkar, et~al., Cloud programming
-  simplified: A {Berkeley} view on serverless computing, arXiv preprint
-  arXiv:1902.03383 (2019).
-
-\bibitem{shahrad2020serverless}
-M.~Shahrad, R.~Fonseca, I.~Goiri, G.~Chaudhry, P.~Batum, J.~Cooke, E.~Laureano,
-  C.~Tresness, M.~Russinovich, R.~Bianchini, Serverless in the wild:
-  Characterizing and optimizing the serverless workload at a large cloud
-  provider, in: Proceedings of the 2020 USENIX Annual Technical Conference
-  (USENIX ATC 20), 2020, pp. 205--218.
-
-\bibitem{appelt2018mlwaf}
-D.~Appelt, C.~D. Nguyen, A.~Panichella, L.~C. Briand, A machine-learning-driven
-  evolutionary approach for testing web application firewalls, IEEE
-  Transactions on Reliability 67~(3) (2018) 733--757.
-\newblock \href {https://doi.org/10.1109/TR.2018.2805763}
-  {\path{doi:10.1109/TR.2018.2805763}}.
-
-\bibitem{buehrer2005parse}
-G.~Buehrer, B.~W. Weide, P.~A.~G. Sivilotti, Using parse tree validation to
-  prevent {SQL} injection attacks, in: Proceedings of the 5th International
-  Workshop on Software Engineering and Middleware (SEM), 2005, pp. 106--113.
-\newblock \href {https://doi.org/10.1145/1108473.1108496}
-  {\path{doi:10.1145/1108473.1108496}}.
-
-\bibitem{jacob2018quantization}
-B.~Jacob, S.~Kligys, B.~Chen, M.~Zhu, M.~Tang, A.~Howard, H.~Adam,
-  D.~Kalenichenko, Quantization and training of neural networks for efficient
-  integer-arithmetic-only inference, in: Proceedings of the IEEE Conference on
-  Computer Vision and Pattern Recognition (CVPR), 2018, pp. 2704--2713.
-\newblock \href {https://doi.org/10.1109/CVPR.2018.00286}
-  {\path{doi:10.1109/CVPR.2018.00286}}.
-
-\bibitem{onnxruntime2021}
-{ONNX Runtime Developers}, {ONNX Runtime}: Cross-platform, high performance
-  {ML} inferencing and training accelerator, \url{https://onnxruntime.ai/}
-  (2021).
+\bibitem{demetrio2021adv_waf}
+L.~Demetrio, S.~E. Coull, B.~Biggio, G.~Lagorio, A.~Armando, F.~Roli,
+  Adversarial {EXEmples}: A survey and experimental evaluation of practical
+  attacks on machine learning for windows malware detection, ACM Transactions
+  on Privacy and Security 24~(4) (2021) 1--31.
+\newblock \href {https://doi.org/10.1145/3473039} {\path{doi:10.1145/3473039}}.
 
 \bibitem{sqlmap2024}
 B.~Damele, M.~Stampar, sqlmap: Automatic {SQL} injection and database takeover
@@ -174,35 +196,6 @@ B.~Damele, M.~Stampar, sqlmap: Automatic {SQL} injection and database takeover
 T.~Mao, {SQLGlot Contributors}, {SQLGlot}: No-dependency {Python} {SQL} parser,
   transpiler, optimizer, and engine, \url{https://github.com/tobymao/sqlglot}
   (2024).
-
-\bibitem{saito2015prauc}
-T.~Saito, M.~Rehmsmeier, The precision-recall plot is more informative than the
-  {ROC} plot when evaluating binary classifiers on imbalanced datasets, PLOS
-  ONE 10~(3) (2015) e0118432.
-\newblock \href {https://doi.org/10.1371/journal.pone.0118432}
-  {\path{doi:10.1371/journal.pone.0118432}}.
-
-\bibitem{galbreath2013libinj}
-N.~Galbreath, libinjection: {C/Python} lexical analyzer for {SQL} injection and
-  {XSS} detection, \url{https://github.com/libinjection/libinjection} (2013).
-
-\bibitem{kar2016sqligot}
-D.~Kar, S.~Panigrahi, S.~Sundararajan, {SQLiGoT}: Detecting {SQL} injection
-  attacks using graph of tokens and {SVM}, Computers \& Security 60 (2016)
-  206--225.
-\newblock \href {https://doi.org/10.1016/j.cose.2016.04.005}
-  {\path{doi:10.1016/j.cose.2016.04.005}}.
-
-\bibitem{tang2020sqli_mlp}
-P.~Tang, W.~Qiu, Z.~Huang, H.~Lian, G.~Liu, Detection of {SQL} injection based
-  on artificial neural network, Knowledge-Based Systems 190 (2020) 105528.
-\newblock \href {https://doi.org/10.1016/j.knosys.2020.105528}
-  {\path{doi:10.1016/j.knosys.2020.105528}}.
-
-\bibitem{guo2017calibration}
-C.~Guo, G.~Pleiss, Y.~Sun, K.~Q. Weinberger, On calibration of modern neural
-  networks, in: Proceedings of the 34th International Conference on Machine
-  Learning (ICML), Vol.~70, 2017, pp. 1321--1330.
 
 \bibitem{clopper1934confidence}
 C.~J. Clopper, E.~S. Pearson, The use of confidence or fiducial limits
@@ -221,6 +214,13 @@ B.~Efron, R.~J. Tibshirani, An Introduction to the Bootstrap, Chapman \&
   Hall/CRC, New York, NY, USA, 1993.
 \newblock \href {https://doi.org/10.1201/9780429246593}
   {\path{doi:10.1201/9780429246593}}.
+
+\bibitem{saito2015prauc}
+T.~Saito, M.~Rehmsmeier, The precision-recall plot is more informative than the
+  {ROC} plot when evaluating binary classifiers on imbalanced datasets, PLOS
+  ONE 10~(3) (2015) e0118432.
+\newblock \href {https://doi.org/10.1371/journal.pone.0118432}
+  {\path{doi:10.1371/journal.pone.0118432}}.
 
 \bibitem{mcnemar1947}
 Q.~McNemar, Note on the sampling error of the difference between correlated
