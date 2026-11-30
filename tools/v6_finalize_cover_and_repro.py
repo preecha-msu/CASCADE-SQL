@@ -1,4 +1,4 @@
-﻿import hashlib, json, pathlib, re, shutil, subprocess, zipfile
+import hashlib, json, pathlib, re, shutil, subprocess, zipfile
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

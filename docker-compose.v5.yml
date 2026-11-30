@@ -1,0 +1,85 @@
+services:
+  postgres_db:
+    image: postgres:16-alpine
+    container_name: cascade_v5_postgres16
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: cascade_pg_pass
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d testdb"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  mysql_db:
+    image: mysql:8.0
+    container_name: cascade_v5_mysql80
+    command: --skip-name-resolve
+    environment:
+      MYSQL_DATABASE: testdb
+      MYSQL_ROOT_PASSWORD: cascade_my_pass
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pcascade_my_pass"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+
+  cascade_v5_proxy:
+    image: cascade-sql-v5-proxy:5.0.0
+    container_name: cascade_v5_proxy_256m
+    command: ["python", "/app/03_cloud_testbed/v5_live_db_proxy/server_v5_livedb.py"]
+    cpus: 1.0
+    mem_limit: 256m
+    memswap_limit: 256m
+    environment:
+      CASCADE_LAZY_STAGE2: "1"
+      CASCADE_TAU_LOW: "0.02"
+      CASCADE_TAU_HIGH: "0.65"
+      PG_HOST: postgres_db
+      MY_HOST: mysql_db
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      mysql_db:
+        condition: service_healthy
+
+  modsec_crs_pl1:
+    image: owasp/modsecurity-crs:nginx-alpine
+    container_name: cascade_v5_modsec_crs_pl1
+    cpus: 1.0
+    mem_limit: 256m
+    memswap_limit: 256m
+    environment:
+      PARANOIA: "1"
+      DETECTION_PARANOIA: "1"
+      BLOCKING_PARANOIA: "1"
+      ANOMALY_INBOUND: "5"
+      MODSEC_RULE_ENGINE: "On"
+      BACKEND: "http://cascade_v5_proxy:8080"
+      DNS_SERVER: "127.0.0.11"
+    ports:
+      - "127.0.0.1:18081:8080"
+    depends_on:
+      - cascade_v5_proxy
+
+  modsec_crs_pl2:
+    image: owasp/modsecurity-crs:nginx-alpine
+    container_name: cascade_v5_modsec_crs_pl2
+    cpus: 1.0
+    mem_limit: 256m
+    memswap_limit: 256m
+    environment:
+      PARANOIA: "2"
+      DETECTION_PARANOIA: "2"
+      BLOCKING_PARANOIA: "2"
+      ANOMALY_INBOUND: "5"
+      MODSEC_RULE_ENGINE: "On"
+      BACKEND: "http://cascade_v5_proxy:8080"
+      DNS_SERVER: "127.0.0.11"
+    ports:
+      - "127.0.0.1:18082:8080"
+    depends_on:
+      - cascade_v5_proxy

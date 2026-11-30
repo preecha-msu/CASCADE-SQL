@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite-executable ASR.}
+\caption{Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite and containerized PostgreSQL 16 / MySQL 8.0 execution-verified ASR.}
 \label{tab:v5_adaptive_whitebox_advtrain}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccc}
@@ -11,6 +11,8 @@
 Unconstrained Comment HotFlip & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) / $\tau_{\mathrm{low}}{=}0.01$ Only & 0/200 & 5.00\% [2.42, 9.00] & 5.00\% & 95.00\% & $\rho=12.5\%$ (No $\mathcal{G}$) \\
 Unconstrained Comment HotFlip & \textbf{Frozen CASCADE-SQL ($\tau_{\mathrm{low}}{=}0.02 + \mathcal{G}$)} & 0/200 & \textbf{0.00\%} [0.00, 1.83] & \textbf{0.00\%} & \textbf{100.00\%} & $\rho=17.5\%$ (Caught by $\mathcal{G}$+S2) \\
 Whitespace-Only Carrier HotFlip & Frozen CASCADE-SQL (Restricted Perturbation) & 90/200 & 0.00\% [0.00, 1.83] & 0.00\% & 100.00\% & $\rho=17.0\%$ (Low grad.\ leverage) \\
+Live PG16+MySQL8 Score-Suppress.\ & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 0/200 & $\RThreeLiveDBUnguardedASRPct{} \rightarrow \mathbf{\RThreeLiveDBGuardedASRPct{}}$ [0.00, 1.83] & \textbf{0.00\%} (0/200 DB) & $81.0\% \rightarrow \mathbf{100.00\%}$ & $\rho=62.0\%$ (Live DB Oracle) \\
+Live PG16+MySQL8 Gate-Aware & Commentless Tautology ($N{=}\RThreeLiveDBSeedsN{}$ DB-Valid) & 200/200 & \textbf{\RThreeLiveDBGateAwareASRPct{}} [0.00, 1.83] & \textbf{0.00\%} (0/200 DB) & \textbf{100.00\%} & $\rho=100.0\%$ (All Routed S2) \\
 Non-Comment C1 (String Literal) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 2/200 & $89.50\% \rightarrow \mathbf{19.50\%}$ [14.25, 25.68] & \textbf{4.50\%} (9/200) & $10.5\% \rightarrow \mathbf{80.50\%}$ & $\rho=89.5\%$ \\
 Non-Comment C2 (Long Alias/Ident.) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 62/200 & $75.00\% \rightarrow \mathbf{34.50\%}$ [27.94, 41.53] & --- (Fragment) & $25.0\% \rightarrow \mathbf{65.50\%}$ & $\rho=70.0\%$ \\
 Non-Comment C3 (128\,B Projection) & Unguarded ($\tau_{\mathrm{low}}{=}0.05$) $\rightarrow$ \textbf{Frozen V5} & 58/200 & $95.00\% \rightarrow \mathbf{33.00\%}$ [26.53, 39.98] & \textbf{2.50\%} (5/200) & $5.0\% \rightarrow \mathbf{67.00\%}$ & $\rho=71.5\%$ \\

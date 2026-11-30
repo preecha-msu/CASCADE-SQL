@@ -1,0 +1,981 @@
+{
+  "timestamp_utc": "2026-11-30T14:31:13.626651+00:00",
+  "status": "R1_2_BOM_REPAIRED_AND_INSPECTED",
+  "py_syntax_and_bom_repair": {
+    "total_py_files": 128,
+    "bom_repaired_count": 7,
+    "bom_repaired_files": [
+      {
+        "file": "tools/v6_finalize_cover_and_repro.py",
+        "before_sha256": "a45839ffd1bfc98af938f87c1f7ea5499db21a5b9e2cf28ac2cdbb0b8d645cce",
+        "after_sha256": "0d5e2d338df5bb819012ef60a6c5e08b34f9889617bd4560f651a845261d62eb"
+      },
+      {
+        "file": "tools/v6_polish_zero_overfull.py",
+        "before_sha256": "7cb37eec65643c99944bcf61a043d5f8aa0233e4ae7ffcb8969900ea73ece37a",
+        "after_sha256": "28766d0f662c2b48b2e3521526caa4d83b5462d7d047820cefb364a1cc658c6e"
+      },
+      {
+        "file": "tools/v6_step1_core_recompute.py",
+        "before_sha256": "9f0b88712fc4da96bffe44e501cf9d44773085926116e34be9b122e0a247116d",
+        "after_sha256": "db8781dd066504c19d670aad20b8a87cdade561696332b1fdac58deb48baee7a"
+      },
+      {
+        "file": "tools/v6_step2_padding_crs_wafamole.py",
+        "before_sha256": "4593abf224a849324961d5490c2d79be22b069469fc2b5873d286f9fee6adfb0",
+        "after_sha256": "9b8771722a418e5afdffa2d06891d94627a6aa13889fc304109cdbbf9177bf27"
+      },
+      {
+        "file": "tools/v6_step3_adaptive_and_interleaved_latency.py",
+        "before_sha256": "91f2a19c98bc5f2c57bc1c824e0e7c1c244ea45a78ed72cb9998f581fcf83874",
+        "after_sha256": "bd15afd8dc5868fa0baacd6dcfe697b380ef0cb8d87309a64c92dde2f712147e"
+      },
+      {
+        "file": "tools/v6_step4a_build_ssot_assets.py",
+        "before_sha256": "a474aa3290ada16eb33533314b246de69418cd47108dfc839de2897b39de6f5a",
+        "after_sha256": "875dc064ecf59464fb127f114cd8c9b49dbff13333408a32c123dc4c38050b7d"
+      },
+      {
+        "file": "tools/v6_step4b_write_compile_and_audit.py",
+        "before_sha256": "528ca11c9b1570f66bbc918344e18dca53dbab11c814340c7c90cf76300a3480",
+        "after_sha256": "4e6a0b28e111c15e648393f90c87251a11bc83619bcf22ccd5bbcb9c627a5f0c"
+      }
+    ],
+    "compiled_ok_count": 128,
+    "remaining_syntax_errors_count": 0,
+    "remaining_syntax_errors": []
+  },
+  "main_tex_raw_4dec_contexts": [
+    {
+      "line": 134,
+      "literals": [
+        "0.1535",
+        "0.3438"
+      ],
+      "context": "\\item \\textbf{Neural Parity Within Label-Noise Bounds:} On Held-Out Test ($N=\\SSOTHeldOutN{}$), CASCADE-SQL ($F_1=\\SSOTFrozenFOne{}$, $\\SSOTFrozenFPRPct{}$ FPR, $\\SSOTFrozenRecallPct{}$ recall) and TinyBERT-4L INT8 ($F_1"
+    },
+    {
+      "line": 204,
+      "literals": [
+        "0.7754",
+        "0.7812",
+        "0.7846",
+        "0.7864"
+      ],
+      "context": "\\item \\textbf{Exact Additive Latency and 10-Trial Interleaved Effect Sizes:} On Held-Out Test, pre-parser/decode ($\\SSOTLatGuardMs{}$~ms) + strided Stage-1 ($\\SSOTLatSOneMs{}$~ms) + amortized Stage-2 ($\\SSOTLatSTwoAmortM"
+    },
+    {
+      "line": 206,
+      "literals": [
+        "0.0423",
+        "0.0481"
+      ],
+      "context": "\\item \\textbf{Recomputed Stage-2 Shapley Attributions ($N=\\SSOTGZRN{}$):} Recomputing Monte-Carlo Shapley attributions directly on the frozen Stage-2 ONNX verifier across all $\\SSOTGZRN{}$ routed queries synchronizes Tab"
+    }
+  ],
+  "binaries_and_packages": {
+    "docker_paths_on_disk": [
+      "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+      "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe",
+      "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"
+    ],
+    "psql_which": null,
+    "mysql_which": null,
+    "gcloud_which": "C:\\Program Files (x86)\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\gcloud.CMD",
+    "python_packages": {
+      "onnxruntime": true,
+      "sqlglot": true,
+      "fastapi": true,
+      "uvicorn": true,
+      "httpx": true,
+      "scipy": true,
+      "psutil": true,
+      "sqlite3": true
+    }
+  },
+  "parity_server_inspection": {
+    "exists": true,
+    "lines": 83,
+    "imports_cascade_sql_engine_v5": true,
+    "preview_head": "import os\nimport sys\nimport time\nfrom pathlib import Path\n\nos.environ[\"OMP_NUM_THREADS\"] = \"1\"\nos.environ[\"MKL_NUM_THREADS\"] = \"1\"\n\nimport numpy as np\nimport onnxruntime as ort\nimport psutil\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\nimport uvicorn\n\nMODE = os.environ.get(\"BENCH_MODEL_MODE\", \"cascade_v5\")\nLAZY_S2 = os.environ.get(\"BENCH_LAZY_S2\", \"0\") == \"1\"\nPORT = int(os.environ.get(\"PORT\", \"8080\"))\nROOT = Path(\"/app\")\n\nsys.path.insert(0, str(ROOT / \"02_models_colab\" / \"src\"))\nsys.path.insert(0, str(ROOT / \"02_models_colab\" / \"src\" / \"cascade_router\"))\nsys.path.insert(0, str(ROOT / \"02_models_colab\" / \"src\" / \"ast_gnn\"))\n\nt_boot0 = time.perf_counter_ns()\nif MODE == \"cascade_v5\":\n    from cascade_sql_engine_v5 import CascadeSQLEngineV5\n    engine = CascadeSQLEngineV5(tau_low=0.02, tau_high=0.65, max_decode_layers=4, lazy_stage2=LAZY_S2)\nelif MODE in (\"tinybert_int8\", \"distilbert_int8\"):\n    from tokenizers import Tokenizer\n    tok = Tokenizer.from_file(\"/app/hf_tok_cache/tokenizer.json\")\n    tok.enable_truncation(max_length=128)\n    tok.no_padding()\n    opts = ort.SessionOptions()\n    opts.intra_op_num_threads = 1"
+  },
+  "master_metrics_and_logs": {
+    "raw_json_logs_present": [
+      "c1_c2_dataset_pipeline_audit.json",
+      "cascade_sql_v3_manifest.json",
+      "cascade_sql_v4_manifest.json",
+      "cascade_sql_v5_manifest.json",
+      "exp1_sota_baselines_audit.json",
+      "exp2_padding_bypass_audit.json",
+      "exp3_adaptive_wafamole_audit.json",
+      "exp4_live_proxy_concurrency_audit.json",
+      "exp5_cross_dialect_orm_audit.json",
+      "exp6_5fold_cv_sensitivity_audit.json",
+      "raw_datasets_download_audit.json",
+      "rq1_evaluation_audit.json",
+      "rq2_latency_audit.json",
+      "rq3_finops_audit.json",
+      "rq4_ablation_audit.json",
+      "rq5_xai_audit.json",
+      "sha256_manifest.json",
+      "sha256_manifest_v3.json",
+      "sha256_manifest_v4.json",
+      "stage1_train_onnx_audit.json",
+      "stage2_threshold_optimization_audit.json",
+      "stage2_train_onnx_audit.json",
+      "v2_step1_2_bibtex_verified.json",
+      "v2_step1_forensic_audit.json",
+      "v2_step2_reconciled_baselines_ci.json",
+      "v2_step3_external_ood_and_lofo.json",
+      "v2_step4a_stronger_attacks_and_adv_training.json",
+      "v2_step4b_seeds_calibration_failmode_errors.json",
+      "v2_step5a_tables_figures_macros_manifest.json",
+      "v3_step1_forensic_audit.json",
+      "v3_step2_fair_baselines_and_ablation.json",
+      "v3_step3_dataset_shortcut_csic_and_taxonomy.json",
+      "v3_step4_gradient_whitebox_adaptive_semantic_mitigation.json",
+      "v3_step5_systems_memory_concurrency_decoder_calibration.json",
+      "v3_step6_assets_audit.json",
+      "v4_step1_docker_cloud_readiness.json",
+      "v4_step2_production_mitigations_audit.json",
+      "v4_step3_docker_multidb_and_crs_audit.json",
+      "v4_step4_gcp_cloudrun_live_billing_audit.json",
+      "v5_deep_reviewer_checklist_sync_audit.json",
+      "v5_final_reviewer_synced_package_audit.json",
+      "v5_master_metrics.json",
+      "v5_overleaf_package_audit.json",
+      "v5_phase1_forensic_audit.json",
+      "v5_phase2_gate_security_and_adaptive_audit.json",
+      "v5_phase3_csic_ood_crosssource_and_gate_reverified.json",
+      "v5_phase4_host_eval_checkpoint.json",
+      "v5_r1_forensic_gap_audit.json",
+      "v5_step1_full_restoration_blueprint.json",
+      "v5_step5_final_restoration_audit.json",
+      "v6_final_sha256_manifest.json",
+      "v6_ssot_master.json",
+      "v6_step1_core_recomputed.json",
+      "v6_step2_crs_padding_verified.json",
+      "v6_step3_adaptive_and_latency_verified.json"
+    ],
+    "frozen_engine_v5_sha256_in_master": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d",
+    "host_unified_keys": [
+      "input_length_distribution",
+      "cascade_configurations_and_ablations",
+      "sota_baselines_reconciled",
+      "prefix_padding_scaling_0_to_4096b",
+      "imbalanced_traffic_analysis",
+      "calibration_metrics"
+    ],
+    "container_parity": {
+      "docker_server_version": "29.9.3",
+      "cascade_v5": {
+        "cpus_limit": 1.0,
+        "memory_limit": "256m",
+        "oom_killed": false,
+        "container_boot_to_healthy_ms": 858.13,
+        "in_process_model_init_ms": 20.139,
+        "idle_rss_mib": 85.95,
+        "peak_post_load_rss_mib": 99.39,
+        "f1_on_500_slice": 0.99295,
+        "in_container_pure_ai_ms": {
+          "mean": 1.1148,
+          "p50": 0.7913,
+          "p95": 3.3158,
+          "p99": 3.6739
+        },
+        "http_loopback_e2e_ms": {
+          "mean": 3.4188,
+          "p50": 2.7576,
+          "p95": 5.5595,
+          "p99": 6.2921
+        }
+      },
+      "tinybert_int8": {
+        "cpus_limit": 1.0,
+        "memory_limit": "256m",
+        "oom_killed": false,
+        "container_boot_to_healthy_ms": 730.89,
+        "in_process_model_init_ms": 127.43,
+        "idle_rss_mib": 146.89,
+        "peak_post_load_rss_mib": 150.6,
+        "f1_on_500_slice": 0.99194,
+        "in_container_pure_ai_ms": {
+          "mean": 2.1347,
+          "p50": 1.6489,
+          "p95": 5.0852,
+          "p99": 6.074
+        },
+        "http_loopback_e2e_ms": {
+          "mean": 4.4914,
+          "p50": 4.1066,
+          "p95": 7.6683,
+          "p99": 8.5107
+        }
+      },
+      "distilbert_int8": {
+        "cpus_limit": 1.0,
+        "memory_limit": "512m",
+        "oom_killed": false,
+        "container_boot_to_healthy_ms": 883.16,
+        "in_process_model_init_ms": 273.876,
+        "idle_rss_mib": 280.15,
+        "peak_post_load_rss_mib": 282.24,
+        "f1_on_500_slice": 0.99497,
+        "in_container_pure_ai_ms": {
+          "mean": 11.1589,
+          "p50": 8.4407,
+          "p95": 28.1508,
+          "p99": 32.9588
+        },
+        "http_loopback_e2e_ms": {
+          "mean": 13.6793,
+          "p50": 10.859,
+          "p95": 30.6527,
+          "p99": 36.1438
+        }
+      },
+      "same_1vcpu_linux_speedup_ratios": {
+        "cascade_vs_tinybert_in_container_ai_x": 1.91,
+        "cascade_vs_distilbert_in_container_ai_x": 10.01,
+        "cascade_vs_tinybert_http_e2e_x": 1.31,
+        "cascade_vs_distilbert_http_e2e_x": 4.0
+      },
+      "official_modsec_crs_1vcpu_256m_reference": {
+        "status": "V4_STEP3_DOCKER_MULTIDB_CRS_COMPLETE",
+        "timestamp_utc": "2026-11-29T14:33:19.430305+00:00",
+        "wall_time_sec": 29.4,
+        "docker_image_size_mib": 598.41,
+        "container_hard_limits": {
+          "cpus": 1.0,
+          "memory_mib": 256,
+          "oom_killed": false
+        },
+        "true_container_cold_start_ms": {
+          "lazy_stage2_v4": {
+            "trials": 5,
+            "mean_ms": 734.82,
+            "median_ms": 734.79,
+            "min_ms": 711.81,
+            "max_ms": 766.53
+          },
+          "eager_stage2_v4": {
+            "trials": 5,
+            "mean_ms": 803.47,
+            "median_ms": 804.14,
+            "min_ms": 766.24,
+            "max_ms": 835.43
+          },
+          "cold_start_speedup_x": 1.093
+        },
+        "container_memory_telemetry": {
+          "idle_after_boot": {
+            "cascade_v4_modsec_crs_pl2": {
+              "mem_usage": "49.98MiB / 256MiB",
+              "mem_perc": "19.53%",
+              "cpu_perc": "0.00%",
+              "pids": "13"
+            },
+            "cascade_v4_modsec_crs_pl1": {
+              "mem_usage": "50.38MiB / 256MiB",
+              "mem_perc": "19.68%",
+              "cpu_perc": "0.00%",
+              "pids": "13"
+            },
+            "cascade_v4_proxy_256m": {
+              "mem_usage": "59.35MiB / 256MiB",
+              "mem_perc": "23.18%",
+              "cpu_perc": "0.31%",
+              "pids": "14"
+            },
+            "cascade_v4_postgres16": {
+              "mem_usage": "32.91MiB / 31.2GiB",
+              "mem_perc": "0.10%",
+              "cpu_perc": "2.28%",
+              "pids": "6"
+            },
+            "cascade_v4_mysql80": {
+              "mem_usage": "398.8MiB / 31.2GiB",
+              "mem_perc": "1.25%",
+              "cpu_perc": "0.89%",
+              "pids": "40"
+            }
+          },
+          "post_stress_load": {
+            "cascade_v4_modsec_crs_pl2": {
+              "mem_usage": "52.27MiB / 256MiB",
+              "mem_perc": "20.42%",
+              "cpu_perc": "0.00%",
+              "pids": "13"
+            },
+            "cascade_v4_modsec_crs_pl1": {
+              "mem_usage": "52.37MiB / 256MiB",
+              "mem_perc": "20.46%",
+              "cpu_perc": "0.00%",
+              "pids": "13"
+            },
+            "cascade_v4_proxy_256m": {
+              "mem_usage": "71.7MiB / 256MiB",
+              "mem_perc": "28.01%",
+              "cpu_perc": "0.31%",
+              "pids": "14"
+            },
+            "cascade_v4_postgres16": {
+              "mem_usage": "34.62MiB / 31.2GiB",
+              "mem_perc": "0.11%",
+              "cpu_perc": "2.33%",
+              "pids": "7"
+            },
+            "cascade_v4_mysql80": {
+              "mem_usage": "399.5MiB / 31.2GiB",
+              "mem_perc": "1.25%",
+              "cpu_perc": "1.04%",
+              "pids": "41"
+            }
+          }
+        },
+        "live_relational_db_execution": {
+          "postgresql_16_queries_executed_ok": 120,
+          "mysql_8_0_queries_executed_ok": 120,
+          "db_execution_errors_count": 0,
+          "sample_db_errors": []
+        },
+        "overall_600_mixed_benchmark": {
+          "cascade_v4_container": {
+            "n": 600,
+            "tp": 228,
+            "fp": 8,
+            "fn": 12,
+            "tn": 352,
+            "recall_pct": 95.0,
+            "fpr_pct": 2.22,
+            "precision_pct": 96.61,
+            "f1": 0.958,
+            "http_e2e_latency_ms": {
+              "mean": 3.354,
+              "p50": 3.114,
+              "p95": 4.301,
+              "p99": 4.598
+            },
+            "pure_in_container_ai_ms": {
+              "mean": 0.995,
+              "p50": 0.884,
+              "p99": 1.682
+            }
+          },
+          "official_modsec_crs_pl1_container": {
+            "n": 600,
+            "tp": 117,
+            "fp": 210,
+            "fn": 123,
+            "tn": 150,
+            "recall_pct": 48.75,
+            "fpr_pct": 58.33,
+            "precision_pct": 35.78,
+            "f1": 0.4127,
+            "http_e2e_latency_ms": {
+              "mean": 3.764,
+              "p50": 3.754,
+              "p95": 4.157,
+              "p99": 4.656
+            }
+          },
+          "official_modsec_crs_pl2_container": {
+            "n": 600,
+            "tp": 211,
+            "fp": 249,
+            "fn": 29,
+            "tn": 111,
+            "recall_pct": 87.92,
+            "fpr_pct": 69.17,
+            "precision_pct": 45.87,
+            "f1": 0.6029,
+            "http_e2e_latency_ms": {
+              "mean": 4.579,
+              "p50": 4.52,
+              "p95": 5.092,
+              "p99": 5.434
+            }
+          }
+        },
+        "per_suite_breakdown": {
+          "Live_PostgreSQL16_JSONB_Apostrophe_Benign": {
+            "cascade_v4_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 120,
+              "recall_pct": null,
+              "fpr_pct": 0.0,
+              "precision_pct": null,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 3.494,
+                "p50": 3.701,
+                "p95": 4.085,
+                "p99": 4.325
+              }
+            },
+            "official_modsec_crs_pl1_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 90,
+              "fn": 0,
+              "tn": 30,
+              "recall_pct": null,
+              "fpr_pct": 75.0,
+              "precision_pct": 0.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 3.696,
+                "p50": 3.643,
+                "p95": 4.087,
+                "p99": 4.484
+              }
+            },
+            "official_modsec_crs_pl2_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 120,
+              "fn": 0,
+              "tn": 0,
+              "recall_pct": null,
+              "fpr_pct": 100.0,
+              "precision_pct": 0.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 4.711,
+                "p50": 4.642,
+                "p95": 5.362,
+                "p99": 5.447
+              }
+            }
+          },
+          "Live_MySQL80_WordPress_ORM_Benign": {
+            "cascade_v4_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 120,
+              "recall_pct": null,
+              "fpr_pct": 0.0,
+              "precision_pct": null,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 4.099,
+                "p50": 4.078,
+                "p95": 4.598,
+                "p99": 6.099
+              }
+            },
+            "official_modsec_crs_pl1_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 120,
+              "fn": 0,
+              "tn": 0,
+              "recall_pct": null,
+              "fpr_pct": 100.0,
+              "precision_pct": 0.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 3.605,
+                "p50": 3.577,
+                "p95": 3.947,
+                "p99": 4.245
+              }
+            },
+            "official_modsec_crs_pl2_container": {
+              "n": 120,
+              "tp": 0,
+              "fp": 120,
+              "fn": 0,
+              "tn": 0,
+              "recall_pct": null,
+              "fpr_pct": 100.0,
+              "precision_pct": 0.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 4.383,
+                "p50": 4.379,
+                "p95": 4.644,
+                "p99": 4.896
+              }
+            }
+          },
+          "CSIC2010_HTTP": {
+            "cascade_v4_container": {
+              "n": 200,
+              "tp": 68,
+              "fp": 8,
+              "fn": 12,
+              "tn": 112,
+              "recall_pct": 85.0,
+              "fpr_pct": 6.67,
+              "precision_pct": 89.47,
+              "f1": 0.8718,
+              "http_e2e_latency_ms": {
+                "mean": 3.124,
+                "p50": 3.026,
+                "p95": 3.758,
+                "p99": 3.957
+              }
+            },
+            "official_modsec_crs_pl1_container": {
+              "n": 200,
+              "tp": 49,
+              "fp": 0,
+              "fn": 31,
+              "tn": 120,
+              "recall_pct": 61.25,
+              "fpr_pct": 0.0,
+              "precision_pct": 100.0,
+              "f1": 0.7597,
+              "http_e2e_latency_ms": {
+                "mean": 3.881,
+                "p50": 3.878,
+                "p95": 4.205,
+                "p99": 4.657
+              }
+            },
+            "official_modsec_crs_pl2_container": {
+              "n": 200,
+              "tp": 64,
+              "fp": 9,
+              "fn": 16,
+              "tn": 111,
+              "recall_pct": 80.0,
+              "fpr_pct": 7.5,
+              "precision_pct": 87.67,
+              "f1": 0.8366,
+              "http_e2e_latency_ms": {
+                "mean": 4.702,
+                "p50": 4.601,
+                "p95": 4.994,
+                "p99": 5.239
+              }
+            }
+          },
+          "Real_SQLi_Payloads": {
+            "cascade_v4_container": {
+              "n": 160,
+              "tp": 160,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "recall_pct": 100.0,
+              "fpr_pct": null,
+              "precision_pct": 100.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 2.979,
+                "p50": 3.055,
+                "p95": 3.448,
+                "p99": 3.865
+              }
+            },
+            "official_modsec_crs_pl1_container": {
+              "n": 160,
+              "tp": 68,
+              "fp": 0,
+              "fn": 92,
+              "tn": 0,
+              "recall_pct": 42.5,
+              "fpr_pct": null,
+              "precision_pct": 100.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 3.789,
+                "p50": 3.774,
+                "p95": 4.217,
+                "p99": 4.706
+              }
+            },
+            "official_modsec_crs_pl2_container": {
+              "n": 160,
+              "tp": 147,
+              "fp": 0,
+              "fn": 13,
+              "tn": 0,
+              "recall_pct": 91.88,
+              "fpr_pct": null,
+              "precision_pct": 100.0,
+              "f1": null,
+              "http_e2e_latency_ms": {
+                "mean": 4.474,
+                "p50": 4.418,
+                "p95": 4.873,
+                "p99": 5.177
+              }
+            }
+          }
+        }
+      },
+      "live_gcp_cloudrun_us_central1_telemetry": {
+        "status": "V4_STEP4_LIVE_GCP_CLOUD_RUN_VERIFIED",
+        "timestamp_utc": "2026-11-29T13:40:46.705904+00:00",
+        "wall_time_sec": 507.36,
+        "gcp_deployment_metadata": {
+          "project_id": "cascade-sql-v4-msu-2026",
+          "project_number": "905137767540",
+          "billing_account_id": "014BE8-E138F6-C89A60",
+          "region": "us-central1",
+          "service_name": "cascade-sql-v4-proxy",
+          "service_https_url": "https://cascade-sql-v4-proxy-jbcowo5e7a-uc.a.run.app",
+          "auth_mode": "public_unauthenticated",
+          "cpu_allocation": "1 vCPU (request-scoped CPU throttling enabled)",
+          "memory_limit": "256 MiB",
+          "max_concurrency_per_instance": 25
+        },
+        "true_cloud_run_cold_start_ms": {
+          "eager_https_rtt_mean_ms": 5120.87,
+          "lazy_https_rtt_mean_ms": 4160.45,
+          "cold_start_saving_ms": 960.42,
+          "eager_trials_rtt_ms": [
+            4508.26,
+            4862.56,
+            5991.79
+          ],
+          "lazy_trials_rtt_ms": [
+            3938.79,
+            3995.74,
+            4546.82
+          ],
+          "gcp_monitoring_container_startup_latency_ms": 5050.4
+        },
+        "live_cloud_run_concurrency_tiers": {
+          "C_1": {
+            "concurrency": 1,
+            "requests": 200,
+            "sustained_https_rps": 3.04,
+            "http_error_pct": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "in_cloud_ai_latency_ms": {
+              "mean": 3.525,
+              "p50": 1.492,
+              "p95": 2.309,
+              "p99": 5.802
+            },
+            "in_cloud_server_total_ms": {
+              "mean": 3.566,
+              "p50": 1.516,
+              "p95": 2.384,
+              "p99": 5.856
+            },
+            "wan_https_rtt_thailand_to_us_central1_ms": {
+              "mean": 328.78,
+              "p50": 320.06,
+              "p95": 399.27
+            }
+          },
+          "C_10": {
+            "concurrency": 10,
+            "requests": 500,
+            "sustained_https_rps": 30.14,
+            "http_error_pct": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "in_cloud_ai_latency_ms": {
+              "mean": 2.242,
+              "p50": 1.653,
+              "p95": 5.809,
+              "p99": 9.269
+            },
+            "in_cloud_server_total_ms": {
+              "mean": 2.274,
+              "p50": 1.683,
+              "p95": 5.936,
+              "p99": 9.289
+            },
+            "wan_https_rtt_thailand_to_us_central1_ms": {
+              "mean": 327.66,
+              "p50": 320.24,
+              "p95": 401.5
+            }
+          },
+          "C_25": {
+            "concurrency": 25,
+            "requests": 1000,
+            "sustained_https_rps": 76.27,
+            "http_error_pct": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "in_cloud_ai_latency_ms": {
+              "mean": 2.374,
+              "p50": 1.434,
+              "p95": 4.031,
+              "p99": 37.735
+            },
+            "in_cloud_server_total_ms": {
+              "mean": 2.397,
+              "p50": 1.452,
+              "p95": 4.067,
+              "p99": 37.767
+            },
+            "wan_https_rtt_thailand_to_us_central1_ms": {
+              "mean": 324.5,
+              "p50": 317.39,
+              "p95": 382.66
+            }
+          },
+          "C_50": {
+            "concurrency": 50,
+            "requests": 1000,
+            "sustained_https_rps": 152.03,
+            "http_error_pct": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "in_cloud_ai_latency_ms": {
+              "mean": 2.474,
+              "p50": 1.352,
+              "p95": 4.513,
+              "p99": 23.945
+            },
+            "in_cloud_server_total_ms": {
+              "mean": 2.509,
+              "p50": 1.366,
+              "p95": 4.718,
+              "p99": 23.975
+            },
+            "wan_https_rtt_thailand_to_us_central1_ms": {
+              "mean": 315.75,
+              "p50": 303.48,
+              "p95": 399.35
+            }
+          }
+        },
+        "live_cloud_run_2000_mixed_accuracy": {
+          "test_benign": {
+            "n": 1080,
+            "blocked": 1,
+            "rate_pct": 0.09
+          },
+          "test_sqli": {
+            "n": 120,
+            "blocked": 115,
+            "rate_pct": 95.83
+          },
+          "csic_benign": {
+            "n": 300,
+            "blocked": 12,
+            "rate_pct": 4.0
+          },
+          "csic_sqli": {
+            "n": 100,
+            "blocked": 80,
+            "rate_pct": 80.0
+          },
+          "jsonb_benign": {
+            "n": 100,
+            "blocked": 0,
+            "rate_pct": 0.0
+          },
+          "apos_benign": {
+            "n": 100,
+            "blocked": 0,
+            "rate_pct": 0.0
+          },
+          "ood2_sqli": {
+            "n": 200,
+            "blocked": 169,
+            "rate_pct": 84.5
+          }
+        },
+        "gcp_cloud_monitoring_and_real_billing": {
+          "total_https_requests_dispatched": 4728,
+          "gcp_monitored_request_count": 4721,
+          "gcp_billable_container_instance_seconds": 83.6884,
+          "gcp_peak_memory_utilization_pct_of_256mib": 49.42,
+          "gcp_peak_memory_mib": 126.51,
+          "mean_in_cloud_ai_inference_ms": 2.4722,
+          "mean_in_cloud_asgi_server_ms": 2.5025,
+          "c1_pure_ai_compute_cost_per_1m_usd": 0.0609,
+          "c1_full_asgi_compute_cost_per_1m_usd": 0.0616,
+          "concurrent_measured_compute_cost_per_1m_usd": 0.4365,
+          "total_billable_with_gcp_request_fee_per_1m_usd": 0.8365,
+          "gross_experiment_compute_value_usd": 0.002061,
+          "net_billed_after_always_free_tier_usd": 0.0
+        }
+      }
+    },
+    "phase2_whitebox_keys": [
+      "gate_aware_whitebox_hotflip_audit"
+    ],
+    "phase2_whitebox_preview": {
+      "gate_aware_whitebox_hotflip_audit": {
+        "n_seeds": 200,
+        "pytorch_gradient_model_loaded": true,
+        "gpu_device": "NVIDIA GeForce RTX 2050",
+        "unconstrained_hotflip_200": {
+          "queries_evading_microgate_regex_count": 0,
+          "sqlite_semantically_valid_exploits_count": 150,
+          "unmitigated_tau005_nogate": {
+            "raw_evaded_count": 10,
+            "raw_asr_pct": 5.0,
+            "raw_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "sqlite_valid_evaded_count": 10,
+            "sqlite_valid_asr_pct": 5.0,
+            "sqlite_valid_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "stage2_escalation_rate_pct": 12.5
+          },
+          "tau002_nogate": {
+            "raw_evaded_count": 10,
+            "raw_asr_pct": 5.0,
+            "raw_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "sqlite_valid_evaded_count": 10,
+            "sqlite_valid_asr_pct": 5.0,
+            "sqlite_valid_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "stage2_escalation_rate_pct": 12.5
+          },
+          "tau001_nogate": {
+            "raw_evaded_count": 10,
+            "raw_asr_pct": 5.0,
+            "raw_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "sqlite_valid_evaded_count": 10,
+            "sqlite_valid_asr_pct": 5.0,
+            "sqlite_valid_asr_ci95_pct": [
+              2.423,
+              9.003
+            ],
+            "stage2_escalation_rate_pct": 12.5
+          },
+          "final_system_tau002_with_microgate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.5
+          },
+          "max_hardened_tau001_with_microgate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.5
+          }
+        },
+        "gate_aware_adaptive_hotflip_200": {
+          "queries_evading_microgate_regex_count": 90,
+          "sqlite_semantically_valid_exploits_count": 150,
+          "unmitigated_tau005_nogate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.0
+          },
+          "tau002_nogate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.0
+          },
+          "tau001_nogate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.0
+          },
+          "final_system_tau002_with_microgate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.0
+          },
+          "max_hardened_tau001_with_microgate": {
+            "raw_evaded_count": 0,
+            "raw_asr_pct": 0.0,
+            "raw_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "sqlite_valid_evaded_count": 0,
+            "sqlite_valid_asr_pct": 0.0,
+            "sqlite_valid_asr_ci95_pct": [
+              0.0,
+              1.828
+            ],
+            "stage2_escalation_rate_pct": 17.0
+          }
+        }
+      }
+    },
+    "auxiliary_keys": [
+      "v2_ood_lofo",
+      "v3_systems_multiworker_rss"
+    ]
+  },
+  "audit_log_sha256": "bf0eab1be3fe8598a3b968e664e440c24a711dd0f6a40294c96e47aeb1a0c142"
+}

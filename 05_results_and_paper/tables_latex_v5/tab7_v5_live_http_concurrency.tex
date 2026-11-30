@@ -17,6 +17,10 @@ $C = 100$ & 616.4 / \textbf{666.6} & 151.83 / \textbf{139.14} & 440.46 / \textbf
 \multicolumn{7}{l}{\textit{\textbf{Live Managed Google Cloud Run (us-central1, 1 vCPU / 256 MiB, concurrency=25) HTTPS Scaling}}} \\
 Cloud Run Live HTTPS ($C=1$ / $C=10$) & 700 & 3.04 / 30.14 RPS & 3.525 / 2.242 ms AI & 5.802 / 9.269 ms $p_{99}$ & 0.00\% HTTP 5xx Errors & --- \\
 Cloud Run Live HTTPS ($C=25$ / $C=50$) & 2,000 & \textbf{76.27 / 152.03 RPS} & 2.374 / 2.474 ms AI & 37.74 / 23.95 ms $p_{99}$ & Auto-Scaled Instances; 0.00\% Errors & --- \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Cgroup-Isolated 1.0-vCPU / 256-MiB Linux Container Burst ($N=\RThreeConcTotalReqs{}$, $p_{99.9}$ Tail \& Soak Drift $+\RThreeSoakDriftMiB{}$~MiB)}}} \\
+1-vCPU Container ($c=1$ / $c=8$) & \RThreeConcCOneRPS{} / \textbf{\RThreeConcCEightRPS{}} & 2.92 / 13.23 & 3.53 / 49.17 & 3.72 / 52.51 & \textbf{1.03 / 11.74} ($p_{99.9}$) & 0.00\% \\
+1-vCPU Container ($c=32$ / $c=64$) & \RThreeConcCThirtyTwoRPS{} / \RThreeConcCSixtyFourRPS{} & 95.15 / 350.75 & 253.31 / 1159.91 & 362.04 / \RThreeConcCSixtyFourHTTPPNineNineMs{} & \textbf{\RThreeConcCSixtyFourAIMeanMs{} / \RThreeConcCSixtyFourAIPNineNineNineMs{}} ($p_{99.9}$) & 0.00\% \\
 \bottomrule
 \end{tabular}%
 }

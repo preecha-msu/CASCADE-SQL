@@ -1,4 +1,4 @@
-﻿import hashlib, json
+import hashlib, json
 from datetime import datetime, timezone
 from pathlib import Path
 import matplotlib

@@ -1,0 +1,159 @@
+{
+  "status": "V5_R4_1_HOLM_BONFERRONI_AND_MACROS_SYNCED",
+  "timestamp_utc": "2026-11-30T15:14:35.091128+00:00",
+  "unified_ssot_sha256": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b",
+  "main_tex_sha256": "1dee8fb9cde1e175f61086afac2451200df7226ea1fd2c2a8177f7b6e98e8746",
+  "metrics_v5_macros_sha256": "b06773ce0b62bd7c912e3daf9f21cfa6ca5b386c07550a0650681529df3d1636",
+  "q1plus_macros_added_count": 52,
+  "heldout_holm_bonferroni_mcnemar": {
+    "owasp_crs_pl1": {
+      "rank": 1,
+      "family_size_m": 4,
+      "multiplier": 4,
+      "p_raw": 0.0,
+      "p_holm_bonferroni": 0.0
+    },
+    "owasp_crs_pl2": {
+      "rank": 2,
+      "family_size_m": 4,
+      "multiplier": 3,
+      "p_raw": 0.0,
+      "p_holm_bonferroni": 0.0
+    },
+    "distilbert_6l_int8": {
+      "rank": 3,
+      "family_size_m": 4,
+      "multiplier": 2,
+      "p_raw": 0.34375,
+      "p_holm_bonferroni": 0.6875
+    },
+    "tinybert_4l_int8": {
+      "rank": 4,
+      "family_size_m": 4,
+      "multiplier": 1,
+      "p_raw": 1.0,
+      "p_holm_bonferroni": 1.0
+    }
+  },
+  "literal_binding_summary": {
+    "remaining_4dec_literals_in_main": 0,
+    "original_lines_with_literals": {
+      "134": "  \\item \\textbf{Neural Parity Within Label-Noise Bounds:} On Held-Out Test ($N=\\SSOTHeldOutN{}$), CASCADE-SQL ($F_1=\\SSOTFrozenFOne{}$, $\\SSOTFrozenFPRPct{}$ FPR, $\\SSOTFrozenRecallPct{}$ recall) and TinyBERT-4L INT8 ($F_1=\\SSOTTinyBertFOne{}$) produce identical confusion counts ($\\SSOTFrozenFP{}$ FPs, $\\SSOTFrozenFN{}$ FNs; discordant pairs $(b=6, c=6)$, exact McNemar $p=1.0000$), while DistilBERT-6L INT8 achieves the highest $F_1$ ($\\SSOTDistilBertFOne{}$; $(b=3, c=7)$, McNemar $p=0.3438$). Because all three models sit within the $\\approx 0.08\\%$ public-corpus label-noise floor ($p > 0.34$), clean $F_1$ differences among them are statistically indistinguishable. The practical distinction is systems footprint: CASCADE-SQL runs $\\SSOTTinyBertSpeedup{}$ faster than TinyBERT-4L ($\\SSOTTinyBertMs{}$~ms, including $0.1535$~ms Rust WordPiece tokenization) and $\\SSOTDistilBertSpeedup{}$ faster than DistilBERT-6L ($\\SSOTDistilBertMs{}$~ms) on host, uses $\\SSOTContCascadeRSSMiB{}$~MiB post-load container RSS (vs.\\ $\\SSOTContTinyRSSMiB{}$~MiB for TinyBERT-4L), and fits comfortably inside $256$~MiB where DistilBERT-6L ($\\SSOTContDistilRSSMiB{}$~MiB RSS) is OOM-killed. Compared against our dynamic Strided 4L Subword Transformer ($\\SSOTStridedSubwordMs{}$~ms, $F_1=\\SSOTStridedSubwordFOne{}$, $\\SSOTStridedSubwordFPRPct{}$ FPR), CASCADE-SQL reduces clean FPR by $3.6\\times$ ($\\SSOTFrozenFPRPct{}$ vs.\\ $\\SSOTStridedSubwordFPRPct{}$).",
+      "204": "  \\item \\textbf{Exact Additive Latency and 10-Trial Interleaved Effect Sizes:} On Held-Out Test, pre-parser/decode ($\\SSOTLatGuardMs{}$~ms) + strided Stage-1 ($\\SSOTLatSOneMs{}$~ms) + amortized Stage-2 ($\\SSOTLatSTwoAmortMs{}$~ms across $\\rho=\\SSOTFrozenRhoPct{}$; $\\SSOTLatSTwoInvokedMs{}$~ms when invoked) sum to the exact unrounded host mean of $\\SSOTLatMeanMs{}$~ms ($p_{50}=\\SSOTLatPFiftyMs{}$~ms, $p_{99}=\\SSOTLatPNinetyNineMs{}$~ms). Repeating $10$ counterbalanced ABBA trials ($N=1{,}000$) yields $\\SSOTInterleavedDFourMeanMs{}$~ms $[0.7812, 0.7864]$ for Frozen ($D_{\\mathrm{dec}}=4$) versus $\\SSOTInterleavedDZeroMeanMs{}$~ms $[0.7754, 0.7846]$ without decoding ($D_{\\mathrm{dec}}=0$), confirming a negligible Cliff's delta ($\\delta = +\\SSOTCliffsDeltaDFourDZero{}$, $+4.1\\,\\mu\\text{s}$), whereas Stage-2 routing adds a large practical latency shift over Pure Stage-1 Only ($\\SSOTInterleavedSOneMeanMs{}$~ms, $\\delta = +\\SSOTCliffsDeltaFrozenSOne{}$; Supplementary Figure~S1).",
+      "206": "  \\item \\textbf{Recomputed Stage-2 Shapley Attributions ($N=\\SSOTGZRN{}$):} Recomputing Monte-Carlo Shapley attributions directly on the frozen Stage-2 ONNX verifier across all $\\SSOTGZRN{}$ routed queries synchronizes Table~\\ref{tab:v5_shap_and_errors} and Figure~\\ref{fig:v5_shap_mit}a 1-to-1: the \\texttt{sqlglot\\_\\allowbreak{}ast\\_\\allowbreak{}token\\_\\allowbreak{}sequence} stream leads ($|\\phi|=\\SSOTShapTopOneVal{}$), followed by \\texttt{norm\\_byte\\_length} ($\\SSOTShapTopTwoVal{}$), \\texttt{max\\_paren\\_depth\\_norm} ($0.0481$), and \\texttt{char\\_encode\\_func\\_flag} ($0.0423$), while \\texttt{line\\_comment\\_count} ranks fifth ($\\SSOTShapLineCommentVal{}$, active in only $9.9\\%$ of routed queries)."
+    },
+    "provenance_per_literal": {
+      "0.1535": {
+        "macro_name": "\\SSOTRefMcNemarPTinyOrBaseA",
+        "json_matches": [
+          "v5_master_metrics.json:host_unified_evaluation.sota_baselines_reconciled.tinybert_4l_int8.latency_single_thread_ms.wordpiece_rust_tok_mean_ms=0.1535",
+          "v6_ssot_master.json:v5_master.host_unified_evaluation.sota_baselines_reconciled.tinybert_4l_int8.latency_single_thread_ms.wordpiece_rust_tok_mean_ms=0.1535"
+        ],
+        "present_in_main_before": true
+      },
+      "0.3438": {
+        "macro_name": "\\SSOTRefMcNemarPSubwordOrBaseB",
+        "json_matches": [
+          "v5_master_metrics.json:host_unified_evaluation.sota_baselines_reconciled.distilbert_6l_int8.mcnemar_vs_final_cascade.exact_p=0.34375",
+          "v6_ssot_master.json:v5_master.host_unified_evaluation.sota_baselines_reconciled.distilbert_6l_int8.mcnemar_vs_final_cascade.exact_p=0.34375"
+        ],
+        "present_in_main_before": true
+      },
+      "0.7754": {
+        "macro_name": "\\SSOTRefLatDecompSumMs",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step3.interleaved_10trial_latency_audit.systems.no_decoder_d0.boot_ci95_ms[0]=0.7754",
+          "v6_step3_adaptive_and_latency_verified.json:interleaved_10trial_latency_audit.systems.no_decoder_d0.boot_ci95_ms[0]=0.7754"
+        ],
+        "present_in_main_before": true
+      },
+      "0.7812": {
+        "macro_name": "\\SSOTRefLatSinglePassMeanMs",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step3.interleaved_10trial_latency_audit.systems.frozen_d4.boot_ci95_ms[0]=0.7812",
+          "v6_step3_adaptive_and_latency_verified.json:interleaved_10trial_latency_audit.systems.frozen_d4.boot_ci95_ms[0]=0.7812"
+        ],
+        "present_in_main_before": true
+      },
+      "0.7846": {
+        "macro_name": "\\SSOTRefLatInterleavedA",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step3.interleaved_10trial_latency_audit.systems.frozen_d4.trial_means_ms[3]=0.7846",
+          "v6_ssot_master.json:v6_step3.interleaved_10trial_latency_audit.systems.no_decoder_d0.boot_ci95_ms[1]=0.7846",
+          "v6_step3_adaptive_and_latency_verified.json:interleaved_10trial_latency_audit.systems.frozen_d4.trial_means_ms[3]=0.7846",
+          "v6_step3_adaptive_and_latency_verified.json:interleaved_10trial_latency_audit.systems.no_decoder_d0.boot_ci95_ms[1]=0.7846"
+        ],
+        "present_in_main_before": true
+      },
+      "0.7864": {
+        "macro_name": "\\SSOTRefLatInterleavedB",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step3.interleaved_10trial_latency_audit.systems.frozen_d4.boot_ci95_ms[1]=0.7864",
+          "v6_step3_adaptive_and_latency_verified.json:interleaved_10trial_latency_audit.systems.frozen_d4.boot_ci95_ms[1]=0.7864"
+        ],
+        "present_in_main_before": true
+      },
+      "0.0423": {
+        "macro_name": "\\SSOTRefShapTopFeatureA",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step1.stage2_shapley_923_all_channels_top10[3].mean_abs_shap=0.04231",
+          "v6_ssot_master.json:v6_step1.stage2_shapley_923_structural_only_top10[2].mean_abs_shap=0.04231",
+          "v6_step1_core_recomputed.json:stage2_shapley_923_all_channels_top10[3].mean_abs_shap=0.04231",
+          "v6_step1_core_recomputed.json:stage2_shapley_923_structural_only_top10[2].mean_abs_shap=0.04231"
+        ],
+        "present_in_main_before": true
+      },
+      "0.0481": {
+        "macro_name": "\\SSOTRefShapTopFeatureB",
+        "json_matches": [
+          "v6_ssot_master.json:v6_step1.stage2_shapley_923_all_channels_top10[2].mean_abs_shap=0.04809",
+          "v6_ssot_master.json:v6_step1.stage2_shapley_923_structural_only_top10[1].mean_abs_shap=0.04809",
+          "v6_step1_core_recomputed.json:stage2_shapley_923_all_channels_top10[2].mean_abs_shap=0.04809",
+          "v6_step1_core_recomputed.json:stage2_shapley_923_structural_only_top10[1].mean_abs_shap=0.04809"
+        ],
+        "present_in_main_before": true
+      }
+    }
+  },
+  "tex_targets_inspection": {
+    "manuscript_sections": [
+      "L67: \\section{Introduction}",
+      "L91: \\section{Related Work}",
+      "L95: \\InputVFiveTable{tab0_v5_related_work.tex}",
+      "L97: \\section{Threat Model and Frozen System Architecture}",
+      "L99: \\subsection{Deployment Scope, Canonicalization, and Threat Regimes}",
+      "L102: \\InputVFiveTable{alg1_v5_routing.tex}",
+      "L106: \\subsection{Strided Routing and Fast-Allow Micro-Gate Mechanics}",
+      "L118: \\section{Dataset Provenance and Experimental Protocol}",
+      "L122: \\InputVFiveTable{tab1_v5_dataset_provenance.tex}",
+      "L126: \\section{Empirical Results and Security Analysis}",
+      "L129: \\subsection{Baseline Accuracy, Latency Accounting, and Same-Hardware Container Parity}",
+      "L138: \\InputVFiveTable{tab2_v5_reconciled_sota_and_finops.tex}",
+      "L147: \\subsection{Authentic HTTP CSIC 2010, Separated CRS Sweeps, and Shortcut Controls}",
+      "L156: \\InputVFiveTable{tab3_v5_external_ood_and_lofo.tex}",
+      "L165: \\subsection{Dual-Protocol Prefix-Padding Parity and the 128-Byte Dilution Mechanism}",
+      "L173: \\InputVFiveTable{tab6_v5_padding_and_dos.tex}",
+      "L182: \\subsection{White-Box, Comment-Free Dilution Carriers, and Stage-2 Feature Masking}",
+      "L191: \\InputVFiveTable{tab4_v5_adaptive_whitebox_advtrain.tex}",
+      "L200: \\subsection{Additive Latency, Interleaved Effect Sizes, Boundary Ablations, and Shapley Audit}",
+      "L209: \\InputVFiveTable{tab8_v5_latency_and_coldstart_breakdown.tex}",
+      "L210: \\InputVFiveTable{tab9_v5_ablation_and_quantization.tex}",
+      "L211: \\InputVFiveTable{tab10_v5_shap_ast_attributions.tex}",
+      "L220: \\section{Limitations}",
+      "L231: \\section{Conclusion}",
+      "L235: \\section*{Responsible Disclosure and Ethics Statement}",
+      "L238: \\section*{Data and Code Availability}",
+      "L241: \\section*{CRediT Authorship Contribution Statement}",
+      "L244: \\section*{Declaration of Competing Interest}",
+      "L247: \\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}",
+      "L250: \\section*{Funding and Acknowledgments}"
+    ],
+    "tables_preview": {
+      "tab2_v5_reconciled_sota_and_finops.tex": "\\begin{table*}[!htbp]\n\\centering\n\\caption{Reconciled baseline comparison on held-out test ($N=9{,}920$), obfuscated SQLi ($N=6{,}152$), single-thread host latency (explicitly including Rust WordPiece tokenization for BERT models), and identical $1.0$-vCPU Linux container parity (\\texttt{--cpus=1.0 --memory=256m}).}\n\\label{tab:v5_reconciled_sota}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{lccccccc}\n\\toprule\n\\textbf{Detector / Baseline} & \\textbf{Held-Out $\\boldsymbol{F_1}$ [95\\% CI]} & \\textbf{FPR [95\\% CP CI]} & \\textbf{Recall} & \\textbf{Obfusc.\\ Rec.} & \\textbf{Host Mean / $p_{99}$ (ms)} & \\textbf{1-vCPU AI / HTTP (ms)} & \\textbf{Container RSS} \\\\\n\\midrule\nCRS 10-Group Subset (PL1, $\\theta=5$)$^\\S$ & 0.8570 [0.8501, 0.8637] & 2.07\\% [1.64, 2.58] & 75.93\\% & 61.41\\% & 0.0194 / 0.28 & --- / 3.76$^\\ddagger$ & 52.4\\,MiB$^\\ddagger$ \\\\\nCRS 10-Group Subset (PL2, $\\theta=4$)$^\\S$ & 0.8851 [0.8801, 0.8898] & 28.45\\% [27.01, 29.92] & 93.22\\% & 97.16\\% & 0.0317 / 0.34 & --- / 4.58$^\\ddagger$ & 52.3\\,MiB$^\\ddagger$ \\\\\nPure \\texttt{sqlglot} AST Validator & 0.8990 [0.8924, 0.9052] & 18.15\\% [16.93, 19.42] & 91.24\\% & 88.40\\% & 0.1348 / 0.49 & --- & 54.0\\,MiB \\\\\nChar-BiLSTM + Attention (FP32) & 0.9984 [0.9977, 0.9991] & 0.00\\% [0.00, 0.10] & 99.69\\% & 97.11\\% & 6.2946 / 13.30 & --- & --- \\\\\n4L Subword Transformer (Static-256 INT8) & 0.9976 [0.9966, 0.9984] & 0.27\\% [0.13, 0.49] & 99.72\\% & 99.69\\% & 10.6169 / 25.61 & --- & 118.4\\,MiB \\\\\nStrided 4L Subword Transformer (Dyn INT8) & 0.9945 [0.9935, 0.9955] & 0.40\\% [0.22, 0.66] & 99.15\\% & 99.12\\% & 0.5386 / 2.68 & --- & --- \\\\\nPretrained TinyBERT-4L (INT8, $L\\le 128$) & 0.9989 [0.9983, 0.9994] & 0.11\\% [0.03, 0.27] & 99.85\\% & 99.71\\% & 3.5522 / 10.78 & 2.13 / 4.49 & 150.6\\,MiB \\\\\nPretrained DistilBERT-6L (INT8, $L\\le 128$) & \\textbf{0.9993} [0.9988, 0.9998] & 0.13\\% [0.04, 0.31] & \\textbf{99.94\\%} & \\textbf{99.92\\%} & 24.17 / 74.65 & 11.16 / 13.68 & 282.2\\,MiB$^\\dagger$ \\\\\n\\midrule\n\\textbf{CASCADE-SQL (Frozen System)} & \\textbf{0.9989} [0.9984, 0.9995] & 0.11\\% [0.03, 0.27] & 99.85\\% & 99.74\\% & \\textbf{0.7664} / \\textbf{3.64} & \\textbf{1.11} / \\textbf{3.42} & \\textbf{99.4\\,MiB} \\\\\n\\bottomrule\n\\multicolumn{8}{l}{\\scriptsize $^\\S$Host single-thread CRS uses 10 weighted CRS 942 regex groups in Python; $^\\ddagger$Official \\texttt{owasp/modsecurity-crs:nginx-alpine} full rule container HTTP E2E \\& post-load RSS. $^\\dagger$OOM at 256\\,MiB (requires 512\\,MiB).}\n\\end{tabular}%\n}\n\\end{table*}\n",
+      "tab4_v5_adaptive_whitebox_advtrain.tex": "\\begin{table*}[!htbp]\n\\centering\n\\caption{Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite-executable ASR.}\n\\label{tab:v5_adaptive_whitebox_advtrain}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{llccccc}\n\\toprule\n\\textbf{Threat Model / Audit Suite} & \\textbf{Defense / Carrier Condition} & \\textbf{Evade $\\boldsymbol{\\mathcal{G}}$} & \\textbf{Raw ASR [95\\% CI]} & \\textbf{SQLite-Valid ASR} & \\textbf{Recall / Detection} & \\textbf{Stage-2 $\\boldsymbol{\\rho}$ / McNemar} \\\\\n\\midrule\n\\multicolumn{7}{l}{\\textit{\\textbf{Panel A: First-Order Gradient HotFlip ($N=200$ Seeds on RTX 2050) \\& Comment-Free Syntactic Dilution Carriers ($N=200$ Comment-Free Seeds)}}} \\\\\nUnconstrained Comment HotFlip & Unguarded ($\\tau_{\\mathrm{low}}{=}0.05$) / $\\tau_{\\mathrm{low}}{=}0.01$ Only & 0/200 & 5.00\\% [2.42, 9.00] & 5.00\\% & 95.00\\% & $\\rho=12.5\\%$ (No $\\mathcal{G}$) \\\\\nUnconstrained Comment HotFlip & \\textbf{Frozen CASCADE-SQL ($\\tau_{\\mathrm{low}}{=}0.02 + \\mathcal{G}$)} & 0/200 & \\textbf{0.00\\%} [0.00, 1.83] & \\textbf{0.00\\%} & \\textbf{100.00\\%} & $\\rho=17.5\\%$ (Caught by $\\mathcal{G}$+S2) \\\\\nWhitespace-Only Carrier HotFlip & Frozen CASCADE-SQL (Restricted Perturbation) & 90/200 & 0.00\\% [0.00, 1.83] & 0.00\\% & 100.00\\% & $\\rho=17.0\\%$ (Low grad.\\ leverage) \\\\\nNon-Comment C1 (String Literal) & Unguarded ($\\tau_{\\mathrm{low}}{=}0.05$) $\\rightarrow$ \\textbf{Frozen V5} & 2/200 & $89.50\\% \\rightarrow \\mathbf{19.50\\%}$ [14.25, 25.68] & \\textbf{4.50\\%} (9/200) & $10.5\\% \\rightarrow \\mathbf{80.50\\%}$ & $\\rho=89.5\\%$ \\\\\nNon-Comment C2 (Long Alias/Ident.) & Unguarded ($\\tau_{\\mathrm{low}}{=}0.05$) $\\rightarrow$ \\textbf{Frozen V5} & 62/200 & $75.00\\% \\rightarrow \\mathbf{34.50\\%}$ [27.94, 41.53] & --- (Fragment) & $25.0\\% \\rightarrow \\mathbf{65.50\\%}$ & $\\rho=70.0\\%$ \\\\\nNon-Comment C3 (128\\,B Projection) & Unguarded ($\\tau_{\\mathrm{low}}{=}0.05$) $\\rightarrow$ \\textbf{Frozen V5} & 58/200 & $95.00\\% \\rightarrow \\mathbf{33.00\\%}$ [26.53, 39.98] & \\textbf{2.50\\%} (5/200) & $5.0\\% \\rightarrow \\mathbf{67.00\\%}$ & $\\rho=71.5\\%$ \\\\\n\\textbf{Joint Worst-Case (C1 $\\cup$ C2 $\\cup$ C3)} & Unguarded ($99.50\\%$) $\\rightarrow$ \\textbf{Frozen V5} & 74/200 & $99.50\\% \\rightarrow \\mathbf{42.50\\%}$ [35.56, 49.67] & $\\le \\mathbf{4.50\\%}$ & $0.5\\% \\rightarrow \\mathbf{57.50\\%}$ & $(b{=}114,c{=}0), p{=}9.6{\\times}10^{-35}$ \\\\\n\\midrule\n\\multicolumn{7}{l}{\\textit{\\textbf{Panel B: Stage-2 Comment-Feature Zeroing ($N=9{,}920$), High-Budget Black-Box WAF-A-MoLE ($N=500, B=1{,}000$), Obfuscated \\& Decoder Suites}}} \\\\\nStage-2 Comment-Zeroing Ablation & Mask \\texttt{feat[3:6]=0} \\& \\texttt{COMMENT=0} on $N{=}9{,}920$ & --- & --- ($F_1 = 0.9989$) & --- & \\textbf{99.85\\%} (0.11\\% FPR) & $(b{=}0,c{=}0), p=1.0000$ \\\\\nBlack-Box WAF-A-MoLE ($B=1{,}000$) & Stage-1 Only ($91.00\\%$) $\\rightarrow$ \\textbf{Cascade ($500\\text{k}$ q.)} & --- & \\textbf{6.40\\%} [4.42, 8.92] & \\textbf{0.69\\%} (3/436) & \\textbf{93.60\\%} (99.31\\% valid) & $(b{=}13,c{=}0), p=2.44{\\times}10^{-4}$ \\\\\nObfuscated Mutation Suite ($N=6{,}152$) & Pure Stage-1 ($99.43\\%$) $\\rightarrow$ \\textbf{Frozen V5} & --- & \\textbf{0.26\\%} [0.15, 0.42] & --- & \\textbf{99.74\\%} & $(b{=}19,c{=}0), p=3.81{\\times}10^{-6}$ \\\\\nCanonical Decoder ($D_{\\mathrm{dec}}: 0 \\rightarrow 4$) & 1-Layer Encoded ($N{=}100$) / 1--4L ($N{=}400$) & --- & $14.0\\% \\rightarrow \\mathbf{0.00\\%}$ & --- & $86.0\\% \\rightarrow \\mathbf{100.0\\%}$ & Monotonic across $D_{\\mathrm{dec}}$ \\\\\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table*}\n",
+      "tab7_v5_live_http_concurrency.tex": "\\begin{table*}[!htbp]\n\\centering\n\\caption{Supplementary Table S3: Live HTTP ASGI reverse-proxy concurrency scaling comparing 1-Worker Uvicorn against a 4-Worker stateless process pool ($800$ live HTTP requests/tier, zero 5xx errors). Multi-worker deployment cuts $C=100$ tail $p_{99}$ by $1.27\\times$ ($647.06 \\to 508.25$~ms) while pure CASCADE-SQL ONNX inference remains $1.05$~ms mean ($2.73$~ms $p_{99}$).}\n\\label{tab:v5_live_http_concurrency}\n\\renewcommand{\\arraystretch}{1.13}\n\\setlength{\\tabcolsep}{3.8pt}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{@{ }lrrrrrr@{ }}\n\\toprule\n\\textbf{Concurrency} & \\textbf{RPS (1W / 4W)} & \\textbf{E2E Mean ms (1W / 4W)} & \\textbf{E2E p95 ms (1W / 4W)} & \\textbf{E2E p99 ms (1W / 4W)} & \\textbf{Pure AI Mean / p99 ms} & \\textbf{5xx Err.} \\\\\n\\midrule\n$C = 1$ & 455.2 / \\textbf{409.0} & 2.17 / \\textbf{2.42} & 3.41 / \\textbf{3.70} & 3.96 / \\textbf{4.12} & \\textbf{0.994 / 2.396} & 0.00\\% \\\\\n$C = 10$ & 1015.2 / \\textbf{1326.5} & 9.42 / \\textbf{6.94} & 16.50 / \\textbf{8.79} & 20.09 / \\textbf{10.86} & \\textbf{1.058 / 3.114} & 0.00\\% \\\\\n$C = 50$ & 625.7 / \\textbf{787.1} & 76.65 / \\textbf{59.84} & 213.74 / \\textbf{139.55} & 354.40 / \\textbf{202.08} & \\textbf{0.996 / 2.421} & 0.00\\% \\\\\n$C = 100$ & 616.4 / \\textbf{666.6} & 151.83 / \\textbf{139.14} & 440.46 / \\textbf{336.00} & 647.06 / \\textbf{508.25} & \\textbf{1.045 / 2.725} & 0.00\\% \\\\\n\\midrule\n\\multicolumn{7}{l}{\\textit{\\textbf{Live Managed Google Cloud Run (us-central1, 1 vCPU / 256 MiB, concurrency=25) HTTPS Scaling}}} \\\\\nCloud Run Live HTTPS ($C=1$ / $C=10$) & 700 & 3.04 / 30.14 RPS & 3.525 / 2.242 ms AI & 5.802 / 9.269 ms $p_{99}$ & 0.00\\% HTTP 5xx Errors & --- \\\\\nCloud Run Live HTTPS ($C=25$ / $C=50$) & 2,000 & \\textbf{76.27 / 152.03 RPS} & 2.374 / 2.474 ms AI & 37.74 / 23.95 ms $p_{99}$ & Auto-Scaled Instances; 0.00\\% Errors & --- \\\\\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table*}\n",
+      "tab12_v5_docker_cloudrun_and_mitigations.tex": "\\begin{table*}[!htbp]\n\\centering\n\\caption{Supplementary Table S4: Frozen-design zero-tuning validation of M1 and M2 AST gates ($N=1{,}400$), 5-container multi-DBMS benchmark (PostgreSQL 16, MySQL 8.0, and official OWASP ModSecurity CRS v4), and live Google Cloud Run (\\texttt{us-central1}) telemetry.}\n\\label{tab:v5_docker_cloudrun}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{llcccc}\n\\toprule\n\\textbf{Validation Suite / Environment} & \\textbf{System / Test Condition} & \\textbf{Samples ($N$)} & \\textbf{Unmitigated / Baseline} & \\textbf{Frozen CASCADE-SQL} & \\textbf{Latency / Memory / Finding} \\\\\n\\midrule\n\\multicolumn{6}{l}{\\textit{\\textbf{Panel A: Frozen-Design Zero-Tuning Unseen Benign \\& Direct Gate-Bypass SQLi Audit ($N=1{,}400$)}}} \\\\\nUnseen External Apostrophe Benign & Contractions, Irish/French names, \\texttt{O''Reilly} & 500 & 10.00\\% FPR [7.51, 12.97] & \\textbf{0.00\\% FPR} [0.00, 0.73] & Zero-tuning M1 generalization \\\\\nUnseen External PG \\texttt{JSONB} Benign & \\texttt{@>}, \\texttt{<@}, \\texttt{?|}, \\texttt{?\\&}, \\texttt{->>} operators & 400 & 0.00\\% FPR [0.00, 0.92] & \\textbf{0.00\\% FPR} [0.00, 0.92] & Benign clean in both; safe fallthrough \\\\\nDirect M1 Apostrophe Gate-Bypass SQLi & Tautologies/stacked SQLi inside prose quotes & 250 & 100.00\\% Rec [98.53, 100.00] & \\textbf{100.00\\% Rec} [98.53, 100.00] & \\textbf{0.00\\% gate-induced bypass} \\\\\nDirect M2 \\texttt{JSONB} Gate-Bypass SQLi & Tautologies/stacked/\\texttt{pg\\_sleep} with \\texttt{@>} & 250 & 10.00\\% Rec [6.58, 14.41] & \\textbf{90.00\\% Rec} [85.59, 93.42] & Lifts recall $+80$\\,pp; 25/250 residual misses \\\\\n\\midrule\n\\multicolumn{6}{l}{\\textit{\\textbf{Panel B: Same-Hardware Linux Container Parity (\\texttt{--cpus=1.0 --memory=256m}) \\& 5-Container Multi-DBMS Stack}}} \\\\\n1.0-vCPU Container Parity & CASCADE-SQL vs.\\ TinyBERT-4L vs.\\ DistilBERT-6L & 1,000 & Tiny: 2.13\\,ms $|$ Distil: 11.16\\,ms & \\textbf{1.11\\,ms Pure AI} (3.42\\,ms HTTP) & \\textbf{99.4\\,MiB RSS} (DistilBERT OOM@256m) \\\\\n5-Container Mixed HTTP Workload & PG16 + MySQL8 + Official ModSec CRS v4 PL1/PL2 & 600 & CRS $F_1$: 0.4127 (PL1) / 0.6029 (PL2) & \\textbf{$F_1 = 0.9580$ (0.00\\% DB FPR)} & $3.35$\\,ms HTTP E2E vs.\\ $3.76$--$4.58$\\,ms CRS \\\\\n\\midrule\n\\multicolumn{6}{l}{\\textit{\\textbf{Panel C: Live Managed Serverless Telemetry on Google Cloud Run (\\texttt{us-central1}, HTTPS Auto-Scaling)}}} \\\\\nLive GCP Cloud Run ($C=1 \\rightarrow 50$) & Pure In-Cloud AI vs.\\ Thailand$\\rightarrow$US HTTPS E2E & 4,728 & $3.04 \\rightarrow 152.03$\\,RPS ($0\\%$ 5xx) & \\textbf{$2.24$--$3.53$\\,ms In-Cloud AI} & $126.5$\\,MiB RAM; $\\sim 325$\\,ms E2E = trans-Pacific RTT \\\\\n\\bottomrule\n\\end{tabular}%\n}\n\\end{table*}\n"
+    }
+  },
+  "audit_log_sha256": "1e5c7ebd23d36bcf0861c6532bc04b955eb3ca613623a8658ab9e40bdee8e14b"
+}

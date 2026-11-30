@@ -1,4 +1,4 @@
-﻿import hashlib, importlib.util, json, math, re, sys, time
+import hashlib, importlib.util, json, math, re, sys, time
 from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np

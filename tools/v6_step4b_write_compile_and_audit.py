@@ -1,4 +1,4 @@
-﻿import hashlib, json, re, shutil, subprocess, sys, zipfile
+import hashlib, json, re, shutil, subprocess, sys, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
