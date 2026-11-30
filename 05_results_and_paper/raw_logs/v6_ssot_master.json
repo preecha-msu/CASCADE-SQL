@@ -1,6 +1,6 @@
 {
   "status": "CASCADE_SQL_V6_SINGLE_SOURCE_OF_TRUTH_VERIFIED",
-  "generated_utc": "2026-11-30T10:36:29.955043+00:00",
+  "generated_utc": "2026-11-30T11:01:06.417877+00:00",
   "source_log_sha256": {
     "v5_master_metrics_json": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558",
     "v6_step1_core_recomputed_json": "2bab3f8f17296e6d79fcdaa80f9cc9212417c2ee4923c2d72f04efc5a890c9ae",

@@ -364,7 +364,7 @@ for cy, chead, csub in [
 ]:
     ax.text(0.836, cy, chead, ha="left", va="center", fontsize=7.4, fontweight="bold", color=PALETTE["slate_dark"])
     ax.text(0.836, cy - 0.048, csub, ha="left", va="center", fontsize=6.8, color="#334155")
-ax.text(0.9025, 0.095, "SHA-256 SSOT JSON ->\n9 Main + 3 Supp Tabs\n6 Main + 4 Supp Figs", ha="center", va="center", fontsize=7.3, fontweight="bold", color=PALETTE["slate_dark"])
+ax.text(0.9025, 0.095, "SHA-256 SSOT JSON ->\n9 Main + 4 Supp Tabs\n6 Main + 4 Supp Figs", ha="center", va="center", fontsize=7.3, fontweight="bold", color=PALETTE["slate_dark"])
 
 akw = dict(arrowstyle="-|>,head_width=0.22,head_length=0.35", lw=1.3, color="#334155")
 akw_blue = dict(arrowstyle="-|>,head_width=0.22,head_length=0.35", lw=1.3, color=PALETTE["blue_border"])
@@ -800,7 +800,7 @@ for rk, item in enumerate(sh_top6, 1):
 # Clean up Table 12 (now Supplementary Table S3) to change "Pre-Registered" -> "Frozen-Design" and clarify 10%->90% M2 recall
 t12_supp = r"""\begin{table*}[!htbp]
 \centering
-\caption{Supplementary Table S3: Frozen-design zero-tuning validation of M1 and M2 AST gates ($N=1{,}400$), 5-container multi-DBMS benchmark (PostgreSQL 16, MySQL 8.0, and official OWASP ModSecurity CRS v4), and live Google Cloud Run (\texttt{us-central1}) telemetry.}
+\caption{Supplementary Table S4: Frozen-design zero-tuning validation of M1 and M2 AST gates ($N=1{,}400$), 5-container multi-DBMS benchmark (PostgreSQL 16, MySQL 8.0, and official OWASP ModSecurity CRS v4), and live Google Cloud Run (\texttt{us-central1}) telemetry.}
 \label{tab:v5_docker_cloudrun}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccc}

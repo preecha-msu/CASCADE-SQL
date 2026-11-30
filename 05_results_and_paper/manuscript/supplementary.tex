@@ -50,7 +50,7 @@ Supplementary Figure~S1 illustrates the exact additive single-thread host latenc
 \end{figure}
 
 \section*{S2. Multi-Worker HTTP Proxy Scaling, 5-Container Multi-DBMS Stack, and Cloud Run Telemetry}
-Supplementary Table~S3 (below) and Supplementary Figures~S3--S4 detail our 1-worker vs.\ 4-worker Uvicorn reverse-proxy concurrency scaling ($C \in \{1, 10, 50, 100\}$), frozen-design zero-tuning M1/M2 validation ($N=1{,}400$), 5-container Docker Compose verification with live PostgreSQL~16 and MySQL~8.0 backends alongside official \texttt{owasp/modsecurity-crs} Nginx containers, and live Google Cloud Run (\texttt{us-central1}) auto-scaling and FinOps compute formulas ($C_{\mathrm{comp}} = \$0.024625 \times T_{\mathrm{ms}}$ per $10^6$ requests at $1$~vCPU / $256$~MiB).
+Supplementary Tables~S3 and~S4 (below) and Supplementary Figures~S3--S4 detail our 1-worker vs.\ 4-worker Uvicorn reverse-proxy concurrency scaling ($C \in \{1, 10, 50, 100\}$), frozen-design zero-tuning M1/M2 validation ($N=1{,}400$), 5-container Docker Compose verification with live PostgreSQL~16 and MySQL~8.0 backends alongside official \texttt{owasp/modsecurity-crs} Nginx containers, and live Google Cloud Run (\texttt{us-central1}) auto-scaling and FinOps compute formulas ($C_{\mathrm{comp}} = \$0.024625 \times T_{\mathrm{ms}}$ per $10^6$ requests at $1$~vCPU / $256$~MiB).
 
 \InputVFiveTable{tab7_v5_live_http_concurrency.tex}
 \InputVFiveTable{tab12_v5_docker_cloudrun_and_mitigations.tex}

@@ -1,0 +1,140 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\emailauthor{preecha.n@msu.ac.th}{Preecha Noiumkar\corref {cor1}}
+\Newlabel{cor1}{1}
+\citation{halfond2006,su2006essence}
+\citation{alghawazi2022sqli_review,crespo2023sqliv}
+\Newlabel{msu}{a}
+\citation{jonas2019serverless,shahrad2020serverless}
+\citation{owaspcrs2024,noiumkar2012iptables,galbreath2013libinj}
+\citation{appelt2018mlwaf,demetrio2020wafamole}
+\citation{jiao2020tinybert}
+\citation{sanh2019distilbert}
+\citation{viola2001cascade,teerapittayanon2016branchynet,xin2020deebert}
+\citation{ebrahimi2018hotflip}
+\citation{tramer2020adaptive,demetrio2021adv_waf}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\citation{arp2022dos_donts,pendlebury2019tesseract}
+\citation{boyd2004sqlrand}
+\citation{buehrer2005parse}
+\citation{su2006essence}
+\citation{noiumkar2012iptables,owaspcrs2024,galbreath2013libinj}
+\citation{appelt2018mlwaf,demetrio2020wafamole}
+\citation{kar2016sqligot}
+\citation{tang2020sqli_mlp,alghawazi2022sqli_review,crespo2023sqliv}
+\citation{sanh2019distilbert,jiao2020tinybert,jacob2018quantization,onnxruntime2021}
+\citation{viola2001cascade,teerapittayanon2016branchynet,xin2020deebert,guo2017calibration}
+\citation{arp2022dos_donts}
+\citation{tramer2020adaptive}
+\citation{demetrio2021adv_waf}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces CASCADE-SQL frozen architecture and single-source-of-truth (SSOT) evaluation pipeline: (1) bounded canonicalization ($D_{\mathrm  {dec}}=4$) and $O(L)$ DoS/AST dialect gates (M1/M2); (2) strided Stage-1 character CNN-BiLSTM INT8 filter ($W=256{}$~B, $S=192{}$~B) resolving $90.70\%{}$ of traffic on the fast path; (3) lexical micro-gate $\mathcal  {G}(x)$ routing $\rho =9.30\%{}$ ($N=923{}$) to the multi-slice Stage-2 \texttt  {sqlglot} AST verifier; and (4) same-hardware $1.0$-vCPU / $256$~MiB container parity.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:v5_arch}{{1}{3}{CASCADE-SQL frozen architecture and single-source-of-truth (SSOT) evaluation pipeline: (1) bounded canonicalization ($D_{\mathrm {dec}}=4$) and $O(L)$ DoS/AST dialect gates (M1/M2); (2) strided Stage-1 character CNN-BiLSTM INT8 filter ($W=\SSOTWinLen {}$~B, $S=\SSOTWinStride {}$~B) resolving $\SSOTFrozenFastExitPct {}$ of traffic on the fast path; (3) lexical micro-gate $\mathcal {G}(x)$ routing $\rho =\SSOTFrozenRhoPct {}$ ($N=\SSOTGZRN {}$) to the multi-slice Stage-2 \texttt {sqlglot} AST verifier; and (4) same-hardware $1.0$-vCPU / $256$~MiB container parity}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Related Work}{section.2}{}}
+\citation{sqlmap2024}
+\citation{ebrahimi2018hotflip,tramer2020adaptive}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Architectural and empirical comparison of inline SQLi defense paradigms across canonicalization, prefix-padding resilience, white-box/non-comment adaptive robustness, and identical $1.0$-vCPU / $256$~MiB container parity.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:v5_related_work}{{1}{4}{Architectural and empirical comparison of inline SQLi defense paradigms across canonicalization, prefix-padding resilience, white-box/non-comment adaptive robustness, and identical $1.0$-vCPU / $256$~MiB container parity}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Threat Model and Frozen System Architecture}{4}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{4}{Threat Model and Frozen System Architecture}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Deployment Scope, Canonicalization, and Threat Regimes}{4}{subsection.3.1}\protected@file@percent }
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \textsc  {CASCADE-SQL} Bounded Canonicalization, Context-Safe AST Gating, and Strided Two-Stage Routing}}{4}{algorithm.1}\protected@file@percent }
+\newlabel{alg:v5_routing}{{1}{4}{Deployment Scope, Canonicalization, and Threat Regimes}{algorithm.1}{}}
+\citation{sqlglot2024}
+\citation{clopper1934confidence,hanley1983ifnothing}
+\citation{efron1993bootstrap}
+\citation{saito2015prauc}
+\citation{mcnemar1947}
+\citation{wilcoxon1945}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Strided Routing and Fast-Allow Micro-Gate Mechanics}{5}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Dataset Provenance and Experimental Protocol}{5}{section.4}\protected@file@percent }
+\newlabel{sec:setup}{{4}{5}{Dataset Provenance and Experimental Protocol}{section.4}{}}
+\citation{gimenez2010csic}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Provenance, canonical AST-template isolation ($0.00\%$ cross-split template overlap), class balance, and evaluation role across all primary, out-of-distribution, frozen-design gate-bypass, adversarial, and container benchmarks.}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:v5_provenance}{{2}{6}{Provenance, canonical AST-template isolation ($0.00\%$ cross-split template overlap), class balance, and evaluation role across all primary, out-of-distribution, frozen-design gate-bypass, adversarial, and container benchmarks}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Empirical Results and Security Analysis}{6}{section.5}\protected@file@percent }
+\newlabel{sec:results}{{5}{6}{Empirical Results and Security Analysis}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Baseline Accuracy, Latency Accounting, and Same-Hardware Container Parity}{6}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:results_baselines}{{5.1}{6}{Baseline Accuracy, Latency Accounting, and Same-Hardware Container Parity}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Authentic HTTP CSIC 2010, Separated CRS Sweeps, and Shortcut Controls}{6}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:results_ood}{{5.2}{6}{Authentic HTTP CSIC 2010, Separated CRS Sweeps, and Shortcut Controls}{subsection.5.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Reconciled baseline comparison on held-out test ($N=9{,}920$), obfuscated SQLi ($N=6{,}152$), single-thread host latency (explicitly including Rust WordPiece tokenization for BERT models), and identical $1.0$-vCPU Linux container parity (\texttt  {--cpus=1.0 --memory=256m}).}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:v5_reconciled_sota}{{3}{7}{Reconciled baseline comparison on held-out test ($N=9{,}920$), obfuscated SQLi ($N=6{,}152$), single-thread host latency (explicitly including Rust WordPiece tokenization for BERT models), and identical $1.0$-vCPU Linux container parity (\texttt {--cpus=1.0 --memory=256m})}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Accuracy--latency--container parity: (a) held-out $F_1$ vs.\ single-thread host mean latency across $N=9{,}920{}$; (b) identical $1.0$-vCPU Linux container pure AI vs.\ HTTP loopback latency and peak RSS relative to a $256$~MiB serverless cap.}}{7}{figure.2}\protected@file@percent }
+\newlabel{fig:v5_pareto}{{2}{7}{Accuracy--latency--container parity: (a) held-out $F_1$ vs.\ single-thread host mean latency across $N=\SSOTHeldOutN {}$; (b) identical $1.0$-vCPU Linux container pure AI vs.\ HTTP loopback latency and peak RSS relative to a $256$~MiB serverless cap}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Multi-model evaluation on authentic HTTP CSIC 2010 traffic ($N=3{,}212$ SQLi-verified subset, explicitly reporting operational false blocks per $10^6$ benign requests and continuous CRS threshold sweep on CSIC), symmetric external source-disjoint generalization ($N=3{,}775$), and LOFO zero-shot recall.}}{8}{table.4}\protected@file@percent }
+\newlabel{tab:v5_ood_and_lofo}{{4}{8}{Multi-model evaluation on authentic HTTP CSIC 2010 traffic ($N=3{,}212$ SQLi-verified subset, explicitly reporting operational false blocks per $10^6$ benign requests and continuous CRS threshold sweep on CSIC), symmetric external source-disjoint generalization ($N=3{,}775$), and LOFO zero-shot recall}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces External generalization and threshold sweeps: (a) separated CRS continuous $\theta $-sweeps on HTTP CSIC 2010 (peak $F_1=0.7058{}$) vs.\ Held-Out Test (peak $F_1=0.9345{}$) compared against CASCADE-SQL and DistilBERT-6L; (b) symmetric external source-disjoint shortcut controls ($N=3{,}775$) and frozen-design M1/M2 gate validation.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:v5_ood_fig}{{3}{8}{External generalization and threshold sweeps: (a) separated CRS continuous $\theta $-sweeps on HTTP CSIC 2010 (peak $F_1=\SSOTCSICCRSSweepPeakFOne {}$) vs.\ Held-Out Test (peak $F_1=\SSOTHeldOutCRSSweepPeakFOne {}$) compared against CASCADE-SQL and DistilBERT-6L; (b) symmetric external source-disjoint shortcut controls ($N=3{,}775$) and frozen-design M1/M2 gate validation}{figure.3}{}}
+\citation{ebrahimi2018hotflip}
+\citation{tramer2020adaptive}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Dual-Protocol Prefix-Padding Parity and the 128-Byte Dilution Mechanism}{9}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:results_padding}{{5.3}{9}{Dual-Protocol Prefix-Padding Parity and the 128-Byte Dilution Mechanism}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Dual-protocol prefix-padding evaluation ($N=1{,}000$ SQLi payloads per byte tier across both comment-free benign SQL projections and block-comment prefixes), restoring head-to-head Strided 4L Subword Transformer parity ($W=256, S=192$) alongside fixed-window baselines and $O(L)$ DoS guards.}}{9}{table.5}\protected@file@percent }
+\newlabel{tab:v5_padding_and_dos}{{5}{9}{Dual-protocol prefix-padding evaluation ($N=1{,}000$ SQLi payloads per byte tier across both comment-free benign SQL projections and block-comment prefixes), restoring head-to-head Strided 4L Subword Transformer parity ($W=256, S=192$) alongside fixed-window baselines and $O(L)$ DoS guards}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}White-Box, Comment-Free Dilution Carriers, and Stage-2 Feature Masking}{9}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:results_adversarial}{{5.4}{9}{White-Box, Comment-Free Dilution Carriers, and Stage-2 Feature Masking}{subsection.5.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Dual-protocol prefix-padding analysis ($0$--$4{,}096$~B, $N=1{,}000$ attacks per tier): (a) recall across benign SQL projection vs.\ comment prefixes, comparing CASCADE-SQL against Strided 4L Subword Transformer and fixed-window baselines; (b) linear $O(L/S)$ latency scaling.}}{10}{figure.4}\protected@file@percent }
+\newlabel{fig:v5_pad_fig}{{4}{10}{Dual-protocol prefix-padding analysis ($0$--$4{,}096$~B, $N=1{,}000$ attacks per tier): (a) recall across benign SQL projection vs.\ comment prefixes, comparing CASCADE-SQL against Strided 4L Subword Transformer and fixed-window baselines; (b) linear $O(L/S)$ latency scaling}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Additive Latency, Interleaved Effect Sizes, Boundary Ablations, and Shapley Audit}{10}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:results_systems}{{5.5}{10}{Additive Latency, Interleaved Effect Sizes, Boundary Ablations, and Shapley Audit}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite-executable ASR.}}{11}{table.6}\protected@file@percent }
+\newlabel{tab:v5_adaptive_whitebox_advtrain}{{6}{11}{Adversarial robustness across unconstrained comment HotFlip, whitespace-only HotFlip, three comment-free syntactic dilution carriers (C1--C3, $N=200$ comment-free seeds), Stage-2 counterfactual comment-feature zeroing ($N=9{,}920$), and high-budget black-box WAF-A-MoLE ($N=500, B=1{,}000$), reporting exact binomial McNemar $(b,c)$ and live SQLite-executable ASR}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Adversarial robustness and calibration: (a) raw vs.\ live SQLite-executable ASR across comment HotFlip, whitespace HotFlip, non-comment dilution carriers (C1--C3), and WAF-A-MoLE ($B=1{,}000$); (b) probability calibration on Held-Out ($N=9{,}920{}$) and routed ($N=923{}$) queries.}}{11}{figure.5}\protected@file@percent }
+\newlabel{fig:v5_cal_adv}{{5}{11}{Adversarial robustness and calibration: (a) raw vs.\ live SQLite-executable ASR across comment HotFlip, whitespace HotFlip, non-comment dilution carriers (C1--C3), and WAF-A-MoLE ($B=1{,}000$); (b) probability calibration on Held-Out ($N=\SSOTHeldOutN {}$) and routed ($N=\SSOTGZRN {}$) queries}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Exact additive single-thread latency decomposition ($N=9{,}920$), 10-trial counterbalanced interleaved (ABBA) latency stability with bootstrap 95\% CIs and Cliff's delta ($\delta $), and 3-tier cold-start initialization.}}{12}{table.7}\protected@file@percent }
+\newlabel{tab:v5_latency_coldstart}{{7}{12}{Exact additive single-thread latency decomposition ($N=9{,}920$), 10-trial counterbalanced interleaved (ABBA) latency stability with bootstrap 95\% CIs and Cliff's delta ($\delta $), and 3-tier cold-start initialization}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Unified configuration mapping ($\tau _{\mathrm  {low}} \rightarrow \rho \rightarrow \text  {latency} \rightarrow \text  {FPR} \rightarrow \text  {recall}$) and strict boundary ablations on held-out test ($N=9{,}920$). Classification parity uses exact two-sided binomial McNemar $(b,c)$ $p$-values; latency comparisons report mean deltas ($\Delta $~ms) and Cliff's $\delta $ rather than large-$N$ Wilcoxon $p$-values.}}{12}{table.8}\protected@file@percent }
+\newlabel{tab:v5_ablation}{{8}{12}{Unified configuration mapping ($\tau _{\mathrm {low}} \rightarrow \rho \rightarrow \text {latency} \rightarrow \text {FPR} \rightarrow \text {recall}$) and strict boundary ablations on held-out test ($N=9{,}920$). Classification parity uses exact two-sided binomial McNemar $(b,c)$ $p$-values; latency comparisons report mean deltas ($\Delta $~ms) and Cliff's $\delta $ rather than large-$N$ Wilcoxon $p$-values}{table.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Recomputed Stage-2 Monte-Carlo Shapley feature attributions on the frozen system's exact $N=923$ escalated queries ($\rho =9.30\%$, synchronized 1-to-1 with Figure~\ref {fig:v5_shap_mit}a) and reconciled forensic error taxonomy across Held-Out ($13/9{,}920$ errors: $4$~FPs + $9$~FNs), CSIC 2010, OOD-2, and M2 JSONB.}}{12}{table.9}\protected@file@percent }
+\newlabel{tab:v5_shap_and_errors}{{9}{12}{Recomputed Stage-2 Monte-Carlo Shapley feature attributions on the frozen system's exact $N=923$ escalated queries ($\rho =9.30\%$, synchronized 1-to-1 with Figure~\ref {fig:v5_shap_mit}a) and reconciled forensic error taxonomy across Held-Out ($13/9{,}920$ errors: $4$~FPs + $9$~FNs), CSIC 2010, OOD-2, and M2 JSONB}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Limitations}{12}{section.6}\protected@file@percent }
+\newlabel{sec:limitations}{{6}{12}{Limitations}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Explainability and DoS resilience: (a) recomputed Stage-2 Shapley attributions across all $N=923{}$ escalated queries, matching Table~\ref {tab:v5_shap_and_errors}; (b) $O(L)$ parenthesis-depth guard ($D_{\max }=32{}$) vs.\ unbounded recursive AST parsing.}}{13}{figure.6}\protected@file@percent }
+\newlabel{fig:v5_shap_mit}{{6}{13}{Explainability and DoS resilience: (a) recomputed Stage-2 Shapley attributions across all $N=\SSOTGZRN {}$ escalated queries, matching Table~\ref {tab:v5_shap_and_errors}; (b) $O(L)$ parenthesis-depth guard ($D_{\max }=\SSOTMaxParenDepth {}$) vs.\ unbounded recursive AST parsing}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{13}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{13}{Conclusion}{section.7}{}}
+\bibstyle{elsarticle-num}
+\bibdata{references}
+\bibcite{halfond2006}{{1}{}{{}}{{}}}
+\bibcite{su2006essence}{{2}{}{{}}{{}}}
+\bibcite{alghawazi2022sqli_review}{{3}{}{{}}{{}}}
+\bibcite{crespo2023sqliv}{{4}{}{{}}{{}}}
+\bibcite{jonas2019serverless}{{5}{}{{}}{{}}}
+\bibcite{shahrad2020serverless}{{6}{}{{}}{{}}}
+\bibcite{owaspcrs2024}{{7}{}{{}}{{}}}
+\bibcite{noiumkar2012iptables}{{8}{}{{}}{{}}}
+\bibcite{galbreath2013libinj}{{9}{}{{}}{{}}}
+\bibcite{appelt2018mlwaf}{{10}{}{{}}{{}}}
+\bibcite{demetrio2020wafamole}{{11}{}{{}}{{}}}
+\bibcite{jiao2020tinybert}{{12}{}{{}}{{}}}
+\bibcite{sanh2019distilbert}{{13}{}{{}}{{}}}
+\bibcite{viola2001cascade}{{14}{}{{}}{{}}}
+\bibcite{teerapittayanon2016branchynet}{{15}{}{{}}{{}}}
+\bibcite{xin2020deebert}{{16}{}{{}}{{}}}
+\bibcite{ebrahimi2018hotflip}{{17}{}{{}}{{}}}
+\bibcite{tramer2020adaptive}{{18}{}{{}}{{}}}
+\bibcite{demetrio2021adv_waf}{{19}{}{{}}{{}}}
+\bibcite{arp2022dos_donts}{{20}{}{{}}{{}}}
+\bibcite{pendlebury2019tesseract}{{21}{}{{}}{{}}}
+\bibcite{boyd2004sqlrand}{{22}{}{{}}{{}}}
+\bibcite{buehrer2005parse}{{23}{}{{}}{{}}}
+\bibcite{kar2016sqligot}{{24}{}{{}}{{}}}
+\bibcite{tang2020sqli_mlp}{{25}{}{{}}{{}}}
+\bibcite{jacob2018quantization}{{26}{}{{}}{{}}}
+\bibcite{onnxruntime2021}{{27}{}{{}}{{}}}
+\bibcite{guo2017calibration}{{28}{}{{}}{{}}}
+\bibcite{sqlmap2024}{{29}{}{{}}{{}}}
+\bibcite{sqlglot2024}{{30}{}{{}}{{}}}
+\bibcite{clopper1934confidence}{{31}{}{{}}{{}}}
+\bibcite{hanley1983ifnothing}{{32}{}{{}}{{}}}
+\bibcite{efron1993bootstrap}{{33}{}{{}}{{}}}
+\bibcite{saito2015prauc}{{34}{}{{}}{{}}}
+\bibcite{mcnemar1947}{{35}{}{{}}{{}}}
+\bibcite{wilcoxon1945}{{36}{}{{}}{{}}}
+\bibcite{gimenez2010csic}{{37}{}{{}}{{}}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\gdef \@abspage@last{17}
