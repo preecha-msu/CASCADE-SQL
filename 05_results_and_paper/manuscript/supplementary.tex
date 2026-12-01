@@ -67,4 +67,19 @@ Supplementary Tables~S3 and~S4 (below) and Supplementary Figures~S3--S4 detail o
   \caption{Supplementary Figure S4: Five-container PostgreSQL 16 / MySQL 8.0 / Official ModSecurity CRS benchmark and container peak RSS relative to $256$~MiB.}
 \end{figure}
 
+
+% === BEGIN SUPP ADDITIVE FORENSICS (E3, E4, E5, POINT 4.3) ===
+\begingroup\sloppy\setlength{\emergencystretch}{3em}
+\section*{Supplementary Audit S5: Multi-Level Leakage, Four-Dialect M2 Residual Forensics, Concurrency Trade-Offs, and Tri-Oracle Verification}
+Table~\ref{tab:v5_leakage_gate_trioracle} reports three complementary verification layers requested for operational security auditing without modifying any frozen V5 weights or thresholds:
+\begin{enumerate}
+  \item \textbf{Four-Level Leakage \& Strict Zero-Skeleton Sensitivity:} External suites (Spider/WikiSQL $N=3{,}000$, PayloadsAllTheThings $N=775$, OSS WebApp $N=1{,}500$) exhibit $0.00\%$ raw (L1), $0.00\%$ canonical-$D_{\mathrm{dec}}=4$ (L2), and $0.00\%$ source (L4) overlap with training data. On Held-Out Test ($N=9{,}920$), removing every query whose normalized \texttt{sqlglot} AST node-type skeleton ever appeared in \texttt{train.csv} leaves $N=\AddHeldOutStrictIsoN{}$ structurally novel queries on which Frozen CASCADE-SQL maintains $F_1=\AddHeldOutStrictIsoFOne{}$ ($\AddHeldOutStrictIsoRecallPct{}$ recall).
+  \item \textbf{Forensic Anatomy of the $25/250$ M2 JSONB Residual Bypasses \& Four-Dialect Differential:} Separating gate decisions from downstream neural stages confirms \textbf{$0/250$ ($0.00\%$) M2 gate false-allows}: M2 deterministically rejects $225/250$ adversarial JSONB injections and safely routes the remaining $25/250$ to the neural cascade (\texttt{unparsed\_\allowbreak fallthrough}). All $25$ residual misses stem from PostgreSQL-specific \texttt{device\_meta @>} JSONB \texttt{UNION SELECT} constructs that trigger a $70.0\%$ four-dialect parser disagreement (valid in PostgreSQL, \texttt{PARSE\_ERROR} in MySQL, SQLite, and T-SQL) and receive a low generic Stage-2 score ($p_2=0.0094 < 0.50$). Extending evaluation to Microsoft T-SQL ($N=200$: \texttt{OPENJSON}, \texttt{JSON\_VALUE}, bracketed identifiers, and \texttt{WAITFOR DELAY}) yields $\AddTSQLBenignFPRPct{}$ FPR $[0.00\%, 3.62\%]$ and $\AddTSQLAttackRecallPct{}$ recall $[96.38\%, 100.0\%]$.
+  \item \textbf{Low- vs.\ High-Concurrency Worker Scaling (Table~S3 Clarification):} Multi-worker deployment is not universally faster at every concurrency level: at $C=1$, 4-worker Uvicorn exhibits lower throughput ($409.0$ vs.\ $455.2$~RPS) and slightly higher mean latency ($2.42$ vs.\ $2.17$~ms) than 1-worker due to OS socket-distribution and inter-process scheduling overhead, whereas at $C \ge 10$ multi-worker parallelism amortizes event-loop queueing ($1{,}326.5$ vs.\ $1{,}015.2$~RPS at $C=10$; $508.25$ vs.\ $647.06$~ms $p_{99}$ at $C=100$).
+  \item \textbf{Expanded $N=\AddTriOracleN{}$ Blinded Tri-Oracle Consensus:} Evaluating all $13$ held-out discrepancies alongside $387$ stratified controls across three non-neural oracles (live SQLite execution harness, multi-dialect \texttt{sqlglot} AST verifier, and OWASP CRS PL2 rules) yields Fleiss' $\kappa = \AddTriOracleFleissKappa{}$ ($\AddTriOracleUnanimousPct{}$ unanimous 3-of-3 agreement) and confirms that $\AddTriOracleAmbigCount{}/13$ discrepancies correspond to bare single-keyword fragments or public-corpus label ambiguity, leaving $\AddTriOracleGenuineErrCount{}$ unambiguous model errors across $9{,}920$ test queries.
+\end{enumerate}
+\InputVFiveTable{tab15_v5_leakage_gate_and_trioracle.tex}
+\endgroup
+% === END SUPP ADDITIVE FORENSICS ===
+
 \end{document}

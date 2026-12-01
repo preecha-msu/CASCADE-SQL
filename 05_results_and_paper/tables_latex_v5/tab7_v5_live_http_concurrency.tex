@@ -1,6 +1,6 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Supplementary Table S3: Live HTTP ASGI reverse-proxy concurrency scaling comparing 1-Worker Uvicorn against a 4-Worker stateless process pool ($800$ live HTTP requests/tier, zero 5xx errors). Multi-worker deployment cuts $C=100$ tail $p_{99}$ by $1.27\times$ ($647.06 \to 508.25$~ms) while pure CASCADE-SQL ONNX inference remains $1.05$~ms mean ($2.73$~ms $p_{99}$).}
+\caption{Supplementary Table S3: Live HTTP ASGI reverse-proxy concurrency scaling comparing 1-Worker Uvicorn against a 4-Worker stateless process pool ($800$ live HTTP requests/tier, zero 5xx errors). At $C=1$, 4-worker IPC/scheduling overhead lowers single-client throughput relative to 1-worker ($409.0$ vs.\ $455.2$~RPS; $2.42$ vs.\ $2.17$~ms), whereas at high contention ($C \ge 10$) multi-worker scaling improves throughput and cuts $C=100$ tail $p_{99}$ by $1.27\times$ ($647.06 \to 508.25$~ms) while pure ONNX inference stays $1.00$--$1.06$~ms.}
 \label{tab:v5_live_http_concurrency}
 \renewcommand{\arraystretch}{1.13}
 \setlength{\tabcolsep}{3.8pt}

@@ -1,0 +1,24 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Supplementary Table S5: Four-level dataset leakage audit (L1 raw, L2 canonical $D_{\mathrm{dec}}=4$, L3 C2 template \& recomputed AST skeleton, L4 source), four-dialect parser gate differential forensics (PostgreSQL, MySQL, SQLite, T-SQL), and blinded $N=400$ Tri-Oracle verification.}
+\label{tab:v5_leakage_gate_trioracle}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Audit Dimension / Dataset} & \textbf{Scope / Samples ($N$)} & \textbf{L1 Raw Overlap} & \textbf{L2 Canon.\ Overlap} & \textbf{L3 C2 / AST Skel.} & \textbf{L4 Source Overlap} & \textbf{Key Forensic Verification} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel A: Multi-Level Train-vs-Evaluation Overlap Matrix \& Strict Zero-Skeleton Isolation Sensitivity}}} \\
+Validation Split (\texttt{val.csv}) & $N = 5,987$ (2,495 clust.) & \textbf{0.00\%} (0) & 1.17\% (70) & \textbf{0.00\%} / 60.9\% & Primary Corpus & Zero exact or C2 template leak \\
+Held-Out Test (\texttt{test.csv}) & $N = 9,920$ (3,988 clust.) & \textbf{0.00\%} (0) & 1.36\% (135) & \textbf{0.00\%} / 62.1\% & Primary Corpus & Full $F_1 = 0.9989$; \textbf{Strict-Iso ($N{=}\AddHeldOutStrictIsoN{}$): $F_1 = \AddHeldOutStrictIsoFOne{}$} \\
+Spider / WikiSQL Benign OOD & $N = 3,000$ (860 clust.) & \textbf{0.00\%} (0) & \textbf{0.00\%} (0) & --- / 15.6\% & \textbf{0.00\%} (Disjoint) & True cross-source benign generalization \\
+PayloadsAllTheThings SQLi OOD & $N = 775$ (497 clust.) & \textbf{0.00\%} (0) & \textbf{0.00\%} (0) & --- / 14.5\% & \textbf{0.00\%} (Disjoint) & Zero byte/canonical overlap with Train \\
+Authentic HTTP CSIC 2010 & $N = 3,217$ (462 clust.) & 0.06\% (2) & 0.09\% (3) & --- / 82.3\% & \textbf{0.00\%} (Disjoint) & Independent HTTP webapp corpus \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel B: Four-Dialect Parser Gate Differential (PG, MySQL, SQLite, T-SQL) \& $N=400$ Tri-Oracle Consensus Audit}}} \\
+M2 JSONB Bypass Forensics & $N = 250$ Adversarial JSONB & Gate Reject: 225 & \textbf{Gate False-Allow: 0} & Fallthrough: 25 & 70.0\% 4-Dialect Diff. & All 25/250 misses = PG-only \texttt{::jsonb UNION} fallthrough ($p_2{=}0.009$) \\
+4th Dialect T-SQL Validation & $N = 200$ (\texttt{OPENJSON}, \texttt{[col]}) & Benign $N{=}100$ & \textbf{0.00\% FPR} [0.0, 3.62] & Attack $N{=}100$ & \textbf{100.0\% Rec} [96.4, 100] & Zero-tuning generalization to SQL Server \\
+Tri-Oracle Semantic Audit & $N = \AddTriOracleN{}$ (All 13 Err + 387 Strat.) & Fleiss' $\kappa = \AddTriOracleFleissKappa{}$ & 3/3 Unanim.: \AddTriOracleUnanimousPct{} & Maj.\ Match: 85.5\% & \textbf{\AddTriOracleAmbigCount{}/13 Label Ambig.} & Only \textbf{\AddTriOracleGenuineErrCount{}/9,920} unambiguous model errors \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

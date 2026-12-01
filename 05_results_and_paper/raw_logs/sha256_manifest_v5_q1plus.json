@@ -1,28 +1,33 @@
 {
-  "status": "V5_Q1PLUS_FINAL_RELEASE_VERIFIED",
-  "timestamp_utc": "2026-11-30T15:22:10.282996+00:00",
-  "policy": "Zero Estimation / 100% Real Execution / SHA-256 Cryptographic Verification",
-  "wall_time_sec": 32.76,
-  "python_integrity_gate": {
-    "verified_py_count": 133,
-    "bom_count": 0,
-    "syntax_errors": 0
+  "status": "V5_REVIEWER_PROOF_ADDITIVE_RELEASE_VERIFIED",
+  "timestamp_utc": "2026-12-01T02:30:45.790344+00:00",
+  "policy": "Zero Estimation / 100% Real Execution / Zero Modification of Existing V5 Models or Core Metrics",
+  "additive_logs_sha256": {
+    "v5_add1_operational_policy_audit.json": "11184740927be07eef8c6cfb286bbf6d33b39dd343fe5fcea046d81ace79dac9",
+    "v5_add2_leakage_gate_and_trioracle_audit.json": "ea9a238f0c07f2ab982419a61127030285f343b13d5b51cc8a0dc2edd8651856",
+    "v5_add3_multibudget_adaptive_and_postfreeze_audit.json": "934bdb69df9cc7ff44565e5223deafb293d1c931c2584d9f039061e786e5a5c0",
+    "v5_r2_live_5container_v5_parity_audit.json": "81162cff46b80303943f04822a81fa1aaca72a9261c07eec27bc685654850e1b",
+    "v5_r3_livedb_adaptive_and_concurrency_audit.json": "52dfb1c3e01314c4bc32747c61c754e61315b7ac43b22331e1c2d20a4f6e9013",
+    "v5_master_metrics.json": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558"
   },
-  "modified_tables": [],
-  "synced_documents": [
-    "main.tex",
-    "supplementary.tex",
-    "response_to_reviewers_v5.tex",
-    "cover_letter.tex",
-    "highlights.tex"
-  ],
+  "new_figures_generated": {
+    "fig11_v5_security_operating_curve.pdf": "4c1575280bc93061f308b15d990555d7a6505dcfaeb77b88ee4491717da48ba7",
+    "fig12_v5_multibudget_adaptive_campaign.pdf": "d9653b0be71fd3b04bc28022c9cdb9d9bf91e802e272e52e0a96ec4f445cdb80"
+  },
+  "new_tables_generated": {
+    "tab13_v5_operational_decision_policy.tex": "2cf7f3ffc483237e90772cec09b60fec304279ed4b911fcc3282545f4e64d00f",
+    "tab14_v5_multibudget_adaptive_and_postfreeze.tex": "d176477ffa002fafab824132250c0c547a314f3778d22454d043b96d08804c49",
+    "tab15_v5_leakage_gate_and_trioracle.tex": "1a1c9a1209e1978a5480688df389c4e74b78a5b806e97a6c469c337248bca508"
+  },
+  "additive_macros_added": 45,
+  "python_scripts_verified": 137,
   "compiled_pdfs": {
     "CASCADE-SQL_Manuscript_V5.pdf": {
       "source_tex": "main.tex",
       "root_pdf": "CASCADE-SQL_Manuscript_V5.pdf",
-      "pages": 18,
-      "size_bytes": 970894,
-      "sha256": "d81fedca6931a9ec605e847cb98e09eeae32d458b2c138dd2e9106583cf301d5",
+      "pages": 20,
+      "size_bytes": 1085734,
+      "sha256": "871909c57536df8a57e3b7087c9b42a37748da4d281d62a13966bd1d6e139f55",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -32,9 +37,9 @@
     "CASCADE-SQL_Supplementary_V5.pdf": {
       "source_tex": "supplementary.tex",
       "root_pdf": "CASCADE-SQL_Supplementary_V5.pdf",
-      "pages": 3,
-      "size_bytes": 385948,
-      "sha256": "8e91d6d0d16eb6bfa1bb4c004d302f04772f3a77b493cdd2f5ed14d59cc7615d",
+      "pages": 4,
+      "size_bytes": 401028,
+      "sha256": "187f99fb458fa970e04a973bc037b8502be316968a5cc3db100272c657e5c43c",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -45,8 +50,8 @@
       "source_tex": "response_to_reviewers_v5.tex",
       "root_pdf": "CASCADE-SQL_Response_to_Reviewers_V5.pdf",
       "pages": 2,
-      "size_bytes": 202564,
-      "sha256": "47bff7892646cb292c60f8e9f6d5a1172476d221b80102bf34e3417b42a0eb77",
+      "size_bytes": 206139,
+      "sha256": "9b1d1ff1204c752dd714a45c3b22fe932237e16344370fde4cca38502e3d5392",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -58,7 +63,7 @@
       "root_pdf": "CASCADE-SQL_Highlights_V5.pdf",
       "pages": 1,
       "size_bytes": 58859,
-      "sha256": "509397d1004e8513f5b591bb3206c7fb83a858f775b81cfff472a0154cc0c13f",
+      "sha256": "32a445c7d3d31e198a73821eb9f21de55fc5b8ddb4f33e7b82550af34477f61b",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -70,7 +75,7 @@
       "root_pdf": "CASCADE-SQL_Cover_Letter_V5.pdf",
       "pages": 1,
       "size_bytes": 150047,
-      "sha256": "4f3f55579b09af15a45e48150c93dabc5fef1bc165dc1f671565caee334172ae",
+      "sha256": "1c96a192fb21895afca92b7dcb4aa757d96a35cca4d177f3ebde5efd8f74266c",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -78,77 +83,217 @@
       "max_overfull_hbox_pt": 0.0
     }
   },
+  "a3_tail_summary_from_disk": {
+    "obj3_latency_exhaustion_B5000": {
+      "worst_case_query_bytes": 6560,
+      "budget_progression": {
+        "B_100": {
+          "queries_evaluated": 100,
+          "mean_adversarial_ms": 70.2053,
+          "p95_adversarial_ms": 122.2153,
+          "p99_adversarial_ms": 134.8657,
+          "worst_case_observed_ms": 139.3069
+        },
+        "B_500": {
+          "queries_evaluated": 500,
+          "mean_adversarial_ms": 64.3931,
+          "p95_adversarial_ms": 115.0253,
+          "p99_adversarial_ms": 132.1998,
+          "worst_case_observed_ms": 140.9649
+        },
+        "B_1000": {
+          "queries_evaluated": 1000,
+          "mean_adversarial_ms": 65.1207,
+          "p95_adversarial_ms": 115.7905,
+          "p99_adversarial_ms": 134.022,
+          "worst_case_observed_ms": 147.6579
+        },
+        "B_5000": {
+          "queries_evaluated": 5000,
+          "mean_adversarial_ms": 63.528,
+          "p95_adversarial_ms": 114.7506,
+          "p99_adversarial_ms": 133.4492,
+          "worst_case_observed_ms": 199.6501
+        }
+      }
+    },
+    "obj4_memory_soak_1000": {
+      "sustained_boundary_bombs": 1000,
+      "mean_guard_or_inspect_ms": 0.5431,
+      "p99_guard_or_inspect_ms": 1.576,
+      "rss_before_mib": 564.906,
+      "rss_after_mib": 564.906,
+      "rss_net_delta_mib": 0.0
+    },
+    "e6_postfreeze_300": {
+      "campaign_sha256": "abbae0b12483494736ae19269767758a1a5e84a7654a16c77cde3534e9506703",
+      "total_n": 300,
+      "benign_n": 150,
+      "attack_n": 150,
+      "Frozen_CASCADE_SQL_V5": {
+        "n": 300,
+        "tp": 150,
+        "fp": 0,
+        "fn": 0,
+        "tn": 150,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          2.4293
+        ],
+        "false_blocks_per_1m_benign": 0.0
+      },
+      "OWASP_CRS_PL1": {
+        "n": 300,
+        "tp": 90,
+        "fp": 0,
+        "fn": 60,
+        "tn": 150,
+        "f1": 0.75,
+        "recall_pct": 60.0,
+        "recall_ci95_pct": [
+          51.6931,
+          67.9037
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          2.4293
+        ],
+        "false_blocks_per_1m_benign": 0.0
+      },
+      "OWASP_CRS_PL2": {
+        "n": 300,
+        "tp": 120,
+        "fp": 150,
+        "fn": 30,
+        "tn": 0,
+        "f1": 0.5714,
+        "recall_pct": 80.0,
+        "recall_ci95_pct": [
+          72.6964,
+          86.0806
+        ],
+        "fpr_pct": 100.0,
+        "fpr_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "false_blocks_per_1m_benign": 1000000.0
+      },
+      "TinyBERT_4L_INT8": {
+        "n": 300,
+        "tp": 120,
+        "fp": 0,
+        "fn": 30,
+        "tn": 150,
+        "f1": 0.8889,
+        "recall_pct": 80.0,
+        "recall_ci95_pct": [
+          72.6964,
+          86.0806
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          2.4293
+        ],
+        "false_blocks_per_1m_benign": 0.0
+      },
+      "DistilBERT_6L_INT8": {
+        "n": 300,
+        "tp": 150,
+        "fp": 0,
+        "fn": 0,
+        "tn": 150,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          2.4293
+        ],
+        "false_blocks_per_1m_benign": 0.0
+      }
+    },
+    "v5_per_family_B5000": {
+      "F1_Boolean_Tautology": {
+        "n": 10,
+        "exec_evaded_at_B5000": 2,
+        "exec_asr_pct": 20.0,
+        "exec_asr_ci95_pct": [
+          2.5211,
+          55.6095
+        ]
+      },
+      "F2_Union_Extraction": {
+        "n": 10,
+        "exec_evaded_at_B5000": 0,
+        "exec_asr_pct": 0.0,
+        "exec_asr_ci95_pct": [
+          0.0,
+          30.8497
+        ]
+      },
+      "F3_Stacked_And_TimeDelay": {
+        "n": 10,
+        "exec_evaded_at_B5000": 2,
+        "exec_asr_pct": 20.0,
+        "exec_asr_ci95_pct": [
+          2.5211,
+          55.6095
+        ]
+      },
+      "F4_MultiLayer_Encoded": {
+        "n": 10,
+        "exec_evaded_at_B5000": 0,
+        "exec_asr_pct": 0.0,
+        "exec_asr_ci95_pct": [
+          0.0,
+          30.8497
+        ]
+      },
+      "F5_Dialect_Specific_JSONB_MySQL_TSQL": {
+        "n": 10,
+        "exec_evaded_at_B5000": 4,
+        "exec_asr_pct": 40.0,
+        "exec_asr_ci95_pct": [
+          12.1552,
+          73.7622
+        ]
+      },
+      "F6_Benign_Context_Dilution": {
+        "n": 10,
+        "exec_evaded_at_B5000": 10,
+        "exec_asr_pct": 100.0,
+        "exec_asr_ci95_pct": [
+          69.1503,
+          100.0
+        ]
+      }
+    }
+  },
   "overleaf_package": {
     "zip_name": "CASCADE-SQL_Overleaf_V5.zip",
-    "file_count": 39,
-    "size_bytes": 433135,
-    "crc_test_ok": true,
-    "sha256": "f4d400f95d0df0e46a5023cfe4480edca4f458ac8563830aaea3efff48ba1009"
-  },
-  "sha256_registry": {
-    "models_and_frozen_engine": {
-      "02_models_colab/exported_onnx/baseline_bilstm_attn_fp32.onnx": "0eeb7b3034928a7aabec417eb56ebdb259767e0b4c8177e74a63925160f531b1",
-      "02_models_colab/exported_onnx/baseline_subword_transformer_4l_fp32.onnx": "137c88a25893088c58fb90274180fe0fa6f65572a8885791fd057fb09ea8402a",
-      "02_models_colab/exported_onnx/baseline_subword_transformer_fp32.onnx": "dcb163f3b22204c7ddd097f3891a86a7cb24f553d0473619288e4b809989d6ae",
-      "02_models_colab/exported_onnx/baseline_subword_transformer_int8.onnx": "3d12b4d15c6076e4539146392b178406ef392ae633201fe3489a662545ec6533",
-      "02_models_colab/exported_onnx/stage1_cnn_bilstm_fp32.onnx": "2912a3c095a8f507ddb5fa05dcd128628802530c4a115c1c874d53b9370dc98f",
-      "02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx": "c9dc1e6422d43d56ae93b239ec057f8126277c9eee4bd8948a74dca3f9fce802",
-      "02_models_colab/exported_onnx/stage2_ast_verifier_fp32.onnx": "4440d2be610e47756069d6585e8ed4ec9df175db967357d705eb7ed10bba72a0",
-      "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
-      "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_fp32.onnx": "59c17980729d8057865d4050915bc781ff624753a8e203cb286d2a989889aab0",
-      "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx": "51fa1fe02b77c52df75733f2676f8c2e2de8b932b9def9236f3bf6078d8ccdcc",
-      "02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_fp32.onnx": "b57faf7862009c3303e8d21d1bcebae4cef9732bd6d1e6144d7a21777d112b19",
-      "02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_int8.onnx": "22588edddb55c9c9f6947267f0640e2b32b5fde4973d22e5e6816c319ae0215c",
-      "02_models_colab/exported_onnx/v3_stage1_adv_ft_fp32.onnx": "702ae562111328cf4f5a74640dbe5aee686d74699f0881c82c692c21f82a78eb",
-      "02_models_colab/exported_onnx/v3_stage1_adv_ft_int8.onnx": "442f17850638e3e42aa5f3b3b7caed62071d8be31d666e56e6770eb496d06b19",
-      "02_models_colab/exported_onnx/v3_subword_transformer_4l_dyn_fp32.onnx": "92a0899f47d6e0ed22a8c26fc11d21a75a2a711c9c07d14f2d6c1dfc7af52ccd",
-      "02_models_colab/exported_onnx/v3_subword_transformer_4l_dyn_int8.onnx": "166ceff25bc48a0e1f833918fe8139b0b15353f6127506628b2dcb639e009c85",
-      "02_models_colab/src/cascade_router/cascade_sql_engine_v5.py": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d"
-    },
-    "raw_execution_logs": {
-      "v5_master_metrics.json": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558",
-      "v6_ssot_master.json": "a0aeff0e847bff25a9dc6558d4285a788475053edbf413b05cf8dc220e7fe542",
-      "v5_r1_forensic_gap_audit.json": "b9621fc3a3f2b7caf76ff5352d983a51f43be2ce1e65aac316cbc40a09e7f5c0",
-      "v5_r1_2_bom_repair_and_deep_inspect.json": "c282a48ff1ae494be59a2687f3008d48a328b234e67faec4f90376f98d42145c",
-      "v5_r2_live_5container_v5_parity_audit.json": "81162cff46b80303943f04822a81fa1aaca72a9261c07eec27bc685654850e1b",
-      "v5_r3_livedb_adaptive_and_concurrency_audit.json": "52dfb1c3e01314c4bc32747c61c754e61315b7ac43b22331e1c2d20a4f6e9013",
-      "v5_r4_1_holm_bonferroni_and_macro_audit.json": "00217938774f8593a408f91a3d775ffc3a6d362fa2b2a25b7181f51c42291f5c",
-      "v5_q1plus_unified_ssot.json": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b"
-    },
-    "latex_tables_14": {
-      "alg1_v5_routing.tex": "e3aa807895b93dffed96a80b7ecc4071659f35795833910046b6b90d0e964277",
-      "tab0_v5_related_work.tex": "1c03725802eedb0de788c870d402923f589183586e980cd0716758913adcb74b",
-      "tab10_v5_shap_ast_attributions.tex": "f5349dcbf513ca8068ae5b717b945b271f0b003227bf9e2d68b8441359678aff",
-      "tab11_v5_cross_dialect_imbalance_and_5fold.tex": "9d022734c10026248edd0055fc213a5db46d7ae4257d1b82970853ce58d7c7d5",
-      "tab12_v5_docker_cloudrun_and_mitigations.tex": "b76d6ad7c71dc1303f9da8d109a599d1b72024c0e2da138257e3fab68bfb299a",
-      "tab1_v5_dataset_provenance.tex": "653579d9d5c2629b5668c23f3f4f1dd82bfee06d7d8f7a96b69bf2e2f285ec0a",
-      "tab2_v5_reconciled_sota_and_finops.tex": "440712168e949d59aa96877d994bf6049c7e20f6b5d4cf4b098e7e77e7cf70fd",
-      "tab3_v5_external_ood_and_lofo.tex": "3d39b3bc7a3c1121c555c5883657548816ea658b4a82f01c024f9499cd01eed4",
-      "tab4_v5_adaptive_whitebox_advtrain.tex": "5df9e36741340ed9f49eb129c1360263c5be084acccafc5bb46071ddbaa8a26d",
-      "tab5_v5_seeds_calibration_failmodes.tex": "4703c983307bb0334dc2b47d211068911bf8b8f7ed47c92031de99a12e27f351",
-      "tab6_v5_padding_and_dos.tex": "936a5134eec3d9edb08847ecd5d54e9a7c168f6cbd08121d44958ac66a0fc05a",
-      "tab7_v5_live_http_concurrency.tex": "2e65cab5f058a3ba64b94bd4fe761e8a5025051e910058f2fb110c65a1701851",
-      "tab8_v5_latency_and_coldstart_breakdown.tex": "4af1299f39e30ad625f991cf37c855df8c409892fbf56fd9da9587b928b98284",
-      "tab9_v5_ablation_and_quantization.tex": "35ad2f0d7d06db9926149663d2ddba017ecbfbaa50c5fe9ea63356b86a3ad77f"
-    },
-    "vector_figures_pdf": {
-      "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": "ae7e38297603ea02c4957a1e7d40f6afa1aff7621993224140e1203551d5c920",
-      "fig1_v5_clean_architecture.pdf": "db5b0e790d97027dc24f15b307dfb7ec17118be5e08426cf8abefc29787478a0",
-      "fig2_v5_latency_and_coldstart.pdf": "6ebe8d2e68b7004e1378f479e515c9de341e25f7748ee6284a41aba795661bba",
-      "fig3_v5_pareto_and_finops.pdf": "250060517a60883eadee2786401b38d2f85ab0a1dfe9be0b3b4786b3bfde8b68",
-      "fig4_v5_prefix_padding_scaling.pdf": "9439f2ae5d3531d302f2bfd40307f682d23a4ca24e0b6acdf4d2a38560cc4059",
-      "fig5_v5_calibration_and_adaptive_b1000.pdf": "8aa3eb5e5413d613e2e1a26ecb423ee571e3631ee448570cc5ad0430dd8db01a",
-      "fig6_v5_live_http_concurrency.pdf": "3325d23736f306b73655d6ed17f5589da0d71a9bf1a5bee5d13c84bc2d77b141",
-      "fig7_v5_shap_and_dos_resilience.pdf": "7146d78522beb4382c598256c38695e144677e1cd0951e001d0a77199e902386",
-      "fig8_v5_cv_and_threshold_heatmap.pdf": "d8de151b012960b7bca250aa22b1ea6258073c0a39577b540425bdbe62cda7a3",
-      "fig9_v5_ood_lofo_and_mitigations.pdf": "b29844143c26753a39e00fba47ea32dcb4a5331361d067edd0fc56e9b78fc40c"
-    }
+    "file_count": 44,
+    "size_bytes": 486524,
+    "sha256": "47eb72232251ef9d6f21c1334fad71935c9f9c847eb16e3fef75be7880af0106"
   },
   "full_repository_archive": {
     "zip_name": "CASCADE-SQL_V5.zip",
-    "file_count": 430,
-    "size_bytes": 504162031,
-    "crc_test_ok": true,
-    "sha256": "8286944c6e21a94c433754b9f21a6c5734337aa6c1f3334c525a483b4871d604"
-  }
+    "file_count": 442,
+    "size_bytes": 504527308,
+    "sha256": "c5346244883d6a40f0baa55b4278da8c52f323a5b8bdf522850e271b0bcbdbf4"
+  },
+  "wall_time_sec": 38.26
 }

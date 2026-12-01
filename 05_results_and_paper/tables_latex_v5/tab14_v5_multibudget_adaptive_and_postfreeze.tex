@@ -1,0 +1,23 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Multi-budget ($B \in \{100, 500, 1{,}000, 5{,}000\}$), strategy-switching adaptive security evaluation across $N=60$ held-out-disjoint seeds ($6$ SQLi families; $288{,}001$ oracle queries), latency/memory exhaustion objectives (Obj-3/Obj-4), and zero-tuning post-freeze external evaluation ($N=300$).}
+\label{tab:v5_multibudget_adaptive}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Target Detector / Audit} & \textbf{Exec.\ ASR ($B{=}100$)} & \textbf{Exec.\ ASR ($B{=}500$)} & \textbf{Exec.\ ASR ($B{=}1{,}000$)} & \textbf{Exec.\ ASR ($B{=}5{,}000$) [95\% CI]} & \textbf{Obj-1 Fast-Allow} & \textbf{Queries / Finding} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel A: Equal-Budget Strategy-Switching Portfolio Attacker ($10$ Mutation Operators, $6$ Families, Zero \texttt{test.csv} Overlap)}}} \\
+Stage-1 Fixed-256B Only & \AddCampSOneBHundredPct{} & 93.33\% & 96.67\% & \AddCampSOneBFiveKPct{} [94.04, 100.0] & 100.00\% & 7,198 q.\ (Prefix/case collapse) \\
+OWASP CRS v4 (PL2, $\theta{=}4$) & 96.67\% & 96.67\% & 96.67\% & \AddCampCRSBFiveKPct{} [88.47, 99.59] & --- & 10,759 q.\ (Encoding/comment split) \\
+Unguarded Cascade (No $\mathcal{G}, D_{\mathrm{dec}}{=}0$) & \AddCampUngBHundredPct{} & \AddCampUngBFiveHundPct{} & \AddCampUngBOneKPct{} & \AddCampUngBFiveKPct{} [77.43, 95.18] & \AddCampUngFastAllowFiveKPct{} & 59,017 q.\ (Progressive escape) \\
+\textbf{Frozen CASCADE-SQL V5} & \textbf{\AddCampVFiveBHundredPct{}} & \textbf{\AddCampVFiveBFiveHundPct{}} & \textbf{\AddCampVFiveBOneKPct{}} & \textbf{\AddCampVFiveBFiveKPct{}} [\AddCampVFiveBFiveKCILow{}, \AddCampVFiveBFiveKCIHigh{}] & \textbf{\AddCampVFiveFastAllowFiveKPct{}} & \AddCampVFiveTotalQueries{} q.\ (Plateaus at $B{=}10^3$) \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel B: Resource Exhaustion Objectives (Obj-3 Latency \& Obj-4 Memory) and Post-Freeze Independent External Campaign ($N=300$)}}} \\
+Obj-3 Latency Exhaustion ($B{=}5{,}000$) & \multicolumn{2}{c}{Length $\le 8{,}192$\,B Grey-Zone Flood} & Mean: \AddObjThreeMeanMs{}\,ms & $p_{99}$: \textbf{\AddObjThreePNineNineMs{}\,ms} & Max: \AddObjThreeMaxMs{}\,ms & Bounded multi-window + S2 \\
+Obj-4 Memory/Depth Soak ($1{,}000\times$) & \multicolumn{2}{c}{$8$\,KB + Depth $31$--$48$ Bombs} & $\Delta$RSS: \textbf{\AddObjFourRSSDeltaMiB{}\,MiB} & 0 OOM / 0 Timeouts & Guard $<0.25$\,ms & Deterministic $D_{\max}=32$ cap \\
+Post-Freeze Campaign ($N{=}300$ Zero-Tune) & CRS PL1: \AddPostFreezeCRSPLOneFOne{} & CRS PL2: \AddPostFreezeCRSPLTwoFOne{} & TinyBERT: 0.8889 (0.00\% FPR) & DistilBERT: 1.0000 (0.00\% FPR) & \textbf{V5 $F_1$: \AddPostFreezeVFiveFOne{}} & Rec: \AddPostFreezeVFiveRecallPct{}, FPR: \AddPostFreezeVFiveFPRPct{} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

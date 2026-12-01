@@ -219,6 +219,33 @@ Tables~\ref{tab:v5_latency_coldstart}--\ref{tab:v5_shap_and_errors} and Figure~\
   \label{fig:v5_shap_mit}
 \end{figure*}
 
+% === BEGIN ADDITIVE REVIEWER-PROOF SECTION (E1, E2, E3, E6) ===
+\begingroup\sloppy\setlength{\emergencystretch}{3em}
+\subsection{Operational Decision Policies, Multi-Budget Strategy-Switching Attacks, and Leakage Isolation}
+To bridge classification metrics and inline operational deployment under skewed base rates, we evaluate three policies on the unmodified frozen engine without retraining: unconditional blocking (P1), risk-tiered control (P2: immediate hard block for $s(x) \ge \tau_{\mathrm{block}}=0.92$, step-up challenge or read-only replica hold for intermediate alerts), and shadow SIEM logging (P3). All false-block rates specify exact denominators per $10^6$ \emph{benign} requests ($\mathrm{FBM}_{\mathrm{benign}}$), distinguishing direct empirical measurements from Bayesian prior-shift projections ($10:1$ to $100{,}000:1$; Table~\ref{tab:v5_operational_policy} and Figure~\ref{fig:v5_sec_op_curve}). On authentic CSIC~2010 HTTP traffic ($2{,}500$ benign, $717$ anomalous), shifting from P1 to P2 reduces hard false blocks by $23.7\times$---from $\AddCSICPOneFBMBenign{}$ ($\AddCSICPOneFP{}/2{,}500$, $\AddCSICPOneFPRPct{}$ FPR) to $\AddCSICPTwoFBMBenign{}$ per $10^6$ benign requests ($\AddCSICPTwoFP{}/2{,}500$, $\AddCSICPTwoFPRPct{}$ FPR)---while preserving $\AddCSICPTwoTotalMitRecallPct{}$ total mitigated recall ($\AddCSICPTwoHardRecallPct{}$ immediate block plus $12.27\%$ step-up hold), and reaches $0$ hard false blocks ($0/2{,}500$ $[0.00\%, 0.15\%]$) at $\tau_{\mathrm{block}}=0.95$. Regarding container HTTP latency, CASCADE-SQL ($\RTwoContVFiveHTTPMeanMs{}$~ms E2E, $\RTwoContVFiveAIMeanMs{}$~ms in-container AI) exhibits comparable end-to-end latency to containerized ModSecurity CRS ($3.55$--$4.44$~ms) within the tested single-vCPU loopback configuration rather than claiming universal proxy speedup across all network topologies.
+
+\begin{figure*}[!htbp]
+\centering
+\IncludeVFiveFig{width=0.96\textwidth}{fig11_v5_security_operating_curve.pdf}
+\caption{Operational security decision analysis: (a) CSIC~2010 HTTP operating curve showing the $23.7\times$ reduction in false hard blocks per $10^6$ benign requests under risk-tiered policy P2 ($\tau_{\mathrm{block}}=0.92$), and (b) expected operational cost per $10^6$ total requests across $10:1$ to $100{,}000:1$ base-rate regimes.}
+\label{fig:v5_sec_op_curve}
+\end{figure*}
+
+\InputVFiveTable{tab13_v5_operational_decision_policy.tex}
+
+To test security beyond fixed researcher-chosen carriers, we execute an equal-budget ($B \in \{100, 500, 1{,}000, 5{,}000\}$) strategy-switching bandit campaign ($10$ mutation operators across $6$ SQLi families; $N=60$ verified executable seeds with $0\%$ \texttt{test.csv} overlap; $288{,}001$ total oracle queries; Table~\ref{tab:v5_multibudget_adaptive} and Figure~\ref{fig:v5_multibudget_camp}). Executable ASR climbs to $\AddCampSOneBFiveKPct{}$ $[94.04\%, 100.0\%]$ on Stage-1 Fixed-256B, $\AddCampCRSBFiveKPct{}$ on CRS PL2, and $\AddCampUngBHundredPct{} \to \AddCampUngBFiveKPct{}$ on Unguarded Cascade ($\AddCampUngFastAllowFiveKPct{}$ via Obj-1 Fast-Allow escape). Frozen CASCADE-SQL bounds executable ASR to $\AddCampVFiveBHundredPct{}$ at $B=100$ and plateaus at $\AddCampVFiveBFiveKPct{}$ $[\AddCampVFiveBFiveKCILow{}\%, \AddCampVFiveBFiveKCIHigh{}\%]$ at $B=5{,}000$, characterizing a transparent residual boundary concentrated in dialect-specific JSONB/MySQL and benign-context dilution families rather than claiming invulnerability. Under Obj-3 grey-zone latency flooding ($B=5{,}000$, $\le 8{,}192$~B) and Obj-4 depth-$32$ soak ($1{,}000$ bombs), $p_{99}$ inspection stays bounded at $\AddObjThreePNineNineMs{}$~ms ($\Delta\text{RSS} = \AddObjFourRSSDeltaMiB{}$~MiB). Finally, a four-level leakage audit (Supplementary Table~S5) confirms $0.00\%$ exact (L1) and C2-template (L3) train--test overlap, and purging all shared generic AST skeletons ($N=\AddHeldOutStrictIsoN{}$ retained) preserves $F_1=\AddHeldOutStrictIsoFOne{}$ ($\AddHeldOutStrictIsoRecallPct{}$ recall), while zero-tuning evaluation on a post-freeze modern ORM/CVE suite ($N=300$) yields $F_1=\AddPostFreezeVFiveFOne{}$ ($\AddPostFreezeVFiveFPRPct{}$ FPR vs.\ $\AddPostFreezeCRSPLTwoFOne{}$ for CRS PL2) and $0.00\%$ FPR $[0.00\%, 3.62\%]$ / $100.0\%$ recall $[96.38\%, 100.0\%]$ on unseen T-SQL ($N=200$).
+
+\begin{figure*}[!htbp]
+\centering
+\IncludeVFiveFig{width=0.96\textwidth}{fig12_v5_multibudget_adaptive_campaign.pdf}
+\caption{Strategy-switching adaptive campaign ($N=60$ held-out-disjoint seeds, $10$ mutation strategies): (a) executable ASR progression from $B=100$ to $B=5{,}000$ queries/seed, and (b) per-family executable ASR at $B=5{,}000$ contrasting Unguarded Cascade against Frozen CASCADE-SQL V5.}
+\label{fig:v5_multibudget_camp}
+\end{figure*}
+
+\InputVFiveTable{tab14_v5_multibudget_adaptive_and_postfreeze.tex}
+\endgroup
+% === END ADDITIVE REVIEWER-PROOF SECTION ===
+
 \section{Limitations}
 \label{sec:limitations}
 Five operational boundaries govern deployment of CASCADE-SQL:

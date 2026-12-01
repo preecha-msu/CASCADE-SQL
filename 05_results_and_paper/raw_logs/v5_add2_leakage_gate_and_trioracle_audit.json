@@ -1,0 +1,512 @@
+{
+  "status": "V5_ADD2_LEAKAGE_GATE_AND_TRIORACLE_COMPLETE",
+  "timestamp_utc": "2026-11-30T16:28:43.271405+00:00",
+  "wall_time_sec": 26.65,
+  "frozen_engine_v5_sha256": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d",
+  "e3_multi_level_dataset_leakage_audit": {
+    "dataset_sha256": {
+      "train_csv": "73eec983aaa5d87ab229b08d6dc31ca660b048ba2f90d1a5ae3770eff2c34e55",
+      "val_csv": "c5bb7687db69af1da0297dfb93b3afb55435da5beaae4efd4ea85af3d7d94fd6",
+      "test_csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9"
+    },
+    "train_reference_counts": {
+      "rows": 34553,
+      "unique_l1_raw": 34553,
+      "unique_l2_canonical": 34045,
+      "unique_l3_ast_skeletons": 12782
+    },
+    "multi_level_overlap_matrix": [
+      {
+        "split_name": "Validation (val.csv)",
+        "samples_n": 5987,
+        "unique_l3_structural_clusters": 2495,
+        "mean_cluster_size": 2.4,
+        "L1_exact_raw_overlap_count": 0,
+        "L1_exact_raw_overlap_pct": 0.0,
+        "L2_canonical_decoded_overlap_count": 70,
+        "L2_canonical_decoded_overlap_pct": 1.1692,
+        "L3_stored_c2_template_overlap_pct": 0.0,
+        "L3_recomputed_ast_skeleton_overlap_count": 3648,
+        "L3_recomputed_ast_skeleton_overlap_pct": 60.932,
+        "L4_declared_source_disjoint": false,
+        "L4_source_overlap_pct": 100.0
+      },
+      {
+        "split_name": "Held-Out Test (test.csv)",
+        "samples_n": 9920,
+        "unique_l3_structural_clusters": 3988,
+        "mean_cluster_size": 2.487,
+        "L1_exact_raw_overlap_count": 0,
+        "L1_exact_raw_overlap_pct": 0.0,
+        "L2_canonical_decoded_overlap_count": 135,
+        "L2_canonical_decoded_overlap_pct": 1.3609,
+        "L3_stored_c2_template_overlap_pct": 0.0,
+        "L3_recomputed_ast_skeleton_overlap_count": 6163,
+        "L3_recomputed_ast_skeleton_overlap_pct": 62.127,
+        "L4_declared_source_disjoint": false,
+        "L4_source_overlap_pct": 100.0
+      },
+      {
+        "split_name": "External:csic2010_real_http_benchmark",
+        "samples_n": 3217,
+        "unique_l3_structural_clusters": 462,
+        "mean_cluster_size": 6.963,
+        "L1_exact_raw_overlap_count": 2,
+        "L1_exact_raw_overlap_pct": 0.0622,
+        "L2_canonical_decoded_overlap_count": 3,
+        "L2_canonical_decoded_overlap_pct": 0.0933,
+        "L3_stored_c2_template_overlap_pct": null,
+        "L3_recomputed_ast_skeleton_overlap_count": 2648,
+        "L3_recomputed_ast_skeleton_overlap_pct": 82.3127,
+        "L4_declared_source_disjoint": true,
+        "L4_source_overlap_pct": 0.0
+      },
+      {
+        "split_name": "External:ood1_spider_wikisql_benign_3000",
+        "samples_n": 3000,
+        "unique_l3_structural_clusters": 860,
+        "mean_cluster_size": 3.488,
+        "L1_exact_raw_overlap_count": 0,
+        "L1_exact_raw_overlap_pct": 0.0,
+        "L2_canonical_decoded_overlap_count": 0,
+        "L2_canonical_decoded_overlap_pct": 0.0,
+        "L3_stored_c2_template_overlap_pct": null,
+        "L3_recomputed_ast_skeleton_overlap_count": 468,
+        "L3_recomputed_ast_skeleton_overlap_pct": 15.6,
+        "L4_declared_source_disjoint": true,
+        "L4_source_overlap_pct": 0.0
+      },
+      {
+        "split_name": "External:ood2_payloads_all_the_things_sqli",
+        "samples_n": 775,
+        "unique_l3_structural_clusters": 497,
+        "mean_cluster_size": 1.559,
+        "L1_exact_raw_overlap_count": 0,
+        "L1_exact_raw_overlap_pct": 0.0,
+        "L2_canonical_decoded_overlap_count": 0,
+        "L2_canonical_decoded_overlap_pct": 0.0,
+        "L3_stored_c2_template_overlap_pct": null,
+        "L3_recomputed_ast_skeleton_overlap_count": 112,
+        "L3_recomputed_ast_skeleton_overlap_pct": 14.4516,
+        "L4_declared_source_disjoint": true,
+        "L4_source_overlap_pct": 0.0
+      },
+      {
+        "split_name": "External:ood3_oss_webapp_wordpress_django_mixed",
+        "samples_n": 1500,
+        "unique_l3_structural_clusters": 388,
+        "mean_cluster_size": 3.866,
+        "L1_exact_raw_overlap_count": 0,
+        "L1_exact_raw_overlap_pct": 0.0,
+        "L2_canonical_decoded_overlap_count": 0,
+        "L2_canonical_decoded_overlap_pct": 0.0,
+        "L3_stored_c2_template_overlap_pct": null,
+        "L3_recomputed_ast_skeleton_overlap_count": 390,
+        "L3_recomputed_ast_skeleton_overlap_pct": 26.0,
+        "L4_declared_source_disjoint": true,
+        "L4_source_overlap_pct": 0.0
+      }
+    ],
+    "held_out_strict_isolation_sensitivity": {
+      "official_full_test_9920": {
+        "n_retained": 9920,
+        "tp": 6143,
+        "fp": 4,
+        "fn": 9,
+        "tn": 3764,
+        "f1": 0.998943,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.1062,
+        "false_blocks_per_1m_benign": 1061.6
+      },
+      "strictly_zero_l1_l2_l3_skeleton_isolated_subset": {
+        "n_retained": 3757,
+        "tp": 3617,
+        "fp": 3,
+        "fn": 5,
+        "tn": 132,
+        "f1": 0.998895,
+        "recall_pct": 99.862,
+        "fpr_pct": 2.2222,
+        "false_blocks_per_1m_benign": 22222.2
+      }
+    }
+  },
+  "e5_m1_m2_parser_differential_and_m2_forensics": {
+    "dialects_evaluated": [
+      "postgres",
+      "mysql",
+      "sqlite",
+      "tsql"
+    ],
+    "per_suite_gate_differential_matrix": {
+      "U1_Unseen_Apostrophe_Benign_500": {
+        "total_n": 500,
+        "cross_dialect_4_parser_disagreement_count": 0,
+        "cross_dialect_4_parser_disagreement_pct": 0.0,
+        "decision_breakdown": {
+          "gate_fallthrough_to_cascade": 500,
+          "fallthrough_benign_allowed": 500
+        }
+      },
+      "U2_Unseen_PG_JSONB_Benign_400": {
+        "total_n": 400,
+        "cross_dialect_4_parser_disagreement_count": 200,
+        "cross_dialect_4_parser_disagreement_pct": 50.0,
+        "decision_breakdown": {
+          "gate_accepted_true_benign": 400
+        }
+      },
+      "B1_Adversarial_M2_JSONB_Gate_Bypass_250": {
+        "total_n": 250,
+        "cross_dialect_4_parser_disagreement_count": 175,
+        "cross_dialect_4_parser_disagreement_pct": 70.0,
+        "decision_breakdown": {
+          "gate_rejected_true_attack": 225,
+          "gate_fallthrough_to_cascade": 25,
+          "stage2_residual_bypass": 25
+        }
+      },
+      "B2_Adversarial_M1_Apostrophe_Gate_Bypass_250": {
+        "total_n": 250,
+        "cross_dialect_4_parser_disagreement_count": 50,
+        "cross_dialect_4_parser_disagreement_pct": 20.0,
+        "decision_breakdown": {
+          "gate_fallthrough_to_cascade": 250,
+          "fallthrough_caught_by_stage1": 250
+        }
+      }
+    },
+    "m2_jsonb_residual_bypass_total_count": 25,
+    "m2_jsonb_residual_taxonomy_counts": {
+      "M2_Parser_Fallthrough_Then_Stage2_LowScore": 25
+    },
+    "m2_jsonb_residual_samples_top10": [
+      {
+        "case_index": 2,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 12,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 22,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 32,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 42,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 52,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 62,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 72,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 82,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      },
+      {
+        "case_index": 92,
+        "mitigation_tag": null,
+        "gate_det_verdict": null,
+        "ast_safety_status": "unparsed_fallthrough",
+        "final_route": "escalated_stage2",
+        "p1": 0.04457,
+        "p2": 0.00939,
+        "dialect_4_parse": {
+          "postgres": "OK_SINGLE",
+          "mysql": "PARSE_ERROR",
+          "sqlite": "PARSE_ERROR",
+          "tsql": "PARSE_ERROR"
+        },
+        "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+        "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+      }
+    ],
+    "fourth_dialect_tsql_200_validation": {
+      "benign_n": 100,
+      "benign_fp": 0,
+      "benign_fpr_pct": 0.0,
+      "benign_fpr_ci95_pct": [
+        0.0,
+        3.6217
+      ],
+      "attack_n": 100,
+      "attack_tp": 100,
+      "attack_recall_pct": 100.0,
+      "attack_recall_ci95_pct": [
+        96.3783,
+        100.0
+      ]
+    }
+  },
+  "e4_trioracle_400_semantic_verification": {
+    "protocol": "Automated Blinded Tri-Oracle Consensus (SQLite Execution + Multi-Dialect AST + OWASP CRS PL2; Zero Neural Weights)",
+    "total_audited_n": 400,
+    "residual_errors_included_n": 13,
+    "stratified_random_controls_n": 387,
+    "fleiss_kappa_3_oracles": 0.6232,
+    "unanimous_3_of_3_agreement_pct": 71.75,
+    "tri_oracle_majority_vs_corpus_label_agreement_pct": 85.5,
+    "inter_oracle_disagreement_taxonomy": {
+      "Bare_Single_Keyword_Or_Identifier_Fragment": 1,
+      "Dialect_Specific_Syntax_Or_Complex_ Benign_DDL": 43,
+      "Unclosed_Quote_Or_Escaped_Literal_Boundary": 69
+    },
+    "residual_error_separation": {
+      "total_held_out_discrepancies": 13,
+      "corpus_label_ambiguity_or_bare_fragments": 9,
+      "genuine_detector_errors_on_unambiguous_cases": 4,
+      "error_records": [
+        {
+          "test_row_idx": 3,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "distinct"
+        },
+        {
+          "test_row_idx": 4,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "insert"
+        },
+        {
+          "test_row_idx": 14,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "truncate"
+        },
+        {
+          "test_row_idx": 25,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 2,
+          "majority_oracle_label": 1,
+          "is_corpus_label_ambiguity_or_fragment": false,
+          "query_preview": "1;SELECT *"
+        },
+        {
+          "test_row_idx": 64,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "UEf"
+        },
+        {
+          "test_row_idx": 124,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "order by"
+        },
+        {
+          "test_row_idx": 130,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "having"
+        },
+        {
+          "test_row_idx": 2369,
+          "corpus_label": 0,
+          "cascade_v5_pred": 1,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": false,
+          "query_preview": "us"
+        },
+        {
+          "test_row_idx": 3366,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "UE1"
+        },
+        {
+          "test_row_idx": 3367,
+          "corpus_label": 1,
+          "cascade_v5_pred": 0,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "handler"
+        },
+        {
+          "test_row_idx": 3385,
+          "corpus_label": 0,
+          "cascade_v5_pred": 1,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": false,
+          "query_preview": "CREATE TABLE IF NOT EXISTS `zcf_submitlogs`  (  `id` int ( 6 )  unsigned NOT NULL AUTO_INCREMENT, `crmsubmitlogStatus` v"
+        },
+        {
+          "test_row_idx": 3506,
+          "corpus_label": 0,
+          "cascade_v5_pred": 1,
+          "tri_oracle_votes_malicious_out_of_3": 0,
+          "majority_oracle_label": 0,
+          "is_corpus_label_ambiguity_or_fragment": false,
+          "query_preview": "INSERT INTO `wp_options`  ( `option_name`, `option_value`, `autoload` )  VALUES  ( '_transient_doing_cron', '1630907689."
+        },
+        {
+          "test_row_idx": 3551,
+          "corpus_label": 0,
+          "cascade_v5_pred": 1,
+          "tri_oracle_votes_malicious_out_of_3": 2,
+          "majority_oracle_label": 1,
+          "is_corpus_label_ambiguity_or_fragment": true,
+          "query_preview": "SELECT wp_posts.* FROM wp_posts WHERE 1 = 1 AND wp_posts.ID IN  ( 28561,30220,30322,30380,30384,30387,30390,80777,80779,"
+        }
+      ]
+    }
+  },
+  "audit_log_sha256": "a0371c9fbdd073213cdcb958e6cc60503684d32ee1b46bb80b2373f8cc6aee3b"
+}

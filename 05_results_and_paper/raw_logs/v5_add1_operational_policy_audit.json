@@ -1,0 +1,1014 @@
+{
+  "status": "V5_ADD1_OPERATIONAL_DECISION_POLICY_VERIFIED",
+  "timestamp_utc": "2026-11-30T16:23:16.325025+00:00",
+  "wall_time_sec": 13.48,
+  "policy": "Zero Estimation / 100% Real Execution / Frozen V5 Unmodified",
+  "frozen_engine_v5_sha256": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d",
+  "held_out_test_empirical": {
+    "dataset_relpath": "01_datasets/processed/test.csv",
+    "dataset_sha256": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
+    "measurement_type": "EMPIRICAL_ON_9920_WITH_BAYESIAN_PRIOR_PROJECTION",
+    "policy_comparison_tau092": {
+      "tau_high_block_threshold": 0.92,
+      "P1_Hard_Block": {
+        "n_total": 9920,
+        "n_benign_denominator": 3768,
+        "n_attack_denominator": 6152,
+        "tp_hard_blocked": 6143,
+        "tp_total_mitigated": 6143,
+        "fp_hard_blocked": 3,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 99.8537,
+        "hard_block_recall_ci95_pct": [
+          99.7225,
+          99.9331
+        ],
+        "total_mitigated_recall_pct": 99.8537,
+        "total_mitigated_recall_ci95_pct": [
+          99.7225,
+          99.9331
+        ],
+        "hard_block_fpr_pct": 0.0796,
+        "hard_block_fpr_ci95_pct": [
+          0.0164,
+          0.2325
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 796.2,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 796.2,
+        "empirical_hard_block_precision_pct": 99.9512,
+        "mean_inspection_latency_ms": 0.7964,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 99.209,
+            "combined_mitigation_precision_pct": 99.209,
+            "false_hard_blocks_per_1m_total_traffic": 723.8,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 20537.43,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 99.77
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 92.615,
+            "combined_mitigation_precision_pct": 92.615,
+            "false_hard_blocks_per_1m_total_traffic": 788.3,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9331.41,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 99.06
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 55.638,
+            "combined_mitigation_precision_pct": 55.638,
+            "false_hard_blocks_per_1m_total_traffic": 795.38,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 8099.98,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 91.89
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 11.144,
+            "combined_mitigation_precision_pct": 11.144,
+            "false_hard_blocks_per_1m_total_traffic": 796.1,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 7975.62,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 20.24
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 1.239,
+            "combined_mitigation_precision_pct": 1.239,
+            "false_hard_blocks_per_1m_total_traffic": 796.17,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 7963.17,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -696.32
+          }
+        }
+      },
+      "P2_Risk_Tiered_Block_And_Challenge": {
+        "n_total": 9920,
+        "n_benign_denominator": 3768,
+        "n_attack_denominator": 6152,
+        "tp_hard_blocked": 6142,
+        "tp_total_mitigated": 6143,
+        "fp_hard_blocked": 2,
+        "fp_step_up_challenged": 1,
+        "hard_block_recall_pct": 99.8375,
+        "hard_block_recall_ci95_pct": [
+          99.7013,
+          99.922
+        ],
+        "total_mitigated_recall_pct": 99.8537,
+        "total_mitigated_recall_ci95_pct": [
+          99.7225,
+          99.9331
+        ],
+        "hard_block_fpr_pct": 0.0531,
+        "hard_block_fpr_ci95_pct": [
+          0.0064,
+          0.1916
+        ],
+        "step_up_challenge_fpr_pct": 0.0265,
+        "false_hard_blocks_per_1m_benign": 530.8,
+        "step_up_challenges_per_1m_benign": 265.4,
+        "siem_alerts_per_1m_benign": 796.2,
+        "empirical_hard_block_precision_pct": 99.9674,
+        "mean_inspection_latency_ms": 0.7964,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 99.471,
+            "combined_mitigation_precision_pct": 99.209,
+            "false_hard_blocks_per_1m_total_traffic": 482.53,
+            "step_up_challenges_per_1m_total_traffic": 241.27,
+            "expected_operational_cost_units_per_1m": 18366.03,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 99.8
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 94.952,
+            "combined_mitigation_precision_pct": 92.615,
+            "false_hard_blocks_per_1m_total_traffic": 525.53,
+            "step_up_challenges_per_1m_total_traffic": 262.77,
+            "expected_operational_cost_units_per_1m": 6966.52,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 99.3
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 65.289,
+            "combined_mitigation_precision_pct": 55.638,
+            "false_hard_blocks_per_1m_total_traffic": 530.26,
+            "step_up_challenges_per_1m_total_traffic": 265.13,
+            "expected_operational_cost_units_per_1m": 5713.83,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 94.28
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 15.832,
+            "combined_mitigation_precision_pct": 11.144,
+            "false_hard_blocks_per_1m_total_traffic": 530.73,
+            "step_up_challenges_per_1m_total_traffic": 265.37,
+            "expected_operational_cost_units_per_1m": 5587.32,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 44.12
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 1.846,
+            "combined_mitigation_precision_pct": 1.239,
+            "false_hard_blocks_per_1m_total_traffic": 530.78,
+            "step_up_challenges_per_1m_total_traffic": 265.39,
+            "expected_operational_cost_units_per_1m": 5574.66,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -457.47
+          }
+        }
+      },
+      "P3_Observe_Shadow_SIEM_Only": {
+        "n_total": 9920,
+        "n_benign_denominator": 3768,
+        "n_attack_denominator": 6152,
+        "tp_hard_blocked": 0,
+        "tp_total_mitigated": 0,
+        "fp_hard_blocked": 0,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 0.0,
+        "hard_block_recall_ci95_pct": [
+          0.0,
+          0.0599
+        ],
+        "total_mitigated_recall_pct": 0.0,
+        "total_mitigated_recall_ci95_pct": [
+          0.0,
+          0.0599
+        ],
+        "hard_block_fpr_pct": 0.0,
+        "hard_block_fpr_ci95_pct": [
+          0.0,
+          0.0979
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 0.0,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 530.8,
+        "empirical_hard_block_precision_pct": null,
+        "mean_inspection_latency_ms": 0.7964,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9090909.09,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 990099.01,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 99900.1,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9999.0,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 999.99,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          }
+        }
+      }
+    },
+    "operating_threshold_curve": [
+      {
+        "threshold": 0.1,
+        "tp": 6143,
+        "fp": 5,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.1327,
+        "false_blocks_per_1m_benign": 1327.0,
+        "projected_precision_at_100_to_1_pct": 88.27,
+        "projected_precision_at_10000_to_1_pct": 6.998
+      },
+      {
+        "threshold": 0.2,
+        "tp": 6143,
+        "fp": 4,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.1062,
+        "false_blocks_per_1m_benign": 1061.6,
+        "projected_precision_at_100_to_1_pct": 90.39,
+        "projected_precision_at_10000_to_1_pct": 8.598
+      },
+      {
+        "threshold": 0.35,
+        "tp": 6143,
+        "fp": 3,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.0796,
+        "false_blocks_per_1m_benign": 796.2,
+        "projected_precision_at_100_to_1_pct": 92.615,
+        "projected_precision_at_10000_to_1_pct": 11.144
+      },
+      {
+        "threshold": 0.5,
+        "tp": 6143,
+        "fp": 3,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.0796,
+        "false_blocks_per_1m_benign": 796.2,
+        "projected_precision_at_100_to_1_pct": 92.615,
+        "projected_precision_at_10000_to_1_pct": 11.144
+      },
+      {
+        "threshold": 0.65,
+        "tp": 6143,
+        "fp": 3,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.0796,
+        "false_blocks_per_1m_benign": 796.2,
+        "projected_precision_at_100_to_1_pct": 92.615,
+        "projected_precision_at_10000_to_1_pct": 11.144
+      },
+      {
+        "threshold": 0.75,
+        "tp": 6143,
+        "fp": 3,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.0796,
+        "false_blocks_per_1m_benign": 796.2,
+        "projected_precision_at_100_to_1_pct": 92.615,
+        "projected_precision_at_10000_to_1_pct": 11.144
+      },
+      {
+        "threshold": 0.85,
+        "tp": 6142,
+        "fp": 3,
+        "recall_pct": 99.8375,
+        "fpr_pct": 0.0796,
+        "false_blocks_per_1m_benign": 796.2,
+        "projected_precision_at_100_to_1_pct": 92.614,
+        "projected_precision_at_10000_to_1_pct": 11.142
+      },
+      {
+        "threshold": 0.9,
+        "tp": 6142,
+        "fp": 2,
+        "recall_pct": 99.8375,
+        "fpr_pct": 0.0531,
+        "false_blocks_per_1m_benign": 530.8,
+        "projected_precision_at_100_to_1_pct": 94.952,
+        "projected_precision_at_10000_to_1_pct": 15.832
+      },
+      {
+        "threshold": 0.92,
+        "tp": 6142,
+        "fp": 2,
+        "recall_pct": 99.8375,
+        "fpr_pct": 0.0531,
+        "false_blocks_per_1m_benign": 530.8,
+        "projected_precision_at_100_to_1_pct": 94.952,
+        "projected_precision_at_10000_to_1_pct": 15.832
+      },
+      {
+        "threshold": 0.95,
+        "tp": 6140,
+        "fp": 1,
+        "recall_pct": 99.8049,
+        "fpr_pct": 0.0265,
+        "false_blocks_per_1m_benign": 265.4,
+        "projected_precision_at_100_to_1_pct": 97.41,
+        "projected_precision_at_10000_to_1_pct": 27.329
+      },
+      {
+        "threshold": 0.98,
+        "tp": 6140,
+        "fp": 1,
+        "recall_pct": 99.8049,
+        "fpr_pct": 0.0265,
+        "false_blocks_per_1m_benign": 265.4,
+        "projected_precision_at_100_to_1_pct": 97.41,
+        "projected_precision_at_10000_to_1_pct": 27.329
+      },
+      {
+        "threshold": 0.99,
+        "tp": 6139,
+        "fp": 0,
+        "recall_pct": 99.7887,
+        "fpr_pct": 0.0,
+        "false_blocks_per_1m_benign": 0.0,
+        "projected_precision_at_100_to_1_pct": 100.0,
+        "projected_precision_at_10000_to_1_pct": 100.0
+      }
+    ]
+  },
+  "empirical_100_to_1_suite": {
+    "dataset_relpath": "01_datasets/imbalanced_splits/test_imbalanced_100_1.csv",
+    "dataset_sha256": "d55a8afe41bf33d7d8ebece7137e8649cbc8b462d722a1e83421f5f2dcd3023c",
+    "measurement_type": "EMPIRICAL_DIRECT_EVALUATION",
+    "policy_comparison_tau092": {
+      "tau_high_block_threshold": 0.92,
+      "P1_Hard_Block": {
+        "n_total": 3737,
+        "n_benign_denominator": 3700,
+        "n_attack_denominator": 37,
+        "tp_hard_blocked": 33,
+        "tp_total_mitigated": 33,
+        "fp_hard_blocked": 3,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 89.1892,
+        "hard_block_recall_ci95_pct": [
+          74.5824,
+          96.9748
+        ],
+        "total_mitigated_recall_pct": 89.1892,
+        "total_mitigated_recall_ci95_pct": [
+          74.5824,
+          96.9748
+        ],
+        "hard_block_fpr_pct": 0.0811,
+        "hard_block_fpr_ci95_pct": [
+          0.0167,
+          0.2368
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 810.8,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 810.8,
+        "empirical_hard_block_precision_pct": 91.6667,
+        "mean_inspection_latency_ms": 0.7886,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 99.099,
+            "combined_mitigation_precision_pct": 99.099,
+            "false_hard_blocks_per_1m_total_traffic": 737.1,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 990171.99,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 89.11
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 91.667,
+            "combined_mitigation_precision_pct": 91.667,
+            "false_hard_blocks_per_1m_total_traffic": 802.78,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 115065.56,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 88.38
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 52.381,
+            "combined_mitigation_precision_pct": 52.381,
+            "false_hard_blocks_per_1m_total_traffic": 810.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 18900.02,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 81.08
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 9.91,
+            "combined_mitigation_precision_pct": 9.91,
+            "false_hard_blocks_per_1m_total_traffic": 810.73,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9188.27,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 8.11
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 1.088,
+            "combined_mitigation_precision_pct": 1.088,
+            "false_hard_blocks_per_1m_total_traffic": 810.8,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 8216.13,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -721.62
+          }
+        }
+      },
+      "P2_Risk_Tiered_Block_And_Challenge": {
+        "n_total": 3737,
+        "n_benign_denominator": 3700,
+        "n_attack_denominator": 37,
+        "tp_hard_blocked": 33,
+        "tp_total_mitigated": 33,
+        "fp_hard_blocked": 2,
+        "fp_step_up_challenged": 1,
+        "hard_block_recall_pct": 89.1892,
+        "hard_block_recall_ci95_pct": [
+          74.5824,
+          96.9748
+        ],
+        "total_mitigated_recall_pct": 89.1892,
+        "total_mitigated_recall_ci95_pct": [
+          74.5824,
+          96.9748
+        ],
+        "hard_block_fpr_pct": 0.0541,
+        "hard_block_fpr_ci95_pct": [
+          0.0065,
+          0.1951
+        ],
+        "step_up_challenge_fpr_pct": 0.027,
+        "false_hard_blocks_per_1m_benign": 540.5,
+        "step_up_challenges_per_1m_benign": 270.3,
+        "siem_alerts_per_1m_benign": 810.8,
+        "empirical_hard_block_precision_pct": 94.2857,
+        "mean_inspection_latency_ms": 0.7886,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 99.398,
+            "combined_mitigation_precision_pct": 99.099,
+            "false_hard_blocks_per_1m_total_traffic": 491.4,
+            "step_up_challenges_per_1m_total_traffic": 245.7,
+            "expected_operational_cost_units_per_1m": 987960.69,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 89.13
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 94.286,
+            "combined_mitigation_precision_pct": 91.667,
+            "false_hard_blocks_per_1m_total_traffic": 535.19,
+            "step_up_challenges_per_1m_total_traffic": 267.59,
+            "expected_operational_cost_units_per_1m": 112657.21,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 88.62
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 62.264,
+            "combined_mitigation_precision_pct": 52.381,
+            "false_hard_blocks_per_1m_total_traffic": 540.0,
+            "step_up_challenges_per_1m_total_traffic": 270.0,
+            "expected_operational_cost_units_per_1m": 16470.02,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 83.51
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 14.163,
+            "combined_mitigation_precision_pct": 9.91,
+            "false_hard_blocks_per_1m_total_traffic": 540.49,
+            "step_up_challenges_per_1m_total_traffic": 270.24,
+            "expected_operational_cost_units_per_1m": 6756.08,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 32.43
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 1.623,
+            "combined_mitigation_precision_pct": 1.088,
+            "false_hard_blocks_per_1m_total_traffic": 540.54,
+            "step_up_challenges_per_1m_total_traffic": 270.27,
+            "expected_operational_cost_units_per_1m": 5783.73,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -478.38
+          }
+        }
+      },
+      "P3_Observe_Shadow_SIEM_Only": {
+        "n_total": 3737,
+        "n_benign_denominator": 3700,
+        "n_attack_denominator": 37,
+        "tp_hard_blocked": 0,
+        "tp_total_mitigated": 0,
+        "fp_hard_blocked": 0,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 0.0,
+        "hard_block_recall_ci95_pct": [
+          0.0,
+          9.4891
+        ],
+        "total_mitigated_recall_pct": 0.0,
+        "total_mitigated_recall_ci95_pct": [
+          0.0,
+          9.4891
+        ],
+        "hard_block_fpr_pct": 0.0,
+        "hard_block_fpr_ci95_pct": [
+          0.0,
+          0.0996
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 0.0,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 540.5,
+        "empirical_hard_block_precision_pct": null,
+        "mean_inspection_latency_ms": 0.7886,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9090909.09,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 990099.01,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 99900.1,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9999.0,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 999.99,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "authentic_http_csic2010_empirical": {
+    "dataset_relpath": "01_datasets/external_ood_v2/csic2010_real_http_benchmark.csv",
+    "dataset_sha256": "f15653652e975544c1ef77890e4f74084a19c5983ad10b8f5ca7f9bb98040027",
+    "measurement_type": "EMPIRICAL_HTTP_TRAFFIC_WITH_BAYESIAN_PRIOR_PROJECTION",
+    "policy_comparison_tau092": {
+      "tau_high_block_threshold": 0.92,
+      "P1_Hard_Block": {
+        "n_total": 3217,
+        "n_benign_denominator": 2500,
+        "n_attack_denominator": 717,
+        "tp_hard_blocked": 511,
+        "tp_total_mitigated": 511,
+        "fp_hard_blocked": 71,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 71.2692,
+        "hard_block_recall_ci95_pct": [
+          67.8044,
+          74.5578
+        ],
+        "total_mitigated_recall_pct": 71.2692,
+        "total_mitigated_recall_ci95_pct": [
+          67.8044,
+          74.5578
+        ],
+        "hard_block_fpr_pct": 2.84,
+        "hard_block_fpr_ci95_pct": [
+          2.2246,
+          3.5689
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 28400.0,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 28400.0,
+        "empirical_hard_block_precision_pct": 87.8007,
+        "mean_inspection_latency_ms": 0.7568,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 71.506,
+            "combined_mitigation_precision_pct": 71.506,
+            "false_hard_blocks_per_1m_total_traffic": 25818.18,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 2870074.81,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 68.43
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 20.061,
+            "combined_mitigation_precision_pct": 20.061,
+            "false_hard_blocks_per_1m_total_traffic": 28118.81,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 565651.71,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 42.87
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 2.448,
+            "combined_mitigation_precision_pct": 2.448,
+            "false_hard_blocks_per_1m_total_traffic": 28371.63,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 312418.4,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": -212.73
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 0.25,
+            "combined_mitigation_precision_pct": 0.25,
+            "false_hard_blocks_per_1m_total_traffic": 28397.16,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 286844.4,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": -2768.73
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 0.025,
+            "combined_mitigation_precision_pct": 0.025,
+            "false_hard_blocks_per_1m_total_traffic": 28399.72,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 284284.47,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -28328.73
+          }
+        }
+      },
+      "P2_Risk_Tiered_Block_And_Challenge": {
+        "n_total": 3217,
+        "n_benign_denominator": 2500,
+        "n_attack_denominator": 717,
+        "tp_hard_blocked": 423,
+        "tp_total_mitigated": 511,
+        "fp_hard_blocked": 3,
+        "fp_step_up_challenged": 68,
+        "hard_block_recall_pct": 58.9958,
+        "hard_block_recall_ci95_pct": [
+          55.2951,
+          62.6222
+        ],
+        "total_mitigated_recall_pct": 71.2692,
+        "total_mitigated_recall_ci95_pct": [
+          67.8044,
+          74.5578
+        ],
+        "hard_block_fpr_pct": 0.12,
+        "hard_block_fpr_ci95_pct": [
+          0.0248,
+          0.3503
+        ],
+        "step_up_challenge_fpr_pct": 2.72,
+        "false_hard_blocks_per_1m_benign": 1200.0,
+        "step_up_challenges_per_1m_benign": 27200.0,
+        "siem_alerts_per_1m_benign": 28400.0,
+        "empirical_hard_block_precision_pct": 99.2958,
+        "mean_inspection_latency_ms": 0.7568,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": 98.007,
+            "combined_mitigation_precision_pct": 71.506,
+            "false_hard_blocks_per_1m_total_traffic": 1090.91,
+            "step_up_challenges_per_1m_total_traffic": 24727.27,
+            "expected_operational_cost_units_per_1m": 2647529.35,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 70.88
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": 83.098,
+            "combined_mitigation_precision_pct": 20.061,
+            "false_hard_blocks_per_1m_total_traffic": 1188.12,
+            "step_up_challenges_per_1m_total_traffic": 26930.69,
+            "expected_operational_cost_units_per_1m": 323275.47,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 67.35
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": 32.959,
+            "combined_mitigation_precision_pct": 2.448,
+            "false_hard_blocks_per_1m_total_traffic": 1198.8,
+            "step_up_challenges_per_1m_total_traffic": 27172.83,
+            "expected_operational_cost_units_per_1m": 67862.96,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 32.07
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": 4.686,
+            "combined_mitigation_precision_pct": 0.25,
+            "false_hard_blocks_per_1m_total_traffic": 1199.88,
+            "step_up_challenges_per_1m_total_traffic": 27197.28,
+            "expected_operational_cost_units_per_1m": 42068.88,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": -320.73
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": 0.489,
+            "combined_mitigation_precision_pct": 0.025,
+            "false_hard_blocks_per_1m_total_traffic": 1199.99,
+            "step_up_challenges_per_1m_total_traffic": 27199.73,
+            "expected_operational_cost_units_per_1m": 39486.91,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": -3848.73
+          }
+        }
+      },
+      "P3_Observe_Shadow_SIEM_Only": {
+        "n_total": 3217,
+        "n_benign_denominator": 2500,
+        "n_attack_denominator": 717,
+        "tp_hard_blocked": 0,
+        "tp_total_mitigated": 0,
+        "fp_hard_blocked": 0,
+        "fp_step_up_challenged": 0,
+        "hard_block_recall_pct": 0.0,
+        "hard_block_recall_ci95_pct": [
+          0.0,
+          0.5132
+        ],
+        "total_mitigated_recall_pct": 0.0,
+        "total_mitigated_recall_ci95_pct": [
+          0.0,
+          0.5132
+        ],
+        "hard_block_fpr_pct": 0.0,
+        "hard_block_fpr_ci95_pct": [
+          0.0,
+          0.1474
+        ],
+        "step_up_challenge_fpr_pct": 0.0,
+        "false_hard_blocks_per_1m_benign": 0.0,
+        "step_up_challenges_per_1m_benign": 0.0,
+        "siem_alerts_per_1m_benign": 1200.0,
+        "empirical_hard_block_precision_pct": null,
+        "mean_inspection_latency_ms": 0.7568,
+        "analytical_prior_shift_projections": {
+          "10:1": {
+            "attack_prevalence_pi": 0.09090909,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9090909.09,
+            "no_waf_baseline_cost_units_per_1m": 9090909.09,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100:1": {
+            "attack_prevalence_pi": 0.00990099,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 990099.01,
+            "no_waf_baseline_cost_units_per_1m": 990099.01,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "1000:1": {
+            "attack_prevalence_pi": 0.000999,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 99900.1,
+            "no_waf_baseline_cost_units_per_1m": 99900.1,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "10000:1": {
+            "attack_prevalence_pi": 9.999e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 9999.0,
+            "no_waf_baseline_cost_units_per_1m": 9999.0,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          },
+          "100000:1": {
+            "attack_prevalence_pi": 1e-05,
+            "hard_block_precision_pct": null,
+            "combined_mitigation_precision_pct": null,
+            "false_hard_blocks_per_1m_total_traffic": 0.0,
+            "step_up_challenges_per_1m_total_traffic": 0.0,
+            "expected_operational_cost_units_per_1m": 999.99,
+            "no_waf_baseline_cost_units_per_1m": 999.99,
+            "net_cost_reduction_vs_nowaf_pct": 0.0
+          }
+        }
+      }
+    },
+    "operating_threshold_curve": [
+      {
+        "threshold": 0.1,
+        "tp": 518,
+        "fp": 71,
+        "recall_pct": 72.2455,
+        "fpr_pct": 2.84,
+        "false_blocks_per_1m_benign": 28400.0,
+        "projected_precision_at_100_to_1_pct": 20.28,
+        "projected_precision_at_10000_to_1_pct": 0.254
+      },
+      {
+        "threshold": 0.2,
+        "tp": 517,
+        "fp": 71,
+        "recall_pct": 72.106,
+        "fpr_pct": 2.84,
+        "false_blocks_per_1m_benign": 28400.0,
+        "projected_precision_at_100_to_1_pct": 20.248,
+        "projected_precision_at_10000_to_1_pct": 0.253
+      },
+      {
+        "threshold": 0.35,
+        "tp": 515,
+        "fp": 71,
+        "recall_pct": 71.8271,
+        "fpr_pct": 2.84,
+        "false_blocks_per_1m_benign": 28400.0,
+        "projected_precision_at_100_to_1_pct": 20.186,
+        "projected_precision_at_10000_to_1_pct": 0.252
+      },
+      {
+        "threshold": 0.5,
+        "tp": 511,
+        "fp": 71,
+        "recall_pct": 71.2692,
+        "fpr_pct": 2.84,
+        "false_blocks_per_1m_benign": 28400.0,
+        "projected_precision_at_100_to_1_pct": 20.061,
+        "projected_precision_at_10000_to_1_pct": 0.25
+      },
+      {
+        "threshold": 0.65,
+        "tp": 511,
+        "fp": 71,
+        "recall_pct": 71.2692,
+        "fpr_pct": 2.84,
+        "false_blocks_per_1m_benign": 28400.0,
+        "projected_precision_at_100_to_1_pct": 20.061,
+        "projected_precision_at_10000_to_1_pct": 0.25
+      },
+      {
+        "threshold": 0.75,
+        "tp": 491,
+        "fp": 58,
+        "recall_pct": 68.4798,
+        "fpr_pct": 2.32,
+        "false_blocks_per_1m_benign": 23200.0,
+        "projected_precision_at_100_to_1_pct": 22.79,
+        "projected_precision_at_10000_to_1_pct": 0.294
+      },
+      {
+        "threshold": 0.85,
+        "tp": 469,
+        "fp": 33,
+        "recall_pct": 65.4114,
+        "fpr_pct": 1.32,
+        "false_blocks_per_1m_benign": 13200.0,
+        "projected_precision_at_100_to_1_pct": 33.135,
+        "projected_precision_at_10000_to_1_pct": 0.493
+      },
+      {
+        "threshold": 0.9,
+        "tp": 446,
+        "fp": 8,
+        "recall_pct": 62.2036,
+        "fpr_pct": 0.32,
+        "false_blocks_per_1m_benign": 3200.0,
+        "projected_precision_at_100_to_1_pct": 66.031,
+        "projected_precision_at_10000_to_1_pct": 1.907
+      },
+      {
+        "threshold": 0.92,
+        "tp": 423,
+        "fp": 3,
+        "recall_pct": 58.9958,
+        "fpr_pct": 0.12,
+        "false_blocks_per_1m_benign": 1200.0,
+        "projected_precision_at_100_to_1_pct": 83.098,
+        "projected_precision_at_10000_to_1_pct": 4.686
+      },
+      {
+        "threshold": 0.95,
+        "tp": 405,
+        "fp": 0,
+        "recall_pct": 56.4854,
+        "fpr_pct": 0.0,
+        "false_blocks_per_1m_benign": 0.0,
+        "projected_precision_at_100_to_1_pct": 100.0,
+        "projected_precision_at_10000_to_1_pct": 100.0
+      },
+      {
+        "threshold": 0.98,
+        "tp": 362,
+        "fp": 0,
+        "recall_pct": 50.4881,
+        "fpr_pct": 0.0,
+        "false_blocks_per_1m_benign": 0.0,
+        "projected_precision_at_100_to_1_pct": 100.0,
+        "projected_precision_at_10000_to_1_pct": 100.0
+      },
+      {
+        "threshold": 0.99,
+        "tp": 330,
+        "fp": 0,
+        "recall_pct": 46.0251,
+        "fpr_pct": 0.0,
+        "false_blocks_per_1m_benign": 0.0,
+        "projected_precision_at_100_to_1_pct": 100.0,
+        "projected_precision_at_10000_to_1_pct": 100.0
+      }
+    ]
+  },
+  "audit_log_sha256": "1256294a676aee54d06217703f9a35bd7d5828538074bf00cb16d70bd7777880"
+}
