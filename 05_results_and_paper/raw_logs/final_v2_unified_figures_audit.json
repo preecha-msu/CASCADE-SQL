@@ -1,0 +1,73 @@
+{
+  "status": "V2_ALL_12_FIGURES_UNIFIED_STYLE_AND_TYPE42_VERIFIED",
+  "timestamp_utc": "2026-12-01T06:08:23.668000+00:00",
+  "rebuilt_figures": [
+    "fig1_v5_clean_architecture.pdf",
+    "fig11_v5_security_operating_curve.pdf",
+    "fig12_v5_multibudget_adaptive_campaign.pdf",
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf"
+  ],
+  "preview_png_folder": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v5\\05_results_and_paper\\_preview_png_v5",
+  "all_12_figures_gate": {
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": {
+      "dims_in": "10.66x3.86",
+      "truetype_type42": true,
+      "sha256_16": "a0e38b971c91a1fe"
+    },
+    "fig11_v5_security_operating_curve.pdf": {
+      "dims_in": "10.66x3.81",
+      "truetype_type42": true,
+      "sha256_16": "8d205c29f9d38ca7"
+    },
+    "fig12_v5_multibudget_adaptive_campaign.pdf": {
+      "dims_in": "10.66x3.81",
+      "truetype_type42": true,
+      "sha256_16": "45a6939214101f15"
+    },
+    "fig1_v5_clean_architecture.pdf": {
+      "dims_in": "13.65x7.35",
+      "truetype_type42": true,
+      "sha256_16": "6bbf422df7579b0f"
+    },
+    "fig2_v5_latency_and_coldstart.pdf": {
+      "dims_in": "10.55x3.64",
+      "truetype_type42": true,
+      "sha256_16": "6ebe8d2e68b7004e"
+    },
+    "fig3_v5_pareto_and_finops.pdf": {
+      "dims_in": "10.55x3.75",
+      "truetype_type42": true,
+      "sha256_16": "250060517a60883e"
+    },
+    "fig4_v5_prefix_padding_scaling.pdf": {
+      "dims_in": "10.75x3.84",
+      "truetype_type42": true,
+      "sha256_16": "9439f2ae5d3531d3"
+    },
+    "fig5_v5_calibration_and_adaptive_b1000.pdf": {
+      "dims_in": "10.75x3.85",
+      "truetype_type42": true,
+      "sha256_16": "8aa3eb5e5413d613"
+    },
+    "fig6_v5_live_http_concurrency.pdf": {
+      "dims_in": "10.51x3.82",
+      "truetype_type42": true,
+      "sha256_16": "3325d23736f306b7"
+    },
+    "fig7_v5_shap_and_dos_resilience.pdf": {
+      "dims_in": "10.75x3.84",
+      "truetype_type42": true,
+      "sha256_16": "7146d78522beb438"
+    },
+    "fig8_v5_cv_and_threshold_heatmap.pdf": {
+      "dims_in": "10.5x3.83",
+      "truetype_type42": true,
+      "sha256_16": "d8de151b012960b7"
+    },
+    "fig9_v5_ood_lofo_and_mitigations.pdf": {
+      "dims_in": "10.74x3.84",
+      "truetype_type42": true,
+      "sha256_16": "b29844143c26753a"
+    }
+  }
+}

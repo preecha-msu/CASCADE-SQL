@@ -1,0 +1,636 @@
+{
+  "status": "V1_1_FIGURE_STYLE_AND_DATA_CURRENCY_AUDIT_COMPLETE",
+  "main_included_figures_in_order": [
+    "fig1_v5_clean_architecture.pdf",
+    "fig3_v5_pareto_and_finops.pdf",
+    "fig9_v5_ood_lofo_and_mitigations.pdf",
+    "fig4_v5_prefix_padding_scaling.pdf",
+    "fig5_v5_calibration_and_adaptive_b1000.pdf",
+    "fig7_v5_shap_and_dos_resilience.pdf",
+    "fig11_v5_security_operating_curve.pdf",
+    "fig12_v5_multibudget_adaptive_campaign.pdf"
+  ],
+  "supp_included_figures_in_order": [
+    "fig2_v5_latency_and_coldstart.pdf",
+    "fig8_v5_cv_and_threshold_heatmap.pdf",
+    "fig6_v5_live_http_concurrency.pdf",
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf"
+  ],
+  "orphan_unused_figures_in_folder": [],
+  "figures_vector_forensics": {
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": {
+      "size_kb": 27.3,
+      "dims_in": "10.52x3.84",
+      "mtime_utc": "2026-11-30 05:30:48 UTC",
+      "sha16": "ae7e38297603ea02",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#7C3AED",
+        "#94A3B8",
+        "#CBD5E1",
+        "#D97706",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe",
+        "Adobe"
+      ]
+    },
+    "fig11_v5_security_operating_curve.pdf": {
+      "size_kb": 33.0,
+      "dims_in": "10.13x3.52",
+      "mtime_utc": "2026-12-01 04:59:18 UTC",
+      "sha16": "005f7a0d376a3ed9",
+      "truetype_type42": false,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [],
+      "top_colors_sample": [
+        "#1B9E77",
+        "#1F4E79",
+        "#2E8B57",
+        "#B22222",
+        "#D95F02",
+        "#F4FBF7"
+      ],
+      "ascii_preview": [
+        "5000",
+        "10000",
+        "15000",
+        "20000",
+        "25000",
+        "old OOF Calibrated P2"
+      ]
+    },
+    "fig12_v5_multibudget_adaptive_campaign.pdf": {
+      "size_kb": 33.2,
+      "dims_in": "10.13x3.53",
+      "mtime_utc": "2026-12-01 04:59:18 UTC",
+      "sha16": "1a6a1229b2a302f3",
+      "truetype_type42": false,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [],
+      "top_colors_sample": [
+        "#1B9E77",
+        "#2874A6",
+        "#8C564B",
+        "#9467BD",
+        "#C0392B",
+        "#D62728",
+        "#FF7F0E"
+      ],
+      "ascii_preview": [
+        "1,000",
+        "5,000",
+        "Executable A",
+        "ttack Success R",
+        "Stage-1 Fixed-256B Only",
+        "Stage-1 Strided Only"
+      ]
+    },
+    "fig1_v5_clean_architecture.pdf": {
+      "size_kb": 37.2,
+      "dims_in": "10.35x3.24",
+      "mtime_utc": "2026-12-01 04:59:18 UTC",
+      "sha16": "46c78f18d0d641cf",
+      "truetype_type42": false,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [],
+      "top_colors_sample": [
+        "#1E8449",
+        "#237A57",
+        "#2B5C8F",
+        "#6C3483",
+        "#B86B11",
+        "#EEF8F3",
+        "#F2F6FC",
+        "#F4FBF7",
+        "#F9F1FB",
+        "#FFF8EC"
+      ],
+      "ascii_preview": [
+        "1. Bounded Guards",
+        "Iterative Decode D=4",
+        "2. Context-Safe Gates",
+        "M1: Quote-A",
+        "ware Strip",
+        "M2: Dialect AST Check"
+      ]
+    },
+    "fig2_v5_latency_and_coldstart.pdf": {
+      "size_kb": 34.3,
+      "dims_in": "10.55x3.64",
+      "mtime_utc": "2026-11-30 11:01:11 UTC",
+      "sha16": "6ebe8d2e68b7004e",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue",
+        "slate_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#64748B",
+        "#94A3B8",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    },
+    "fig3_v5_pareto_and_finops.pdf": {
+      "size_kb": 38.1,
+      "dims_in": "10.55x3.75",
+      "mtime_utc": "2026-11-30 11:01:08 UTC",
+      "sha16": "250060517a60883e",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue",
+        "slate_border",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#475569",
+        "#64748B",
+        "#7C3AED",
+        "#94A3B8",
+        "#D97706",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    },
+    "fig4_v5_prefix_padding_scaling.pdf": {
+      "size_kb": 37.4,
+      "dims_in": "10.75x3.84",
+      "mtime_utc": "2026-11-30 11:01:09 UTC",
+      "sha16": "9439f2ae5d3531d3",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "royal_blue",
+        "slate_border",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#2563EB",
+        "#64748B",
+        "#94A3B8",
+        "#991B1B",
+        "#D97706",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    },
+    "fig5_v5_calibration_and_adaptive_b1000.pdf": {
+      "size_kb": 38.3,
+      "dims_in": "10.75x3.85",
+      "mtime_utc": "2026-11-30 11:01:09 UTC",
+      "sha16": "8aa3eb5e5413d613",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "teal_border",
+        "slate_border",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#64748B",
+        "#94A3B8",
+        "#D97706",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    },
+    "fig6_v5_live_http_concurrency.pdf": {
+      "size_kb": 25.9,
+      "dims_in": "10.51x3.82",
+      "mtime_utc": "2026-11-30 05:30:46 UTC",
+      "sha16": "3325d23736f306b7",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue",
+        "slate_border",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#64748B",
+        "#94A3B8",
+        "#CBD5E1",
+        "#D97706"
+      ],
+      "ascii_preview": [
+        "Adobe",
+        "Adobe"
+      ]
+    },
+    "fig7_v5_shap_and_dos_resilience.pdf": {
+      "size_kb": 36.3,
+      "dims_in": "10.75x3.84",
+      "mtime_utc": "2026-11-30 11:01:10 UTC",
+      "sha16": "7146d78522beb438",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#94A3B8",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    },
+    "fig8_v5_cv_and_threshold_heatmap.pdf": {
+      "size_kb": 25.8,
+      "dims_in": "10.5x3.83",
+      "mtime_utc": "2026-11-30 05:30:47 UTC",
+      "sha16": "d8de151b012960b7",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": false,
+      "unified_palette_matches": [
+        "royal_blue"
+      ],
+      "top_colors_sample": [
+        "#2563EB",
+        "#94A3B8",
+        "#CBD5E1",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe",
+        "Adobe"
+      ]
+    },
+    "fig9_v5_ood_lofo_and_mitigations.pdf": {
+      "size_kb": 36.7,
+      "dims_in": "10.74x3.84",
+      "mtime_utc": "2026-11-30 11:01:10 UTC",
+      "sha16": "b29844143c26753a",
+      "truetype_type42": true,
+      "has_amber_sidebar_colors": true,
+      "unified_palette_matches": [
+        "teal_border",
+        "royal_blue",
+        "slate_border",
+        "amber_border"
+      ],
+      "top_colors_sample": [
+        "#0D9488",
+        "#2563EB",
+        "#64748B",
+        "#94A3B8",
+        "#D97706",
+        "#DC2626"
+      ],
+      "ascii_preview": [
+        "Adobe"
+      ]
+    }
+  },
+  "v5_figure_generator_scripts": [
+    {
+      "script": "v2_fix_fig1_unified_style.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v2_step5_2a_write_main_and_tables.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf",
+        "fig2_v2_calibration_and_adaptive_b1000.pdf"
+      ]
+    },
+    {
+      "script": "v2_step5a_build_macros_tables_figs.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf",
+        "fig2_v2_calibration_and_adaptive_b1000.pdf"
+      ]
+    },
+    {
+      "script": "v2_step6_1_generate_all_8_figures.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf",
+        "fig2_v2_calibration_and_adaptive_b1000.pdf",
+        "fig2_v2_latency_and_coldstart.pdf",
+        "fig3_v2_pareto_and_finops.pdf",
+        "fig4_v2_prefix_padding_scaling.pdf",
+        "fig5_v2_calibration_and_adaptive_b1000.pdf",
+        "fig6_v2_live_http_concurrency.pdf",
+        "fig7_v2_shap_and_dos_resilience.pdf",
+        "fig8_v2_cv_and_threshold_heatmap.pdf"
+      ]
+    },
+    {
+      "script": "v2_step6_1b_complete_8_figures.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf",
+        "fig2_v2_calibration_and_adaptive_b1000.pdf",
+        "fig5_v2_calibration_and_adaptive_b1000.pdf",
+        "fig8_v2_cv_and_threshold_heatmap.pdf"
+      ]
+    },
+    {
+      "script": "v2_step6_3_build_complete_v2_pdf_and_zip.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v2_clean_architecture.pdf",
+        "fig2_v2_latency_and_coldstart.pdf",
+        "fig3_v2_pareto_and_finops.pdf",
+        "fig4_v2_prefix_padding_scaling.pdf",
+        "fig5_v2_calibration_and_adaptive_b1000.pdf",
+        "fig6_v2_live_http_concurrency.pdf",
+        "fig7_v2_shap_and_dos_resilience.pdf",
+        "fig8_v2_cv_and_threshold_heatmap.pdf"
+      ]
+    },
+    {
+      "script": "v3_step6_generate_macros_tables_figures.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig1_v3_clean_architecture.pdf",
+        "fig2_v3_calibration_and_adaptive_b1000.pdf",
+        "fig3_v3_pareto_frontier.pdf",
+        "fig4_v3_padding_parity.pdf",
+        "fig5_v3_ood_csic.pdf",
+        "fig6_v3_concurrency_memory.pdf",
+        "fig7_v3_shap_and_mitigation.pdf",
+        "fig8_v3_advtrain_and_seeds.pdf"
+      ]
+    },
+    {
+      "script": "v4_render_fig1_signature_style.py",
+      "mtime_utc": "2026-11-29 15:02:56 UTC",
+      "figures_referenced": [
+        "fig1_v4_clean_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v4_step5_finalize_manuscript_and_package.py",
+      "mtime_utc": "2026-11-29 17:47:27 UTC",
+      "figures_referenced": [
+        "fig9_v4_docker_cloudrun_and_mitigations.pdf"
+      ]
+    },
+    {
+      "script": "v5_add4_integrate_reviewer_proof_package.py",
+      "mtime_utc": "2026-12-01 02:30:30 UTC",
+      "figures_referenced": [
+        "fig11_v5_security_operating_curve.pdf",
+        "fig12_v5_multibudget_adaptive_campaign.pdf",
+        "fig7_v5_security_operating_curve.pdf",
+        "fig8_v5_multibudget_adaptive_campaign.pdf"
+      ]
+    },
+    {
+      "script": "v5_fix_all_overleaf_and_pdfs.py",
+      "mtime_utc": "2026-11-30 04:43:48 UTC",
+      "figures_referenced": [
+        "fig1_v5_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v5_phase5_generate_macros_figures_tables.py",
+      "mtime_utc": "2026-11-30 01:50:08 UTC",
+      "figures_referenced": [
+        "fig10_v5_supp_memory_and_cloud_latency.pdf",
+        "fig1_v5_architecture.pdf",
+        "fig2_v5_pareto_and_container_parity.pdf",
+        "fig3_v5_prefix_padding_mitigation.pdf",
+        "fig4_v5_whitebox_mitigation_and_decoder.pdf",
+        "fig5_v5_csic_and_crs_operating_curve.pdf",
+        "fig6_v5_crosssource_and_unseen_gates.pdf",
+        "fig7_v5_supp_calibration_and_imbalance.pdf",
+        "fig8_v5_supp_latency_and_configurations.pdf",
+        "fig9_v5_supp_lofo_generalization.pdf"
+      ]
+    },
+    {
+      "script": "v5_phase6_manuscript_supplement_and_package.py",
+      "mtime_utc": "2026-11-30 01:56:25 UTC",
+      "figures_referenced": [
+        "fig10_v5_supp_memory_and_cloud_latency.pdf",
+        "fig1_v5_architecture.pdf",
+        "fig2_v5_pareto_and_container_parity.pdf",
+        "fig3_v5_prefix_padding_mitigation.pdf",
+        "fig4_v5_whitebox_mitigation_and_decoder.pdf",
+        "fig5_v5_csic_and_crs_operating_curve.pdf",
+        "fig6_v5_crosssource_and_unseen_gates.pdf",
+        "fig7_v5_supp_calibration_and_imbalance.pdf",
+        "fig8_v5_supp_latency_and_configurations.pdf",
+        "fig9_v5_supp_lofo_generalization.pdf"
+      ]
+    },
+    {
+      "script": "v5_render_fig1_signature_style.py",
+      "mtime_utc": "2026-12-01 04:59:16 UTC",
+      "figures_referenced": [
+        "fig1_v5_clean_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v5_restore_step3_all_10_figures.py",
+      "mtime_utc": "2026-11-30 05:30:41 UTC",
+      "figures_referenced": [
+        "fig10_v5_docker_multidb_crs_and_cloudrun.pdf",
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_latency_and_coldstart.pdf",
+        "fig3_v5_pareto_and_finops.pdf",
+        "fig4_v5_prefix_padding_scaling.pdf",
+        "fig5_v5_calibration_and_adaptive_b1000.pdf",
+        "fig6_v5_live_http_concurrency.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig8_v5_cv_and_threshold_heatmap.pdf",
+        "fig9_v5_ood_lofo_and_mitigations.pdf"
+      ]
+    },
+    {
+      "script": "v5_restore_step4_full_main_tex.py",
+      "mtime_utc": "2026-11-30 05:35:04 UTC",
+      "figures_referenced": [
+        "fig10_v5_docker_multidb_crs_and_cloudrun.pdf",
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_latency_and_coldstart.pdf",
+        "fig3_v5_pareto_and_finops.pdf",
+        "fig4_v5_prefix_padding_scaling.pdf",
+        "fig5_v5_calibration_and_adaptive_b1000.pdf",
+        "fig6_v5_live_http_concurrency.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig8_v5_cv_and_threshold_heatmap.pdf",
+        "fig9_v5_ood_lofo_and_mitigations.pdf"
+      ]
+    },
+    {
+      "script": "v5_rev4_final_sanitization_and_manuscript_rebuild.py",
+      "mtime_utc": "2026-12-01 04:59:14 UTC",
+      "figures_referenced": [
+        "fig11_v5_security_operating_curve.pdf",
+        "fig12_v5_multibudget_adaptive_campaign.pdf",
+        "fig1_v5_clean_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v5_stepR2_restore_signature_fig1_and_bib.py",
+      "mtime_utc": "2026-11-30 04:52:35 UTC",
+      "figures_referenced": [
+        "fig1_v4_clean_architecture.pdf",
+        "fig1_v5_clean_architecture.pdf"
+      ]
+    },
+    {
+      "script": "v5_stepR3_build_unified_figures.py",
+      "mtime_utc": "2026-11-30 04:57:23 UTC",
+      "figures_referenced": [
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_pareto_and_container_parity.pdf",
+        "fig3_v5_csic_and_crs_operating_curve.pdf",
+        "fig4_v5_crosssource_and_unseen_gates.pdf",
+        "fig5_v5_whitebox_and_decoder.pdf",
+        "fig6_v5_prefix_padding_scaling.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig8_v5_docker_multidb_and_cloudrun.pdf"
+      ]
+    },
+    {
+      "script": "v5_stepR4b_restore_full_manuscript_and_overleaf.py",
+      "mtime_utc": "2026-11-30 05:14:36 UTC",
+      "figures_referenced": [
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_pareto_and_container_parity.pdf",
+        "fig3_v5_csic_and_crs_operating_curve.pdf",
+        "fig4_v5_crosssource_and_unseen_gates.pdf",
+        "fig5_v5_whitebox_and_decoder.pdf",
+        "fig6_v5_prefix_padding_scaling.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig8_v5_docker_multidb_and_cloudrun.pdf"
+      ]
+    },
+    {
+      "script": "v6_step4a_build_ssot_assets.py",
+      "mtime_utc": "2026-11-30 14:31:12 UTC",
+      "figures_referenced": [
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_latency_and_coldstart.pdf",
+        "fig3_v5_pareto_and_finops.pdf",
+        "fig4_v5_prefix_padding_scaling.pdf",
+        "fig5_v5_calibration_and_adaptive_b1000.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig9_v5_ood_lofo_and_mitigations.pdf"
+      ]
+    },
+    {
+      "script": "v6_step4b_write_compile_and_audit.py",
+      "mtime_utc": "2026-11-30 14:31:12 UTC",
+      "figures_referenced": [
+        "fig10_v5_docker_multidb_crs_and_cloudrun.pdf",
+        "fig1_v5_clean_architecture.pdf",
+        "fig2_v5_latency_and_coldstart.pdf",
+        "fig3_v5_pareto_and_finops.pdf",
+        "fig4_v5_prefix_padding_scaling.pdf",
+        "fig5_v5_calibration_and_adaptive_b1000.pdf",
+        "fig6_v5_live_http_concurrency.pdf",
+        "fig7_v5_shap_and_dos_resilience.pdf",
+        "fig8_v5_cv_and_threshold_heatmap.pdf",
+        "fig9_v5_ood_lofo_and_mitigations.pdf"
+      ]
+    }
+  ],
+  "v4_unified_fig1_scripts_available": [
+    "apply_unified_architecture_style.py",
+    "v2_fix_fig1_unified_style.py",
+    "v2_step6_1_generate_all_8_figures.py",
+    "v2_step6_1b_complete_8_figures.py",
+    "v3_step6_generate_macros_tables_figures.py",
+    "v4_render_fig1_signature_style.py"
+  ],
+  "latest_experiment_log_timestamps_utc": {
+    "v5_master_metrics.json": "2026-11-30 01:59:02 UTC",
+    "v5_q1plus_unified_ssot.json": "2026-11-30 15:14:35 UTC",
+    "v5_add1_operational_policy_audit.json": "2026-11-30 16:23:16 UTC",
+    "v5_add2_leakage_gate_and_trioracle_audit.json": "2026-11-30 16:28:43 UTC",
+    "v5_add3_multibudget_adaptive_and_postfreeze_audit.json": "2026-12-01 01:35:51 UTC",
+    "v5_rev1_stage2_crossover_and_ort_audit.json": "2026-12-01 03:04:52 UTC",
+    "v5_rev2_official_crs_full_and_split_p2.json": "2026-12-01 03:13:58 UTC",
+    "v5_rev3_transformer_cascade_valid_dilution_and_mitigations.json": "2026-12-01 03:32:51 UTC"
+  },
+  "macros_mtime_utc": "2026-12-01 02:30:33 UTC",
+  "stale_version_token_hits": {
+    "main.tex": [
+      "v3",
+      "v4"
+    ],
+    "tab0_v5_related_work.tex": [
+      "v4"
+    ],
+    "tab12_v5_docker_cloudrun_and_mitigations.tex": [
+      "v4"
+    ],
+    "tab2_v5_reconciled_sota_and_finops.tex": [
+      "v4"
+    ],
+    "tab3_v5_external_ood_and_lofo.tex": [
+      "v4"
+    ]
+  },
+  "sample_active_macros": {
+    "AddCSICPOneFPRPct": "2.84\\%",
+    "AddCSICPTwoFPRPct": "0.12\\%",
+    "AddCampCRSBFiveKPct": "96.67\\%",
+    "AddObjFourRSSDeltaMiB": "+0.00",
+    "AddObjThreeMeanMs": "63.53",
+    "AddPostFreezeCRSPLOneFOne": "0.7500",
+    "AddPostFreezeCRSPLTwoFOne": "0.5714",
+    "AddPostFreezeVFiveFPRPct": "0.00\\%",
+    "AddTSQLBenignFPRPct": "0.00\\%",
+    "HolmMcNemarPOwaspCrsPlOne": "< 10^{-300",
+    "HolmMcNemarPOwaspCrsPlTwo": "< 10^{-300",
+    "RThreeConcCSixtyFourAIMeanMs": "1.22",
+    "RThreeSoakPostRSSMiB": "121.16",
+    "RTwoContPLOneFPRPct": "61.11\\%",
+    "RTwoContPLTwoFPRPct": "69.17\\%",
+    "RTwoContVFiveAIMeanMs": "1.12",
+    "RTwoContVFiveFPRPct": "2.22\\%",
+    "RTwoContVFiveHTTPMeanMs": "4.32",
+    "SSOTCRSPLOneMs": "0.0194",
+    "SSOTCRSPLOneObfRecPct": "61.41\\%",
+    "SSOTCRSPLTwoFPRPct": "28.45\\%",
+    "SSOTCRSPLTwoMs": "0.0317",
+    "SSOTCRSSpeedRange": "24.2\\times\\text{--",
+    "SSOTCSICCRSPLOneFOne": "0.4555",
+    "SSOTCSICCRSPLOneRecPct": "29.49\\%"
+  }
+}
