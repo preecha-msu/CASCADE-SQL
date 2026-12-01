@@ -92,3 +92,11 @@ tools/*
 !tools/v5_rev*.py
 
 CASCADE-SQL_Zenodo_Artifact_v5.0.0.zip
+EDITORIAL_MANAGER_PLAIN_ABSTRACT.txt
+CASCADE-SQL_*_V5.docx
+CASCADE-SQL_Declaration_of_Interest_V5.pdf
+CASCADE-SQL_Cover_Letter_V5.pdf
+CASCADE-SQL_Highlights_V5.pdf
+CASCADE-SQL_Response_to_Reviewers_V5.pdf
+CASCADE-SQL_Overleaf_V5.zip
+CASCADE-SQL_Zenodo_Artifact_*.zip

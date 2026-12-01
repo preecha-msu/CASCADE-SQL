@@ -1,6 +1,6 @@
 {
   "status": "V2_ALL_12_FIGURES_UNIFIED_STYLE_AND_TYPE42_VERIFIED",
-  "timestamp_utc": "2026-12-01T06:45:57.934373+00:00",
+  "timestamp_utc": "2026-12-01T15:03:40.601971+00:00",
   "rebuilt_figures": [
     "fig1_v5_clean_architecture.pdf",
     "fig11_v5_security_operating_curve.pdf",
@@ -12,22 +12,22 @@
     "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": {
       "dims_in": "10.66x3.86",
       "truetype_type42": true,
-      "sha256_16": "1d9afb263608cc29"
+      "sha256_16": "f31baa161e18ec05"
     },
     "fig11_v5_security_operating_curve.pdf": {
       "dims_in": "10.66x3.81",
       "truetype_type42": true,
-      "sha256_16": "93f7c1340ed3a1dd"
+      "sha256_16": "4c39a4937e1a3240"
     },
     "fig12_v5_multibudget_adaptive_campaign.pdf": {
       "dims_in": "10.66x3.81",
       "truetype_type42": true,
-      "sha256_16": "61c8f1e911f70a4a"
+      "sha256_16": "000132e1e6a36707"
     },
     "fig1_v5_clean_architecture.pdf": {
       "dims_in": "13.65x7.35",
       "truetype_type42": true,
-      "sha256_16": "174da515ff33ba33"
+      "sha256_16": "50070a874887f8ad"
     },
     "fig2_v5_latency_and_coldstart.pdf": {
       "dims_in": "10.55x3.64",

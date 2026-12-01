@@ -7,7 +7,7 @@
 \toprule
 \textbf{Architecture / Audit Scope} & \textbf{Exec.\ ASR ($B{=}100$)} & \textbf{Exec.\ ASR ($B{=}1{,}000$)} & \textbf{Exec.\ ASR ($B{=}5{,}000$) [95\% CI]} & \textbf{Held-Out FPR / FBM} & \textbf{C2 / Valid-Dil.\ ASR} & \textbf{Key Architectural Takeaway} \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel A: Stage-1-Only vs.\ Standalone Stage-2 vs.\ CASCADE-SQL Under Strategy-Switching Bandit \& Dilution (Reviewer A2)}}} \\
+\multicolumn{7}{l}{\textit{\textbf{Panel A: Stage-1-Only vs.\ Standalone Stage-2 vs.\ CASCADE-SQL Under Strategy-Switching Bandit \& Dilution}}} \\
 Stage-1 Fixed-256B Only & 85.00\% & 96.67\% & 100.00\% [94.04, 100.0] & 0.05\% (530.8) & 61.5\% / --- & Collapses under prefix dilution \\
 Stage-1 Strided Only ($D_{\mathrm{dec}}{=}4$) & 68.33\% & 86.67\% & 86.67\% [75.41, 94.06] & 0.08\% (796.2) & 61.5\% / --- & Lacks AST structural verification \\
 Unguarded Cascade (No $\mathcal{G}, D_{\mathrm{dec}}{=}0$) & 40.00\% & 76.67\% & 88.33\% [77.43, 95.18] & 0.11\% (1,061.6) & --- / --- & 68.33\% escape via Fast-Allow \\

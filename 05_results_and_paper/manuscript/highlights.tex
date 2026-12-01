@@ -1,18 +1,17 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=1in]{geometry}
-\usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
-\input{metrics_v5_macros.tex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\pagestyle{empty}
 \begin{document}
 \section*{Highlights}
 \begin{itemize}
   \item Identifies fast-allow cascade escapes under comment and non-comment SQLi.
-  \item Lexical micro-gate cuts comment HotFlip to 0\\% and valid non-comment to 4.5\\%.
+  \item Lexical micro-gate cuts comment HotFlip evasion to 0.0\% without retraining.
   \item Strided 256-B windows stop 4-KB prefix-padding bypasses vs. fixed-window NLP.
-  \item Frozen AST gates cut unseen apostrophe FPR to 0\\% and lift JSONB recall to 90\\%.
+  \item Frozen dialect AST gates cut unseen apostrophe FPR from 10.0\% to 0.0\%.
   \item Runs in 0.77 ms on host and 1.11 ms in a 1-vCPU / 256-MiB container (99.4 MiB).
 \end{itemize}
 \end{document}

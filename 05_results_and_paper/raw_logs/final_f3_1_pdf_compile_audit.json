@@ -1,41 +1,41 @@
 {
   "status": "F3_1_ALL_5_PDFS_ZERO_DEFECT_VERIFIED",
-  "timestamp_utc": "2026-12-01T06:46:05.397700+00:00",
+  "timestamp_utc": "2026-12-01T15:11:47.093723+00:00",
   "pdfs": [
     {
       "pdf": "CASCADE-SQL_Manuscript_V5.pdf",
       "pages": 20,
-      "size_kb": 1092.01,
+      "size_kb": 1092.69,
       "max_overfull_pt": 0.0,
-      "sha256": "e3d96e1707afc3c9a85bea56153c641c6d717c18471f2cdce7d9d39e3cf77001"
+      "sha256": "8e631f1abd535f83828f8806b04c0f80903af89f128998f96e1680cc82620f2b"
     },
     {
       "pdf": "CASCADE-SQL_Supplementary_V5.pdf",
       "pages": 5,
       "size_kb": 423.58,
       "max_overfull_pt": 0.0,
-      "sha256": "5818e55a4ec2bf5c8fab2d085687d020156f1692fcdf75915cf39aa49d22f867"
+      "sha256": "c10d0539ca4c7b8964bd6cd3b286984d6fbc4f38d81fb7407011397245097741"
     },
     {
       "pdf": "CASCADE-SQL_Response_to_Reviewers_V5.pdf",
       "pages": 2,
       "size_kb": 202.69,
       "max_overfull_pt": 0.0,
-      "sha256": "56af8614a13d0e3ea24634e588fcf5b07fb6ebd595908f03e08022b7bb8bdf4a"
+      "sha256": "4ae29507aa507c8a23cf3593b270f3ba5baea6586476d161e7cbbec335490a53"
     },
     {
       "pdf": "CASCADE-SQL_Highlights_V5.pdf",
       "pages": 1,
-      "size_kb": 57.48,
+      "size_kb": 57.79,
       "max_overfull_pt": 0.0,
-      "sha256": "dd672a87751a59a79f5d175cdaf6ada789d1815c7259aff6ef0dc62890ec6217"
+      "sha256": "297bf9347dafe3df5f769f84bee60a74d8b7a12f2644921e28439d27e4082011"
     },
     {
       "pdf": "CASCADE-SQL_Cover_Letter_V5.pdf",
-      "pages": 1,
-      "size_kb": 148.09,
+      "pages": 2,
+      "size_kb": 153.13,
       "max_overfull_pt": 0.0,
-      "sha256": "b1e844150de23ecbd386b8e7bf060ff73ef870ccfaaff80ba6fd61e4a9e2a856"
+      "sha256": "b6e824796c395e93de2b2d28da149e7b5aee01b54aa30fd930be7ccae5e13474"
     }
   ]
 }

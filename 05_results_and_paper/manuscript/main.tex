@@ -229,7 +229,7 @@ To eliminate test-set threshold selection when bridging binary detection and ske
 \begin{figure*}[!htbp]
 \centering
 \IncludeVFiveFig{width=0.96\textwidth}{fig11_v5_security_operating_curve.pdf}
-\caption{Operational security decision analysis: (a) CSIC~2010 HTTP operating curve highlighting out-of-fold calibrated Policy~P2 ($35.5\times$ reduction in false hard blocks per $10^6$ benign requests), and (b) expected operational cost per $10^6$ requests across $10:1$ to $100{,}000:1$ base-rate regimes.}
+\caption{Operational security decision analysis: (a) Held-Out SQL Test ($N=9{,}920$) recall vs.\ false hard blocks per $10^6$ benign requests (FBM) comparing default binary Policy~P1 ($1{,}062$~FBM) against risk-tiered Policy~P2 ($531$~FBM); (b) authentic HTTP CSIC~2010 ($N=3{,}217$) operating curve comparing strictly out-of-fold 2-fold calibrated Policy~P2 ($800$~FBM, $35.5\times$ lower false hard blocks at $71.27\%$ mitigated recall) against Policy~P1 and containerized official OWASP ModSecurity CRS PL1/PL2.}
 \label{fig:v5_sec_op_curve}
 \end{figure*}
 
@@ -240,7 +240,7 @@ Comparing standalone components against selective routing across adversarial and
 \begin{figure*}[!htbp]
 \centering
 \IncludeVFiveFig{width=0.96\textwidth}{fig12_v5_multibudget_adaptive_campaign.pdf}
-\caption{Multi-budget adversarial and DoS mitigation evaluation: (a) strategy-switching executable ASR ($B=100 \dots 5{,}000$) across Stage-1-only, standalone Stage-2, and \textsc{CASCADE-SQL}, and (b) $K_{\max}$ stratified window-cap Pareto cutting $8$~KB grey-zone flood latency $6.4\times$ ($63.50 \to 9.93$~ms).}
+\caption{Multi-budget adaptive and cross-architecture cascade evaluation: (a) live-DBMS executable attack success rate across query budgets $B \in \{100, 500, 1{,}000, 5{,}000\}$ ($211{,}027$ total queries across $60$ disjoint seeds) comparing Stage-1 variants, official ModSecurity CRS, unguarded cascade, raw Always-On Stage-2, and CASCADE-SQL ($30.0\%$, $0\%$ fast-allow escape); (b) cross-architecture cascade generalization comparing unguarded vs.\ hardened TinyBERT-4L $\to$ DistilBERT-6L and CASCADE-SQL across $1$~KB prefix padding, verified live-SQLite dilution ($N=150$), and triple-layer URL-encoded SQLi.}
 \label{fig:v5_multibudget_camp}
 \end{figure*}
 
@@ -250,16 +250,15 @@ Comparing standalone components against selective routing across adversarial and
 
 \section{Limitations}
 \label{sec:limitations}
-Five operational boundaries govern deployment of CASCADE-SQL:
+Six operational boundaries govern deployment of CASCADE-SQL:
 \begin{enumerate}
   \item \textbf{Comment-Free Benign-Dilution and JSONB Residual Evasions:} While $\mathcal{G}(x)$ eliminates comment-based HotFlip ($\SSOTWBFrozenASRPct{}$ ASR), comment-free syntactic dilution within a single $256$~B window yields $\SSOTNCCarrierCOneRawASRPct{}$--$\SSOTNCCarrierCTwoRawASRPct{}$ raw ($\SSOTNCCThreeValidASRPct{}$--$\SSOTNCCOneValidASRPct{}$ SQLite-valid) ASR and lowers $128$~B projection-padded recall to $\SSOTPadOneTwoEightRecPct{}$; similarly, $10.0\%$ ($25/250$) of \texttt{JSONB}-wrapped probes evade M2+Stage-2 when parser quirks trigger neural fallthrough.
   \item \textbf{Real HTTP Domain Shift and High-Imbalance Alert Fatigue:} On legacy multi-parameter HTTP CSIC 2010 traffic, CASCADE-SQL's $\SSOTCSICFPRPct{}$ FPR ($\SSOTCSICBlocksPerM{}$ false blocks/$10^6$ benign requests) trails DistilBERT-6L ($0.00\%$ FPR, $F_1=\SSOTCSICDistilFOne{}$). Even at $\SSOTFrozenFPRPct{}$ held-out FPR ($\SSOTHeldOutBlocksPerM{}$ false blocks/$10^6$), a $10{,}000{:}1$ benign-to-attack skew lowers alert precision to $\SSOTImbBayTenKPrecPct{}$, requiring step-up challenge or SIEM logging rather than silent blocking on low-margin alerts.
   \item \textbf{Linear Multi-Kilobyte Latency and HTTP Framing:} Sub-millisecond host inference ($\SSOTLatMeanMs{}$~ms) rises linearly to $\SSOTPadFourKCasMs{}$~ms at $4{,}096$~B, and Python ASGI HTTP framing ($\SSOTContCascadeHTTPMs{}$~ms) narrows the end-to-end gap against containerized ModSecurity CRS ($\SSOTModSecCRSPLOneHTTPMs{}$~ms), motivating C++/Rust or Envoy WASM integration.
   \item \textbf{Stateless Single-Request Scope and Vendor Dialects:} Second-order stored SQLi, cross-request blind inference, and out-of-scope Oracle/T-SQL procedures ($40/775$ OOD-2 misses) require database parameterization and dialect-specific retraining.
   \item \textbf{Geographic WAN RTT in Cloud Run Telemetry:} Our Supplementary Cloud Run tests targeted \texttt{us-central1} from Thailand ($\sim 325$~ms trans-Pacific RTT vs.\ $2.24$--$3.53$~ms in-cloud AI); co-located regional clients (\texttt{asia-southeast1}) are needed when benchmarking client-perceived WAN latency.
+  \item \textbf{Internal Label-Noise Audit and Tri-Oracle Independence:} The manual label-noise audit ($\kappa=0.71$, $N=100$) was conducted by two internal researcher annotators rather than external third-party raters, and the $N=400$ tri-oracle consensus shares \texttt{sqlglot} and lexical components with evaluated baselines; expanding to independent external human annotation and additional live production honeypot logs remains important future work.
 \end{enumerate}
-
-Fifth, the manual label-noise audit ($\kappa=0.71$, $N=100$) was conducted by two internal researcher annotators rather than external third-party raters, and the $N=400$ tri-oracle consensus shares \texttt{sqlglot} and lexical components with evaluated baselines; expanding to independent external human annotation and additional live production honeypot logs remains important future work.
 
 \section{Conclusion}
 \label{sec:conclusion}
