@@ -1,7 +1,7 @@
 {
   "title": "CASCADE-SQL: Reproducible Artifact for Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints",
   "upload_type": "software",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "publication_date": "2026-12-01",
   "description": "Reproducible artifact for CASCADE-SQL (v5.0.0): quantized INT8 ONNX models, bounded canonical decoder, 5-container PG16/MySQL8/CRS benchmark, SSOT JSON logs, LaTeX sources, and SHA-256 manifests.",
   "creators": [

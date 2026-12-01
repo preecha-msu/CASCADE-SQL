@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "If you use CASCADE-SQL or its benchmark artifacts, please cite our work."
 title: "CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints"
 type: software
-version: 5.0.0
-doi: "10.5281/zenodo.24686541"
+version: 5.0.1
+doi: "10.5281/zenodo.24708770"
 date-released: "2026-12-01"
 license: MIT
 repository-code: "https://github.com/preecha-msu/CASCADE-SQL"
-url: "https://doi.org/10.5281/zenodo.24686541"
+url: "https://doi.org/10.5281/zenodo.24708770"
 authors:
   - family-names: "Noiumkar"
     given-names: "Preecha"

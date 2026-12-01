@@ -1,13 +1,13 @@
-# CASCADE-SQL (v5.0.0)
+# CASCADE-SQL (v5.0.1)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686541.svg)](https://doi.org/10.5281/zenodo.24686541)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24708770.svg)](https://doi.org/10.5281/zenodo.24708770)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints**
 
 - **Author:** Preecha Noiumkar (ORCID: [0009-0000-5964-4896](https://orcid.org/0009-0000-5964-4896)), Mahasarakham University
-- **Permanent Zenodo Archive DOI:** [10.5281/zenodo.24686541](https://doi.org/10.5281/zenodo.24686541)
-- **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v5.0.0`)
+- **Permanent Zenodo Archive DOI:** [10.5281/zenodo.24708770](https://doi.org/10.5281/zenodo.24708770)
+- **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v5.0.1`)
 
 ## Cryptographic SHA-256 Verification
 

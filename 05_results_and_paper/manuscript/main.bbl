@@ -235,9 +235,9 @@ C.~T. Gim{\'e}nez, A.~P. Villegas, G.~{\'A}. Mara{\~n}{\'o}n, {HTTP} data set
 
 \bibitem{noiumkar2026cascadesql_artifact}
 P.~Noiumkar, {CASCADE-SQL}: Reproducible artifact for cascaded byte-to-{AST}
-  {SQL} injection inspection under serverless constraints (v5.0.0),
-  \url{https://doi.org/10.5281/zenodo.24686541} (2026).
-\newblock \href {https://doi.org/10.5281/zenodo.24686541}
-  {\path{doi:10.5281/zenodo.24686541}}.
+  {SQL} injection inspection under serverless constraints (v5.0.1),
+  \url{https://doi.org/10.5281/zenodo.24708770} (2026).
+\newblock \href {https://doi.org/10.5281/zenodo.24708770}
+  {\path{doi:10.5281/zenodo.24708770}}.
 
 \end{thebibliography}

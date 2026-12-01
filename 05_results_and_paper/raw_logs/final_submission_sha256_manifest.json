@@ -1,48 +1,48 @@
 {
   "status": "FINAL_Q1_SUBMISSION_CRYPTOGRAPHIC_MANIFEST_LOCKED",
-  "timestamp_utc": "2026-12-01T06:10:32.209716+00:00",
-  "zenodo_doi": "10.5281/zenodo.24686541",
-  "zenodo_url": "https://doi.org/10.5281/zenodo.24686541",
+  "timestamp_utc": "2026-12-01T06:47:26.391495+00:00",
+  "zenodo_doi": "10.5281/zenodo.24708770",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.24708770",
   "github_repo": "https://github.com/preecha-msu/CASCADE-SQL",
-  "release_tag": "v5.0.0",
-  "python_scripts_compiled_ok": 148,
+  "release_tag": "v5.0.1",
+  "python_scripts_compiled_ok": 149,
   "submission_pdfs": {
     "CASCADE-SQL_Manuscript_V5.pdf": {
-      "size_bytes": 1118221,
-      "sha256": "4ecf8436fafc8e325784122935e815e3669695c46b164860d2a578fb1e823767"
+      "size_bytes": 1118222,
+      "sha256": "e3d96e1707afc3c9a85bea56153c641c6d717c18471f2cdce7d9d39e3cf77001"
     },
     "CASCADE-SQL_Supplementary_V5.pdf": {
-      "size_bytes": 433751,
-      "sha256": "b54fc96cadae8ce96e032b66434e719a9a9ae8c0708a16ad9b7342907e9a6b96"
+      "size_bytes": 433750,
+      "sha256": "5818e55a4ec2bf5c8fab2d085687d020156f1692fcdf75915cf39aa49d22f867"
     },
     "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
-      "size_bytes": 207415,
-      "sha256": "70818bda2062c230f5c8b226f3e41a0d6e00829a0bb9bed68d97f240a826c69a"
+      "size_bytes": 207551,
+      "sha256": "56af8614a13d0e3ea24634e588fcf5b07fb6ebd595908f03e08022b7bb8bdf4a"
     },
     "CASCADE-SQL_Highlights_V5.pdf": {
       "size_bytes": 58859,
-      "sha256": "42439403ce6b2e56a26ef51e2f513a341bab4359eb6450fe73d6816b4016cb6d"
+      "sha256": "dd672a87751a59a79f5d175cdaf6ada789d1815c7259aff6ef0dc62890ec6217"
     },
     "CASCADE-SQL_Cover_Letter_V5.pdf": {
-      "size_bytes": 151498,
-      "sha256": "2e1cd67e013e1493ae58f93e6dee0d51ab03f8f3a0dcbade5f765a7f3084dadd"
+      "size_bytes": 151645,
+      "sha256": "b1e844150de23ecbd386b8e7bf060ff73ef870ccfaaff80ba6fd61e4a9e2a856"
     }
   },
   "packages_crc32_verified": {
     "CASCADE-SQL_Overleaf_V5.zip": {
       "files": 38,
       "size_bytes": 582450,
-      "sha256": "696959a6fa3096e15b302f9609f70c1f017ec2d5b9e0daab74b9de236b1e6ffa"
+      "sha256": "5963a68e8e2d8afd7d7790ae7d8a1c2a28392e9d294959a38d484e0c21d94203"
     },
-    "CASCADE-SQL_Zenodo_Artifact_v5.0.0.zip": {
-      "files": 480,
-      "size_bytes": 558230936,
-      "sha256": "9a36084f6b54647fac9644297bfd59c91fe8169009128d2d973a509b0d888cdd"
+    "CASCADE-SQL_Zenodo_Artifact_v5.0.1.zip": {
+      "files": 482,
+      "size_bytes": 1116522987,
+      "sha256": "762acc82ad357bbccf33a74eed869a09bc36e479dffeb198ae679c3935db6e77"
     },
     "CASCADE-SQL_V5.zip": {
-      "files": 502,
-      "size_bytes": 558942626,
-      "sha256": "6e7f3af099547f1b13419b528d270012ea5f43828f1ed18813644beccad35819"
+      "files": 504,
+      "size_bytes": 1117235154,
+      "sha256": "1061bbf741082963ab2f08c34aa1b033c7a2d165a1c18e6aeb80f56c933a7241"
     }
   },
   "core_models_and_engine": {
@@ -51,9 +51,9 @@
     "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
     "01_datasets/processed/test.csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
     "05_results_and_paper/manuscript/metrics_v5_macros.tex": "c366ce71e97e417ed7553b0617c670de8acc15f7966fa85759fe9418f21c5ca2",
-    ".zenodo.json": "51e84b86098efd689862ef3765031d83ac130ae29f8515bdd1589ef42b1994f2",
-    "CITATION.cff": "610367eef574a2f8b9594c619b18be076ba65e6921493fcfc45ce0a79c9c72a7",
-    "README.md": "55a73975f8e9bada441d8ec6c18a6f3de985fd5bb75823297ad3ecddfef94964"
+    ".zenodo.json": "bc822e186207f95d216d0a071be8143b403729975e3eae4454917d61e21aaf4e",
+    "CITATION.cff": "2342508b843b73160e2677864338f1ef9bec404b765229be4989f348c1ff7b9f",
+    "README.md": "561013d64ae0f7d41c4f5357b0f38bf0a446ec72e66a85d2f78a42931ae1341a"
   },
   "latex_tables_v5_sha256": {
     "alg1_v5_routing.tex": "e3aa807895b93dffed96a80b7ecc4071659f35795833910046b6b90d0e964277",
@@ -75,10 +75,10 @@
     "tab9_v5_ablation_and_quantization.tex": "35ad2f0d7d06db9926149663d2ddba017ecbfbaa50c5fe9ea63356b86a3ad77f"
   },
   "vector_figures_v5_sha256": {
-    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": "a0e38b971c91a1feca5c1fc0763d7f62f029c46e64b344daf6bb10f9e0300ab6",
-    "fig11_v5_security_operating_curve.pdf": "8d205c29f9d38ca79946ff0b150f296daec8051b5907ca6700e1eabd77495734",
-    "fig12_v5_multibudget_adaptive_campaign.pdf": "45a6939214101f1584f15700512d234d406656f14c6f825089ca0f5318ccfe5a",
-    "fig1_v5_clean_architecture.pdf": "6bbf422df7579b0fccde8e8c72364ad26d52bd6990a2d308c587c18703ab20dc",
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": "1d9afb263608cc29ba0539fc569bb74025cdd4ff0bf746d8251eb63271ea95b5",
+    "fig11_v5_security_operating_curve.pdf": "93f7c1340ed3a1ddbd5dcf54da9198f11c3d88d0716867d0b3cc4cb79dd47bfb",
+    "fig12_v5_multibudget_adaptive_campaign.pdf": "61c8f1e911f70a4a151de70a0f1220221ffa7995b71dc32e5ea398756d7ebe92",
+    "fig1_v5_clean_architecture.pdf": "174da515ff33ba3354aa33fda49e048b5630a00eddb7a09f90d92297b286b302",
     "fig2_v5_latency_and_coldstart.pdf": "6ebe8d2e68b7004e1378f479e515c9de341e25f7748ee6284a41aba795661bba",
     "fig3_v5_pareto_and_finops.pdf": "250060517a60883eadee2786401b38d2f85ab0a1dfe9be0b3b4786b3bfde8b68",
     "fig4_v5_prefix_padding_scaling.pdf": "9439f2ae5d3531d302f2bfd40307f682d23a4ca24e0b6acdf4d2a38560cc4059",
@@ -93,6 +93,6 @@
     "v5_q1plus_unified_ssot.json": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b",
     "final_f1_2_math_and_ssot_forensic_audit.json": "7b5c142a8252984a20f67b333768ed942a9a37ad51a92ab533f13c99a2ac9c33",
     "final_f1_3_engine_fix_and_real_verification.json": "d9184326352ba4f6ec995f8b3e64432d1ba3c2b8ff3bec0ffc9c5ca153940138",
-    "final_f3_1_pdf_compile_audit.json": "794c9afaefcb0953338e2cb109a8750bff367f4dbbafd41983441579e9d7f7ac"
+    "final_f3_1_pdf_compile_audit.json": "5f1e2c7c37dd497f5f6aad22883bb0aa9d6142d3c3f2d0a86d9246ccbd3ee501"
   }
 }
