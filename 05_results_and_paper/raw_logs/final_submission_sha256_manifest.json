@@ -1,48 +1,48 @@
 {
   "status": "FINAL_Q1_SUBMISSION_CRYPTOGRAPHIC_MANIFEST_LOCKED",
-  "timestamp_utc": "2026-12-01T15:27:26.187949+00:00",
+  "timestamp_utc": "2026-12-01T15:56:52.348223+00:00",
   "zenodo_doi": "10.5281/zenodo.24708770",
   "zenodo_url": "https://doi.org/10.5281/zenodo.24708770",
   "github_repo": "https://github.com/preecha-msu/CASCADE-SQL",
   "release_tag": "v5.0.1",
-  "python_scripts_compiled_ok": 151,
+  "python_scripts_compiled_ok": 152,
   "submission_pdfs": {
     "CASCADE-SQL_Manuscript_V5.pdf": {
-      "size_bytes": 1118257,
-      "sha256": "09a7752f90c1898d02ed77b41864b892c865bf4bb0bc0c541c3bc91636342933"
+      "size_bytes": 1118316,
+      "sha256": "20f1dc6982948eb682f766563c01d02ecdc8cbf80481d91beaf9aece8ae5621f"
     },
     "CASCADE-SQL_Supplementary_V5.pdf": {
       "size_bytes": 433750,
-      "sha256": "ccf4994a4049ede0bd5d035dd091c6355ac156e0a62f6c956f6f507c9a6b88de"
+      "sha256": "6eeb4523701ce72adbd1b1a65521b7f31704c3c7d014f010627f9888b65f093d"
     },
     "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
       "size_bytes": 207551,
-      "sha256": "3e959dd02d21472a520d684bbd93796f584ada1363527626ddd54caf341bae39"
+      "sha256": "ee6a9815affab28c4d604f7a50c22add7a1d2a8943526bb77e90394fe9d3f8e2"
     },
     "CASCADE-SQL_Highlights_V5.pdf": {
       "size_bytes": 59180,
-      "sha256": "da67977078925e5aefaf8791d8806b9f0ee2a6bcabebea2b60c9a4b6261df438"
+      "sha256": "a2fa49a8d6457f26b54d83d7a756cc52f27c66e6a8c313c16087f1d4f4ff097c"
     },
     "CASCADE-SQL_Cover_Letter_V5.pdf": {
       "size_bytes": 156764,
-      "sha256": "6daa66edec827907482e83bc59a5c04a4249c00928e5190190db69ecaaa10fdb"
+      "sha256": "231c6fc1d5df27f265a3e94ce6910da6fc837a9d205659b7f5887cfd425b077f"
     }
   },
   "packages_crc32_verified": {
     "CASCADE-SQL_Overleaf_V5.zip": {
       "files": 38,
-      "size_bytes": 582758,
-      "sha256": "6e52c7894e25bf0a6681d2cf6ab3069a0ca7ee6ade5fc9ffd6e4dd282736816c"
+      "size_bytes": 582803,
+      "sha256": "98861810074f541d7f063c214f39f76050bd7e4ef7c1e40d1d404430f32bcb73"
     },
     "CASCADE-SQL_Zenodo_Artifact_v5.0.1.zip": {
-      "files": 488,
-      "size_bytes": 558348401,
-      "sha256": "d8324c51aa3aada68ab966855aab87d00224520aaa9167769c62215bbdf1f4de"
+      "files": 489,
+      "size_bytes": 558350713,
+      "sha256": "eef19f8b93de9cd0d43fd0c9bcfea49e68a0edcf5c846ff11d87795b1fa9fcdd"
     },
     "CASCADE-SQL_V5.zip": {
-      "files": 510,
-      "size_bytes": 559068429,
-      "sha256": "25abcb1c685133dde78e1421506d14334a20ae000bf50c530652f0d35d782e7b"
+      "files": 511,
+      "size_bytes": 559070706,
+      "sha256": "c60198f2bd42a6822a1f718cf998eacd349f3e9caf9a0fd4331a9bee412ef988"
     }
   },
   "core_models_and_engine": {
@@ -93,6 +93,6 @@
     "v5_q1plus_unified_ssot.json": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b",
     "final_f1_2_math_and_ssot_forensic_audit.json": "7b5c142a8252984a20f67b333768ed942a9a37ad51a92ab533f13c99a2ac9c33",
     "final_f1_3_engine_fix_and_real_verification.json": "d9184326352ba4f6ec995f8b3e64432d1ba3c2b8ff3bec0ffc9c5ca153940138",
-    "final_f3_1_pdf_compile_audit.json": "180e9f5dae3562d7f4a3de2d3f7d8d78de2b0fd0d11ceb5d6cffd14bdbdafb49"
+    "final_f3_1_pdf_compile_audit.json": "93eb9eb68c8ba789dcdb0a72b36a23ed2fa9371de3df7a6691d84120818f0639"
   }
 }
