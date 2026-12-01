@@ -1,33 +1,43 @@
 {
-  "status": "V5_REVIEWER_PROOF_ADDITIVE_RELEASE_VERIFIED",
-  "timestamp_utc": "2026-12-01T02:30:45.790344+00:00",
-  "policy": "Zero Estimation / 100% Real Execution / Zero Modification of Existing V5 Models or Core Metrics",
-  "additive_logs_sha256": {
+  "status": "V5_2_CS_REVIEWER_PROOF_FINAL_VERIFIED",
+  "timestamp_utc": "2026-12-01T04:59:29.464973+00:00",
+  "policy": "100% Real Execution / Zero Modification of Frozen Weights or Core Historical Logs / Full A1-A5 & B1-B9 Resolution",
+  "sanitization_and_wordcount_audit": {
+    "abstract_word_count": 194,
+    "synced_main_tables_count": 11,
+    "synced_main_figures_count": 8,
+    "zero_prior_drafts_trace": true,
+    "zero_frozen_v5_trace_in_main": true
+  },
+  "audit_logs_sha256": {
+    "v5_rev1_stage2_crossover_and_ort_audit.json": "ea2e75711a72862758dd846b9eaaefa119cb46efdffc74461e80b0bc893c2f4b",
+    "v5_rev2_official_crs_full_and_split_p2.json": "d6f8823e65d311e0c539b3389716474f2c3a5ef3493c94e5e7d0c3e9835fd81d",
+    "v5_rev3_transformer_cascade_valid_dilution_and_mitigations.json": "5daebdf6b556d69ab209aa76e89cb0be29b5501f65d7503041cc0fccfa778551",
     "v5_add1_operational_policy_audit.json": "11184740927be07eef8c6cfb286bbf6d33b39dd343fe5fcea046d81ace79dac9",
     "v5_add2_leakage_gate_and_trioracle_audit.json": "ea9a238f0c07f2ab982419a61127030285f343b13d5b51cc8a0dc2edd8651856",
-    "v5_add3_multibudget_adaptive_and_postfreeze_audit.json": "934bdb69df9cc7ff44565e5223deafb293d1c931c2584d9f039061e786e5a5c0",
-    "v5_r2_live_5container_v5_parity_audit.json": "81162cff46b80303943f04822a81fa1aaca72a9261c07eec27bc685654850e1b",
-    "v5_r3_livedb_adaptive_and_concurrency_audit.json": "52dfb1c3e01314c4bc32747c61c754e61315b7ac43b22331e1c2d20a4f6e9013",
-    "v5_master_metrics.json": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558"
+    "v5_add3_multibudget_adaptive_and_postfreeze_audit.json": "934bdb69df9cc7ff44565e5223deafb293d1c931c2584d9f039061e786e5a5c0"
   },
-  "new_figures_generated": {
-    "fig11_v5_security_operating_curve.pdf": "4c1575280bc93061f308b15d990555d7a6505dcfaeb77b88ee4491717da48ba7",
-    "fig12_v5_multibudget_adaptive_campaign.pdf": "d9653b0be71fd3b04bc28022c9cdb9d9bf91e802e272e52e0a96ec4f445cdb80"
-  },
-  "new_tables_generated": {
-    "tab13_v5_operational_decision_policy.tex": "2cf7f3ffc483237e90772cec09b60fec304279ed4b911fcc3282545f4e64d00f",
-    "tab14_v5_multibudget_adaptive_and_postfreeze.tex": "d176477ffa002fafab824132250c0c547a314f3778d22454d043b96d08804c49",
-    "tab15_v5_leakage_gate_and_trioracle.tex": "1a1c9a1209e1978a5480688df389c4e74b78a5b806e97a6c469c337248bca508"
-  },
-  "additive_macros_added": 45,
-  "python_scripts_verified": 137,
+  "figures_updated": [
+    "fig1_v5_clean_architecture.pdf",
+    "fig11_v5_security_operating_curve.pdf",
+    "fig12_v5_multibudget_adaptive_campaign.pdf"
+  ],
+  "tables_updated": [
+    "tab2_v5_reconciled_sota_and_finops.tex",
+    "tab3_v5_external_ood_and_lofo.tex",
+    "tab13_v5_operational_decision_policy.tex",
+    "tab14_v5_multibudget_adaptive_and_postfreeze.tex",
+    "tab12_v5_docker_cloudrun_and_mitigations.tex",
+    "tab4_v5_adaptive_whitebox_advtrain.tex"
+  ],
+  "python_scripts_verified": 141,
   "compiled_pdfs": {
     "CASCADE-SQL_Manuscript_V5.pdf": {
       "source_tex": "main.tex",
       "root_pdf": "CASCADE-SQL_Manuscript_V5.pdf",
       "pages": 20,
-      "size_bytes": 1085734,
-      "sha256": "871909c57536df8a57e3b7087c9b42a37748da4d281d62a13966bd1d6e139f55",
+      "size_bytes": 1026083,
+      "sha256": "7d106804e42880492e079a09c7983aad662a0f7be65d9ad2be7340db3bf4c373",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -38,8 +48,8 @@
       "source_tex": "supplementary.tex",
       "root_pdf": "CASCADE-SQL_Supplementary_V5.pdf",
       "pages": 4,
-      "size_bytes": 401028,
-      "sha256": "187f99fb458fa970e04a973bc037b8502be316968a5cc3db100272c657e5c43c",
+      "size_bytes": 396387,
+      "sha256": "3a69e1c440d48e9863d3eb75a3ded63f170d8f436f3b6fbec18e62744a8eb6f0",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -51,7 +61,7 @@
       "root_pdf": "CASCADE-SQL_Response_to_Reviewers_V5.pdf",
       "pages": 2,
       "size_bytes": 206139,
-      "sha256": "9b1d1ff1204c752dd714a45c3b22fe932237e16344370fde4cca38502e3d5392",
+      "sha256": "7b4d930542bc5bb2f5c6bbeb9c1a9150e5cc40e1b9e8f9b1482de79ec557c49d",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -63,7 +73,7 @@
       "root_pdf": "CASCADE-SQL_Highlights_V5.pdf",
       "pages": 1,
       "size_bytes": 58859,
-      "sha256": "32a445c7d3d31e198a73821eb9f21de55fc5b8ddb4f33e7b82550af34477f61b",
+      "sha256": "a244d93d481e0b1c1712019fd42b48897a99d609d932741ddf80c1e1bcab6f12",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -75,7 +85,7 @@
       "root_pdf": "CASCADE-SQL_Cover_Letter_V5.pdf",
       "pages": 1,
       "size_bytes": 150047,
-      "sha256": "1c96a192fb21895afca92b7dcb4aa757d96a35cca4d177f3ebde5efd8f74266c",
+      "sha256": "486a027ac9657334618c2b68413ba471c047065396522f27f5cee706b0139d3c",
       "undefined_references": 0,
       "undefined_citations": 0,
       "multiply_defined_labels": 0,
@@ -83,217 +93,17 @@
       "max_overfull_hbox_pt": 0.0
     }
   },
-  "a3_tail_summary_from_disk": {
-    "obj3_latency_exhaustion_B5000": {
-      "worst_case_query_bytes": 6560,
-      "budget_progression": {
-        "B_100": {
-          "queries_evaluated": 100,
-          "mean_adversarial_ms": 70.2053,
-          "p95_adversarial_ms": 122.2153,
-          "p99_adversarial_ms": 134.8657,
-          "worst_case_observed_ms": 139.3069
-        },
-        "B_500": {
-          "queries_evaluated": 500,
-          "mean_adversarial_ms": 64.3931,
-          "p95_adversarial_ms": 115.0253,
-          "p99_adversarial_ms": 132.1998,
-          "worst_case_observed_ms": 140.9649
-        },
-        "B_1000": {
-          "queries_evaluated": 1000,
-          "mean_adversarial_ms": 65.1207,
-          "p95_adversarial_ms": 115.7905,
-          "p99_adversarial_ms": 134.022,
-          "worst_case_observed_ms": 147.6579
-        },
-        "B_5000": {
-          "queries_evaluated": 5000,
-          "mean_adversarial_ms": 63.528,
-          "p95_adversarial_ms": 114.7506,
-          "p99_adversarial_ms": 133.4492,
-          "worst_case_observed_ms": 199.6501
-        }
-      }
-    },
-    "obj4_memory_soak_1000": {
-      "sustained_boundary_bombs": 1000,
-      "mean_guard_or_inspect_ms": 0.5431,
-      "p99_guard_or_inspect_ms": 1.576,
-      "rss_before_mib": 564.906,
-      "rss_after_mib": 564.906,
-      "rss_net_delta_mib": 0.0
-    },
-    "e6_postfreeze_300": {
-      "campaign_sha256": "abbae0b12483494736ae19269767758a1a5e84a7654a16c77cde3534e9506703",
-      "total_n": 300,
-      "benign_n": 150,
-      "attack_n": 150,
-      "Frozen_CASCADE_SQL_V5": {
-        "n": 300,
-        "tp": 150,
-        "fp": 0,
-        "fn": 0,
-        "tn": 150,
-        "f1": 1.0,
-        "recall_pct": 100.0,
-        "recall_ci95_pct": [
-          97.5707,
-          100.0
-        ],
-        "fpr_pct": 0.0,
-        "fpr_ci95_pct": [
-          0.0,
-          2.4293
-        ],
-        "false_blocks_per_1m_benign": 0.0
-      },
-      "OWASP_CRS_PL1": {
-        "n": 300,
-        "tp": 90,
-        "fp": 0,
-        "fn": 60,
-        "tn": 150,
-        "f1": 0.75,
-        "recall_pct": 60.0,
-        "recall_ci95_pct": [
-          51.6931,
-          67.9037
-        ],
-        "fpr_pct": 0.0,
-        "fpr_ci95_pct": [
-          0.0,
-          2.4293
-        ],
-        "false_blocks_per_1m_benign": 0.0
-      },
-      "OWASP_CRS_PL2": {
-        "n": 300,
-        "tp": 120,
-        "fp": 150,
-        "fn": 30,
-        "tn": 0,
-        "f1": 0.5714,
-        "recall_pct": 80.0,
-        "recall_ci95_pct": [
-          72.6964,
-          86.0806
-        ],
-        "fpr_pct": 100.0,
-        "fpr_ci95_pct": [
-          97.5707,
-          100.0
-        ],
-        "false_blocks_per_1m_benign": 1000000.0
-      },
-      "TinyBERT_4L_INT8": {
-        "n": 300,
-        "tp": 120,
-        "fp": 0,
-        "fn": 30,
-        "tn": 150,
-        "f1": 0.8889,
-        "recall_pct": 80.0,
-        "recall_ci95_pct": [
-          72.6964,
-          86.0806
-        ],
-        "fpr_pct": 0.0,
-        "fpr_ci95_pct": [
-          0.0,
-          2.4293
-        ],
-        "false_blocks_per_1m_benign": 0.0
-      },
-      "DistilBERT_6L_INT8": {
-        "n": 300,
-        "tp": 150,
-        "fp": 0,
-        "fn": 0,
-        "tn": 150,
-        "f1": 1.0,
-        "recall_pct": 100.0,
-        "recall_ci95_pct": [
-          97.5707,
-          100.0
-        ],
-        "fpr_pct": 0.0,
-        "fpr_ci95_pct": [
-          0.0,
-          2.4293
-        ],
-        "false_blocks_per_1m_benign": 0.0
-      }
-    },
-    "v5_per_family_B5000": {
-      "F1_Boolean_Tautology": {
-        "n": 10,
-        "exec_evaded_at_B5000": 2,
-        "exec_asr_pct": 20.0,
-        "exec_asr_ci95_pct": [
-          2.5211,
-          55.6095
-        ]
-      },
-      "F2_Union_Extraction": {
-        "n": 10,
-        "exec_evaded_at_B5000": 0,
-        "exec_asr_pct": 0.0,
-        "exec_asr_ci95_pct": [
-          0.0,
-          30.8497
-        ]
-      },
-      "F3_Stacked_And_TimeDelay": {
-        "n": 10,
-        "exec_evaded_at_B5000": 2,
-        "exec_asr_pct": 20.0,
-        "exec_asr_ci95_pct": [
-          2.5211,
-          55.6095
-        ]
-      },
-      "F4_MultiLayer_Encoded": {
-        "n": 10,
-        "exec_evaded_at_B5000": 0,
-        "exec_asr_pct": 0.0,
-        "exec_asr_ci95_pct": [
-          0.0,
-          30.8497
-        ]
-      },
-      "F5_Dialect_Specific_JSONB_MySQL_TSQL": {
-        "n": 10,
-        "exec_evaded_at_B5000": 4,
-        "exec_asr_pct": 40.0,
-        "exec_asr_ci95_pct": [
-          12.1552,
-          73.7622
-        ]
-      },
-      "F6_Benign_Context_Dilution": {
-        "n": 10,
-        "exec_evaded_at_B5000": 10,
-        "exec_asr_pct": 100.0,
-        "exec_asr_ci95_pct": [
-          69.1503,
-          100.0
-        ]
-      }
-    }
-  },
   "overleaf_package": {
     "zip_name": "CASCADE-SQL_Overleaf_V5.zip",
     "file_count": 44,
-    "size_bytes": 486524,
-    "sha256": "47eb72232251ef9d6f21c1334fad71935c9f9c847eb16e3fef75be7880af0106"
+    "size_bytes": 445614,
+    "sha256": "1157f1bbfd298017e7288c538004a56c93e4a405844dec5d572aba9638c05941"
   },
   "full_repository_archive": {
     "zip_name": "CASCADE-SQL_V5.zip",
-    "file_count": 442,
-    "size_bytes": 504527308,
-    "sha256": "c5346244883d6a40f0baa55b4278da8c52f323a5b8bdf522850e271b0bcbdbf4"
+    "file_count": 449,
+    "size_bytes": 504351121,
+    "sha256": "cee0648912d9f4b0c58d06998ed3335217077e460cf04a3d5991ad757ddf7e3b"
   },
-  "wall_time_sec": 38.26
+  "wall_time_sec": 43.54
 }

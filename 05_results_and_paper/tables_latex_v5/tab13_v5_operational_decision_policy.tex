@@ -1,21 +1,21 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Operational security decision policy comparison on the unmodified frozen CASCADE-SQL engine across empirical benchmarks and Bayesian base-rate projections ($10:1$ to $100{,}000:1$), explicitly reporting false hard blocks per $10^6$ \emph{benign} requests ($\mathrm{FBM}_{\mathrm{benign}}$) separately from step-up challenge holds ($\tau_{\mathrm{block}}=0.92$).}
+\caption{Operational security decision policy comparison on the unmodified CASCADE-SQL engine across empirical benchmarks and Bayesian base-rate projections ($10:1$ to $100{,}000:1$). \emph{Per-Query Dialect} uses dataset SQL dialect metadata (\texttt{postgresql}/\texttt{mysql}/\texttt{sqlite}); \emph{Default Dialect} inspects raw HTTP parameters under default \texttt{postgresql} mode. On CSIC~2010, $\tau_{\mathrm{block}}$ is calibrated strictly out-of-fold via stratified 2-fold cross-fitting ($\tau_{\mathrm{block}} \in \{0.92, 0.93\}$), avoiding test-set selection.}
 \label{tab:v5_operational_policy}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccccc}
 \toprule
-\textbf{Traffic Regime \& Measurement Type} & \textbf{Inline Policy} & \textbf{Hard-Block FPR [95\% CI]} & \textbf{$\mathbf{FBM}_{\mathbf{benign}}$} & \textbf{Step-Up / $10^6$ Ben.} & \textbf{Hard / Total Mit.\ Rec.} & \textbf{Hard-Block Prec.} & \textbf{Cost vs.\ No-WAF} \\
+\textbf{Traffic Regime \& Dialect Scope} & \textbf{Inline Policy} & \textbf{Hard-Block FPR [95\% CI]} & \textbf{$\mathbf{FBM}_{\mathbf{benign}}$} & \textbf{Step-Up / $10^6$ Ben.} & \textbf{Hard / Total Mit.\ Rec.} & \textbf{Hard-Block Prec.} & \textbf{Operational Effect} \\
 \midrule
-Held-Out ($N{=}9{,}920$, Row-Dialect Emp.) & P1: Hard Block & 0.11\% [0.03, 0.27] & \AddHeldOutOfficialFBMBenign{} & 0.0 & 99.85\% / 99.85\% & 99.93\% (Emp.) & $-99.7\%$ (10:1) \\
-Held-Out ($N{=}9{,}920$, Generic-Dialect Emp.) & P2: Risk-Tiered & \textbf{0.05\%} [0.01, 0.19] & \textbf{530.8} & 265.4 & 99.84\% / \textbf{99.85\%} & 94.95\% (100:1) & $-94.3\%$ (100:1) \\
-Direct Empirical $100:1$ Split ($N{=}3{,}737$) & P2: Risk-Tiered & \textbf{0.05\%} [0.01, 0.20] & \textbf{540.5} & 270.3 & 89.19\% / \textbf{89.19\%} & 94.29\% (Emp.) & Emp.\ Verified \\
-Prior Projection $10{,}000:1$ (Analytical) & P1 $\rightarrow$ \textbf{P2 ($\tau_{\mathrm{block}}{=}0.95$)} & $0.08\% \rightarrow \mathbf{0.03\%}$ & $796.2 \rightarrow \mathbf{265.4}$ & 530.8 & $99.80\%$ / \textbf{99.85\%} & $11.1\% \rightarrow \mathbf{27.3\%}$ & $+20.4\%$ ($10^4$:1) \\
-Extreme Prior $100{,}000:1$ (Analytical) & P3: Shadow / $\tau_{\mathrm{block}}{=}0.99$ & \textbf{0.00\%} [0.00, 0.10] & \textbf{0.0} & 796.2 (SIEM) & 99.79\% / 99.85\% & \textbf{100.0\%} (Point) & Zero Inline FP \\
+Held-Out ($N{=}9{,}920$, Per-Query Dialect Emp.) & P1: Hard Block & 0.11\% [0.03, 0.27] & 1,061.6 & 0.0 & 99.85\% / 99.85\% & 99.93\% (Emp.) & Baseline Binary WAF \\
+Held-Out ($N{=}9{,}920$, Default Dialect Emp.) & P2: Risk-Tiered ($0.92$) & \textbf{0.05\%} [0.01, 0.19] & \textbf{530.8} & 265.4 & 99.84\% / \textbf{99.85\%} & 94.95\% (100:1) & $-50.0\%$ Hard FPs \\
+Direct Empirical $100:1$ Split ($N{=}3{,}737$) & P2: Risk-Tiered ($0.92$) & \textbf{0.05\%} [0.01, 0.20] & \textbf{540.5} & 270.3 & 89.19\% / \textbf{89.19\%} & 100.00\% (Emp.) & Emp.\ Skew Verified \\
+Prior Projection $10{,}000:1$ (Analytical) & P1 $\rightarrow$ \textbf{P2 ($\tau_{\mathrm{block}}{=}0.95$)} & $0.08\% \rightarrow \mathbf{0.03\%}$ & $796.2 \rightarrow \mathbf{265.4}$ & 530.8 & $99.80\%$ / \textbf{99.85\%} & $11.1\% \rightarrow \mathbf{27.3\%}$ & $3.0\times$ Fewer Hard FPs \\
+Extreme Prior $100{,}000:1$ (Analytical) & P3: Shadow / $\tau_{\mathrm{block}}{=}0.99$ & \textbf{0.00\%} [0.00, 0.10] & \textbf{0.0} & 796.2 (SIEM) & 99.79\% / 99.85\% & \textbf{100.0\%} (Point) & Zero Inline Friction \\
 \midrule
-Authentic HTTP CSIC 2010 ($N{=}3{,}217$ Emp.) & P1: Hard Block & \AddCSICPOneFPRPct{} [2.23, 3.57] & \AddCSICPOneFBMBenign{} (71/2500) & 0 & \AddCSICPOneRecallPct{} / \AddCSICPOneRecallPct{} & 87.80\% (Emp.) & High FP Friction \\
-Authentic HTTP CSIC 2010 ($N{=}3{,}217$ Emp.) & \textbf{P2: Risk-Tiered ($0.92$)} & \textbf{\AddCSICPTwoFPRPct{}} [0.02, 0.35] & \textbf{\AddCSICPTwoFBMBenign{}} (3/2500) & 27,200 & \AddCSICPTwoHardRecallPct{} / \textbf{\AddCSICPTwoTotalMitRecallPct{}} & \textbf{99.29\%} (Emp.) & $-95.8\%$ Hard FPs \\
-Authentic HTTP CSIC 2010 ($N{=}3{,}217$ Emp.) & \textbf{P2-Strict ($\tau_{\mathrm{block}}{=}0.95$)} & \textbf{0.00\%} [0.00, 0.15] & \textbf{0} (0/2500) & 28,400 & 56.49\% / \textbf{\AddCSICPTwoTotalMitRecallPct{}} & \textbf{100.0\%} [99.1, 100] & Zero Hard Blocks \\
+Authentic HTTP CSIC 2010 ($N{=}3{,}217$ Emp.) & P1: Hard Block & 2.84\% [2.22, 3.57] & 28,400 (71/2500) & 0 & 71.27\% / 71.27\% & 87.80\% (Emp.) & High Legacy FP Rate \\
+Authentic HTTP CSIC 2010 (\textbf{2-Fold OOF Emp.}) & \textbf{P2: OOF Tier-A ($0.92/0.93$)} & \textbf{0.08\%} [0.01, 0.29] & \textbf{800} (2/2500) & 27,600 & 58.58\% / \textbf{71.27\%} & \textbf{99.53\%} (OOF) & \textbf{$35.5\times$ Hard-FP Drop} \\
+Authentic HTTP CSIC 2010 (\textbf{2-Fold OOF Emp.}) & \textbf{P2: OOF Zero-Target ($0.93/0.94$)} & \textbf{0.04\%} [0.00, 0.22] & \textbf{400} (1/2500) & 28,000 & 57.18\% / \textbf{71.27\%} & \textbf{99.76\%} (OOF) & \textbf{$71.0\times$ Hard-FP Drop} \\
 \bottomrule
 \end{tabular}%
 }

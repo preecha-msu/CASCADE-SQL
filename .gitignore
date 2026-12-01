@@ -89,3 +89,4 @@ tools/*
 !tools/v6_polish*.py
 !tools/v6_finalize*.py
 !tools/v5_add*.py
+!tools/v5_rev*.py

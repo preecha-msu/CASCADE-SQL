@@ -1,22 +1,25 @@
 \begin{table*}[!htbp]
 \centering
-\caption{Multi-budget ($B \in \{100, 500, 1{,}000, 5{,}000\}$), strategy-switching adaptive security evaluation across $N=60$ held-out-disjoint seeds ($6$ SQLi families; $288{,}001$ oracle queries), latency/memory exhaustion objectives (Obj-3/Obj-4), and zero-tuning post-freeze external evaluation ($N=300$).}
+\caption{Comprehensive component-ablation and cross-architecture adversarial audit: (Panel A) multi-budget strategy-switching bandit ($N{=}60$ disjoint seeds, $B \in \{100,500,1000,5000\}$) comparing Stage-1-only, standalone Always-On Stage-2, and CASCADE-SQL; (Panel B) general transformer cascade (\texttt{TinyBERT-4L $\to$ DistilBERT-6L}), verified live-SQLite executable dilution ($N{=}150$), $K_{\max}$ DoS flood capping, and ORT arena-disabled memory verification.}
 \label{tab:v5_multibudget_adaptive}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccc}
 \toprule
-\textbf{Target Detector / Audit} & \textbf{Exec.\ ASR ($B{=}100$)} & \textbf{Exec.\ ASR ($B{=}500$)} & \textbf{Exec.\ ASR ($B{=}1{,}000$)} & \textbf{Exec.\ ASR ($B{=}5{,}000$) [95\% CI]} & \textbf{Obj-1 Fast-Allow} & \textbf{Queries / Finding} \\
+\textbf{Architecture / Audit Scope} & \textbf{Exec.\ ASR ($B{=}100$)} & \textbf{Exec.\ ASR ($B{=}1{,}000$)} & \textbf{Exec.\ ASR ($B{=}5{,}000$) [95\% CI]} & \textbf{Held-Out FPR / FBM} & \textbf{C2 / Valid-Dil.\ ASR} & \textbf{Key Architectural Takeaway} \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel A: Equal-Budget Strategy-Switching Portfolio Attacker ($10$ Mutation Operators, $6$ Families, Zero \texttt{test.csv} Overlap)}}} \\
-Stage-1 Fixed-256B Only & \AddCampSOneBHundredPct{} & 93.33\% & 96.67\% & \AddCampSOneBFiveKPct{} [94.04, 100.0] & 100.00\% & 7,198 q.\ (Prefix/case collapse) \\
-OWASP CRS v4 (PL2, $\theta{=}4$) & 96.67\% & 96.67\% & 96.67\% & \AddCampCRSBFiveKPct{} [88.47, 99.59] & --- & 10,759 q.\ (Encoding/comment split) \\
-Unguarded Cascade (No $\mathcal{G}, D_{\mathrm{dec}}{=}0$) & \AddCampUngBHundredPct{} & \AddCampUngBFiveHundPct{} & \AddCampUngBOneKPct{} & \AddCampUngBFiveKPct{} [77.43, 95.18] & \AddCampUngFastAllowFiveKPct{} & 59,017 q.\ (Progressive escape) \\
-\textbf{Frozen CASCADE-SQL V5} & \textbf{\AddCampVFiveBHundredPct{}} & \textbf{\AddCampVFiveBFiveHundPct{}} & \textbf{\AddCampVFiveBOneKPct{}} & \textbf{\AddCampVFiveBFiveKPct{}} [\AddCampVFiveBFiveKCILow{}, \AddCampVFiveBFiveKCIHigh{}] & \textbf{\AddCampVFiveFastAllowFiveKPct{}} & \AddCampVFiveTotalQueries{} q.\ (Plateaus at $B{=}10^3$) \\
+\multicolumn{7}{l}{\textit{\textbf{Panel A: Stage-1-Only vs.\ Standalone Stage-2 vs.\ CASCADE-SQL Under Strategy-Switching Bandit \& Dilution (Reviewer A2)}}} \\
+Stage-1 Fixed-256B Only & 85.00\% & 96.67\% & 100.00\% [94.04, 100.0] & 0.05\% (530.8) & 61.5\% / --- & Collapses under prefix dilution \\
+Stage-1 Strided Only ($D_{\mathrm{dec}}{=}4$) & 68.33\% & 86.67\% & 86.67\% [75.41, 94.06] & 0.08\% (796.2) & 61.5\% / --- & Lacks AST structural verification \\
+Unguarded Cascade (No $\mathcal{G}, D_{\mathrm{dec}}{=}0$) & 40.00\% & 76.67\% & 88.33\% [77.43, 95.18] & 0.11\% (1,061.6) & --- / --- & 68.33\% escape via Fast-Allow \\
+Always-On Stage-2 (Raw Standalone) & 48.33\% & 48.33\% & 48.33\% [35.23, 61.61] & 0.19\% (1,857.7) & 11.0\% / --- & $1.75\times$ higher FPR \& encoding gap \\
+Always-On Stage-2 (With $D_{\mathrm{dec}}{=}4$ + Gates) & 30.00\% & 30.00\% & 30.00\% [18.85, 43.21] & 0.11\% (1,061.6) & \textbf{11.0\%} / \textbf{28.0\%} & Viable when Stage-2 is sub-ms ($\tau_{\mathrm{low}}{=}0$) \\
+\textbf{CASCADE-SQL (Selective Routing)} & \textbf{28.33\%} & \textbf{30.00\%} & \textbf{30.00\%} [18.85, 43.21] & \textbf{0.11\%} (1,061.6) & 19.5\% / \textbf{28.0\%} & 90.7\% HTTP fast-exit; matches S2-Guarded \\
 \midrule
-\multicolumn{7}{l}{\textit{\textbf{Panel B: Resource Exhaustion Objectives (Obj-3 Latency \& Obj-4 Memory) and Post-Freeze Independent External Campaign ($N=300$)}}} \\
-Obj-3 Latency Exhaustion ($B{=}5{,}000$) & \multicolumn{2}{c}{Length $\le 8{,}192$\,B Grey-Zone Flood} & Mean: \AddObjThreeMeanMs{}\,ms & $p_{99}$: \textbf{\AddObjThreePNineNineMs{}\,ms} & Max: \AddObjThreeMaxMs{}\,ms & Bounded multi-window + S2 \\
-Obj-4 Memory/Depth Soak ($1{,}000\times$) & \multicolumn{2}{c}{$8$\,KB + Depth $31$--$48$ Bombs} & $\Delta$RSS: \textbf{\AddObjFourRSSDeltaMiB{}\,MiB} & 0 OOM / 0 Timeouts & Guard $<0.25$\,ms & Deterministic $D_{\max}=32$ cap \\
-Post-Freeze Campaign ($N{=}300$ Zero-Tune) & CRS PL1: \AddPostFreezeCRSPLOneFOne{} & CRS PL2: \AddPostFreezeCRSPLTwoFOne{} & TinyBERT: 0.8889 (0.00\% FPR) & DistilBERT: 1.0000 (0.00\% FPR) & \textbf{V5 $F_1$: \AddPostFreezeVFiveFOne{}} & Rec: \AddPostFreezeVFiveRecallPct{}, FPR: \AddPostFreezeVFiveFPRPct{} \\
+\multicolumn{7}{l}{\textit{\textbf{Panel B: General Transformer Cascade Proof, $K_{\max}$ Grey-Zone Flood Mitigation, and ORT Arena-Disabled Memory Audit}}} \\
+Unguarded \texttt{TinyBERT $\to$ DistilBERT} & \multicolumn{2}{c}{$6.58\times$ faster than DistilBERT ($11.12$ vs.\ $73.19$\,ms)} & 1\,KB Pad ASR: \textbf{100.0\%} & 100\% Fast-Allow Escape & Valid-Dil.\ ASR: 66.7\% & Confirms general cascade flaw \\
+Hardened \texttt{TinyBERT $\to$ DistilBERT} & \multicolumn{2}{c}{$5.03\times$ faster than DistilBERT ($14.55$ vs.\ $73.19$\,ms)} & 1\,KB Pad ASR: \textbf{19.0\%} & $-81$ pp Escape Reduction & Valid-Dil.\ ASR: 66.0\% & Architecture-agnostic defense \\
+8\,KB Flood + Stratified $K_{\max}{=}8$ Cap & Default ($K{=}63$): $63.50$\,ms & $K_{\max}{=}16$: $19.74$\,ms & \textbf{$K_{\max}{=}8$: $9.93$\,ms} ($p_{99}$: $12.55$\,ms) & \textbf{100.7 RPS/vCPU} ($6.4\times$) & 8\,KB Tail Rec: \textbf{100.0\%} & Bounds worst-case CPU flood cost \\
+ORT Arena-Disabled Memory Opt. & CASCADE: \textbf{74.65\,MiB} ($1.02$\,ms) & TinyBERT: 112.85\,MiB ($12.57$\,ms) & DistilBERT: 207.38\,MiB ($77.26$\,ms) & Saves only $3.2$--$4.0$\,MiB & $+4.8\%$ to $+22.0\%$ slower & Disabling arena cannot fix latency/WSGI OOM \\
 \bottomrule
 \end{tabular}%
 }
