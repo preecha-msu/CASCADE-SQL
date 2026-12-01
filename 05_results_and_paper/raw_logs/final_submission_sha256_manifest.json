@@ -1,48 +1,48 @@
 {
   "status": "FINAL_Q1_SUBMISSION_CRYPTOGRAPHIC_MANIFEST_LOCKED",
-  "timestamp_utc": "2026-12-01T15:12:40.056500+00:00",
+  "timestamp_utc": "2026-12-01T15:27:26.187949+00:00",
   "zenodo_doi": "10.5281/zenodo.24708770",
   "zenodo_url": "https://doi.org/10.5281/zenodo.24708770",
   "github_repo": "https://github.com/preecha-msu/CASCADE-SQL",
   "release_tag": "v5.0.1",
-  "python_scripts_compiled_ok": 150,
+  "python_scripts_compiled_ok": 151,
   "submission_pdfs": {
     "CASCADE-SQL_Manuscript_V5.pdf": {
-      "size_bytes": 1118910,
-      "sha256": "8e631f1abd535f83828f8806b04c0f80903af89f128998f96e1680cc82620f2b"
+      "size_bytes": 1118257,
+      "sha256": "09a7752f90c1898d02ed77b41864b892c865bf4bb0bc0c541c3bc91636342933"
     },
     "CASCADE-SQL_Supplementary_V5.pdf": {
       "size_bytes": 433750,
-      "sha256": "c10d0539ca4c7b8964bd6cd3b286984d6fbc4f38d81fb7407011397245097741"
+      "sha256": "ccf4994a4049ede0bd5d035dd091c6355ac156e0a62f6c956f6f507c9a6b88de"
     },
     "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
       "size_bytes": 207551,
-      "sha256": "4ae29507aa507c8a23cf3593b270f3ba5baea6586476d161e7cbbec335490a53"
+      "sha256": "3e959dd02d21472a520d684bbd93796f584ada1363527626ddd54caf341bae39"
     },
     "CASCADE-SQL_Highlights_V5.pdf": {
       "size_bytes": 59180,
-      "sha256": "297bf9347dafe3df5f769f84bee60a74d8b7a12f2644921e28439d27e4082011"
+      "sha256": "da67977078925e5aefaf8791d8806b9f0ee2a6bcabebea2b60c9a4b6261df438"
     },
     "CASCADE-SQL_Cover_Letter_V5.pdf": {
-      "size_bytes": 156810,
-      "sha256": "b6e824796c395e93de2b2d28da149e7b5aee01b54aa30fd930be7ccae5e13474"
+      "size_bytes": 156764,
+      "sha256": "6daa66edec827907482e83bc59a5c04a4249c00928e5190190db69ecaaa10fdb"
     }
   },
   "packages_crc32_verified": {
     "CASCADE-SQL_Overleaf_V5.zip": {
       "files": 38,
-      "size_bytes": 582804,
-      "sha256": "34bfbac7fb580e32a91eb8ed3a35d5b9dd2696d48acbcc1e0b68ea46946649c3"
+      "size_bytes": 582758,
+      "sha256": "6e52c7894e25bf0a6681d2cf6ab3069a0ca7ee6ade5fc9ffd6e4dd282736816c"
     },
     "CASCADE-SQL_Zenodo_Artifact_v5.0.1.zip": {
-      "files": 487,
-      "size_bytes": 558348167,
-      "sha256": "a4310430e37fe4c5bd0125e659b80d711922a185cdf8b778763d9a2a003a4fb9"
+      "files": 488,
+      "size_bytes": 558348401,
+      "sha256": "d8324c51aa3aada68ab966855aab87d00224520aaa9167769c62215bbdf1f4de"
     },
     "CASCADE-SQL_V5.zip": {
-      "files": 509,
-      "size_bytes": 559068341,
-      "sha256": "88f7ef6fd2dbf9e7d3798a4709a30798478f63bde19176f66b3ef9e2dab7c18f"
+      "files": 510,
+      "size_bytes": 559068429,
+      "sha256": "25abcb1c685133dde78e1421506d14334a20ae000bf50c530652f0d35d782e7b"
     }
   },
   "core_models_and_engine": {
@@ -51,8 +51,8 @@
     "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
     "01_datasets/processed/test.csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
     "05_results_and_paper/manuscript/metrics_v5_macros.tex": "c366ce71e97e417ed7553b0617c670de8acc15f7966fa85759fe9418f21c5ca2",
-    ".zenodo.json": "bc822e186207f95d216d0a071be8143b403729975e3eae4454917d61e21aaf4e",
-    "CITATION.cff": "2342508b843b73160e2677864338f1ef9bec404b765229be4989f348c1ff7b9f",
+    ".zenodo.json": "cba82a6e546422e54e527c4354de0a8ead4dba05e3febdc1501837cf4f1aeeb6",
+    "CITATION.cff": "a407085951c03f78c734928e39019bc5b9ea30d81ba162921e6517480dd4c794",
     "README.md": "561013d64ae0f7d41c4f5357b0f38bf0a446ec72e66a85d2f78a42931ae1341a"
   },
   "latex_tables_v5_sha256": {
@@ -93,6 +93,6 @@
     "v5_q1plus_unified_ssot.json": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b",
     "final_f1_2_math_and_ssot_forensic_audit.json": "7b5c142a8252984a20f67b333768ed942a9a37ad51a92ab533f13c99a2ac9c33",
     "final_f1_3_engine_fix_and_real_verification.json": "d9184326352ba4f6ec995f8b3e64432d1ba3c2b8ff3bec0ffc9c5ca153940138",
-    "final_f3_1_pdf_compile_audit.json": "94be4e18a379a910b26a789402eb45df5434706023be0bbf619b5db9dc3d8013"
+    "final_f3_1_pdf_compile_audit.json": "180e9f5dae3562d7f4a3de2d3f7d8d78de2b0fd0d11ceb5d6cffd14bdbdafb49"
   }
 }
