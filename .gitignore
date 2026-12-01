@@ -90,3 +90,5 @@ tools/*
 !tools/v6_finalize*.py
 !tools/v5_add*.py
 !tools/v5_rev*.py
+
+CASCADE-SQL_Zenodo_Artifact_v5.0.0.zip

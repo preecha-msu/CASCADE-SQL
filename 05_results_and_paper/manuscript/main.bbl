@@ -233,4 +233,11 @@ C.~T. Gim{\'e}nez, A.~P. Villegas, G.~{\'A}. Mara{\~n}{\'o}n, {HTTP} data set
   {CSIC} 2010, Information Security Institute of CSIC (Spanish Research
   National Council) (2010).
 
+\bibitem{noiumkar2026cascadesql_artifact}
+P.~Noiumkar, {CASCADE-SQL}: Reproducible artifact for cascaded byte-to-{AST}
+  {SQL} injection inspection under serverless constraints (v5.0.0),
+  \url{https://doi.org/10.5281/zenodo.24686541} (2026).
+\newblock \href {https://doi.org/10.5281/zenodo.24686541}
+  {\path{doi:10.5281/zenodo.24686541}}.
+
 \end{thebibliography}

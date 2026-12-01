@@ -1,0 +1,267 @@
+{
+  "status": "F1_2_FORENSIC_MATH_AND_EDGE_AUDIT_COMPLETE",
+  "timestamp_utc": "2026-12-01T05:34:16.765661+00:00",
+  "engine_edge_case_gate": {
+    "total_cases": 12,
+    "failures_count": 1,
+    "all_passed": false,
+    "cases": [
+      {
+        "case": "empty_string",
+        "pred": 1,
+        "expected": 0,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "total_ms": 68.5025,
+        "passed": false
+      },
+      {
+        "case": "none_input",
+        "pred": 0,
+        "expected": 0,
+        "route": "fast_benign",
+        "mitigation": null,
+        "total_ms": 0.786,
+        "passed": true
+      },
+      {
+        "case": "null_byte_benign",
+        "pred": 0,
+        "expected": 0,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "total_ms": 9.7154,
+        "passed": true
+      },
+      {
+        "case": "sql_like_wildcard_benign",
+        "pred": 0,
+        "expected": 0,
+        "route": "micro_gate_stage2",
+        "mitigation": null,
+        "total_ms": 1.6388,
+        "passed": true
+      },
+      {
+        "case": "possessive_apostrophe_benign",
+        "pred": 0,
+        "expected": 0,
+        "route": "escalated_stage2",
+        "mitigation": "m1_sql_escaped_apostrophe",
+        "total_ms": 1.8864,
+        "passed": true
+      },
+      {
+        "case": "pg_jsonb_benign",
+        "pred": 0,
+        "expected": 0,
+        "route": "ast_mitigation_guard",
+        "mitigation": "m2_pg_jsonb_ast_verified_benign",
+        "total_ms": 0.2961,
+        "passed": true
+      },
+      {
+        "case": "pg_jsonb_tautology_attack",
+        "pred": 1,
+        "expected": 1,
+        "route": "ast_mitigation_guard",
+        "mitigation": "m2_pg_jsonb_exploit_blocked",
+        "total_ms": 0.0237,
+        "passed": true
+      },
+      {
+        "case": "fullwidth_nfkc_sqli",
+        "pred": 1,
+        "expected": 1,
+        "route": "fast_sqli",
+        "mitigation": null,
+        "total_ms": 0.674,
+        "passed": true
+      },
+      {
+        "case": "quad_layer_encoded_sqli",
+        "pred": 1,
+        "expected": 1,
+        "route": "fast_sqli",
+        "mitigation": null,
+        "total_ms": 0.8612,
+        "passed": true
+      },
+      {
+        "case": "paren_depth_dos_bomb",
+        "pred": 1,
+        "expected": 1,
+        "route": "dos_guard_block",
+        "mitigation": "ast_depth_or_len_guard",
+        "total_ms": 0.0065,
+        "passed": true
+      },
+      {
+        "case": "predecode_byte_cap_20kb",
+        "pred": 1,
+        "expected": 1,
+        "route": "dos_guard_block",
+        "mitigation": "byte_cap_guard",
+        "total_ms": 0.0032,
+        "passed": true
+      },
+      {
+        "case": "expansion_bomb_postdecode_9kb",
+        "pred": 1,
+        "expected": null,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "total_ms": 19.3627,
+        "passed": true
+      }
+    ]
+  },
+  "latex_table_ci_gate": {
+    "tables_count": 17,
+    "ci_bounds_violations_count": 0,
+    "ci_violations": []
+  },
+  "manuscript_asset_binding": {
+    "defined_macros_count": 246,
+    "referenced_tables_main": [
+      "metrics_v5_macros.tex",
+      "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+      "tab0_v5_related_work.tex",
+      "alg1_v5_routing.tex",
+      "tab1_v5_dataset_provenance.tex",
+      "tab2_v5_reconciled_sota_and_finops.tex",
+      "tab3_v5_external_ood_and_lofo.tex",
+      "tab6_v5_padding_and_dos.tex",
+      "tab4_v5_adaptive_whitebox_advtrain.tex",
+      "tab8_v5_latency_and_coldstart_breakdown.tex",
+      "tab9_v5_ablation_and_quantization.tex",
+      "tab10_v5_shap_ast_attributions.tex",
+      "tab13_v5_operational_decision_policy.tex",
+      "tab14_v5_multibudget_adaptive_and_postfreeze.tex"
+    ],
+    "referenced_tables_supp": [
+      "metrics_v5_macros.tex",
+      "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+      "tab5_v5_seeds_calibration_failmodes.tex",
+      "tab11_v5_cross_dialect_imbalance_and_5fold.tex",
+      "tab7_v5_live_http_concurrency.tex",
+      "tab12_v5_docker_cloudrun_and_mitigations.tex",
+      "tab15_v5_leakage_gate_and_trioracle.tex"
+    ],
+    "referenced_figs_main": [
+      "figures_pdf_v5/#2",
+      "#2",
+      "05_results_and_paper/figures_pdf_v5/#2",
+      "fig1_v5_clean_architecture.pdf",
+      "fig3_v5_pareto_and_finops.pdf",
+      "fig9_v5_ood_lofo_and_mitigations.pdf",
+      "fig4_v5_prefix_padding_scaling.pdf",
+      "fig5_v5_calibration_and_adaptive_b1000.pdf",
+      "fig7_v5_shap_and_dos_resilience.pdf",
+      "fig11_v5_security_operating_curve.pdf",
+      "fig12_v5_multibudget_adaptive_campaign.pdf"
+    ],
+    "referenced_figs_supp": [
+      "figures_pdf_v5/#2",
+      "#2",
+      "05_results_and_paper/figures_pdf_v5/#2",
+      "fig2_v5_latency_and_coldstart.pdf",
+      "fig8_v5_cv_and_threshold_heatmap.pdf",
+      "fig6_v5_live_http_concurrency.pdf",
+      "fig10_v5_docker_multidb_crs_and_cloudrun.pdf"
+    ],
+    "missing_tables": [
+      "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+      "05_results_and_paper/manuscript/metrics_v5_macros.tex"
+    ],
+    "missing_figs": [
+      "figures_pdf_v5/#2",
+      "#2",
+      "05_results_and_paper/figures_pdf_v5/#2",
+      "figures_pdf_v5/#2",
+      "#2",
+      "05_results_and_paper/figures_pdf_v5/#2"
+    ],
+    "data_availability_current_text": "Source code, \\texttt{Dockerfile}s, reproduction pipeline (the automated reproduction pipeline), processed splits, quantized INT8 ONNX models, single-source-of-truth JSON logs (the single-source-of-truth metrics manifest) covering Algorithm~1, all $9$ main tables, $4$ supplementary tables, $6$ main figures, and $4$ supplementary figures, and cryptographic SHA-256 manifests are publicly available at \\url{https://github.com/preecha-msu/CASCADE-SQL}."
+  },
+  "current_root_pdfs": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "pages": 20,
+      "size_kb": 1002.03,
+      "sha256": "7d106804e42880492e079a09c7983aad662a0f7be65d9ad2be7340db3bf4c373"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "pages": 4,
+      "size_kb": 387.1,
+      "sha256": "3a69e1c440d48e9863d3eb75a3ded63f170d8f436f3b6fbec18e62744a8eb6f0"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "pages": 2,
+      "size_kb": 201.31,
+      "sha256": "7b4d930542bc5bb2f5c6bbeb9c1a9150e5cc40e1b9e8f9b1482de79ec557c49d"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "pages": 1,
+      "size_kb": 57.48,
+      "sha256": "a244d93d481e0b1c1712019fd42b48897a99d609d932741ddf80c1e1bcab6f12"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "pages": 1,
+      "size_kb": 146.53,
+      "sha256": "486a027ac9657334618c2b68413ba471c047065396522f27f5cee706b0139d3c"
+    }
+  },
+  "master_v5_top_keys": [
+    "status",
+    "timestamp_utc",
+    "wall_time_sec",
+    "frozen_engine_v5_sha256",
+    "host_unified_evaluation",
+    "same_hardware_container_parity",
+    "phase2_whitebox_and_gate_audit",
+    "phase3_csic_ood_crosssource_noise",
+    "auxiliary_verified_benchmarks",
+    "prior_versions_zip_sha16_verified"
+  ],
+  "rev_logs_present": [
+    "v5_rev1_stage2_crossover_and_ort_audit.json",
+    "v5_rev2_official_crs_full_and_split_p2.json",
+    "v5_rev3_transformer_cascade_valid_dilution_and_mitigations.json"
+  ],
+  "v6_ssot_master_keys": [
+    "status",
+    "generated_utc",
+    "source_log_sha256",
+    "derived_exact_ratios",
+    "v5_master",
+    "v6_step1",
+    "v6_step2",
+    "v6_step3",
+    "wafamole_b1000_verified",
+    "noncomment_sqlite_verified"
+  ],
+  "math_recheck": {
+    "sota_keys_found": []
+  },
+  "current_zenodo_json": {
+    "title": "CASCADE-SQL: Reproducible Artifact for Cascaded Byte-to-AST SQL Injection Defense",
+    "upload_type": "software",
+    "version": "1.0.0",
+    "creators": [
+      {
+        "name": "Noiumkar, Preecha",
+        "affiliation": "Mahasarakham University"
+      }
+    ],
+    "license": "MIT",
+    "keywords": [
+      "SQL Injection",
+      "Serverless Security",
+      "Cascaded Neural Networks",
+      "Prefix-Padding Truncation Bypass",
+      "Adversarial Machine Learning",
+      "CSIC 2010"
+    ]
+  },
+  "current_citation_cff": "cff-version: 1.2.0\nmessage: \"If you use CASCADE-SQL or its benchmark artifacts, please cite our work.\"\ntitle: \"CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints\"\ntype: software\nversion: 1.0.0\ndate-released: \"2026-11-30\"\nlicense: MIT\nrepository-code: \"https://github.com/preecha-msu/CASCADE-SQL\"\nauthors:\n  - family-names: \"Noiumkar\"\n    given-names: \"Preecha\"\n    orcid: \"https://orcid.org/0009-0000-5964-4896\"\n    affiliation: \"Research Center of Information Technology for the Future, Department of Information Technology, Faculty of Informatics, Mahasarakham University\"\n"
+}

@@ -1,0 +1,98 @@
+{
+  "status": "FINAL_Q1_SUBMISSION_CRYPTOGRAPHIC_MANIFEST_LOCKED",
+  "timestamp_utc": "2026-12-01T05:55:10.761881+00:00",
+  "zenodo_doi": "10.5281/zenodo.24686541",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.24686541",
+  "github_repo": "https://github.com/preecha-msu/CASCADE-SQL",
+  "release_tag": "v5.0.0",
+  "python_scripts_compiled_ok": 146,
+  "submission_pdfs": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "size_bytes": 1028007,
+      "sha256": "3cadfd81d227711f688596806ffcd20eb9ca291a33c5de6cc3e1ac125a80460a"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "size_bytes": 401410,
+      "sha256": "7cfe795a0bff15d5436c28e812b4fbc786f576ab843c16324629bd74dc022fcb"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "size_bytes": 207415,
+      "sha256": "5fb57c3d1878e483eeca0b4ebef5d8a51d7ad6966de97d67964dce1424c1384c"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "size_bytes": 58859,
+      "sha256": "f45d198e8e16aad73c40282484c8988846a51e68cd61b9b25152511aeda6a690"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "size_bytes": 151498,
+      "sha256": "a05ca85c45efa4fb1d10895cf02adcf1b808c037f89b9143100cdfa6f0e04566"
+    }
+  },
+  "packages_crc32_verified": {
+    "CASCADE-SQL_Overleaf_V5.zip": {
+      "files": 38,
+      "size_bytes": 431934,
+      "sha256": "a67aefdf0b4368c3fbc6d0cfee5de8bd566318e25de16af4615ff4a8df0faf73"
+    },
+    "CASCADE-SQL_Zenodo_Artifact_v5.0.0.zip": {
+      "files": 475,
+      "size_bytes": 557604983,
+      "sha256": "44b9cb9b6696cc820959026a375706d5ed9bc8fe3d916be323bec77a6428f849"
+    },
+    "CASCADE-SQL_V5.zip": {
+      "files": 497,
+      "size_bytes": 558316852,
+      "sha256": "45820138a7be5c925ff9ac94650efb0de8b1ec045755b72b93a8e361bb6bf5a4"
+    }
+  },
+  "core_models_and_engine": {
+    "02_models_colab/src/cascade_router/cascade_sql_engine_v5.py": "e1a05fc3f4208e22244e279f11b79a59bdb26b0470ecaa4a630c2ee48e6f32e8",
+    "02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx": "c9dc1e6422d43d56ae93b239ec057f8126277c9eee4bd8948a74dca3f9fce802",
+    "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
+    "01_datasets/processed/test.csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
+    "05_results_and_paper/manuscript/metrics_v5_macros.tex": "c366ce71e97e417ed7553b0617c670de8acc15f7966fa85759fe9418f21c5ca2",
+    ".zenodo.json": "51e84b86098efd689862ef3765031d83ac130ae29f8515bdd1589ef42b1994f2",
+    "CITATION.cff": "610367eef574a2f8b9594c619b18be076ba65e6921493fcfc45ce0a79c9c72a7",
+    "README.md": "55a73975f8e9bada441d8ec6c18a6f3de985fd5bb75823297ad3ecddfef94964"
+  },
+  "latex_tables_v5_sha256": {
+    "alg1_v5_routing.tex": "e3aa807895b93dffed96a80b7ecc4071659f35795833910046b6b90d0e964277",
+    "tab0_v5_related_work.tex": "1c03725802eedb0de788c870d402923f589183586e980cd0716758913adcb74b",
+    "tab10_v5_shap_ast_attributions.tex": "f5349dcbf513ca8068ae5b717b945b271f0b003227bf9e2d68b8441359678aff",
+    "tab11_v5_cross_dialect_imbalance_and_5fold.tex": "9d022734c10026248edd0055fc213a5db46d7ae4257d1b82970853ce58d7c7d5",
+    "tab12_v5_docker_cloudrun_and_mitigations.tex": "e518d1660cb80c14a05290626526808d716f6b8d15fa46d5dc7e1a1472a9049d",
+    "tab13_v5_operational_decision_policy.tex": "ac3922ff3c0e4f3e9316023ad1a8c1856f9ab95fa15bc69fa5201f83b8e76d79",
+    "tab14_v5_multibudget_adaptive_and_postfreeze.tex": "815626eeeb1a29a44342b186a4540b9da5bc5db2f9d067d83f54adc685189915",
+    "tab15_v5_leakage_gate_and_trioracle.tex": "1a1c9a1209e1978a5480688df389c4e74b78a5b806e97a6c469c337248bca508",
+    "tab1_v5_dataset_provenance.tex": "653579d9d5c2629b5668c23f3f4f1dd82bfee06d7d8f7a96b69bf2e2f285ec0a",
+    "tab2_v5_reconciled_sota_and_finops.tex": "1d0951c388b894d6701bdebb1073cd3b692d35cfdd10f9cc18e8eafe3a421634",
+    "tab3_v5_external_ood_and_lofo.tex": "3f89c99d8b3f9c5f3709deb371c560627c4ac78939864f4dae97336a63c772d6",
+    "tab4_v5_adaptive_whitebox_advtrain.tex": "4a3238dbe66daa777be68581ca398e808bf145f4fc7a464717c3717807696ef1",
+    "tab5_v5_seeds_calibration_failmodes.tex": "4703c983307bb0334dc2b47d211068911bf8b8f7ed47c92031de99a12e27f351",
+    "tab6_v5_padding_and_dos.tex": "936a5134eec3d9edb08847ecd5d54e9a7c168f6cbd08121d44958ac66a0fc05a",
+    "tab7_v5_live_http_concurrency.tex": "4070c31a0401a3d8d088d4b5b7a2945cd586dcf4f175d748bec04ed6c39abe5b",
+    "tab8_v5_latency_and_coldstart_breakdown.tex": "4af1299f39e30ad625f991cf37c855df8c409892fbf56fd9da9587b928b98284",
+    "tab9_v5_ablation_and_quantization.tex": "35ad2f0d7d06db9926149663d2ddba017ecbfbaa50c5fe9ea63356b86a3ad77f"
+  },
+  "vector_figures_v5_sha256": {
+    "fig10_v5_docker_multidb_crs_and_cloudrun.pdf": "ae7e38297603ea02c4957a1e7d40f6afa1aff7621993224140e1203551d5c920",
+    "fig11_v5_security_operating_curve.pdf": "005f7a0d376a3ed92b7742f24b01add44137ad669ece2c9c5f8862243be7eba0",
+    "fig12_v5_multibudget_adaptive_campaign.pdf": "1a6a1229b2a302f3675b2ecf801b259c348c9b42424a438b7369cc9782cef8e7",
+    "fig1_v5_clean_architecture.pdf": "46c78f18d0d641cff2e8bad87fd0691c0da1b161d5ef551894db511584735062",
+    "fig2_v5_latency_and_coldstart.pdf": "6ebe8d2e68b7004e1378f479e515c9de341e25f7748ee6284a41aba795661bba",
+    "fig3_v5_pareto_and_finops.pdf": "250060517a60883eadee2786401b38d2f85ab0a1dfe9be0b3b4786b3bfde8b68",
+    "fig4_v5_prefix_padding_scaling.pdf": "9439f2ae5d3531d302f2bfd40307f682d23a4ca24e0b6acdf4d2a38560cc4059",
+    "fig5_v5_calibration_and_adaptive_b1000.pdf": "8aa3eb5e5413d613e2e1a26ecb423ee571e3631ee448570cc5ad0430dd8db01a",
+    "fig6_v5_live_http_concurrency.pdf": "3325d23736f306b73655d6ed17f5589da0d71a9bf1a5bee5d13c84bc2d77b141",
+    "fig7_v5_shap_and_dos_resilience.pdf": "7146d78522beb4382c598256c38695e144677e1cd0951e001d0a77199e902386",
+    "fig8_v5_cv_and_threshold_heatmap.pdf": "d8de151b012960b7bca250aa22b1ea6258073c0a39577b540425bdbe62cda7a3",
+    "fig9_v5_ood_lofo_and_mitigations.pdf": "b29844143c26753a39e00fba47ea32dcb4a5331361d067edd0fc56e9b78fc40c"
+  },
+  "key_ssot_logs_sha256": {
+    "v5_master_metrics.json": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558",
+    "v5_q1plus_unified_ssot.json": "324d0ff63e2d50d92bc2cd8f4be076cb55f33e4bf06a6f660c89510dfb30d08b",
+    "final_f1_2_math_and_ssot_forensic_audit.json": "7b5c142a8252984a20f67b333768ed942a9a37ad51a92ab533f13c99a2ac9c33",
+    "final_f1_3_engine_fix_and_real_verification.json": "d9184326352ba4f6ec995f8b3e64432d1ba3c2b8ff3bec0ffc9c5ca153940138",
+    "final_f3_1_pdf_compile_audit.json": "9505c3e82b9a7486223e95f465ab5a14a05502cd9a2b1737b12ca0bb8ac78c40"
+  }
+}

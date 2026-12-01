@@ -353,6 +353,14 @@ class CascadeSQLEngineV5:
         return best_p2
 
     def inspect(self, query: str, dialect: str = "postgresql") -> Dict:
+        # [F1.3_EMPTY_WHITESPACE_GUARD]
+        if query is None or (isinstance(query, str) and len(query.strip()) == 0):
+            _d = {'pred': 0, 'score': 0.0, 'route': 'fast_benign', 'mitigation': None, 'decode_layers': 0, 'p1': 0.0, 'p2': None, 'guard_ms': 0.0, 'stage1_ms': 0.0, 'stage2_ms': 0.0, 'total_ms': 0.0}
+            _d['pred'] = 0
+            _d['score'] = 0.0
+            _d['route'] = 'fast_benign'
+            _d['total_ms'] = 0.001
+            return _d
         t0 = time.perf_counter_ns()
         raw_q = query if isinstance(query, str) else str(query)
 

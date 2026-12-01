@@ -1,0 +1,173 @@
+{
+  "status": "F1_3_ENGINE_EDGE_FIX_AND_REAL_9920_VERIFIED",
+  "timestamp_utc": "2026-12-01T05:38:50.588037+00:00",
+  "patched_engine_sha256": "e1a05fc3f4208e22244e279f11b79a59bdb26b0470ecaa4a630c2ee48e6f32e8",
+  "test_csv_sha256": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
+  "edge_cases_13_of_13_passed": true,
+  "edge_cases_detail": [
+    {
+      "case": "empty_string",
+      "pred": 0,
+      "expected": 0,
+      "route": "fast_benign",
+      "mitigation": null,
+      "total_ms": 0.001,
+      "passed": true
+    },
+    {
+      "case": "whitespace_only",
+      "pred": 0,
+      "expected": 0,
+      "route": "fast_benign",
+      "mitigation": null,
+      "total_ms": 0.001,
+      "passed": true
+    },
+    {
+      "case": "none_input",
+      "pred": 0,
+      "expected": 0,
+      "route": "fast_benign",
+      "mitigation": null,
+      "total_ms": 0.001,
+      "passed": true
+    },
+    {
+      "case": "null_byte_benign",
+      "pred": 0,
+      "expected": 0,
+      "route": "escalated_stage2",
+      "mitigation": null,
+      "total_ms": 72.9045,
+      "passed": true
+    },
+    {
+      "case": "sql_like_wildcard_benign",
+      "pred": 0,
+      "expected": 0,
+      "route": "micro_gate_stage2",
+      "mitigation": null,
+      "total_ms": 1.6308,
+      "passed": true
+    },
+    {
+      "case": "possessive_apostrophe_benign",
+      "pred": 0,
+      "expected": 0,
+      "route": "escalated_stage2",
+      "mitigation": "m1_sql_escaped_apostrophe",
+      "total_ms": 1.922,
+      "passed": true
+    },
+    {
+      "case": "pg_jsonb_benign",
+      "pred": 0,
+      "expected": 0,
+      "route": "ast_mitigation_guard",
+      "mitigation": "m2_pg_jsonb_ast_verified_benign",
+      "total_ms": 0.3066,
+      "passed": true
+    },
+    {
+      "case": "pg_jsonb_tautology_attack",
+      "pred": 1,
+      "expected": 1,
+      "route": "ast_mitigation_guard",
+      "mitigation": "m2_pg_jsonb_exploit_blocked",
+      "total_ms": 0.024,
+      "passed": true
+    },
+    {
+      "case": "fullwidth_nfkc_sqli",
+      "pred": 1,
+      "expected": 1,
+      "route": "fast_sqli",
+      "mitigation": null,
+      "total_ms": 0.67,
+      "passed": true
+    },
+    {
+      "case": "quad_layer_encoded_sqli",
+      "pred": 1,
+      "expected": 1,
+      "route": "fast_sqli",
+      "mitigation": null,
+      "total_ms": 1.0494,
+      "passed": true
+    },
+    {
+      "case": "paren_depth_dos_bomb",
+      "pred": 1,
+      "expected": 1,
+      "route": "dos_guard_block",
+      "mitigation": "ast_depth_or_len_guard",
+      "total_ms": 0.009,
+      "passed": true
+    },
+    {
+      "case": "predecode_byte_cap_20kb",
+      "pred": 1,
+      "expected": 1,
+      "route": "dos_guard_block",
+      "mitigation": "byte_cap_guard",
+      "total_ms": 0.0038,
+      "passed": true
+    },
+    {
+      "case": "nfkc_11x_expansion_bomb_postdecode",
+      "pred": 1,
+      "expected": 1,
+      "route": "dos_guard_block",
+      "mitigation": "ast_depth_or_len_guard",
+      "total_ms": 0.5182,
+      "passed": true
+    }
+  ],
+  "real_heldout_9920_execution": {
+    "n": 9920,
+    "wall_time_sec": 12.385,
+    "tp": 6143,
+    "fp": 4,
+    "fn": 9,
+    "tn": 3764,
+    "f1_exact": 0.998943,
+    "precision_pct": 99.9349,
+    "recall_tpr_pct": 99.8537,
+    "recall_ci95_pct": [
+      99.7225,
+      99.9331
+    ],
+    "fpr_pct": 0.1062,
+    "fpr_ci95_pct": [
+      0.0289,
+      0.2716
+    ],
+    "escalation_count": 923,
+    "escalation_rho_pct": 9.3,
+    "bayes_ppv_pct": {
+      "100_to_1": 90.39,
+      "1000_to_1": 48.47,
+      "10000_to_1": 8.6
+    }
+  },
+  "master_v5_host_keys": [
+    "input_length_distribution",
+    "cascade_configurations_and_ablations",
+    "sota_baselines_reconciled",
+    "prefix_padding_scaling_0_to_4096b",
+    "imbalanced_traffic_analysis",
+    "calibration_metrics"
+  ],
+  "r4_1_holm_audit_keys": [
+    "status",
+    "timestamp_utc",
+    "unified_ssot_sha256",
+    "main_tex_sha256",
+    "metrics_v5_macros_sha256",
+    "q1plus_macros_added_count",
+    "heldout_holm_bonferroni_mcnemar",
+    "literal_binding_summary",
+    "tex_targets_inspection",
+    "audit_log_sha256"
+  ]
+}

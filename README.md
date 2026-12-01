@@ -1,37 +1,26 @@
-# CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints
+# CASCADE-SQL (v5.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24686541.svg)](https://doi.org/10.5281/zenodo.24686541)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
-[![ONNX Runtime INT8](https://img.shields.io/badge/ONNX_Runtime-INT8_CPU-005CED.svg)](02_models_colab/exported_onnx/)
-[![SSOT Verified](https://img.shields.io/badge/SSOT_SHA256-a0aeff0e847b-success.svg)](05_results_and_paper/raw_logs/v6_ssot_master.json)
 
-Official reproducible code, quantized INT8 ONNX models, container testbeds, and cryptographic SHA-256 single-source-of-truth (SSOT) evaluation logs for **CASCADE-SQL**: a stateless two-stage byte-to-AST SQL injection (SQLi) inspection filter engineered for 1.0-vCPU / 256 MiB serverless containers complementing parameterized queries.
+**CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints**
 
-## Key Verified Results (Locked to v6_ssot_master.json)
+- **Author:** Preecha Noiumkar (ORCID: [0009-0000-5964-4896](https://orcid.org/0009-0000-5964-4896)), Mahasarakham University
+- **Permanent Zenodo Archive DOI:** [10.5281/zenodo.24686541](https://doi.org/10.5281/zenodo.24686541)
+- **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v5.0.0`)
 
-- **Held-Out AST-Disjoint Test (N = 9,920, 0.00% template overlap):** **F1 = 0.9989** (0.11% FPR = 4 FPs, 99.85% recall = 9 FNs; 1,062 false blocks/1M benign) at **0.7664 ms** single-thread host mean latency (**4.63x** faster than TinyBERT-4L INT8 and **31.5x** faster than DistilBERT-6L INT8).
-- **Same-Hardware 1.0-vCPU / 256 MiB Linux Container Parity:** **1.11 ms** pure in-container AI (**3.42 ms** HTTP loopback E2E vs. 3.76-4.58 ms official owasp/modsecurity-crs containers) at **99.4 MiB** peak post-load RSS (DistilBERT-6L INT8 at 282.2 MiB is OOM-terminated at 256 MiB).
-- **Dual-Protocol Prefix-Padding Defense (0-4,096 B):** Sustains **99.50%-100.00% recall across 256-4,096 B** (28.21 ms at 4 KB) vs. 0.00% for truncated fixed-window baselines, with full head-to-head Strided 4L Subword Transformer parity and 128-B single-window dilution diagnostics (86.90% vs. 56.70%).
-- **Fast-Allow Evasion & Non-Comment Dilution Boundaries:** Lexical micro-gate cuts unconstrained comment HotFlip ASR from 5.00% to **0.00%** and reduces joint worst-case non-comment syntactic dilution (C1-C3) from 99.50% to **42.50% raw** (**2.50%-4.50% live SQLite-executable ASR**). Stage-2 comment-feature zeroing on N=9,920 yields exact parity (b=0, c=0, p=1.0000).
-- **Authentic HTTP CSIC 2010 (N = 3,212 SQLi-verified):** Candidly documents real HTTP domain shift (F1 = 0.7889, 71.63% recall, 2.84% FPR = 28,400 false blocks/1M, compared against DistilBERT-6L at 0.8366 and continuous CRS sweeps peaking at 0.7058).
+## Cryptographic SHA-256 Verification
 
-## Verified Submission Deliverables (SHA-256 Manifest)
+| Artifact | Verified SHA-256 |
+| :--- | :--- |
+| `02_models_colab/src/cascade_router/cascade_sql_engine_v5.py` | `e1a05fc3f4208e22244e279f11b79a59bdb26b0470ecaa4a630c2ee48e6f32e8` |
+| `02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx` | `c9dc1e6422d43d56ae93b239ec057f8126277c9eee4bd8948a74dca3f9fce802` |
+| `02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx` | `c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41` |
+| `01_datasets/processed/test.csv` (`N = 9,920`) | `a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9` |
 
-| Artifact | Scope / Format | SHA-256 Checksum |
-| :--- | :--- | :--- |
-| `05_results_and_paper/raw_logs/v6_ssot_master.json` | Single-Source-of-Truth JSON | `a0aeff0e847bff25a9dc6558d4285a788475053edbf413b05cf8dc220e7fe542` |
-| `CASCADE-SQL_Manuscript_V5.pdf` | Main Manuscript (**17 pages**, 0.00 pt overfull; Alg 1 + 9 Tabs + 6 Figs) | `a5ced2a75827e1ff767e836f4c1f4bd625ca3366cccc493deec0d9ffbc3aa235` |
-| `CASCADE-SQL_Supplementary_V5.pdf` | Supplementary Material (**3 pages**, 0.00 pt overfull; 4 Supp Tabs S1-S4 + 4 Supp Figs) | `9a8c4417828d379875cd8e7c56147b59589c8b9cf08f4062b3aaa9d8dd7b164f` |
-| `CASCADE-SQL_Overleaf_V5.zip` | Self-Contained LaTeX / Overleaf Package | `cd9f8144ef55bdca8344a525dce712f39ad74fc4d6806f1d7a9b79d0d6d1552e` |
-
-## Quick Reproduction
+## Quick Verification
 
 ```bash
-pip install -r requirements.txt
-python reproduce_v5_all.py --verify-only
-python reproduce_v5_all.py
+python tools/final_f1_3_engine_fix_and_real_verification.py
+python tools/final_f1_2_math_and_ssot_forensic_audit.py
 ```
-
-## Funding & License
-
-Released under the [MIT License](LICENSE). Financially supported by **Mahasarakham University**, Thailand.
