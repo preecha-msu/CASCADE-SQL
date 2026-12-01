@@ -3,7 +3,6 @@
   "upload_type": "software",
   "version": "5.0.0",
   "publication_date": "2026-12-01",
-  "doi": "10.5281/zenodo.24686541",
   "description": "Reproducible artifact for CASCADE-SQL (v5.0.0): quantized INT8 ONNX models, bounded canonical decoder, 5-container PG16/MySQL8/CRS benchmark, SSOT JSON logs, LaTeX sources, and SHA-256 manifests.",
   "creators": [
     {
@@ -12,7 +11,7 @@
       "orcid": "0009-0000-5964-4896"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "keywords": [
     "SQL Injection",
     "Serverless Security",
@@ -21,12 +20,5 @@
     "Adversarial Machine Learning",
     "ONNX Runtime",
     "CSIC 2010"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/preecha-msu/CASCADE-SQL",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    }
   ]
 }
