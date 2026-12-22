@@ -1,0 +1,28 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Containerized $1.0$-vCPU / $256$-MiB Linux cgroup parity (\texttt{--cpus=1.0 --memory=256m --memory-swap=256m}) across compiled C, official OWASP ModSecurity CRS~v4 (PL1--PL4), standalone transformers, and guarded strided cascades on Held-Out ($N{=}9{,}920$) and authentic HTTP CSIC~2010 ($N{=}3{,}217$).}
+\label{tab:container_parity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Detector / Architecture} & \textbf{Held-Out $\boldsymbol{F_1}$} & \textbf{Held-Out FPR [95\% CI]} & \textbf{Held-Out Rec.} & \textbf{CSIC-2010 $\boldsymbol{F_1}$ (Rec.\ / FPR)} & \textbf{1-vCPU Benign / All (ms)} & \textbf{VmRSS / Cgroup Peak} & \textbf{256\,MiB Survival} \\
+\midrule
+Upstream C \texttt{libinjection} (4-Layer Decoded) & 0.8687 & 42.57\% [40.98, 44.17] & 96.81\% & 0.5617 (39.05\% / 0.00\%) & 0.003 / 0.003 & $<2.0$\,MiB (C lib)$^*$ & Pass (rc=0) \\
+Official ModSecurity CRS~v4 (Docker PL1, $\theta{=}5$) & 0.8728 & 42.89\% [41.30, 44.49] & 97.77\% & 0.6904 (52.72\% / 0.00\%) & --- / 2.82 (HTTP) & 57.1\,MiB (Nginx) & Pass (rc=0) \\
+Official ModSecurity CRS~v4 (Docker PL2, $\theta{=}5$) & 0.8366 & 63.24\% [61.68, 64.79] & 99.77\% & 0.7314 (67.22\% / 4.76\%) & --- / 3.63 (HTTP) & 55.6\,MiB (Nginx) & Pass (rc=0) \\
+Official ModSecurity CRS~v4 (Docker PL3, $\theta{=}5$) & 0.8368 & 63.24\% [61.68, 64.79] & 99.80\% & 0.4155 (72.66\% / 50.80\%) & --- / 3.99 (HTTP) & 54.9\,MiB (Nginx) & Pass (rc=0) \\
+Official ModSecurity CRS~v4 (Docker PL4, $\theta{=}5$) & 0.8050 & 78.85\% [77.51, 80.14] & 99.89\% & 0.3645 (100.00\% / 100.00\%) & --- / 4.04 (HTTP) & 53.9\,MiB (Nginx) & Pass (rc=0) \\
+\midrule
+Always-On Stage-2 (\texttt{AST-HybridNet} INT8, 106K) & 0.9978 & 0.48\% [0.28, 0.75] & 99.85\% & \textbf{0.8865} (81.73\% / 0.76\%) & 0.00 / 0.00 & 82.5 / 48.2\,MiB & Pass (rc=0) \\
+Standalone TinyBERT-4L (Strided INT8, Arena-Off) & 0.9987 & 0.16\% [0.06, 0.35] & 99.84\% & 0.7520 (60.25\% / 0.00\%) & 0.00 / 0.00 & 114.8 / 109.9\,MiB & Pass (rc=0) \\
+Standalone DistilBERT-6L (Default Batch / Arena-On) & 0.9993 & 0.13\% [0.04, 0.31] & 99.94\% & 0.8366 (71.91\% / 0.00\%) & --- / 11.16 ($L{\le}128$) & 282.2--398.0\,MiB & \textbf{OOM (rc=137)} \\
+Standalone DistilBERT-6L (Streaming INT8, Arena-Off)$^\dagger$ & 0.9984 & 0.00\% [0.00, 1.01] & 99.69\% & 0.8108 (68.18\% / 0.00\%) & 0.00 / 0.00 & 213.4 / 254.8\,MiB & Tight Pass$^\ddagger$ \\
+\midrule
+\textbf{CASCADE-SQL-Lite (S1 $\to$ AST-HybridNet INT8)} & 0.9989 & 0.11\% [0.03, 0.27] & 99.85\% & 0.7914 (71.97\% / 2.84\%) & \textbf{0.00} / \textbf{0.00} & \textbf{82.0 / 48.8\,MiB} & \textbf{Pass (rc=0)} \\
+\textbf{CASCADE-SQL-Tiny4L (S1 $\to$ TinyBERT-4L INT8)} & \textbf{0.9993} & \textbf{0.03\%} [0.00, 0.15] & 99.87\% & 0.7321 (63.46\% / 2.84\%) & 0.00 / 0.00 & 129.6 / 111.1\,MiB & \textbf{Pass (rc=0)} \\
+\textbf{CASCADE-SQL-Semantic (S1 $\to$ DistilBERT-6L INT8)} & \textbf{0.9993} & 0.08\% [0.02, 0.23] & \textbf{99.90\%} & 0.7649 (68.06\% / 2.84\%) & 0.00 / 0.00 & 223.7 / 255.5\,MiB & \textbf{Tight Pass$^\ddagger$} \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^*$Compiled C shared library $<2$\,MiB ($121.6$\,MiB when wrapped in Python+pandas batch harness). $^\dagger$Stratified $N{=}1{,}000$ Held-Out / $600$ CSIC stream timing for standalone strided DistilBERT; all cascades run full $9{,}920$ + $3{,}217$ streams. $^\ddagger$Survives strict 256\,MiB single-worker cgroup via \texttt{enable\_cpu\_mem\_arena=False} (peak 254.9--255.5\,MiB; 384--512\,MiB advised for multi-worker WSGI).}
+\end{tabular}%
+}
+\end{table*}

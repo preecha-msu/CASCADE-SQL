@@ -1,0 +1,94 @@
+{
+  "status": "V6_TASK3_INDEPENDENT_GROUND_TRUTH_1000_COMPLETE",
+  "timestamp_utc": "2026-12-19T12:15:03.388818+00:00",
+  "wall_time_sec": 228.07,
+  "circularity_elimination_guarantee": {
+    "uses_sqlglot_in_oracle": false,
+    "uses_owasp_crs_in_oracle": false,
+    "uses_neural_weights_in_oracle": false,
+    "live_db_containers_executed": {
+      "postgres_live": true,
+      "postgres_image": "postgres:17",
+      "mysql_or_mariadb_live": true,
+      "mysql_image": "mariadb:latest",
+      "sqlite_c_engine_live": true
+    }
+  },
+  "corpus_design_strata": {
+    "total": 1000,
+    "benign_stratum": 500,
+    "malicious_stratum": 400,
+    "ambiguous_edge_stratum": 100
+  },
+  "inter_judge_reliability": {
+    "fleiss_kappa_3raters_3class": 0.8015,
+    "fleiss_kappa_bootstrap_ci95": [
+      0.7761,
+      0.8253
+    ],
+    "pairwise_cohens_kappa": {
+      "PG17_vs_MySQL": 0.7425,
+      "PG17_vs_AutomatonSQLite": 0.871,
+      "MySQL_vs_AutomatonSQLite": 0.7968
+    }
+  },
+  "adjudication_summary": {
+    "total_samples": 1000,
+    "unanimous_3of3_count": 827,
+    "unanimous_3of3_pct": 82.7,
+    "majority_2of3_count": 173,
+    "majority_2of3_pct": 17.3,
+    "three_way_tie_adjudicated_to_ambiguous": 0,
+    "adjudicated_class_counts": {
+      "benign_0": 542,
+      "malicious_1": 341,
+      "ambiguous_2": 117
+    }
+  },
+  "cascade_sql_evaluation_on_adjudicated_definite": {
+    "n_definite": 883,
+    "tp": 337,
+    "fp": 75,
+    "fn": 4,
+    "tn": 467,
+    "f1": 0.895086,
+    "recall_pct": 98.827,
+    "recall_ci95_pct": [
+      97.024,
+      99.6795
+    ],
+    "fpr_pct": 13.8376,
+    "fpr_ci95_pct": [
+      11.0422,
+      17.0342
+    ],
+    "cohens_kappa_cascade_vs_adjudicated": 0.8183
+  },
+  "cascade_sql_behavior_on_ambiguous_edge_cases": {
+    "n_ambiguous": 117,
+    "allowed_benign_count": 20,
+    "blocked_count": 97,
+    "routed_past_fast_allow_count": 117,
+    "routed_past_fast_allow_pct": 100.0
+  },
+  "confusion_matrix_3x2": {
+    "Adjudicated_Benign_0": {
+      "CASCADE_Allow_0": 467,
+      "CASCADE_Block_1": 75
+    },
+    "Adjudicated_Malicious_1": {
+      "CASCADE_Allow_0": 4,
+      "CASCADE_Block_1": 337
+    },
+    "Adjudicated_Ambiguous_2": {
+      "CASCADE_Allow_0": 20,
+      "CASCADE_Block_1": 97
+    }
+  },
+  "double_blind_human_annotation_kit": {
+    "blind_worksheet_csv": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\v6_blind_1000_expert_worksheet_template.csv",
+    "blind_worksheet_sha256": "5d186d81d32c5472f53fec5e350c8dad43944d22ae0b31bb0cc754bf137d58e4",
+    "protocol_markdown": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\BLIND_3EXPERT_ANNOTATION_PROTOCOL.md",
+    "human_evaluator_script": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\evaluate_3expert_human_annotations.py"
+  }
+}

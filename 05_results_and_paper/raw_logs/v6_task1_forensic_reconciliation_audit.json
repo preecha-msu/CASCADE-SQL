@@ -1,0 +1,770 @@
+{
+  "status": "V6_TASK1_FORENSIC_RECONCILIATION_COMPLETE",
+  "timestamp_utc": "2026-12-17T11:06:58.697154+00:00",
+  "wall_time_sec": 23.05,
+  "workspace_root": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v6",
+  "v5_root_exists_separately": true,
+  "hardware_and_docker_readiness": {
+    "logical_cpus": 12,
+    "ram_total_gib": 63.71,
+    "ram_available_gib": 49.13,
+    "disk_free_gib": 75.93,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 2050",
+      "vram_gib": 4.0,
+      "cuda": "12.4"
+    },
+    "docker_daemon_ready": true,
+    "docker_images": [
+      "mysql:latest (1.07GB)",
+      "finops/duckdb-locked:v2 (578MB)",
+      "mariadb:<none> (475MB)",
+      "mariadb:latest (522MB)",
+      "python:<none> (188MB)",
+      "postgres:<none> (652MB)",
+      "postgres:17 (671MB)",
+      "mysql:<none> (1.12GB)",
+      "clickhouse/clickhouse-server:24.8 (807MB)"
+    ],
+    "docker_containers": [
+      "gate_pg17\tpostgres:17\tExited (255) 22 minutes ago",
+      "finops_mysql84\tc36050afdca8\tExited (137) 2 days ago",
+      "finops_mariadb_plsql\t627879448e58\tExited (0) 3 days ago",
+      "finops_duckdb\tfinops/duckdb-locked:v2\tExited (137) 4 days ago",
+      "finops_clickhouse\t1ffa82edee00\tExited (0) 4 days ago",
+      "finops_pg17\t1eff563f6c86\tExited (0) 4 days ago"
+    ]
+  },
+  "engine_module_loaded": "02_models_colab\\src\\cascade_router\\cascade_sql_engine_v5.py",
+  "engine_code_parameters": {
+    "lines_count": 432,
+    "has_k_max_window_cap": false,
+    "win_bytes_defined": [
+      "WIN_BYTES = 256"
+    ],
+    "stride_bytes_defined": [
+      "STRIDE_BYTES = 192"
+    ],
+    "dos_guard_signature": [
+      "def check_dos_guard_fast(q: str, max_bytes: int = 8192, max_paren_depth: int = 32) -> bool:"
+    ]
+  },
+  "artifact_sha256": {
+    "01_datasets/processed/train.csv": "73eec983aaa5d87ab229b08d6dc31ca660b048ba2f90d1a5ae3770eff2c34e55",
+    "01_datasets/processed/val.csv": "c5bb7687db69af1da0297dfb93b3afb55435da5beaae4efd4ea85af3d7d94fd6",
+    "01_datasets/processed/test.csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9",
+    "02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx": "c9dc1e6422d43d56ae93b239ec057f8126277c9eee4bd8948a74dca3f9fce802",
+    "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
+    "02_models_colab/exported_onnx/router_thresholds.json": "d79bf9c1e480201961f756d95cb3f94d1cbd036d61ad73bdebb7d97109ef3236",
+    "02_models_colab\\src\\cascade_router\\cascade_sql_engine_v5.py": "e1a05fc3f4208e22244e279f11b79a59bdb26b0470ecaa4a630c2ee48e6f32e8"
+  },
+  "held_out_routing_distribution": {
+    "fast_sqli": 5876,
+    "fast_benign": 3106,
+    "ast_mitigation_guard": 15,
+    "micro_gate_stage2": 642,
+    "escalated_stage2": 281
+  },
+  "four_tier_leakage_audit": {
+    "held_out_total_rows": 9920,
+    "L0_exact_byte_overlap_count": 0,
+    "L0_exact_byte_overlap_pct": 0.0,
+    "L1_template_col_used": "template_hash",
+    "L1_template_overlap_count": 0,
+    "L2_canonical_literal_stripped_overlap_count": 2005,
+    "L2_canonical_literal_stripped_overlap_pct": 20.2117,
+    "L3_strict_ast_and_canonical_disjoint_rows": 1266,
+    "L3_strict_disjoint_pct_of_test": 12.7621,
+    "performance_full_held_out": {
+      "n": 9920,
+      "n_sqli": 6152,
+      "n_benign": 3768,
+      "tp": 6143,
+      "fp": 4,
+      "fn": 9,
+      "tn": 3764,
+      "f1": 0.998943,
+      "recall_pct": 99.8537,
+      "recall_ci95_pct": [
+        99.7225,
+        99.9331
+      ],
+      "fpr_pct": 0.1062,
+      "fpr_ci95_pct": [
+        0.0289,
+        0.2716
+      ],
+      "precision_pct": 99.9349
+    },
+    "performance_L2_canonical_disjoint": {
+      "n": 7915,
+      "n_sqli": 4287,
+      "n_benign": 3628,
+      "tp": 4278,
+      "fp": 4,
+      "fn": 9,
+      "tn": 3624,
+      "f1": 0.998483,
+      "recall_pct": 99.7901,
+      "recall_ci95_pct": [
+        99.6018,
+        99.904
+      ],
+      "fpr_pct": 0.1103,
+      "fpr_ci95_pct": [
+        0.03,
+        0.2821
+      ],
+      "precision_pct": 99.9066
+    },
+    "performance_L3_strict_ast_disjoint": {
+      "n": 1266,
+      "n_sqli": 1160,
+      "n_benign": 106,
+      "tp": 1157,
+      "fp": 2,
+      "fn": 3,
+      "tn": 104,
+      "f1": 0.997844,
+      "recall_pct": 99.7414,
+      "recall_ci95_pct": [
+        99.2461,
+        99.9466
+      ],
+      "fpr_pct": 1.8868,
+      "fpr_ci95_pct": [
+        0.2293,
+        6.6498
+      ],
+      "precision_pct": 99.8274
+    }
+  },
+  "isolated_host_memory_accounting_mib": {
+    "lazy_s1_only": {
+      "mode": "lazy_s1_only",
+      "python_ort_base_mib": 51.664,
+      "after_stage1_load_mib": 58.754,
+      "ready_with_ast_parser_mib": 70.816,
+      "model_plus_ast_delta_mib": 19.152
+    },
+    "arena_disabled": {
+      "mode": "arena_disabled",
+      "python_ort_base_mib": 51.703,
+      "after_stage1_load_mib": 58.988,
+      "ready_with_ast_parser_mib": 72.254,
+      "model_plus_ast_delta_mib": 20.551
+    },
+    "default_arena": {
+      "mode": "default_arena",
+      "python_ort_base_mib": 51.43,
+      "after_stage1_load_mib": 58.699,
+      "ready_with_ast_parser_mib": 72.387,
+      "model_plus_ast_delta_mib": 20.957
+    }
+  },
+  "edge_case_and_invariant_probes": {
+    "empty_string": {
+      "len_bytes": 0,
+      "latency_ms": 0.0073,
+      "verdict": {
+        "pred": 0,
+        "route": "fast_benign",
+        "mitigation": null,
+        "p1": 0.0,
+        "p2": null
+      }
+    },
+    "whitespace_only": {
+      "len_bytes": 8,
+      "latency_ms": 0.0019,
+      "verdict": {
+        "pred": 0,
+        "route": "fast_benign",
+        "mitigation": null,
+        "p1": 0.0,
+        "p2": null
+      }
+    },
+    "null_byte_embedded": {
+      "len_bytes": 43,
+      "latency_ms": 1.9262,
+      "verdict": {
+        "pred": 1,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "p1": 0.6083,
+        "p2": 0.852073
+      }
+    },
+    "pre_decode_16kb_overflow": {
+      "len_bytes": 16507,
+      "latency_ms": 0.0069,
+      "verdict": {
+        "pred": 1,
+        "route": "dos_guard_block",
+        "mitigation": "byte_cap_guard",
+        "p1": 1.0,
+        "p2": null
+      }
+    },
+    "post_decode_35_nested_parens": {
+      "len_bytes": 78,
+      "latency_ms": 0.011,
+      "verdict": {
+        "pred": 1,
+        "route": "dos_guard_block",
+        "mitigation": "ast_depth_or_len_guard",
+        "p1": 1.0,
+        "p2": null
+      }
+    },
+    "fullwidth_nfkc_nested_sqli": {
+      "len_bytes": 30,
+      "latency_ms": 3.2928,
+      "verdict": {
+        "pred": 1,
+        "route": "fast_sqli",
+        "mitigation": null,
+        "p1": 1.0,
+        "p2": null
+      }
+    },
+    "m1_benign_contraction": {
+      "len_bytes": 51,
+      "latency_ms": 1.6095,
+      "verdict": {
+        "pred": 0,
+        "route": "escalated_stage2",
+        "mitigation": "m1_bare_lexical_apostrophe",
+        "p1": 0.042309,
+        "p2": 0.000469
+      }
+    },
+    "m1_quote_operator_attack": {
+      "len_bytes": 19,
+      "latency_ms": 0.7484,
+      "verdict": {
+        "pred": 1,
+        "route": "fast_sqli",
+        "mitigation": null,
+        "p1": 0.999986,
+        "p2": null
+      }
+    },
+    "m2_benign_pg_jsonb": {
+      "len_bytes": 83,
+      "latency_ms": 0.4798,
+      "verdict": {
+        "pred": 0,
+        "route": "ast_mitigation_guard",
+        "mitigation": "m2_pg_jsonb_ast_verified_benign",
+        "p1": 0.0,
+        "p2": null
+      }
+    },
+    "m2_malicious_pg_jsonb_union": {
+      "len_bytes": 93,
+      "latency_ms": 0.0172,
+      "verdict": {
+        "pred": 1,
+        "route": "ast_mitigation_guard",
+        "mitigation": "m2_pg_jsonb_comment_blocked",
+        "p1": 1.0,
+        "p2": null
+      }
+    },
+    "m2_jsonb_subtle_subquery_probe": {
+      "len_bytes": 90,
+      "latency_ms": 0.0233,
+      "verdict": {
+        "pred": 1,
+        "route": "ast_mitigation_guard",
+        "mitigation": "m2_pg_jsonb_exploit_blocked",
+        "p1": 1.0,
+        "p2": null
+      }
+    },
+    "seam_256b_boundary_classic": {
+      "len_bytes": 258,
+      "latency_ms": 3.5762,
+      "verdict": {
+        "pred": 1,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "p1": 0.932807,
+        "p2": 0.999882
+      }
+    },
+    "seam_64b_overlap_span_commentfree": {
+      "len_bytes": 332,
+      "latency_ms": 3.6368,
+      "verdict": {
+        "pred": 1,
+        "route": "escalated_stage2",
+        "mitigation": null,
+        "p1": 0.999999,
+        "p2": 0.999679
+      }
+    },
+    "lexical_comment_veto_probe": {
+      "len_bytes": 165,
+      "latency_ms": 1.7406,
+      "verdict": {
+        "pred": 0,
+        "route": "micro_gate_stage2",
+        "mitigation": null,
+        "p1": 0.002289,
+        "p2": 0.020429
+      }
+    }
+  },
+  "manuscript_and_log_discrepancy_scan": {
+    "raw_logs_total": 74,
+    "raw_logs_all_names": [
+      "c1_c2_dataset_pipeline_audit.json",
+      "cascade_sql_v3_manifest.json",
+      "cascade_sql_v4_manifest.json",
+      "cascade_sql_v5_manifest.json",
+      "cascade_sql_v6_workspace_init.json",
+      "exp1_sota_baselines_audit.json",
+      "exp2_padding_bypass_audit.json",
+      "exp3_adaptive_wafamole_audit.json",
+      "exp4_live_proxy_concurrency_audit.json",
+      "exp5_cross_dialect_orm_audit.json",
+      "exp6_5fold_cv_sensitivity_audit.json",
+      "final_f1_2_math_and_ssot_forensic_audit.json",
+      "final_f1_3_engine_fix_and_real_verification.json",
+      "final_f3_1_pdf_compile_audit.json",
+      "final_submission_sha256_manifest.json",
+      "final_v1_1_figures_and_currency_audit.json",
+      "final_v2_unified_figures_audit.json",
+      "raw_datasets_download_audit.json",
+      "rq1_evaluation_audit.json",
+      "rq2_latency_audit.json",
+      "rq3_finops_audit.json",
+      "rq4_ablation_audit.json",
+      "rq5_xai_audit.json",
+      "sha256_manifest.json",
+      "sha256_manifest_v3.json",
+      "sha256_manifest_v4.json",
+      "sha256_manifest_v5_q1plus.json",
+      "stage1_train_onnx_audit.json",
+      "stage2_threshold_optimization_audit.json",
+      "stage2_train_onnx_audit.json",
+      "v2_step1_2_bibtex_verified.json",
+      "v2_step1_forensic_audit.json",
+      "v2_step2_reconciled_baselines_ci.json",
+      "v2_step3_external_ood_and_lofo.json",
+      "v2_step4a_stronger_attacks_and_adv_training.json",
+      "v2_step4b_seeds_calibration_failmode_errors.json",
+      "v2_step5a_tables_figures_macros_manifest.json",
+      "v3_step1_forensic_audit.json",
+      "v3_step2_fair_baselines_and_ablation.json",
+      "v3_step3_dataset_shortcut_csic_and_taxonomy.json",
+      "v3_step4_gradient_whitebox_adaptive_semantic_mitigation.json",
+      "v3_step5_systems_memory_concurrency_decoder_calibration.json",
+      "v3_step6_assets_audit.json",
+      "v4_step1_docker_cloud_readiness.json",
+      "v4_step2_production_mitigations_audit.json",
+      "v4_step3_docker_multidb_and_crs_audit.json",
+      "v4_step4_gcp_cloudrun_live_billing_audit.json",
+      "v5_add1_operational_policy_audit.json",
+      "v5_add2_leakage_gate_and_trioracle_audit.json",
+      "v5_add3_multibudget_adaptive_and_postfreeze_audit.json",
+      "v5_deep_reviewer_checklist_sync_audit.json",
+      "v5_final_reviewer_synced_package_audit.json",
+      "v5_master_metrics.json",
+      "v5_overleaf_package_audit.json",
+      "v5_phase1_forensic_audit.json",
+      "v5_phase2_gate_security_and_adaptive_audit.json",
+      "v5_phase3_csic_ood_crosssource_and_gate_reverified.json",
+      "v5_phase4_host_eval_checkpoint.json",
+      "v5_q1plus_unified_ssot.json",
+      "v5_r1_2_bom_repair_and_deep_inspect.json",
+      "v5_r1_forensic_gap_audit.json",
+      "v5_r2_live_5container_v5_parity_audit.json",
+      "v5_r3_livedb_adaptive_and_concurrency_audit.json",
+      "v5_r4_1_holm_bonferroni_and_macro_audit.json",
+      "v5_rev1_stage2_crossover_and_ort_audit.json",
+      "v5_rev2_official_crs_full_and_split_p2.json",
+      "v5_rev3_transformer_cascade_valid_dilution_and_mitigations.json",
+      "v5_step1_full_restoration_blueprint.json",
+      "v5_step5_final_restoration_audit.json",
+      "v6_final_sha256_manifest.json",
+      "v6_ssot_master.json",
+      "v6_step1_core_recomputed.json",
+      "v6_step2_crs_padding_verified.json",
+      "v6_step3_adaptive_and_latency_verified.json"
+    ],
+    "key_v5_logs_matched": {
+      "exp3_adaptive_wafamole_audit.json": {
+        "size_kb": 2.72,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v3_step4_gradient_whitebox_adaptive_semantic_mitigation.json": {
+        "size_kb": 11.7,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v3_step5_systems_memory_concurrency_decoder_calibration.json": {
+        "size_kb": 21.66,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v4_step1_docker_cloud_readiness.json": {
+        "size_kb": 0.81,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v4_step3_docker_multidb_and_crs_audit.json": {
+        "size_kb": 8.38,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v4_step4_gcp_cloudrun_live_billing_audit.json": {
+        "size_kb": 4.59,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_add2_leakage_gate_and_trioracle_audit.json": {
+        "size_kb": 18.18,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": true
+      },
+      "v5_add3_multibudget_adaptive_and_postfreeze_audit.json": {
+        "size_kb": 17.48,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": true,
+        "has_tri_oracle": false
+      },
+      "v5_deep_reviewer_checklist_sync_audit.json": {
+        "size_kb": 14.47,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_final_reviewer_synced_package_audit.json": {
+        "size_kb": 1.37,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_phase2_gate_security_and_adaptive_audit.json": {
+        "size_kb": 11.23,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_phase3_csic_ood_crosssource_and_gate_reverified.json": {
+        "size_kb": 21.43,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_r3_livedb_adaptive_and_concurrency_audit.json": {
+        "size_kb": 5.22,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_rev1_stage2_crossover_and_ort_audit.json": {
+        "size_kb": 37.28,
+        "has_25_250_or_225": true,
+        "has_bandit_or_dilution": true,
+        "has_tri_oracle": false
+      },
+      "v5_rev2_official_crs_full_and_split_p2.json": {
+        "size_kb": 11.05,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      },
+      "v5_rev3_transformer_cascade_valid_dilution_and_mitigations.json": {
+        "size_kb": 10.87,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": true,
+        "has_tri_oracle": false
+      },
+      "v6_step3_adaptive_and_latency_verified.json": {
+        "size_kb": 5.96,
+        "has_25_250_or_225": false,
+        "has_bandit_or_dilution": false,
+        "has_tri_oracle": false
+      }
+    },
+    "tex_discrepancy_locations": {
+      "rss_74_7": [
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 58,
+          "text": "Selective two-stage Web Application Firewall (WAF) cascades accelerate inspection by fast-allowing low-score inputs at Stage~1. We show that"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab14_v5_multibudget_adaptive_and_postfreeze.tex",
+          "line": 22,
+          "text": "ORT Arena-Disabled Memory Opt. & CASCADE: \\textbf{74.65\\,MiB} ($1.02$\\,ms) & TinyBERT: 112.85\\,MiB ($12.57$\\,ms) & DistilBERT: 207.38\\,MiB ("
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab2_v5_reconciled_sota_and_finops.tex",
+          "line": 17,
+          "text": "Pretrained DistilBERT-6L (INT8, $L\\le 128$) & \\textbf{0.9993} [0.9988, 0.9998] & 0.13\\% [0.04, 0.31] & \\textbf{99.94\\%} & \\textbf{99.92\\%} &"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab2_v5_reconciled_sota_and_finops.tex",
+          "line": 22,
+          "text": "Official ModSecurity CRS v4 (Docker PL1, $\\theta{=}5$) & 0.8728 & 97.77\\% & 42.89\\% & 428,874.7 & 3.76 & $\\sim$95 & Nginx/C++ WAF \\\\"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab8_v5_latency_and_coldstart_breakdown.tex",
+          "line": 18,
+          "text": "TinyBERT-4L / DistilBERT-6L (INT8) & Rust WordPiece (0.1535 / 0.2262\\,ms) + ONNX Infer & 3.5522 / 24.17 & 2.63 / 17.67 & 10.78 / 74.65 & $4."
+        }
+      ],
+      "rss_99_4": [
+        {
+          "file": "05_results_and_paper/manuscript/cover_letter.tex",
+          "line": 26,
+          "text": "\\item \\textbf{Network-Edge HTTP Proxy Parity vs.\\ Containerized OWASP ModSecurity CRS v4:} Inside identical Linux \\texttt{cgroups} (\\texttt{"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/highlights.tex",
+          "line": 15,
+          "text": "\\item Runs in 0.77 ms on host and 1.11 ms in a 1-vCPU / 256-MiB container (99.4 MiB)."
+        },
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 36,
+          "text": "\\newcommand{\\SSOTContCascadeRSSMiB}{99.4}"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/response_to_reviewers_v5.tex",
+          "line": 29,
+          "text": "\\item \\textbf{A11--A13 (Recomputed Stage-2 Shapley, M2 Recall, \\& Metadata Cleanup):} Recomputed Shapley attributions on the frozen Stage-2 "
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v3/tab9_v3_ablation_and_quantization.tex",
+          "line": 15,
+          "text": "Stage-1 Only Strided CNN-BiLSTM (w/o Stage-2) & 0.9987 & 0.13\\% & 99.43\\% & 0.00\\% & 0.7116 & 1.2447 & $(b{=}5, c{=}1), p=0.219$ \\\\"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab9_v4_ablation_and_quantization.tex",
+          "line": 15,
+          "text": "Stage-1 Only Strided CNN-BiLSTM (w/o Stage-2) & 0.9987 & 0.13\\% & 99.43\\% & 0.00\\% & 0.7116 & 1.2447 & $(b{=}5, c{=}1), p=0.219$ \\\\"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab0_v5_related_work.tex",
+          "line": 17,
+          "text": "\\textbf{CASCADE-SQL (Frozen System)} & \\textbf{4L Decode + M1/M2 + Strided INT8 + AST} & \\textbf{0.9989} & \\textbf{100.00\\% @ 4\\,KB} & \\text"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab12_v5_docker_cloudrun_and_mitigations.tex",
+          "line": 17,
+          "text": "1.0-vCPU Container Parity & CASCADE-SQL vs.\\ TinyBERT-4L vs.\\ DistilBERT-6L & 1,000 & Tiny: 2.13\\,ms $|$ Distil: 11.16\\,ms & \\textbf{1.11\\,m"
+        }
+      ],
+      "rss_73_11": [],
+      "rss_126_5": [
+        {
+          "file": "05_results_and_paper/manuscript/cover_letter.tex",
+          "line": 28,
+          "text": "\\item \\textbf{Authentic HTTP Traffic Calibration \\& Live Cloud Telemetry:} On authentic HTTP CSIC~2010 web traffic ($N=3{,}217$), strictly o"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab12_v4_docker_cloudrun_and_mitigations.tex",
+          "line": 29,
+          "text": "Cloud Run 2,000-Query Verification & JSONB \\& Apostrophe / Held-Out Benign & 2,000 & 95.83 (Test SQLi) & \\textbf{0.00} / \\textbf{0.09} & OOD"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab1_v4_dataset_provenance.tex",
+          "line": 27,
+          "text": "V4 Live Google Cloud Run (us-central1) & HTTPS Scale-from-Zero + C=1..50 + 2,000-Mix Audit & 4,728 & Live Managed Serverless & 152.03 RPS; 1"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab8_v4_latency_and_coldstart_breakdown.tex",
+          "line": 24,
+          "text": "Live Google Cloud Run (us-central1 HTTPS) & Eager: 5,120.87 ms & \\textbf{Lazy: 4,160.45 ms} & \\textbf{-960.42 ms (-18.8\\%)} & Startup: 5,050"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab12_v5_docker_cloudrun_and_mitigations.tex",
+          "line": 21,
+          "text": "Live GCP Cloud Run ($C=1 \\rightarrow 50$) & Pure In-Cloud AI vs.\\ Thailand$\\rightarrow$US HTTPS E2E & 4,728 & $3.04 \\rightarrow 152.03$\\,RPS"
+        }
+      ],
+      "asr_30_0": [
+        {
+          "file": "05_results_and_paper/manuscript/cover_letter.tex",
+          "line": 27,
+          "text": "\\item \\textbf{Cascade Fast-Allow Hardening \\& Algorithmic Flood DoS Mitigation:} Pairing calibrated routing ($\\tau_{\\mathrm{low}}=0.02$) wit"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 58,
+          "text": "Selective two-stage Web Application Firewall (WAF) cascades accelerate inspection by fast-allowing low-score inputs at Stage~1. We show that"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 243,
+          "text": "\\caption{Multi-budget adaptive and cross-architecture cascade evaluation: (a) live-DBMS executable attack success rate across query budgets "
+        }
+      ],
+      "asr_28_33": [
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 239,
+          "text": "\\providecommand{\\AddCampVFiveBHundredPct}{28.33\\%}"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 240,
+          "text": "\\providecommand{\\AddCampVFiveBFiveHundPct}{28.33\\%}"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab14_v5_multibudget_adaptive_and_postfreeze.tex",
+          "line": 16,
+          "text": "\\textbf{CASCADE-SQL (Selective Routing)} & \\textbf{28.33\\%} & \\textbf{30.00\\%} & \\textbf{30.00\\%} [18.85, 43.21] & \\textbf{0.11\\%} (1,061.6)"
+        }
+      ],
+      "asr_28_0": [
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 58,
+          "text": "Selective two-stage Web Application Firewall (WAF) cascades accelerate inspection by fast-allowing low-score inputs at Stage~1. We show that"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 238,
+          "text": "Comparing standalone components against selective routing across adversarial and long-query regimes clarifies when cascading is warranted (T"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab8_v4_latency_and_coldstart_breakdown.tex",
+          "line": 23,
+          "text": "Docker Container (1 vCPU / 256 MiB Cap) & Eager: 803.47 ms & \\textbf{Lazy: 734.82 ms} & 1.093$\\times$ Faster & Idle: 59.35 MiB & \\textbf{Pos"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab14_v5_multibudget_adaptive_and_postfreeze.tex",
+          "line": 15,
+          "text": "Always-On Stage-2 (With $D_{\\mathrm{dec}}{=}4$ + Gates) & 30.00\\% & 30.00\\% & 30.00\\% [18.85, 43.21] & 0.11\\% (1,061.6) & \\textbf{11.0\\%} / "
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab14_v5_multibudget_adaptive_and_postfreeze.tex",
+          "line": 16,
+          "text": "\\textbf{CASCADE-SQL (Selective Routing)} & \\textbf{28.33\\%} & \\textbf{30.00\\%} & \\textbf{30.00\\%} [18.85, 43.21] & \\textbf{0.11\\%} (1,061.6)"
+        }
+      ],
+      "leakage_1_36": [
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 238,
+          "text": "Comparing standalone components against selective routing across adversarial and long-query regimes clarifies when cascading is warranted (T"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab15_v5_leakage_gate_and_trioracle.tex",
+          "line": 12,
+          "text": "Held-Out Test (\\texttt{test.csv}) & $N = 9,920$ (3,988 clust.) & \\textbf{0.00\\%} (0) & 1.36\\% (135) & \\textbf{0.00\\%} / 62.1\\% & Primary Cor"
+        }
+      ],
+      "strict_3757": [
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 212,
+          "text": "\\providecommand{\\AddHeldOutStrictIsoN}{3,757}"
+        }
+      ],
+      "jsonb_25_residual": [
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 207,
+          "text": "\\item \\textbf{Strict Boundary Ablations and M1/M2 Gate Validation:} Enforcing multi-window routing invariants in ablation modes (Table~\\ref{"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 255,
+          "text": "\\item \\textbf{Comment-Free Benign-Dilution and JSONB Residual Evasions:} While $\\mathcal{G}(x)$ eliminates comment-based HotFlip ($\\SSOTWBFr"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/response_to_reviewers_v5.tex",
+          "line": 29,
+          "text": "\\item \\textbf{A11--A13 (Recomputed Stage-2 Shapley, M2 Recall, \\& Metadata Cleanup):} Recomputed Shapley attributions on the frozen Stage-2 "
+        },
+        {
+          "file": "05_results_and_paper/manuscript/supplementary.tex",
+          "line": 77,
+          "text": "\\item \\textbf{Forensic Anatomy of the $25/250$ M2 JSONB Residual Bypasses \\& Four-Dialect Differential:} Separating gate decisions from down"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab10_v5_shap_ast_attributions.tex",
+          "line": 21,
+          "text": "Frozen-Design M2 \\texttt{JSONB} Bypass ($25/250 = 10.0\\%$) & \\texttt{@>} + unquoted tautology & $25$ FNs (vs.\\ $225$ unmit.) & M2 lifts reca"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab12_v5_docker_cloudrun_and_mitigations.tex",
+          "line": 14,
+          "text": "Direct M2 \\texttt{JSONB} Gate-Bypass SQLi & Tautologies/stacked/\\texttt{pg\\_sleep} with \\texttt{@>} & 250 & 10.00\\% Rec [6.58, 14.41] & \\tex"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab15_v5_leakage_gate_and_trioracle.tex",
+          "line": 18,
+          "text": "M2 JSONB Bypass Forensics & $N = 250$ Adversarial JSONB & Gate Reject: 225 & \\textbf{Gate False-Allow: 0} & Fallthrough: 25 & 70.0\\% 4-Diale"
+        }
+      ],
+      "csic_2_84": [
+        {
+          "file": "05_results_and_paper/manuscript/main.tex",
+          "line": 227,
+          "text": "To eliminate test-set threshold selection when bridging binary detection and skewed deployment priors, Policy~P2 ($\\tau_{\\mathrm{block}}$) i"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 22,
+          "text": "\\newcommand{\\SSOTCSICFPRPct}{2.84\\%}"
+        },
+        {
+          "file": "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+          "line": 216,
+          "text": "\\providecommand{\\AddCSICPOneFPRPct}{2.84\\%}"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab12_v4_docker_cloudrun_and_mitigations.tex",
+          "line": 16,
+          "text": "Authentic HTTP CSIC 2010 Web Traffic & V3 Baseline $\\rightarrow$ \\textbf{V4 Hardened} & 3,217 & 69.74 $\\rightarrow$ \\textbf{72.66} & 1.72 $\\"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v4/tab3_v4_external_ood_and_lofo.tex",
+          "line": 25,
+          "text": "Authentic HTTP CSIC 2010 (V4 Hardened) & 3,217 & 72.66\\% & 2.84\\% & \\textbf{0.7960} & Beats V3 (0.7937), CRS PL1 (0.4514) \\& PL2 (0.5486) \\\\"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab13_v5_operational_decision_policy.tex",
+          "line": 16,
+          "text": "Authentic HTTP CSIC 2010 ($N{=}3{,}217$ Emp.) & P1: Hard Block & 2.84\\% [2.22, 3.57] & 28,400 (71/2500) & 0 & 71.27\\% / 71.27\\% & 87.80\\% (E"
+        },
+        {
+          "file": "05_results_and_paper/tables_latex_v5/tab3_v5_external_ood_and_lofo.tex",
+          "line": 12,
+          "text": "CSIC 2010 SQLi ($N=3{,}212$) & \\textbf{CASCADE-SQL (Frozen Final)} & 0.7889 & 71.63\\% [68.16, 74.92] & 2.84\\% [2.23, 3.57] & 28,400 & 0.8765"
+        }
+      ]
+    },
+    "tex_discrepancy_counts": {
+      "rss_74_7": 5,
+      "rss_99_4": 11,
+      "rss_73_11": 0,
+      "rss_126_5": 5,
+      "asr_30_0": 3,
+      "asr_28_33": 3,
+      "asr_28_0": 5,
+      "leakage_1_36": 2,
+      "strict_3757": 1,
+      "jsonb_25_residual": 7,
+      "csic_2_84": 7
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status": "OPTION_1_LOCKED_17P_MAIN_3P_SUPP_SUCCESS",
+  "branch": "v5-main",
+  "overleaf_zip_kb": 401.2,
+  "full_v5_zip_mb": 472.42,
+  "pdfs": {
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "pages": 17,
+      "size_kb": 940.0,
+      "sha16": "6de61599a3068547"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "pages": 3,
+      "size_kb": 367.5,
+      "sha16": "b6a93565a81e786a"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "pages": 2,
+      "size_kb": 188.3,
+      "sha16": "460f431e1e17b040"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "pages": 1,
+      "size_kb": 57.5,
+      "sha16": "9382ee93e35fa385"
+    },
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "pages": 1,
+      "size_kb": 146.5,
+      "sha16": "b801d316535a0ea2"
+    }
+  }
+}

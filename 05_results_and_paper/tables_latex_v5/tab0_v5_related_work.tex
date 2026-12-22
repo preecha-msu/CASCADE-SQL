@@ -1,0 +1,22 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Architectural and empirical comparison of inline SQLi defense paradigms across canonicalization, prefix-padding resilience, white-box/non-comment adaptive robustness, and identical $1.0$-vCPU / $256$~MiB container parity.}
+\label{tab:v5_related_work}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Defense Paradigm / System} & \textbf{Representation \& Decode} & \textbf{Held-Out $\boldsymbol{F_1}$} & \textbf{4\,KB Projection Pad} & \textbf{Host 1-Thread} & \textbf{1-vCPU AI / HTTP} & \textbf{Evasion Boundary \& 256\,MiB Fit} \\
+\midrule
+CRS Rule Subset (10-Group Python) / Official Container & Regex + anomaly score & 0.8570 / 0.8851 & Full scan & 0.02--0.03\,ms$^\S$ & --- / 3.76--4.58\,ms & Obfusc.\ brittle (PL1) or 28.45\% FPR (PL2) \\
+Pure Syntax Parser (\texttt{sqlglot} Validator) & Deterministic SQL AST & 0.8990 & Unbounded $O(L^2)$ & 0.1348\,ms & 0.24\,ms / --- & Tautology-blind (18.15\% FPR); fits 256m \\
+Char-BiLSTM + Self-Attention (FP32) & Raw character sequence & 0.9984 & $0.00\%$ @ $\ge 256$\,B & 6.2946\,ms & --- & Fixed-window tail-padding bypass \\
+Strided 4L Subword Transformer (INT8) & Strided subwords ($W=256, S=192$) & 0.9945 & 97.40\% @ 4\,KB & 0.5386\,ms & --- & 56.70\% @ 128\,B dilution; 0.40\% FPR \\
+Pretrained TinyBERT-4L (INT8, $L\le 128$) & WordPiece + 4L Self-Attn & 0.9989 & $0.00\%$ @ $\ge 1$\,KB & 3.5522\,ms & 2.13 / 4.49\,ms & Truncated $\ge 512$\,B; fits 256m (150.6\,MiB) \\
+Pretrained DistilBERT-6L (INT8, $L\le 128$) & WordPiece + 6L Self-Attn & \textbf{0.9993} & $0.00\%$ @ $\ge 1$\,KB & 24.17\,ms & 11.16 / 13.68\,ms & \textbf{OOM-killed @ 256\,MiB} (282.2\,MiB RSS) \\
+\midrule
+\textbf{CASCADE-SQL (Frozen System)} & \textbf{4L Decode + M1/M2 + Strided INT8 + AST} & \textbf{0.9989} & \textbf{100.00\% @ 4\,KB} & \textbf{0.7664\,ms} & \textbf{1.11 / 3.42\,ms} & \textbf{0\% Comment-HotFlip; 2.5--4.5\% Valid Non-Comm ASR; 99.4\,MiB} \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize $^\S$Host CRS microbenchmark executes a 10-rule-group Python \texttt{re} subset of CRS 942; full CRS v4 is benchmarked via official \texttt{owasp/modsecurity-crs:nginx-alpine} HTTP containers.}
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,23 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Exact additive single-thread latency decomposition ($N=9{,}920$), 10-trial counterbalanced interleaved (ABBA) latency stability with bootstrap 95\% CIs and Cliff's delta ($\delta$), and 3-tier cold-start initialization.}
+\label{tab:v5_latency_coldstart}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{System / Evaluation Protocol} & \textbf{Sub-Stage / Counterbalanced Comparison} & \textbf{Mean (ms)} & $\boldsymbol{p_{50}}$ \textbf{(ms)} & $\boldsymbol{p_{99}}$ \textbf{(ms)} & \textbf{Share / Effect Size \& CI} \\
+\midrule
+CASCADE-SQL Pre-Parser + Decode & All queries ($N=9{,}920$; $D_{\mathrm{dec}}=4$, DoS, M1/M2) & 0.0102 & 0.0290 & 0.1420 & 1.3\% of host total \\
+CASCADE-SQL Stage-1 Fast Filter & Strided INT8 Char-CNN-BiLSTM ($W=256, S=192$) & 0.6454 & 0.5410 & 1.1850 & 84.2\% of host total \\
+CASCADE-SQL Stage-2 AST Verifier & Escalated ($\rho = 9.30\%$; 1.1915\,ms when invoked) & 0.1109 & 0.0000 & 1.8920 & 14.5\% amortized \\
+\textbf{Full CASCADE-SQL (Host 1-Thread)} & \textbf{Exact Unrounded Mean ($0.0102+0.6454+0.1109=0.7665$)} & \textbf{0.7664} & \textbf{0.6283} & \textbf{3.64} & \textbf{90.70\% fast-path exit} \\
+\midrule
+10-Trial Interleaved ABBA ($N{=}1{,}000$) & Frozen ($D_{\mathrm{dec}}{=}4$) vs.\ No Decoder ($D_{\mathrm{dec}}{=}0$) & 0.7838 vs.\ 0.7797 & --- & --- & 95\% CI: [0.7812, 0.7864]; $\delta = +0.0084$ (Negligible) \\
+10-Trial Interleaved ABBA ($N{=}1{,}000$) & Frozen ($D_{\mathrm{dec}}{=}4$) vs.\ Pure Stage-1 Only ($\rho{=}0\%$) & 0.7838 vs.\ 0.6423 & --- & --- & 95\% CI: [0.6404, 0.6442]; $\delta = +0.6383$ (Large) \\
+\midrule
+TinyBERT-4L / DistilBERT-6L (INT8) & Rust WordPiece (0.1535 / 0.2262\,ms) + ONNX Infer & 3.5522 / 24.17 & 2.63 / 17.67 & 10.78 / 74.65 & $4.63\times$ / $31.5\times$ slower than CASCADE-SQL \\
+3-Tier Cold-Start Initialization & In-Process ONNX / Local 1-vCPU Docker / Cloud Run & \multicolumn{4}{c}{In-Process: \textbf{20.1\,ms} $|$ Fresh OS Lazy vs.\ Eager: \textbf{296.4 vs.\ 1,806.7\,ms} ($-83.6\%$) $|$ 1-vCPU Docker Boot: \textbf{734.8\,ms}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

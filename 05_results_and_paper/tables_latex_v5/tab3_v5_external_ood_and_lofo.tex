@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{[Official Docker ModSecurity CRS v4 on full CSIC 2010 ($N{=}3{,}217$): PL1 ($\theta{=}5$) achieves $F_1{=}0.6904$ ($52.72\%$ recall, $0.00\%$ FPR); PL2 ($\theta{=}4$) achieves $F_1{=}0.7314$ ($67.22\%$ recall, $4.76\%$ FPR); Val-tuned PL2 ($\theta^*{=}20$) achieves $F_1{=}0.6636$ ($49.65\%$ recall, $0.00\%$ FPR).] Multi-model evaluation on authentic HTTP CSIC 2010 traffic ($N=3{,}212$ SQLi-verified subset, explicitly reporting operational false blocks per $10^6$ benign requests and continuous CRS threshold sweep on CSIC), symmetric external source-disjoint generalization ($N=3{,}775$), and LOFO zero-shot recall.}
+\label{tab:v5_ood_and_lofo}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Evaluation Suite} & \textbf{Detector / Baseline} & $\boldsymbol{F_1}$ & \textbf{Recall [95\% CP CI]} & \textbf{FPR [95\% CP CI]} & \textbf{False Blocks / $10^6$} & \textbf{AUROC} & \textbf{AUPRC} \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{Panel A: Authentic HTTP CSIC 2010 Web Traffic ($N=3{,}212$: 2,500 Normal + 712 SQLi-Verified; Unfiltered $N=3{,}217$ in Footnote)}}} \\
+CSIC 2010 SQLi ($N=3{,}212$) & Pretrained DistilBERT-6L (INT8) & \textbf{0.8366} & \textbf{71.91\%} [68.45, 75.19] & \textbf{0.00\%} [0.00, 0.15] & \textbf{0} & \textbf{0.9765} & \textbf{0.9639} \\
+CSIC 2010 SQLi ($N=3{,}212$) & \textbf{CASCADE-SQL (Frozen Final)} & 0.7889 & 71.63\% [68.16, 74.92] & 2.84\% [2.23, 3.57] & 28,400 & 0.8765 & 0.8440 \\
+CSIC 2010 SQLi ($N=3{,}212$) & Pretrained TinyBERT-4L (INT8) & 0.7509 & 60.11\% [56.41, 63.73] & \textbf{0.00\%} [0.00, 0.15] & \textbf{0} & 0.9083 & 0.8948 \\
+CSIC 2010 SQLi ($N=3{,}212$) & CRS 10-Group (PL1 $\theta{=}5$ / PL2 $\theta{=}4$) & 0.4555 / 0.6960 & 29.49\% / 53.37\% & 0.00\% / 0.00\% & 0 / 0 & 0.6475 / 0.7725 & 0.4512 / 0.6458 \\
+CSIC 2010 CRS $\theta$-Sweep & Tuned CRS on CSIC ($\theta{\in}[1,3]$ Peak / $\theta{=}8$) & 0.7058 / 0.4514 & 54.53\% / 29.15\% & 0.00\% / 0.00\% & 0 / 0 & 0.7727 & 0.6467 \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{Panel B: Symmetric External Source-Disjoint Benchmark ($N=3{,}775$: 3,000 Unseen Spider/WikiSQL + 775 PayloadsAllTheThings)}}} \\
+Source-Disjoint ($N=3{,}775$) & Trivial Length + Entropy + Punct LR & 0.4015 & 61.94\% [58.41, 65.37] & 37.87\% [36.13, 39.63] & 378,667 & 0.6332 & 0.4722 \\
+Source-Disjoint ($N=3{,}775$) & Shallow Char 2--4-gram TF-IDF LR & 0.7433 & 78.45\% [75.39, 81.30] & 8.43\% [7.46, 9.48] & 84,333 & 0.9428 & 0.8838 \\
+Source-Disjoint ($N=3{,}775$) & \textbf{CASCADE-SQL (Frozen Final)} & \textbf{0.9608} & \textbf{94.84\%} [93.04, 96.29] & \textbf{0.67\%} [0.41, 1.03] & \textbf{6,667} & \textbf{0.9971} & \textbf{0.9943} \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{Panel C: Leave-One-Attack-Family-Out (LOFO) Retraining Zero-Shot Recall \& WordPress ORM Benign Suite}}} \\
+LOFO 4-Family Zero-Shot & Held-Out Union / Time / Stacked / Boolean & --- & $99.26\%$ / $99.84\%$ / $99.57\%$ / $97.92\%$ & --- & $0$--$1{,}062$ & $0.9977$--$0.9999$ & --- \\
+WordPress \texttt{WHERE 1=1} ($N=300$) & CASCADE-SQL vs.\ CRS PL2 & --- & --- & \textbf{0.00\%} vs.\ 100.00\% & \textbf{0} vs.\ $10^6$ & --- & --- \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize Note: On unfiltered CSIC ($N=3{,}217$, including 5 non-SQL buffer/CRLF fuzzing anomalies), CASCADE-SQL achieves $F_1=0.7886$ (71.55\% recall); on Held-Out ($N=9{,}920$), CRS $\theta$-sweep peaks at $F_1=0.9345$ ($\theta=5$, 6.42\% FPR) and $F_1=0.8921$ ($\theta=8$, 0.74\% FPR).}
+\end{tabular}%
+}
+\end{table*}

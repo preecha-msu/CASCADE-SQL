@@ -1,0 +1,545 @@
+{
+  "status": "V6_TASK5_PRODUCTION_WAF_HTTP6_PARETO_COMPLETE",
+  "timestamp_utc": "2026-12-19T13:34:46.276363+00:00",
+  "wall_time_sec": 98.38,
+  "cold_start_telemetry": {
+    "n_cold_spawns": 3,
+    "median_total_cold_start_to_first_allow_ms": 344.323,
+    "median_stage1_engine_init_ms": 8.339,
+    "median_first_benign_request_ms": 131.47,
+    "median_stage2_ondemand_warmup_ms": 1.468,
+    "median_post_warmup_rss_mib": 74.434,
+    "individual_spawns": [
+      {
+        "module_import_ms": 205.341,
+        "stage1_lazy_engine_init_ms": 8.187,
+        "first_benign_request_ms": 134.352,
+        "total_cold_start_to_first_allow_ms": 347.88,
+        "stage2_on_demand_warmup_ms": 1.468,
+        "post_warmup_rss_mib": 74.434
+      },
+      {
+        "module_import_ms": 201.178,
+        "stage1_lazy_engine_init_ms": 8.848,
+        "first_benign_request_ms": 131.47,
+        "total_cold_start_to_first_allow_ms": 341.496,
+        "stage2_on_demand_warmup_ms": 1.46,
+        "post_warmup_rss_mib": 74.371
+      },
+      {
+        "module_import_ms": 206.115,
+        "stage1_lazy_engine_init_ms": 8.339,
+        "first_benign_request_ms": 129.868,
+        "total_cold_start_to_first_allow_ms": 344.323,
+        "stage2_on_demand_warmup_ms": 1.637,
+        "post_warmup_rss_mib": 74.48
+      }
+    ]
+  },
+  "section_3_4_six_channel_http_breakdown": {
+    "six_channel_breakdown": {
+      "C1_HTTP_Query_Params": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C2_Form_Data": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C3_JSON_Body": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C4_URL_Encoded_Input": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C5_ORM_Generated_SQL": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 36,
+          "f1": 0.7097,
+          "recall_pct": 55.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C6_Analytical_SQL": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      }
+    },
+    "csic_2010_remediation_check": {
+      "found_on_disk": true,
+      "dataset_file": "01_datasets\\external_ood_v2\\csic2010_real_http_benchmark.csv",
+      "n_total": 3217,
+      "n_benign": 2500,
+      "n_sqli": 717,
+      "Raw_Monolithic_V5": {
+        "tp": 513,
+        "fp": 71,
+        "recall_pct": 71.55,
+        "fpr_pct": 2.84,
+        "f1": 0.7886
+      },
+      "Structured_HTTP_Decomposed_V6": {
+        "tp": 474,
+        "fp": 71,
+        "recall_pct": 66.11,
+        "fpr_pct": 2.84,
+        "f1": 0.7512
+      }
+    }
+  },
+  "priority_4_production_4tier_waf_stack": {
+    "architecture_tiers": [
+      "Tier1_HTTP_Reverse_Proxy_Gateway",
+      "Tier2_CASCADE_SQL_V6_Inline_WAF",
+      "Tier3_Ecommerce_Catalog_API",
+      "Tier4_Live_PostgreSQL_17_Docker_Container"
+    ],
+    "postgres_driver_used": "psycopg",
+    "concurrency_workers": 16,
+    "total_requests": 1200,
+    "legitimate_requests": 1020,
+    "concurrent_attack_requests": 180,
+    "sustained_wall_sec": 4.489,
+    "throughput_rps": 267.33,
+    "end_to_end_proxy_to_db_latency_ms": {
+      "mean": 56.157,
+      "p50": 44.782,
+      "p95": 68.375,
+      "p99": 555.77,
+      "p99_9": 940.092
+    },
+    "inline_waf_inspection_latency_ms": {
+      "mean": 0.3805,
+      "p50": 0.0656,
+      "p95": 2.3861,
+      "p99": 3.3055,
+      "p99_9": 4.601
+    },
+    "security_and_availability_outcomes": {
+      "benign_200_ok": 1020,
+      "benign_availability_pct": 100.0,
+      "benign_false_blocked_403": 0,
+      "attack_blocked_403": 180,
+      "attack_block_rate_pct": 100.0,
+      "live_db_queries_executed": 1039,
+      "live_db_secret_breaches": 0,
+      "http_5xx_error_count": 0,
+      "http_5xx_error_rate_pct": 0.0
+    },
+    "resource_telemetry": {
+      "host_process_cpu_pct_normalized": 20.0,
+      "rss_before_load_mib": 180.29,
+      "rss_after_sustained_load_mib": 189.43,
+      "rss_growth_delta_mib": 9.14
+    }
+  },
+  "section_5_1_security_availability_pareto": {
+    "evaluated_samples": 9920,
+    "all_policy_operating_points": [
+      {
+        "policy": "P1_Fail_Open",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 95.7412,
+        "benign_availability_pct": 99.9735,
+        "false_hard_blocking_rate_pct": 0.0265,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P2_Fail_Closed",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 82.2718,
+        "false_hard_blocking_rate_pct": 17.7282,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P1_Fail_Open",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 95.7412,
+        "benign_availability_pct": 99.9735,
+        "false_hard_blocking_rate_pct": 0.0265,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P2_Fail_Closed",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 82.2718,
+        "false_hard_blocking_rate_pct": 17.7282,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P1_Fail_Open",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 95.7737,
+        "benign_availability_pct": 99.9735,
+        "false_hard_blocking_rate_pct": 0.0265,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P2_Fail_Closed",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 98.7792,
+        "false_hard_blocking_rate_pct": 1.2208,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 1.1412,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 1.1146,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P1_Fail_Open",
+        "stage2_sla_cap_ms": 5.0,
+        "attack_mitigation_rate_pct": 99.4636,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.2159,
+        "p99_latency_ms": 4.0142,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P2_Fail_Closed",
+        "stage2_sla_cap_ms": 5.0,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.2159,
+        "p99_latency_ms": 4.0142,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 5.0,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 0.0265,
+        "mean_latency_ms": 1.2159,
+        "p99_latency_ms": 4.0142,
+        "is_pareto_optimal": false
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 5.0,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.2159,
+        "p99_latency_ms": 4.0142,
+        "is_pareto_optimal": false
+      }
+    ],
+    "pareto_optimal_frontier": [
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 0.6,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.069,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 1.0,
+        "attack_mitigation_rate_pct": 99.9025,
+        "benign_availability_pct": 99.8408,
+        "false_hard_blocking_rate_pct": 0.1592,
+        "benign_hold_challenge_friction_pct": 17.569,
+        "mean_latency_ms": 1.1063,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P1_Fail_Open",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 95.7737,
+        "benign_availability_pct": 99.9735,
+        "false_hard_blocking_rate_pct": 0.0265,
+        "benign_hold_challenge_friction_pct": 0.0,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Conservative",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 1.1412,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      },
+      {
+        "policy": "P3_Risk_Tiered_Balanced",
+        "stage2_sla_cap_ms": 1.75,
+        "attack_mitigation_rate_pct": 99.8537,
+        "benign_availability_pct": 99.8938,
+        "false_hard_blocking_rate_pct": 0.1062,
+        "benign_hold_challenge_friction_pct": 1.1146,
+        "mean_latency_ms": 1.1559,
+        "p99_latency_ms": 3.3884,
+        "is_pareto_optimal": true
+      }
+    ]
+  },
+  "mariadb_mysql_and_oracle_mode_live_verification": {
+    "live_verified": true,
+    "mysql_mode_live_exec_ok_pct": 100.0,
+    "oracle_sql_mode_live_exec_ok_pct": 100.0
+  },
+  "timestamp_utc_http6_reverified": "2026-12-19T13:38:38.087588+00:00",
+  "timestamp_utc_final_verified": "2026-12-19T13:44:07.889461+00:00"
+}

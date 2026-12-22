@@ -1,0 +1,29 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Reconciled baseline comparison on held-out test ($N=9{,}920$), obfuscated SQLi ($N=6{,}152$), single-thread host latency (explicitly including Rust WordPiece tokenization for BERT models), and identical $1.0$-vCPU Linux container parity (\texttt{--cpus=1.0 --memory=256m}).}
+\label{tab:v5_reconciled_sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Detector / Baseline} & \textbf{Held-Out $\boldsymbol{F_1}$ [95\% CI]} & \textbf{FPR [95\% CP CI]} & \textbf{Recall} & \textbf{Obfusc.\ Rec.} & \textbf{Host Mean / $p_{99}$ (ms)} & \textbf{1-vCPU AI / HTTP (ms)} & \textbf{Container RSS} \\
+\midrule
+CRS 10-Group Subset (PL1, $\theta=5$)$^\S$ & 0.8570 [0.8501, 0.8637] & 2.07\% [1.64, 2.58] & 75.93\% & 61.41\% & 0.0194 / 0.28 & --- / 3.76$^\ddagger$ & 52.4\,MiB$^\ddagger$ \\
+CRS 10-Group Subset (PL2, $\theta=4$)$^\S$ & 0.8851 [0.8801, 0.8898] & 28.45\% [27.01, 29.92] & 93.22\% & 97.16\% & 0.0317 / 0.34 & --- / 4.58$^\ddagger$ & 52.3\,MiB$^\ddagger$ \\
+Pure \texttt{sqlglot} AST Validator & 0.8990 [0.8924, 0.9052] & 18.15\% [16.93, 19.42] & 91.24\% & 88.40\% & 0.1348 / 0.49 & --- & 54.0\,MiB \\
+Char-BiLSTM + Attention (FP32) & 0.9984 [0.9977, 0.9991] & 0.00\% [0.00, 0.10] & 99.69\% & 97.11\% & 6.2946 / 13.30 & --- & --- \\
+4L Subword Transformer (Static-256 INT8) & 0.9976 [0.9966, 0.9984] & 0.27\% [0.13, 0.49] & 99.72\% & 99.69\% & 10.6169 / 25.61 & --- & 118.4\,MiB \\
+Strided 4L Subword Transformer (Dyn INT8) & 0.9945 [0.9935, 0.9955] & 0.40\% [0.22, 0.66] & 99.15\% & 99.12\% & 0.5386 / 2.68 & --- & --- \\
+Pretrained TinyBERT-4L (INT8, $L\le 128$) & 0.9989 [0.9983, 0.9994] & 0.11\% [0.03, 0.27] & 99.85\% & 99.71\% & 3.5522 / 10.78 & 2.13 / 4.49 & 150.6\,MiB \\
+Pretrained DistilBERT-6L (INT8, $L\le 128$) & \textbf{0.9993} [0.9988, 0.9998] & 0.13\% [0.04, 0.31] & \textbf{99.94\%} & \textbf{99.92\%} & 24.17 / 74.65 & 11.16 / 13.68 & 282.2\,MiB$^\dagger$ \\
+\midrule
+\textbf{CASCADE-SQL (Frozen System)} & \textbf{0.9989} [0.9984, 0.9995] & 0.11\% [0.03, 0.27] & 99.85\% & 99.74\% & \textbf{0.7664} / \textbf{3.64} & \textbf{1.11} / \textbf{3.42} & \textbf{99.4\,MiB} \\
+% === OFFICIAL DOCKER MODSECURITY CRS V4 ROWS ===
+\midrule
+Official ModSecurity CRS v4 (Docker PL1, $\theta{=}5$) & 0.8728 & 97.77\% & 42.89\% & 428,874.7 & 3.76 & $\sim$95 & Nginx/C++ WAF \\
+Official ModSecurity CRS v4 (Docker PL2, $\theta{=}4$) & 0.8366 & 99.77\% & 63.24\% & 632,431.0 & 4.58 & $\sim$98 & Strict PL2 WAF \\
+Official ModSecurity CRS v4 (Val-Tuned PL2, $\theta^*{=}20$) & 0.8829 & 93.92\% & 30.73\% & 307,324.8 & 4.58 & $\sim$98 & Best Val-$F_1$ CRS \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^\S$Host single-thread CRS uses 10 weighted CRS 942 regex groups in Python; $^\ddagger$Official \texttt{owasp/modsecurity-crs:nginx-alpine} full rule container HTTP E2E \& post-load RSS. $^\dagger$OOM at 256\,MiB (requires 512\,MiB). Holm--Bonferroni family-wise ($m{=}4$) McNemar: $p{<}10^{-300}$ vs.\ CRS PL1/PL2, $p_{\mathrm{Holm}}{=}0.6875$ vs.\ DistilBERT-6L, $p_{\mathrm{Holm}}{=}1.0000$ vs.\ TinyBERT-4L.}
+\end{tabular}%
+}
+\end{table*}

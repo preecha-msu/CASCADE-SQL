@@ -1,0 +1,24 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Dual-protocol prefix-padding evaluation ($N=1{,}000$ SQLi payloads per byte tier across both comment-free benign SQL projections and block-comment prefixes), restoring head-to-head Strided 4L Subword Transformer parity ($W=256, S=192$) alongside fixed-window baselines and $O(L)$ DoS guards.}
+\label{tab:v5_padding_and_dos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rcccccc}
+\toprule
+\textbf{Prefix Bytes} & \textbf{CASCADE-SQL (Proj.\ [95\% CI])} & \textbf{CASCADE (Comment)} & \textbf{Strided 4L Subword Tr (Proj.)} & \textbf{Fixed-256B S1 (Proj.)} & \textbf{TinyBERT-128 (Proj.)} & \textbf{Mean Latency: CASCADE / Strided-Tr} \\
+\midrule
+0\,B & \textbf{99.30\%} [98.56, 99.72] & 99.30\% & 97.40\% & 99.30\% & 99.20\% & 2.38 / 1.96\,ms \\
+128\,B & \textbf{86.90\%} [84.65, 88.93] & 100.00\% & 56.70\% & 0.10\% & 69.00\% & 5.14 / 3.59\,ms \\
+256\,B & \textbf{99.50\%} [98.84, 99.84] & 100.00\% & 79.60\% & 0.00\% & 59.40\% & 6.22 / 3.04\,ms \\
+512\,B & \textbf{99.90\%} [99.44, 100.00] & 100.00\% & 100.00\% & 0.00\% & 7.60\% & 8.47 / 4.39\,ms \\
+1,024\,B & \textbf{100.00\%} [99.63, 100.00] & 100.00\% & 97.40\% & 0.00\% & 0.00\% & 14.71 / 7.91\,ms \\
+2,048\,B & \textbf{100.00\%} [99.63, 100.00] & 100.00\% & 100.00\% & 0.00\% & 0.00\% & 24.73 / 14.60\,ms \\
+4,096\,B & \textbf{100.00\%} [99.63, 100.00] & 100.00\% & 97.40\% & 0.00\% & 0.00\% & 28.21 / 15.59\,ms \\
+\midrule
+16--64\,KB Flood & \multicolumn{2}{c}{\textbf{100.00\% Blocked} ($> B_{\max}=8{,}192$\,B)} & Cap-Dependent & Truncated & Truncated & $0.03$\,ms ($O(1)$ byte-length cap) \\
+64--512 Paren Depth & \multicolumn{2}{c}{\textbf{100.00\% Blocked} ($> D_{\max}=32$)} & Parse-Free & $184.5$\,ms unguarded & Truncated & $0.03$--$0.05$\,ms ($O(L)$ depth scan) \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize Note: Under comment padding (\texttt{/*...*/}), fixed-window models trivially trigger on the leading \texttt{/*} token (99.7--100\% recall). At 128\,B projection padding, queries remaining within a single 256\,B window ($n=691$) experience benign-token dilution (81.19\% CASCADE vs.\ 56.70\% Strided-Tr overall), whereas queries crossing into $\ge 2$ windows ($n=309$) achieve 99.68\% recall.}
+\end{tabular}%
+}
+\end{table*}

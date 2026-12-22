@@ -1,0 +1,830 @@
+{
+  "version": "6.0.0-JISA",
+  "timestamp_utc": "2026-12-19T13:44:23.364910+00:00",
+  "zero_estimation_verified": true,
+  "component_log_sha256": {
+    "v6_task1_forensic_reconciliation_audit.json": "475d716bfda5c9b06797be1fc6fa4641089f432dd7e50a69178e5c6b934dd2fa",
+    "v6_task2_adaptive_transfer_boundary_audit.json": "65aea792f83b30e22bb797a4f512601b3434a50aa2c1dbe3af760b16ad6cb14c",
+    "v6_task3_independent_ground_truth_1000_audit.json": "5e6842e456afcceae58ddf521a11f42713764a071cd208e7453bdc81d8a6026f",
+    "v6_task4_jsonb_forensics_and_5dbms_audit.json": "56c9f6a1682440e32dfc126318c8b14f6c8e72c64594f36b2aaec2a2eb4f9521",
+    "v6_task5_production_waf_http6_pareto_audit.json": "ddc726254f26352e7bddfc6e0a3f1f21950155908354ff440950c251467ba7e1"
+  },
+  "figures_sha256": {
+    "fig_v6_adaptive_transfer_seam.pdf": "badd7542544ced955c8d019b8547aaf266f2a5c028f2d36ed098fb77cd10fe19",
+    "fig_v6_jsonb_5dbms_generalization.pdf": "70a90d1618342ba120fe75528c8cd7b114553981418254c2d8f9a4ab40481389",
+    "fig_v6_pareto_http6_waf.pdf": "e34ee61e15b377834641d535980cf6cf836b53f7ccf7f4460a27b8b2a4dfe5dc"
+  },
+  "heldout_9920_baseline_and_v6_parity": {
+    "n": 9920,
+    "tp": 6143,
+    "fp": 4,
+    "fn": 9,
+    "tn": 3764,
+    "f1": 0.998943,
+    "recall_pct": 99.8537,
+    "fpr_pct": 0.1062
+  },
+  "four_tier_leakage_summary": {
+    "L0_exact_byte_pct": 0.0,
+    "L1_c2_template_count": 0,
+    "L2_canonical_disjoint_f1": 0.998483,
+    "L3_strict_ast_disjoint_f1": 0.997844
+  },
+  "unified_memory_accounting_mib": {
+    "host_python_ort_base": 51.703,
+    "host_stage1_lazy_ready": 70.816,
+    "host_full_arena_disabled_idle": 72.254,
+    "host_post_warmup_active": 74.434,
+    "docker_1vcpu_256m_peak_batch": 99.4,
+    "gcp_cloud_run_managed_instance": 126.51
+  },
+  "priority_1_adaptive_summary": {
+    "B200_cascade_exec_asr_pct": 34.44,
+    "B200_always_stage2_exec_asr_pct": 34.44,
+    "string_param_families_F1_F3_F4_exec_asr_pct": 0.0,
+    "window_seam_cascade_exec_asr_pct": 1.25,
+    "window_seam_always_s2_exec_asr_pct": 8.75
+  },
+  "priority_2_independent_ground_truth_1000": {
+    "fleiss_kappa_3raters_3class": 0.8015,
+    "fleiss_kappa_bootstrap_ci95": [
+      0.7761,
+      0.8253
+    ],
+    "pairwise_cohens_kappa": {
+      "PG17_vs_MySQL": 0.7425,
+      "PG17_vs_AutomatonSQLite": 0.871,
+      "MySQL_vs_AutomatonSQLite": 0.7968
+    }
+  },
+  "priority_3_jsonb_and_5dbms": {
+    "jsonb_v5_bypass_pct": 60.0,
+    "jsonb_v6_bypass_pct": 4.0,
+    "jsonb_benign_fpr_pct": 0.0,
+    "five_dbms_v6_all_f1": 1.0
+  },
+  "section_3_4_http6_and_csic": {
+    "six_channel_breakdown": {
+      "C1_HTTP_Query_Params": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C2_Form_Data": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C3_JSON_Body": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C4_URL_Encoded_Input": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C5_ORM_Generated_SQL": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 44,
+          "fp": 0,
+          "fn": 36,
+          "f1": 0.7097,
+          "recall_pct": 55.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      },
+      "C6_Analytical_SQL": {
+        "n_benign": 120,
+        "n_malicious": 80,
+        "Raw_Monolithic_V5": {
+          "tp": 80,
+          "fp": 120,
+          "fn": 0,
+          "f1": 0.5714,
+          "recall_pct": 100.0,
+          "fpr_pct": 100.0,
+          "fpr_ci95_pct": [
+            96.9727,
+            100.0
+          ]
+        },
+        "Structured_Context_V6": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "recall_pct": 100.0,
+          "fpr_pct": 0.0,
+          "fpr_ci95_pct": [
+            0.0,
+            3.0273
+          ]
+        }
+      }
+    },
+    "csic_2010_remediation_check": {
+      "found_on_disk": true,
+      "dataset_file": "01_datasets\\external_ood_v2\\csic2010_real_http_benchmark.csv",
+      "n_total": 3217,
+      "n_benign": 2500,
+      "n_sqli": 717,
+      "Raw_Monolithic_V5": {
+        "tp": 513,
+        "fp": 71,
+        "recall_pct": 71.55,
+        "fpr_pct": 2.84,
+        "f1": 0.7886
+      },
+      "Structured_HTTP_Decomposed_V6": {
+        "tp": 474,
+        "fp": 71,
+        "recall_pct": 66.11,
+        "fpr_pct": 2.84,
+        "f1": 0.7512
+      }
+    }
+  },
+  "priority_4_production_waf_stack": {
+    "architecture_tiers": [
+      "Tier1_HTTP_Reverse_Proxy_Gateway",
+      "Tier2_CASCADE_SQL_V6_Inline_WAF",
+      "Tier3_Ecommerce_Catalog_API",
+      "Tier4_Live_PostgreSQL_17_Docker_Container"
+    ],
+    "postgres_driver_used": "psycopg",
+    "concurrency_workers": 16,
+    "total_requests": 1200,
+    "legitimate_requests": 1020,
+    "concurrent_attack_requests": 180,
+    "sustained_wall_sec": 4.489,
+    "throughput_rps": 267.33,
+    "end_to_end_proxy_to_db_latency_ms": {
+      "mean": 56.157,
+      "p50": 44.782,
+      "p95": 68.375,
+      "p99": 555.77,
+      "p99_9": 940.092
+    },
+    "inline_waf_inspection_latency_ms": {
+      "mean": 0.3805,
+      "p50": 0.0656,
+      "p95": 2.3861,
+      "p99": 3.3055,
+      "p99_9": 4.601
+    },
+    "security_and_availability_outcomes": {
+      "benign_200_ok": 1020,
+      "benign_availability_pct": 100.0,
+      "benign_false_blocked_403": 0,
+      "attack_blocked_403": 180,
+      "attack_block_rate_pct": 100.0,
+      "live_db_queries_executed": 1039,
+      "live_db_secret_breaches": 0,
+      "http_5xx_error_count": 0,
+      "http_5xx_error_rate_pct": 0.0
+    },
+    "resource_telemetry": {
+      "host_process_cpu_pct_normalized": 20.0,
+      "rss_before_load_mib": 180.29,
+      "rss_after_sustained_load_mib": 189.43,
+      "rss_growth_delta_mib": 9.14
+    }
+  },
+  "priority_5_and_holm_stats": {
+    "external_cross_source_zero_tuning": {
+      "01_datasets/adversarial_wafamole/test_adversarial_obfuscated.csv": {
+        "n": 1500,
+        "n_sqli": 1500,
+        "n_benign": 0,
+        "tp": 1493,
+        "fp": 0,
+        "fn": 7,
+        "tn": 0,
+        "f1": 0.9977,
+        "recall_pct": 99.53,
+        "fpr_pct": null
+      },
+      "01_datasets/external_ood_v2/ood1_spider_wikisql_benign_3000.csv": {
+        "n": 1500,
+        "n_sqli": 0,
+        "n_benign": 1500,
+        "tp": 0,
+        "fp": 13,
+        "fn": 0,
+        "tn": 1487,
+        "f1": 0.0,
+        "recall_pct": null,
+        "fpr_pct": 0.87
+      },
+      "01_datasets/external_ood_v2/ood2_payloads_all_the_things_sqli.csv": {
+        "n": 775,
+        "n_sqli": 775,
+        "n_benign": 0,
+        "tp": 735,
+        "fp": 0,
+        "fn": 40,
+        "tn": 0,
+        "f1": 0.9735,
+        "recall_pct": 94.84,
+        "fpr_pct": null
+      },
+      "01_datasets/external_ood_v2/ood3_oss_webapp_wordpress_django_mixed.csv": {
+        "n": 1500,
+        "n_sqli": 600,
+        "n_benign": 900,
+        "tp": 567,
+        "fp": 600,
+        "fn": 33,
+        "tn": 300,
+        "f1": 0.6418,
+        "recall_pct": 94.5,
+        "fpr_pct": 66.67
+      },
+      "01_datasets/imbalanced_splits/test_imbalanced_100_1.csv": {
+        "n": 1500,
+        "n_sqli": 13,
+        "n_benign": 1487,
+        "tp": 12,
+        "fp": 2,
+        "fn": 1,
+        "tn": 1485,
+        "f1": 0.8889,
+        "recall_pct": 92.31,
+        "fpr_pct": 0.13
+      },
+      "01_datasets/raw/generic/modified_sql_dataset.csv": {
+        "n": 1500,
+        "n_sqli": 1500,
+        "n_benign": 0,
+        "tp": 1496,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "f1": 0.9987,
+        "recall_pct": 99.73,
+        "fpr_pct": null
+      },
+      "01_datasets/raw/generic/sqli_modified_corpus.csv": {
+        "n": 1500,
+        "n_sqli": 1500,
+        "n_benign": 0,
+        "tp": 1496,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "f1": 0.9987,
+        "recall_pct": 99.73,
+        "fpr_pct": null
+      }
+    },
+    "holm_bonferroni_mcnemar_tests": {
+      "V6_vs_V5_PostgreSQL_JSONB_350": {
+        "a_correct_b_wrong": 140,
+        "a_wrong_b_correct": 0,
+        "discordant_total": 140,
+        "p_raw": 1.4349296274686127e-42,
+        "p_holm_bonferroni": 2.8698592549372254e-42
+      },
+      "V6_vs_V5_Five_DBMS_600": {
+        "a_correct_b_wrong": 60,
+        "a_wrong_b_correct": 0,
+        "discordant_total": 60,
+        "p_raw": 1.734723475976807e-18,
+        "p_holm_bonferroni": 1.734723475976807e-18
+      },
+      "V6_vs_V5_Six_Channel_HTTP_1200": {
+        "a_correct_b_wrong": 636,
+        "a_wrong_b_correct": 0,
+        "discordant_total": 636,
+        "p_raw": 7.01378991682689e-192,
+        "p_holm_bonferroni": 2.104136975048067e-191
+      }
+    }
+  },
+  "tex_and_compiler_environment": {
+    "tex_files": {
+      "05_results_and_paper/manuscript/cover_letter.tex": {
+        "lines": 37,
+        "bytes": 4344,
+        "sections": []
+      },
+      "05_results_and_paper/manuscript/declaration_of_interests.tex": {
+        "lines": 11,
+        "bytes": 582,
+        "sections": [
+          "Declaration of Competing Interest"
+        ]
+      },
+      "05_results_and_paper/manuscript/highlights.tex": {
+        "lines": 17,
+        "bytes": 684,
+        "sections": [
+          "Highlights"
+        ]
+      },
+      "05_results_and_paper/manuscript/main.tex": {
+        "lines": 289,
+        "bytes": 49981,
+        "sections": [
+          "Introduction",
+          "Related Work",
+          "Threat Model and Frozen System Architecture",
+          "Dataset Provenance and Experimental Protocol",
+          "Empirical Results and Security Analysis",
+          "Limitations",
+          "Conclusion",
+          "Responsible Disclosure and Ethics Statement",
+          "Data and Code Availability",
+          "CRediT Authorship Contribution Statement",
+          "Declaration of Competing Interest",
+          "Declaration of Generative AI and AI-Assisted Technologies in the Writing Process",
+          "Funding and Acknowledgments"
+        ]
+      },
+      "05_results_and_paper/manuscript/metrics_v5_macros.tex": {
+        "lines": 256,
+        "bytes": 11511,
+        "sections": []
+      },
+      "05_results_and_paper/manuscript/response_to_reviewers_v5.tex": {
+        "lines": 53,
+        "bytes": 9941,
+        "sections": [
+          "Point-by-Point Response to Reviewer Assessment (SSOT Zero-Estimation Audit)"
+        ]
+      },
+      "05_results_and_paper/manuscript/supplementary.tex": {
+        "lines": 89,
+        "bytes": 8153,
+        "sections": [
+          "S1. Interleaved Latency Stability, Multi-Seed Calibration, and Imbalance Prior-Shift",
+          "S2. Multi-Worker HTTP Proxy Scaling, 5-Container Multi-DBMS Stack, and Cloud Run Telemetry",
+          "Supplementary Audit S5: Multi-Level Leakage, Four-Dialect M2 Residual Forensics, Concurrency Trade-Offs, and Tri-Oracle Verification"
+        ]
+      },
+      "05_results_and_paper/tables_latex/tab0_related_work.tex": {
+        "lines": 20,
+        "bytes": 1614,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab10_exp4_live_proxy_concurrency.tex": {
+        "lines": 18,
+        "bytes": 1188,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab11_exp5_cross_dialect_orm.tex": {
+        "lines": 20,
+        "bytes": 1601,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab12_exp6_5fold_cv.tex": {
+        "lines": 22,
+        "bytes": 1499,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab1_dataset_summary.tex": {
+        "lines": 19,
+        "bytes": 1155,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab2_rq1_performance.tex": {
+        "lines": 22,
+        "bytes": 1491,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab3_rq2_latency.tex": {
+        "lines": 16,
+        "bytes": 800,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab4_rq3_finops.tex": {
+        "lines": 18,
+        "bytes": 1149,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab5_rq4_ablation.tex": {
+        "lines": 19,
+        "bytes": 1214,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab6_rq5_xai.tex": {
+        "lines": 21,
+        "bytes": 1642,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab7_exp2_padding_bypass.tex": {
+        "lines": 20,
+        "bytes": 1252,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab8_exp1_sota_baselines.tex": {
+        "lines": 20,
+        "bytes": 1393,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex/tab9_exp3_adaptive_wafamole.tex": {
+        "lines": 19,
+        "bytes": 1235,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab0_v2_related_work.tex": {
+        "lines": 23,
+        "bytes": 2179,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab10_v2_shap_ast_attributions.tex": {
+        "lines": 25,
+        "bytes": 1413,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab11_v2_cross_dialect_imbalance_and_5fold.tex": {
+        "lines": 21,
+        "bytes": 1213,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab1_v2_dataset_provenance.tex": {
+        "lines": 20,
+        "bytes": 981,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab2_v2_reconciled_sota_and_finops.tex": {
+        "lines": 22,
+        "bytes": 2004,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab3_v2_external_ood_and_lofo.tex": {
+        "lines": 24,
+        "bytes": 1836,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab4_v2_adaptive_whitebox_advtrain.tex": {
+        "lines": 24,
+        "bytes": 1814,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab5_v2_seeds_calibration_failmodes.tex": {
+        "lines": 20,
+        "bytes": 1145,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab6_v2_padding_and_dos.tex": {
+        "lines": 25,
+        "bytes": 1690,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab7_v2_live_http_concurrency.tex": {
+        "lines": 18,
+        "bytes": 1081,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab8_v2_latency_and_coldstart_breakdown.tex": {
+        "lines": 25,
+        "bytes": 1711,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v2/tab9_v2_ablation_and_quantization.tex": {
+        "lines": 20,
+        "bytes": 1384,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/alg1_v3_routing.tex": {
+        "lines": 20,
+        "bytes": 2119,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab0_v3_related_work.tex": {
+        "lines": 22,
+        "bytes": 1546,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab10_v3_shap_ast_attributions.tex": {
+        "lines": 26,
+        "bytes": 2186,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab11_v3_cross_dialect_imbalance_and_5fold.tex": {
+        "lines": 22,
+        "bytes": 1786,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab1_v3_dataset_provenance.tex": {
+        "lines": 26,
+        "bytes": 2067,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab2_v3_reconciled_sota_and_finops.tex": {
+        "lines": 28,
+        "bytes": 2745,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab3_v3_external_ood_and_lofo.tex": {
+        "lines": 26,
+        "bytes": 2161,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab4_v3_adaptive_whitebox_advtrain.tex": {
+        "lines": 28,
+        "bytes": 3054,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab5_v3_seeds_calibration_failmodes.tex": {
+        "lines": 22,
+        "bytes": 1884,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab6_v3_padding_and_dos.tex": {
+        "lines": 25,
+        "bytes": 2113,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab7_v3_live_http_concurrency.tex": {
+        "lines": 19,
+        "bytes": 1395,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab8_v3_latency_and_coldstart_breakdown.tex": {
+        "lines": 23,
+        "bytes": 1891,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v3/tab9_v3_ablation_and_quantization.tex": {
+        "lines": 20,
+        "bytes": 1417,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/alg1_v4_routing.tex": {
+        "lines": 20,
+        "bytes": 3030,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab0_v4_related_work.tex": {
+        "lines": 25,
+        "bytes": 1980,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab10_v4_shap_ast_attributions.tex": {
+        "lines": 29,
+        "bytes": 2658,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab11_v4_cross_dialect_imbalance_and_5fold.tex": {
+        "lines": 26,
+        "bytes": 2412,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab12_v4_docker_cloudrun_and_mitigations.tex": {
+        "lines": 34,
+        "bytes": 4494,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab1_v4_dataset_provenance.tex": {
+        "lines": 31,
+        "bytes": 2832,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab2_v4_reconciled_sota_and_finops.tex": {
+        "lines": 31,
+        "bytes": 3231,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab3_v4_external_ood_and_lofo.tex": {
+        "lines": 31,
+        "bytes": 2858,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab4_v4_adaptive_whitebox_advtrain.tex": {
+        "lines": 32,
+        "bytes": 3654,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab5_v4_seeds_calibration_failmodes.tex": {
+        "lines": 25,
+        "bytes": 2333,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab6_v4_padding_and_dos.tex": {
+        "lines": 29,
+        "bytes": 2651,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab7_v4_live_http_concurrency.tex": {
+        "lines": 23,
+        "bytes": 1965,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab8_v4_latency_and_coldstart_breakdown.tex": {
+        "lines": 28,
+        "bytes": 2703,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v4/tab9_v4_ablation_and_quantization.tex": {
+        "lines": 23,
+        "bytes": 1787,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/alg1_v5_routing.tex": {
+        "lines": 19,
+        "bytes": 2171,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab0_v5_related_work.tex": {
+        "lines": 22,
+        "bytes": 2244,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab10_v5_shap_ast_attributions.tex": {
+        "lines": 26,
+        "bytes": 3000,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab11_v5_cross_dialect_imbalance_and_5fold.tex": {
+        "lines": 19,
+        "bytes": 1643,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab12_v5_docker_cloudrun_and_mitigations.tex": {
+        "lines": 25,
+        "bytes": 2748,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab13_v5_operational_decision_policy.tex": {
+        "lines": 22,
+        "bytes": 2797,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab14_v5_multibudget_adaptive_and_postfreeze.tex": {
+        "lines": 26,
+        "bytes": 3344,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab15_v5_leakage_gate_and_trioracle.tex": {
+        "lines": 24,
+        "bytes": 2765,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab1_v5_dataset_provenance.tex": {
+        "lines": 21,
+        "bytes": 2202,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab2_v5_reconciled_sota_and_finops.tex": {
+        "lines": 29,
+        "bytes": 3113,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab3_v5_external_ood_and_lofo.tex": {
+        "lines": 29,
+        "bytes": 3532,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab4_v5_adaptive_whitebox_advtrain.tex": {
+        "lines": 29,
+        "bytes": 4366,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab5_v5_seeds_calibration_failmodes.tex": {
+        "lines": 19,
+        "bytes": 1774,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab6_v5_padding_and_dos.tex": {
+        "lines": 24,
+        "bytes": 2264,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab7_v5_live_http_concurrency.tex": {
+        "lines": 27,
+        "bytes": 2729,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab8_v5_latency_and_coldstart_breakdown.tex": {
+        "lines": 23,
+        "bytes": 2154,
+        "sections": []
+      },
+      "05_results_and_paper/tables_latex_v5/tab9_v5_ablation_and_quantization.tex": {
+        "lines": 17,
+        "bytes": 2692,
+        "sections": []
+      }
+    },
+    "latex_compilers": {
+      "pdflatex": "C:\\Users\\ACER\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.EXE",
+      "xelatex": "C:\\Users\\ACER\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\xelatex.EXE",
+      "bibtex": "C:\\Users\\ACER\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.EXE",
+      "latexmk": "C:\\Users\\ACER\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\latexmk.EXE"
+    }
+  }
+}

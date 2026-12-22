@@ -1,0 +1,300 @@
+{
+  "status": "V8_STEP2_FORENSIC_AND_256M_CONTAINER_PROOF_DONE",
+  "wall_time_sec": 43.97,
+  "onnx_architectures": {
+    "stage1_cnn_bilstm_int8.onnx": {
+      "size_mib": 0.518,
+      "sha256_16": "c9dc1e6422d43d56",
+      "inputs": [
+        {
+          "name": "input_ids",
+          "dims": [
+            "batch_size",
+            256
+          ]
+        }
+      ],
+      "total_nodes": 66,
+      "initializer_elements": 145253,
+      "top_op_types": {
+        "Constant": 17,
+        "Mul": 10,
+        "Transpose": 5,
+        "Add": 5,
+        "Gather": 4,
+        "Div": 3,
+        "Erf": 3,
+        "Concat": 3,
+        "Conv": 2,
+        "DynamicQuantizeLinear": 2,
+        "MatMulInteger": 2,
+        "Cast": 2
+      }
+    },
+    "stage2_ast_verifier_int8.onnx": {
+      "size_mib": 0.187,
+      "sha256_16": "c6743b41897eb7b5",
+      "inputs": [
+        {
+          "name": "token_ids",
+          "dims": [
+            "batch_size",
+            128
+          ]
+        },
+        {
+          "name": "struct_feats",
+          "dims": [
+            "batch_size",
+            24
+          ]
+        }
+      ],
+      "total_nodes": 199,
+      "initializer_elements": 106201,
+      "top_op_types": {
+        "Constant": 41,
+        "Mul": 36,
+        "Add": 22,
+        "DynamicQuantizeLinear": 12,
+        "MatMulInteger": 12,
+        "Cast": 12,
+        "Gather": 11,
+        "Unsqueeze": 8,
+        "LayerNormalization": 7,
+        "Transpose": 6,
+        "Concat": 5,
+        "Div": 5
+      }
+    },
+    "stage2_ast_verifier_fp32.onnx": {
+      "size_mib": 0.423,
+      "sha256_16": "4440d2be610e4775",
+      "inputs": [
+        {
+          "name": "token_ids",
+          "dims": [
+            "batch_size",
+            128
+          ]
+        },
+        {
+          "name": "struct_feats",
+          "dims": [
+            "batch_size",
+            24
+          ]
+        }
+      ],
+      "total_nodes": 147,
+      "initializer_elements": 106177,
+      "top_op_types": {
+        "Constant": 41,
+        "Add": 18,
+        "MatMul": 12,
+        "Mul": 12,
+        "Gather": 11,
+        "Unsqueeze": 8,
+        "LayerNormalization": 7,
+        "Transpose": 6,
+        "Concat": 5,
+        "Div": 5,
+        "Erf": 5,
+        "Shape": 4
+      }
+    },
+    "v3_pretrained_tinybert_4l_312d_int8.onnx": {
+      "size_mib": 41.588,
+      "sha256_16": "22588edddb55c9c9",
+      "inputs": [
+        {
+          "name": "input_ids",
+          "dims": [
+            "batch",
+            "seq_len"
+          ]
+        },
+        {
+          "name": "attention_mask",
+          "dims": [
+            "batch",
+            "seq_len"
+          ]
+        }
+      ],
+      "total_nodes": 512,
+      "initializer_elements": 14350926,
+      "top_op_types": {
+        "Constant": 130,
+        "Mul": 68,
+        "Unsqueeze": 48,
+        "Add": 45,
+        "Cast": 32,
+        "MatMulInteger": 26,
+        "Reshape": 21,
+        "Concat": 20,
+        "Gather": 18,
+        "DynamicQuantizeLinear": 18,
+        "Shape": 17,
+        "Transpose": 16
+      }
+    },
+    "v3_pretrained_distilbert_6l_768d_int8.onnx": {
+      "size_mib": 132.427,
+      "sha256_16": "51fa1fe02b77c52d",
+      "inputs": [
+        {
+          "name": "input_ids",
+          "dims": [
+            "batch",
+            "seq_len"
+          ]
+        },
+        {
+          "name": "attention_mask",
+          "dims": [
+            "batch",
+            "seq_len"
+          ]
+        }
+      ],
+      "total_nodes": 661,
+      "initializer_elements": 66955086,
+      "top_op_types": {
+        "Constant": 161,
+        "Mul": 96,
+        "Add": 64,
+        "Unsqueeze": 61,
+        "Cast": 44,
+        "MatMulInteger": 38,
+        "Reshape": 27,
+        "DynamicQuantizeLinear": 26,
+        "Concat": 26,
+        "Transpose": 24,
+        "Gather": 19,
+        "Shape": 17
+      }
+    },
+    "v3_subword_transformer_4l_dyn_int8.onnx": {
+      "size_mib": 2.986,
+      "sha256_16": "166ceff25bc48a0e",
+      "inputs": [
+        {
+          "name": "input_ids",
+          "dims": [
+            "batch",
+            "seq_len"
+          ]
+        }
+      ],
+      "total_nodes": 439,
+      "initializer_elements": 1358517,
+      "top_op_types": {
+        "Constant": 104,
+        "Mul": 69,
+        "Add": 45,
+        "Unsqueeze": 36,
+        "Cast": 29,
+        "MatMulInteger": 26,
+        "DynamicQuantizeLinear": 18,
+        "Concat": 16,
+        "Reshape": 16,
+        "Transpose": 16,
+        "Gather": 11,
+        "Shape": 9
+      }
+    }
+  },
+  "workspace_files": {
+    "system_py_files": [],
+    "data_csv_files": []
+  },
+  "alpha_routing_forensics": {
+    "v7_task2_industry_baselines_container_parity.json_top_keys": [
+      "status",
+      "timestamp_utc",
+      "wall_time_sec",
+      "c_libinjection_provenance",
+      "official_crs_docker_image_id",
+      "distilbert_6l_fits_in_256m_cgroup",
+      "detectors_1vcpu_container_parity",
+      "holm_bonferroni_mcnemar"
+    ],
+    "v7_task3_breakeven_pareto_s192_dilution.json_top_keys": [
+      "status",
+      "timestamp_utc",
+      "wall_time_sec",
+      "critique_d4_s192_k43_reconciliation",
+      "critique_a_breakeven_pareto_surface",
+      "critique_a_standalone_vs_cascaded_dilution",
+      "pure_streaming_container_memory"
+    ]
+  },
+  "docker_256m_arena_experiment": {
+    "chosen_ort_image": "cascade_v7_bench:py311",
+    "strict_256m_cgroup_probes": {
+      "Stage1_CNN_BiLSTM_INT8_ArenaOff": {
+        "exit_code": 1,
+        "survived_256m_cgroup": false,
+        "oom_killed_137": false,
+        "stderr_tail": "^^^^^^^^^\nonnxruntime.capi.onnxruntime_pybind11_state.InvalidArgument: [ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Non-zero status code returned while running Gather node. Name:'/embedding/Gather' Status Message: indices element out of data bounds, idx=774 must be within the inclusive range [-98,97]"
+      },
+      "Subword4L_Dyn_INT8_ArenaOff": {
+        "model": "02_models_colab/exported_onnx/v3_subword_transformer_4l_dyn_int8.onnx",
+        "arena_enabled": false,
+        "seq_len": 256,
+        "load_ms": 45.52,
+        "cur_rss_mib": 72.16,
+        "peak_vmhwm_mib": 72.16,
+        "mean_ms": 5.595,
+        "p50_ms": 5.549,
+        "p95_ms": 5.9696,
+        "p99_ms": 6.3329,
+        "exit_code": 0,
+        "survived_256m_cgroup": true
+      },
+      "TinyBERT_4L_INT8_ArenaOff_L128": {
+        "model": "02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_int8.onnx",
+        "arena_enabled": false,
+        "seq_len": 128,
+        "load_ms": 241.19,
+        "cur_rss_mib": 113.67,
+        "peak_vmhwm_mib": 133.34,
+        "mean_ms": 9.8648,
+        "p50_ms": 9.7935,
+        "p95_ms": 10.6929,
+        "p99_ms": 11.8237,
+        "exit_code": 0,
+        "survived_256m_cgroup": true
+      },
+      "DistilBERT_6L_INT8_ArenaON_L128_256m": {
+        "model": "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx",
+        "arena_enabled": true,
+        "seq_len": 128,
+        "load_ms": 664.16,
+        "cur_rss_mib": 238.35,
+        "peak_vmhwm_mib": 278.07,
+        "mean_ms": 74.0597,
+        "p50_ms": 73.5131,
+        "p95_ms": 79.9524,
+        "p99_ms": 83.3426,
+        "exit_code": 0,
+        "survived_256m_cgroup": true
+      },
+      "DistilBERT_6L_INT8_ArenaOFF_L128_256m": {
+        "model": "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx",
+        "arena_enabled": false,
+        "seq_len": 128,
+        "load_ms": 604.92,
+        "cur_rss_mib": 219.11,
+        "peak_vmhwm_mib": 277.45,
+        "mean_ms": 74.8066,
+        "p50_ms": 74.4429,
+        "p95_ms": 80.7101,
+        "p99_ms": 88.9905,
+        "exit_code": 0,
+        "survived_256m_cgroup": true
+      }
+    }
+  }
+}

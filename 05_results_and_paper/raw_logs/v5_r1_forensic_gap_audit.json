@@ -1,0 +1,155 @@
+{
+  "timestamp_utc": "2026-11-30T14:24:45.227168+00:00",
+  "policy": "Zero Estimation / 100% Real Execution / Read-Only Forensic Gap Audit",
+  "environment": {
+    "python_version": "3.13.9",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "docker_ready": false,
+    "gpu_cuda_ready": true,
+    "gpu_name": "NVIDIA GeForce RTX 2050"
+  },
+  "python_syntax_audit": {
+    "total_py_files": 127,
+    "valid_syntax_files": 120,
+    "syntax_error_count": 7,
+    "syntax_errors": [
+      {
+        "file": "tools/v6_finalize_cover_and_repro.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_finalize_cover_and_repro.py, line 1)"
+      },
+      {
+        "file": "tools/v6_polish_zero_overfull.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_polish_zero_overfull.py, line 1)"
+      },
+      {
+        "file": "tools/v6_step1_core_recompute.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_step1_core_recompute.py, line 1)"
+      },
+      {
+        "file": "tools/v6_step2_padding_crs_wafamole.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_step2_padding_crs_wafamole.py, line 1)"
+      },
+      {
+        "file": "tools/v6_step3_adaptive_and_interleaved_latency.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_step3_adaptive_and_interleaved_latency.py, line 1)"
+      },
+      {
+        "file": "tools/v6_step4a_build_ssot_assets.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_step4a_build_ssot_assets.py, line 1)"
+      },
+      {
+        "file": "tools/v6_step4b_write_compile_and_audit.py",
+        "error_type": "SyntaxError",
+        "line": 1,
+        "msg": "invalid non-printable character U+FEFF (tools/v6_step4b_write_compile_and_audit.py, line 1)"
+      }
+    ]
+  },
+  "master_metrics_audit": {
+    "exists": true,
+    "sha256": "e413f4d98cbb2e960cbe405bd467cd5ee0c7c85c1df41aed4e838b0f65f3b558",
+    "top_level_keys": [
+      "status",
+      "timestamp_utc",
+      "wall_time_sec",
+      "frozen_engine_v5_sha256",
+      "host_unified_evaluation",
+      "same_hardware_container_parity",
+      "phase2_whitebox_and_gate_audit",
+      "phase3_csic_ood_crosssource_noise",
+      "auxiliary_verified_benchmarks",
+      "prior_versions_zip_sha16_verified"
+    ]
+  },
+  "ci_bounds_violations_count": 0,
+  "ci_bounds_violations": [],
+  "engine_and_container_hashes": {
+    "cascade_sql_engine_v5_exists": true,
+    "cascade_sql_engine_v5_sha256": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d",
+    "parity_server_exists": true,
+    "parity_server_sha256": "d8296752ea3d48540275ead0082982ad7664a0a8c11c3fc2a983561115fa5aea"
+  },
+  "manuscript_and_tables_audit": {
+    "files_present": {
+      "main.tex": true,
+      "supplementary.tex": true,
+      "metrics_v5_macros.tex": true
+    },
+    "hardcoded_suspicious_floats_in_main": 0,
+    "macro_count": 149,
+    "table_files_count": 14,
+    "main.tex_sha256": "86f2d865e879c4181b7e12b818dc8fc0e5a12da6a4cea94de9ea515da6aec8ed",
+    "supplementary.tex_sha256": "b866370416922826151882400e3cc4e7409286417b204ad3dccc77e6abcac0b9",
+    "metrics_v5_macros.tex_sha256": "c64de2fc44faeee9e848cc9f6577d82aede6abab9a67aeea78064ee7d3b13d22",
+    "raw_4decimal_literals_in_main_count": 8,
+    "raw_4decimal_samples": [
+      "0.0423",
+      "0.0481",
+      "0.1535",
+      "0.3438",
+      "0.7754",
+      "0.7812",
+      "0.7846",
+      "0.7864"
+    ],
+    "tables_sha256_short": {
+      "alg1_v5_routing.tex": "e3aa807895b93dff",
+      "tab0_v5_related_work.tex": "1c03725802eedb0d",
+      "tab10_v5_shap_ast_attributions.tex": "f5349dcbf513ca80",
+      "tab11_v5_cross_dialect_imbalance_and_5fold.tex": "9d022734c1002624",
+      "tab12_v5_docker_cloudrun_and_mitigations.tex": "411201b57c4a116e",
+      "tab1_v5_dataset_provenance.tex": "653579d9d5c2629b",
+      "tab2_v5_reconciled_sota_and_finops.tex": "13a3d8f14377e64b",
+      "tab3_v5_external_ood_and_lofo.tex": "3d39b3bc7a3c1121",
+      "tab4_v5_adaptive_whitebox_advtrain.tex": "055b7f80aa16d60a",
+      "tab5_v5_seeds_calibration_failmodes.tex": "4703c983307bb033",
+      "tab6_v5_padding_and_dos.tex": "936a5134eec3d9ed",
+      "tab7_v5_live_http_concurrency.tex": "832d6a5e180b4593",
+      "tab8_v5_latency_and_coldstart_breakdown.tex": "4af1299f39e30ad6",
+      "tab9_v5_ablation_and_quantization.tex": "35ad2f0d7d06db99"
+    }
+  },
+  "existing_v5_release_artifacts": {
+    "CASCADE-SQL_Cover_Letter_V5.pdf": {
+      "size_bytes": 150047,
+      "sha256": "b801d316535a0ea2d3f1d34a8888b085b26049dcff42aea58d1aa8a8ecb48c78"
+    },
+    "CASCADE-SQL_Highlights_V5.pdf": {
+      "size_bytes": 58859,
+      "sha256": "9382ee93e35fa385de8e695caa9f068c722a22501c9ce7c92c0c130132f6f3b9"
+    },
+    "CASCADE-SQL_Manuscript_V5.pdf": {
+      "size_bytes": 962542,
+      "sha256": "6de61599a3068547ccfe75dea4c90d82631e49615c7c1679b08787e0980333fb"
+    },
+    "CASCADE-SQL_Response_to_Reviewers_V5.pdf": {
+      "size_bytes": 192810,
+      "sha256": "460f431e1e17b0405983b3d568a0a5795dae59cf5dbaef43048f44a1f73c7ea0"
+    },
+    "CASCADE-SQL_Supplementary_V5.pdf": {
+      "size_bytes": 376327,
+      "sha256": "b6a93565a81e786aff8599af90dda7bffe0bececa132653db1b2ca4ec64d61d1"
+    },
+    "CASCADE-SQL_Overleaf_V5.zip": {
+      "size_bytes": 415614,
+      "sha256": "8d094538ca30f1b3f8d2e1dc3de9b1c24080f10d4122fc193a6b6e9af15e9072"
+    },
+    "CASCADE-SQL_V5.zip": {
+      "size_bytes": 495369483,
+      "sha256": "051dcd03056e34b1a5c0d31f9761f6a5717db7a97859abddfed11a5c3c1c93b2"
+    }
+  },
+  "audit_log_sha256": "3b51be7c99ccdee6992e3df82f4af8fdb4a28931136ec0cbdffdcac4c49fa563"
+}

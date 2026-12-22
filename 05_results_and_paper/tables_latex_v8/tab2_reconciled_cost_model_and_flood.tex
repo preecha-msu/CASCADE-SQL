@@ -1,0 +1,21 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Same-population operational cascade cost-model audit on full Held-Out ($N{=}9{,}920$: $N_0{=}3{,}768$ benign, $N_1{=}6{,}152$ malicious; exact routing identity $(1-\pi_{\mathrm{HO}})\alpha_0 + \pi_{\mathrm{HO}}\alpha_1 = 0.3798(17.70\%) + 0.6202(4.16\%) = 9.30\%$) and $8{,}192$-byte flood mitigation at stride $S{=}192$~B ($K{=}43$ windows).}
+\label{tab:cost_model_and_flood}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Stage-2 Verifier Tier (All Behind Identical Guarded S1)} & \textbf{Full-HO $\boldsymbol{\alpha_0}$ / $\boldsymbol{\alpha_1}$ ($\boldsymbol{\rho}$)} & \textbf{1-vCPU $t_{\mathrm{cas},0}$ vs.\ $t_{\mathrm{S2},0}$} & \textbf{Speedup ($\pi{=}0.1\%$)} & \textbf{Speedup ($\pi{=}1\%$)} & \textbf{Speedup ($\pi{=}10\%$)} & \textbf{Speedup ($\pi{=}62\%$)} & \textbf{D1 / D2 Dilution ASR} \\
+\midrule
+Tier-1: \texttt{AST-HybridNet} INT8 (106K params, 0.19\,MiB) & 17.70\% / 4.16\% (9.30\%) & 0.70 vs.\ 1.14\,ms & 1.61$\times$ & 1.61$\times$ & 1.63$\times$ & 1.71$\times$ & 0.00\% / 57.33\% \\
+Tier-2: Strided TinyBERT-4L INT8 (14.4M params, 41.6\,MiB) & 17.70\% / 4.16\% (9.30\%) & 0.98 vs.\ 1.31\,ms & 1.34$\times$ & 1.36$\times$ & 1.50$\times$ & 2.27$\times$ & 3.33\% / 54.67\% \\
+\textbf{Tier-3: Strided DistilBERT-6L INT8 (67.0M, Arena-Off 256M)} & \textbf{17.70\% / 4.16\% (9.30\%)} & \textbf{2.83 vs.\ 9.32\,ms} & \textbf{3.30$\times$} & \textbf{3.33$\times$} & \textbf{3.66$\times$} & \textbf{5.37$\times$} & \textbf{0.00\% / 0.00\%} \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{8,192-Byte Grey-Zone Flood Scaling Reconciliation ($N{=}200$: 100 Tail-Injected SQLi + 100 Benign 8\,KB Analytical Queries)}}} \\
+Legacy Benchmark Stride ($S{=}128$~B, $K{=}63$ all windows) & \multicolumn{2}{c}{Mean / $p_{95}$ / $p_{99}$: 64.83 / 101.31 / 112.16\,ms} & \multicolumn{2}{c}{8\,KB Tail Recall: 100.0\%} & \multicolumn{2}{c}{8\,KB Benign FPR: 0.00\%} & Reference S=128 baseline \\
+Architecture Stride ($S{=}192$~B, $K{=}43$ all windows) & \multicolumn{2}{c}{Mean / $p_{95}$ / $p_{99}$: 53.73 / 90.58 / 97.23\,ms} & \multicolumn{2}{c}{8\,KB Tail Recall: 100.0\%} & \multicolumn{2}{c}{8\,KB Benign FPR: 0.00\%} & Uncapped $S{=}192$~B ($K{=}43$) \\
+\textbf{Head+Tail Flood Cap ($S{=}192$~B, $K_{\mathrm{cap}}{=}8$: 4 Head + 4 Tail)} & \multicolumn{2}{c}{\textbf{Mean / $p_{95}$ / $p_{99}$: 34.42 / 70.95 / 75.10\,ms}} & \multicolumn{2}{c}{\textbf{8\,KB Tail Recall: 100.0\%}} & \multicolumn{2}{c}{\textbf{8\,KB Benign FPR: 0.00\%}} & \textbf{1.56$\times$ E2E speedup} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

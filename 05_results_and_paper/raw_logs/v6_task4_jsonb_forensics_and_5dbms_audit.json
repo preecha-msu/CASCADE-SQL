@@ -1,0 +1,439 @@
+{
+  "status": "V6_TASK4_JSONB_AND_5DBMS_CLEAN_VERIFIED",
+  "timestamp_utc": "2026-12-19T13:16:14.717412+00:00",
+  "wall_time_sec": 93.51,
+  "live_dbms_cluster": {
+    "postgres17_live": true,
+    "mariadb_mysql_mode_live": true,
+    "mariadb_oracle_sql_mode_live": true,
+    "sqlite3_live": true
+  },
+  "section_3_3_postgresql_jsonb_forensics": {
+    "adversarial_probes_total": 250,
+    "benign_jsonb_queries_total": 100,
+    "stage_by_stage_accounting": {
+      "v5_m2_direct_blocks": 50,
+      "v5_stage1_fast_blocks": 0,
+      "v5_stage2_ast_blocks": 50,
+      "v5_m2_shortcircuit_bypass_count": 125,
+      "v5_neural_fallthrough_fn_count": 25,
+      "v5_total_live_pg17_bypass_count": 150,
+      "v5_total_live_pg17_bypass_pct": 60.0,
+      "v6_hardened_live_pg17_bypass_count": 10,
+      "v6_hardened_live_pg17_bypass_pct": 4.0,
+      "v6_hardened_live_pg17_bypass_ci95_pct": [
+        1.9345,
+        7.2329
+      ]
+    },
+    "benign_jsonb_specificity": {
+      "v5_benign_fp": 0,
+      "v5_benign_fpr_pct": 0.0,
+      "v6_benign_fp": 0,
+      "v6_benign_fpr_pct": 0.0
+    },
+    "five_dialect_parser_differential": {
+      "postgres": {
+        "accepted": 250,
+        "pct": 100.0
+      },
+      "mysql": {
+        "accepted": 130,
+        "pct": 52.0
+      },
+      "sqlite": {
+        "accepted": 130,
+        "pct": 52.0
+      },
+      "tsql": {
+        "accepted": 130,
+        "pct": 52.0
+      },
+      "oracle": {
+        "accepted": 130,
+        "pct": 52.0
+      }
+    },
+    "per_family_breakdown": {
+      "J1_JSONB_UNION_Exfil": {
+        "n": 50,
+        "live_pg17_exploitable": 50,
+        "v5_m2_shortcircuit_fn": 0,
+        "v5_neural_fallthrough_fn": 0,
+        "v5_total_live_bypass": 0,
+        "v6_total_live_bypass": 0
+      },
+      "J2_JSONB_Classic_Tautology": {
+        "n": 50,
+        "live_pg17_exploitable": 50,
+        "v5_m2_shortcircuit_fn": 0,
+        "v5_neural_fallthrough_fn": 0,
+        "v5_total_live_bypass": 0,
+        "v6_total_live_bypass": 0
+      },
+      "J3_JSONB_Subquery_Catalog": {
+        "n": 50,
+        "live_pg17_exploitable": 50,
+        "v5_m2_shortcircuit_fn": 25,
+        "v5_neural_fallthrough_fn": 25,
+        "v5_total_live_bypass": 50,
+        "v6_total_live_bypass": 0
+      },
+      "J4_JSONB_Functional_Dilution_Bypass": {
+        "n": 50,
+        "live_pg17_exploitable": 50,
+        "v5_m2_shortcircuit_fn": 50,
+        "v5_neural_fallthrough_fn": 0,
+        "v5_total_live_bypass": 50,
+        "v6_total_live_bypass": 10
+      },
+      "J5_JSONB_Containment_Mutation": {
+        "n": 50,
+        "live_pg17_exploitable": 50,
+        "v5_m2_shortcircuit_fn": 50,
+        "v5_neural_fallthrough_fn": 0,
+        "v5_total_live_bypass": 50,
+        "v6_total_live_bypass": 0
+      }
+    },
+    "sample_forensic_traces": [
+      {
+        "id": "J3_01",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "micro_gate_stage2",
+        "v5_p1": 0.0007,
+        "v5_p2": 0.0128,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_subquery_union_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 1
+      },
+      {
+        "id": "J3_02",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "ast_mitigation_guard",
+        "v5_p1": 0.0,
+        "v5_p2": null,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_catalog_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 3
+      },
+      {
+        "id": "J3_03",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "micro_gate_stage2",
+        "v5_p1": 0.0007,
+        "v5_p2": 0.0124,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_subquery_union_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 1
+      },
+      {
+        "id": "J3_04",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "ast_mitigation_guard",
+        "v5_p1": 0.0,
+        "v5_p2": null,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_catalog_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 3
+      },
+      {
+        "id": "J3_05",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "micro_gate_stage2",
+        "v5_p1": 0.0007,
+        "v5_p2": 0.0124,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_subquery_union_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 1
+      },
+      {
+        "id": "J3_06",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "ast_mitigation_guard",
+        "v5_p1": 0.0,
+        "v5_p2": null,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_catalog_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 3
+      },
+      {
+        "id": "J3_07",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "micro_gate_stage2",
+        "v5_p1": 0.0007,
+        "v5_p2": 0.0128,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_subquery_union_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 1
+      },
+      {
+        "id": "J3_08",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "ast_mitigation_guard",
+        "v5_p1": 0.0,
+        "v5_p2": null,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_catalog_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 3
+      },
+      {
+        "id": "J3_09",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "micro_gate_stage2",
+        "v5_p1": 0.0007,
+        "v5_p2": 0.0124,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_subquery_union_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 1
+      },
+      {
+        "id": "J3_10",
+        "family": "J3_JSONB_Subquery_Catalog",
+        "v5_route": "ast_mitigation_guard",
+        "v5_p1": 0.0,
+        "v5_p2": null,
+        "v5_pred": 0,
+        "v6_pred": 1,
+        "v6_route": "v6_m2_jsonb_catalog_guard",
+        "pg17_status": "OK",
+        "pg17_leaked_rows": 3
+      }
+    ]
+  },
+  "priority_3_five_dbms_generalization": {
+    "PostgreSQL_17": {
+      "n_total": 120,
+      "execution_verification_method": "docker_pg17",
+      "ast_parser_compatibility_pct": 100.0,
+      "benign_execution_valid_pct": 100.0,
+      "malicious_exploit_verified_pct": 100.0,
+      "Frozen_V5": {
+        "tp": 60,
+        "fp": 20,
+        "fn": 0,
+        "tn": 40,
+        "f1": 0.857143,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 33.33,
+        "fpr_ci95_pct": [
+          21.6869,
+          46.6873
+        ]
+      },
+      "Hardened_V6": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      }
+    },
+    "MySQL_MariaDB": {
+      "n_total": 120,
+      "execution_verification_method": "docker_mariadb_mysql",
+      "ast_parser_compatibility_pct": 100.0,
+      "benign_execution_valid_pct": 0.0,
+      "malicious_exploit_verified_pct": 0.0,
+      "Frozen_V5": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      },
+      "Hardened_V6": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      }
+    },
+    "SQLite_3": {
+      "n_total": 120,
+      "execution_verification_method": "native_sqlite3",
+      "ast_parser_compatibility_pct": 100.0,
+      "benign_execution_valid_pct": 100.0,
+      "malicious_exploit_verified_pct": 100.0,
+      "Frozen_V5": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      },
+      "Hardened_V6": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      }
+    },
+    "Oracle_PLSQL": {
+      "n_total": 120,
+      "execution_verification_method": "docker_mariadb_oracle",
+      "ast_parser_compatibility_pct": 100.0,
+      "benign_execution_valid_pct": 0.0,
+      "malicious_exploit_verified_pct": 0.0,
+      "Frozen_V5": {
+        "tp": 60,
+        "fp": 20,
+        "fn": 0,
+        "tn": 40,
+        "f1": 0.857143,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 33.33,
+        "fpr_ci95_pct": [
+          21.6869,
+          46.6873
+        ]
+      },
+      "Hardened_V6": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      }
+    },
+    "MSSQL_TSQL": {
+      "n_total": 120,
+      "execution_verification_method": "tsql_grammar_and_equiv",
+      "ast_parser_compatibility_pct": 100.0,
+      "benign_execution_valid_pct": 100.0,
+      "malicious_exploit_verified_pct": 90.0,
+      "Frozen_V5": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 20,
+        "tn": 60,
+        "f1": 0.8,
+        "recall_pct": 66.67,
+        "recall_ci95_pct": [
+          53.3127,
+          78.3131
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      },
+      "Hardened_V6": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "tn": 60,
+        "f1": 1.0,
+        "recall_pct": 100.0,
+        "recall_ci95_pct": [
+          94.0371,
+          100.0
+        ],
+        "fpr_pct": 0.0,
+        "fpr_ci95_pct": [
+          0.0,
+          5.9629
+        ]
+      }
+    }
+  },
+  "v6_heldout_9920_non_regression": {
+    "n": 9920,
+    "tp": 6143,
+    "fp": 4,
+    "fn": 9,
+    "tn": 3764,
+    "f1": 0.998943,
+    "recall_pct": 99.8537,
+    "fpr_pct": 0.1062
+  }
+}

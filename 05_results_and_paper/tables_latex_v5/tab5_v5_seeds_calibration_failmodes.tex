@@ -1,0 +1,19 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Multi-seed initialization stability, probability calibration (explicitly separating 15-bin Uniform ECE from Equal-Mass ACE), Stage-2 fault policies, and blind dual-validator label-noise audit on held-out test ($N=9{,}920$).}
+\label{tab:v5_seeds_calibration_failmodes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{Diagnostic Dimension} & \textbf{Configuration / Sub-Analysis} & \textbf{Primary Metric} & \textbf{Secondary Metric} & \textbf{Security / Statistical Interpretation} \\
+\midrule
+5-Seed Stability & Seeds $\{42, 101, 202, 303, 404\}$ on Held-Out Test & $F_1 = 0.9990 \pm 0.0003$ & FPR $= 0.09 \pm 0.03\%$ & Low variance across random weight initializations \\
+Probability Calibration & Stage-1 Raw Score ($N=9{,}920$) & Uniform ECE $= 0.00125$ & Equal-Mass ACE $= 0.00047$ & Brier score $= 0.00145$ \\
+Probability Calibration & \textbf{Full CASCADE-SQL (Frozen Final)} & \textbf{Uniform ECE $= 0.00087$} & \textbf{Equal-Mass ACE $= 0.00050$} & Brier score $= 0.00128$ (56\% ECE reduction) \\
+Stage-2 Fault Policy & Fail-Closed / Fallback-Stage-1 / Fail-Open & Recall: $99.87\%$ / $99.63\%$ / $90.71\%$ & Benign Avail.: $90.70\%$ / $99.89\%$ / $99.95\%$ & Fallback-S1 preserves availability during AST fault \\
+Held-Out Residual Errors & Frozen Final on Raw Uncleaned Test ($N=9{,}920$) & $F_1 = 0.9989$ (4 FP, 9 FN) & Recall $= 99.85\%$, FPR $= 0.11\%$ & Raw labels retained in all primary tables \\
+Dual-Validator Noise Audit & Blind 2-Validator Audit ($N=100$ stratified + errors) & \textbf{Cohen's $\kappa = 0.7132$} & 8/9 FNs = benign fragments & Est.\ benchmark noise floor $\approx 0.08\%$ (1 genuine FN) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

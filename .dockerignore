@@ -1,0 +1,14 @@
+.git
+__pycache__
+*.pyc
+*.pyo
+*.zip
+*.pdf
+01_datasets
+02_models_colab/checkpoints
+02_models_colab/exported_onnx/*fp32*.onnx
+02_models_colab/exported_onnx/v3_pretrained_*.onnx
+02_models_colab/exported_onnx/v3_subword_*.onnx
+04_evaluation
+05_results_and_paper
+tools

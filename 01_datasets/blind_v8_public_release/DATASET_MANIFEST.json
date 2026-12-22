@@ -1,0 +1,43 @@
+{
+  "benchmark": "CASCADE-SQL Public Blind HTTP Benign Evaluation Suite (JISA)",
+  "zero_train_val_overlap_verified": true,
+  "files": [
+    {
+      "filename": "author_independent_benign_1000.csv",
+      "row_count": 1000,
+      "columns": [
+        "source",
+        "param_key",
+        "value"
+      ],
+      "size_bytes": 53936,
+      "sha256_full_64hex": "ac2e292180c05a4fd0f2c48bc7a7b71674817f49ff44d65defcedecbea62cad1"
+    },
+    {
+      "filename": "author_stress_pg17_benign_600.csv",
+      "row_count": 600,
+      "columns": [
+        "category",
+        "value",
+        "val",
+        "raw_value",
+        "param_value",
+        "raw_parameter_value",
+        "payload",
+        "query",
+        "input",
+        "cohort",
+        "benign_http_params",
+        "ood3_raw_sql_fpr_forensic_diagnosis",
+        "pct_containing_multi_join_or_ddl_backticks",
+        "track",
+        "n_benign",
+        "live_pg17_verified_benign_params_count",
+        "scholarship",
+        "sample_benign_entries"
+      ],
+      "size_bytes": 882487,
+      "sha256_full_64hex": "29e1abb9c9913507b52e4f4a3db65bf776adb027407d627dc46d082cc78da5c7"
+    }
+  ]
+}

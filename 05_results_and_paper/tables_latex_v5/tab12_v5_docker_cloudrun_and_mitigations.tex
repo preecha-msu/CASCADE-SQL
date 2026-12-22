@@ -1,0 +1,25 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Frozen-design zero-tuning validation of M1 and M2 AST gates ($N=1{,}400$), 5-container multi-DBMS benchmark (PostgreSQL 16, MySQL 8.0, and official OWASP ModSecurity CRS v4), and live Google Cloud Run (\texttt{us-central1}) telemetry.}
+\label{tab:v5_docker_cloudrun}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Validation Suite / Environment} & \textbf{System / Test Condition} & \textbf{Samples ($N$)} & \textbf{Unmitigated / Baseline} & \textbf{Frozen CASCADE-SQL} & \textbf{Latency / Memory / Finding} \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Panel A: Frozen-Design Zero-Tuning Unseen Benign \& Direct Gate-Bypass SQLi Audit ($N=1{,}400$)}}} \\
+Unseen External Apostrophe Benign & Contractions, Irish/French names, \texttt{O''Reilly} & 500 & 10.00\% FPR [7.51, 12.97] & \textbf{0.00\% FPR} [0.00, 0.73] & Zero-tuning M1 generalization \\
+Unseen External PG \texttt{JSONB} Benign & \texttt{@>}, \texttt{<@}, \texttt{?|}, \texttt{?\&}, \texttt{->>} operators & 400 & 0.00\% FPR [0.00, 0.92] & \textbf{0.00\% FPR} [0.00, 0.92] & Benign clean in both; safe fallthrough \\
+Direct M1 Apostrophe Gate-Bypass SQLi & Tautologies/stacked SQLi inside prose quotes & 250 & 100.00\% Rec [98.53, 100.00] & \textbf{100.00\% Rec} [98.53, 100.00] & \textbf{0.00\% gate-induced bypass} \\
+Direct M2 \texttt{JSONB} Gate-Bypass SQLi & Tautologies/stacked/\texttt{pg\_sleep} with \texttt{@>} & 250 & 10.00\% Rec [6.58, 14.41] & \textbf{90.00\% Rec} [85.59, 93.42] & Lifts recall $+80$\,pp; 25/250 residual misses \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Panel B: Same-Hardware Linux Container Parity (\texttt{--cpus=1.0 --memory=256m}) \& 5-Container Multi-DBMS Stack}}} \\
+1.0-vCPU Container Parity & CASCADE-SQL vs.\ TinyBERT-4L vs.\ DistilBERT-6L & 1,000 & Tiny: 2.13\,ms $|$ Distil: 11.16\,ms & \textbf{1.11\,ms Pure AI} (3.42\,ms HTTP) & \textbf{99.4\,MiB RSS} (DistilBERT OOM@256m) \\
+5-Container Parity ($100\%$ Host Match) & PG16 + MySQL8 + Official ModSec CRS v4 PL1/PL2 & 600 & CRS $F_1$: \RTwoContPLOneFOne{} (PL1) / \RTwoContPLTwoFOne{} (PL2) & \textbf{$F_1 = \RTwoContVFiveFOne{}$ (0.00\% DB FPR)} & $\RTwoContVFiveAIMeanMs{}$\,ms AI (comparable $\RTwoContVFiveHTTPMeanMs{}$\,ms HTTP E2E) \\
+\midrule
+\multicolumn{6}{l}{\textit{\textbf{Panel C: Live Managed Serverless Telemetry on Google Cloud Run (\texttt{us-central1}, HTTPS Auto-Scaling)}}} \\
+Live GCP Cloud Run ($C=1 \rightarrow 50$) & Pure In-Cloud AI vs.\ Thailand$\rightarrow$US HTTPS E2E & 4,728 & $3.04 \rightarrow 152.03$\,RPS ($0\%$ 5xx) & \textbf{$2.24$--$3.53$\,ms In-Cloud AI} & $126.5$\,MiB RAM; $\sim 325$\,ms E2E = trans-Pacific RTT \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

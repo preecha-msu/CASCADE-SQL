@@ -1,0 +1,75 @@
+{
+  "status": "PHASE_B2_AND_C_ZERO_DRIFT_RECONCILIATION_COMPLETE",
+  "exact_inventory": {
+    "algorithms": 1,
+    "main_tables": 20,
+    "supp_tables": 8,
+    "main_figures": 13,
+    "supp_figures": 5
+  },
+  "zero_split_brain_verified": true,
+  "overleaf_main_zip": {
+    "zip_file": "Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+    "size_kb": 768.0,
+    "sha256": "84204edba05743094ad86cc6901784117ec902b0ee39719d7cba6d401cdde61f",
+    "packed_files_count": 56,
+    "sandbox_compile_verification": {
+      "pdf_file": "main.pdf",
+      "pages": 29,
+      "size_kb": 1393.3,
+      "sha256": "3431e1e4801c0fc7787f73ca69e9883673027ddb078cb4a86202cccc24392422",
+      "undefined_refs": 0,
+      "undefined_citations": 0,
+      "multiply_defined_labels": 0,
+      "overfull_hbox_gt_2pt": 0,
+      "max_overfull_pt": 0.0,
+      "verified_embedded_pdf_figures_count": 13,
+      "verified_embedded_pdf_figures": [
+        "figures/fig_v6_adaptive_transfer_seam.pdf",
+        "figures/fig_v6_jsonb_5dbms_generalization.pdf",
+        "figures/fig_v6_pareto_http6_waf.pdf",
+        "figures_pdf_v5/fig11_v5_security_operating_curve.pdf",
+        "figures_pdf_v5/fig12_v5_multibudget_adaptive_campaign.pdf",
+        "figures_pdf_v5/fig1_v5_clean_architecture.pdf",
+        "figures_pdf_v5/fig3_v5_pareto_and_finops.pdf",
+        "figures_pdf_v5/fig4_v5_prefix_padding_scaling.pdf",
+        "figures_pdf_v5/fig5_v5_calibration_and_adaptive_b1000.pdf",
+        "figures_pdf_v5/fig7_v5_shap_and_dos_resilience.pdf",
+        "figures_pdf_v5/fig9_v5_ood_lofo_and_mitigations.pdf",
+        "figures_v8/fig1_cost_model_and_256m_parity.pdf",
+        "figures_v8/fig2_blind_external_and_multiapp_sqlmap.pdf"
+      ]
+    }
+  },
+  "overleaf_supplementary_zip": {
+    "zip_file": "Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+    "size_kb": 747.7,
+    "sha256": "24d811c43f3736b1ad1ae03af1e3741bc9b3af4dc3b3344c91b9950a22c10be6",
+    "packed_files_count": 55,
+    "sandbox_compile_verification": {
+      "pdf_file": "supplementary.pdf",
+      "pages": 6,
+      "size_kb": 481.1,
+      "sha256": "3b0577773827bce6966d528459041d5b69396a8a72b154ca3231f33a238c964a",
+      "undefined_refs": 0,
+      "undefined_citations": 0,
+      "multiply_defined_labels": 0,
+      "overfull_hbox_gt_2pt": 0,
+      "max_overfull_pt": 0.0,
+      "verified_embedded_pdf_figures_count": 5,
+      "verified_embedded_pdf_figures": [
+        "figures_pdf_v5/fig10_v5_docker_multidb_crs_and_cloudrun.pdf",
+        "figures_pdf_v5/fig2_v5_latency_and_coldstart.pdf",
+        "figures_pdf_v5/fig6_v5_live_http_concurrency.pdf",
+        "figures_pdf_v5/fig8_v5_cv_and_threshold_heatmap.pdf",
+        "figures_v8/figS1_synchronized_concurrency.pdf"
+      ]
+    }
+  },
+  "reviewer_one_command_verifier": {
+    "status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK",
+    "verified_artifacts_count": 16,
+    "exact_routing_identity_pct": 9.304435,
+    "shadow_jsonl_records_verified": 5000
+  }
+}

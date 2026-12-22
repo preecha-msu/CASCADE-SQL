@@ -1,0 +1,1233 @@
+{
+  "status": "V8_STEP3_FULL_POPULATION_AND_256M_PROFILES_VERIFIED",
+  "wall_time_sec": 191.53,
+  "stream_row_counts": {
+    "held_out_n": 9920,
+    "csic_n": 3217,
+    "d1_n": 150,
+    "d2_n": 150
+  },
+  "profiles_1vcpu_256m_streaming": {
+    "cascade_lite": {
+      "profile": "cascade_lite",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 82.03,
+        "vm_hwm_mib": 82.03,
+        "cgroup_current_mib": 48.5,
+        "cgroup_peak_mib": 48.75
+      },
+      "held_out": {
+        "n_total": 9920,
+        "n_benign": 3768,
+        "n_malicious": 6152,
+        "tp": 6143,
+        "fp": 4,
+        "tn": 3764,
+        "fn": 9,
+        "f1": 0.9989,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.1062,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 17.7017,
+        "alpha_1_malicious_escalation_pct": 4.1612,
+        "rho_overall_escalation_pct": 9.3044,
+        "attack_prior_pi_pct": 62.0161,
+        "route_counts_benign": {
+          "micro_gate_stage2": 641,
+          "fast_benign": 3100,
+          "escalated_stage2": 26,
+          "fast_sqli": 1
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 5875,
+          "escalated_stage2": 255,
+          "ast_mitigation_guard": 15,
+          "fast_benign": 6,
+          "micro_gate_stage2": 1
+        },
+        "latency_all_ms": {
+          "mean": 0.7052,
+          "p50": 0.5855,
+          "p95": 1.1887,
+          "p99": 3.0594
+        },
+        "latency_benign_mean_ms": 0.7046,
+        "latency_malicious_mean_ms": 0.7056,
+        "recall_ci95_pct": [
+          99.7225,
+          99.9331
+        ],
+        "fpr_ci95_pct": [
+          0.0289,
+          0.2716
+        ]
+      },
+      "csic_2010": {
+        "n_total": 3217,
+        "n_benign": 2500,
+        "n_malicious": 717,
+        "tp": 516,
+        "fp": 71,
+        "tn": 2429,
+        "fn": 201,
+        "f1": 0.7914,
+        "recall_pct": 71.9665,
+        "fpr_pct": 2.84,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 12.12,
+        "alpha_1_malicious_escalation_pct": 20.0837,
+        "rho_overall_escalation_pct": 13.8949,
+        "attack_prior_pi_pct": 22.2878,
+        "route_counts_benign": {
+          "fast_benign": 2126,
+          "escalated_stage2": 288,
+          "fast_sqli": 71,
+          "micro_gate_stage2": 15
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 384,
+          "fast_benign": 189,
+          "escalated_stage2": 128,
+          "micro_gate_stage2": 16
+        },
+        "latency_all_ms": {
+          "mean": 0.7032,
+          "p50": 0.6094,
+          "p95": 1.209,
+          "p99": 1.3999
+        },
+        "latency_benign_mean_ms": 0.6956,
+        "latency_malicious_mean_ms": 0.7295,
+        "recall_ci95_pct": [
+          68.5233,
+          75.2279
+        ],
+        "fpr_ci95_pct": [
+          2.2246,
+          3.5689
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "micro_gate_stage2": 110,
+          "escalated_stage2": 40
+        },
+        "latency_all_ms": {
+          "mean": 3.5794,
+          "p50": 3.4474,
+          "p95": 4.5816,
+          "p99": 5.9666
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 3.5794,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 64,
+        "fp": 0,
+        "tn": 0,
+        "fn": 86,
+        "f1": null,
+        "recall_pct": 42.6667,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 57.3333,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "escalated_stage2": 150
+        },
+        "latency_all_ms": {
+          "mean": 4.3055,
+          "p50": 4.3171,
+          "p95": 5.6754,
+          "p99": 6.3014
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 4.3055,
+        "recall_ci95_pct": [
+          34.6353,
+          50.9936
+        ],
+        "asr_ci95_pct": [
+          49.0064,
+          65.3647
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 11.85
+    },
+    "always_s2_ast": {
+      "profile": "always_s2_ast",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 82.53,
+        "vm_hwm_mib": 82.53,
+        "cgroup_current_mib": 48.25,
+        "cgroup_peak_mib": 48.25
+      },
+      "held_out": {
+        "n_total": 9920,
+        "n_benign": 3768,
+        "n_malicious": 6152,
+        "tp": 6143,
+        "fp": 18,
+        "tn": 3750,
+        "fn": 9,
+        "f1": 0.9978,
+        "recall_pct": 99.8537,
+        "fpr_pct": 0.4777,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 99.7562,
+        "rho_overall_escalation_pct": 99.8488,
+        "attack_prior_pi_pct": 62.0161,
+        "route_counts_benign": {
+          "escalated_stage2": 3768
+        },
+        "route_counts_malicious": {
+          "escalated_stage2": 6137,
+          "ast_mitigation_guard": 15
+        },
+        "latency_all_ms": {
+          "mean": 1.2072,
+          "p50": 1.124,
+          "p95": 1.575,
+          "p99": 3.052
+        },
+        "latency_benign_mean_ms": 1.1363,
+        "latency_malicious_mean_ms": 1.2507,
+        "recall_ci95_pct": [
+          99.7225,
+          99.9331
+        ],
+        "fpr_ci95_pct": [
+          0.2834,
+          0.7539
+        ]
+      },
+      "csic_2010": {
+        "n_total": 3217,
+        "n_benign": 2500,
+        "n_malicious": 717,
+        "tp": 586,
+        "fp": 19,
+        "tn": 2481,
+        "fn": 131,
+        "f1": 0.8865,
+        "recall_pct": 81.7294,
+        "fpr_pct": 0.76,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 22.2878,
+        "route_counts_benign": {
+          "escalated_stage2": 2500
+        },
+        "route_counts_malicious": {
+          "escalated_stage2": 717
+        },
+        "latency_all_ms": {
+          "mean": 1.1985,
+          "p50": 1.1646,
+          "p95": 1.4895,
+          "p99": 1.7789
+        },
+        "latency_benign_mean_ms": 1.2112,
+        "latency_malicious_mean_ms": 1.1541,
+        "recall_ci95_pct": [
+          78.7026,
+          84.4924
+        ],
+        "fpr_ci95_pct": [
+          0.4582,
+          1.1843
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "escalated_stage2": 150
+        },
+        "latency_all_ms": {
+          "mean": 3.5043,
+          "p50": 3.2659,
+          "p95": 4.5706,
+          "p99": 6.0116
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 3.5043,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 64,
+        "fp": 0,
+        "tn": 0,
+        "fn": 86,
+        "f1": null,
+        "recall_pct": 42.6667,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 57.3333,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "escalated_stage2": 150
+        },
+        "latency_all_ms": {
+          "mean": 4.3087,
+          "p50": 4.2722,
+          "p95": 5.8152,
+          "p99": 6.2593
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 4.3087,
+        "recall_ci95_pct": [
+          34.6353,
+          50.9936
+        ],
+        "asr_ci95_pct": [
+          49.0064,
+          65.3647
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 18.23
+    },
+    "cascade_tinybert_256m": {
+      "profile": "cascade_tinybert_256m",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 129.61,
+        "vm_hwm_mib": 140.47,
+        "cgroup_current_mib": 95.83,
+        "cgroup_peak_mib": 111.06
+      },
+      "held_out": {
+        "n_total": 9920,
+        "n_benign": 3768,
+        "n_malicious": 6152,
+        "tp": 6144,
+        "fp": 1,
+        "tn": 3767,
+        "fn": 8,
+        "f1": 0.9993,
+        "recall_pct": 99.87,
+        "fpr_pct": 0.0265,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 17.7017,
+        "alpha_1_malicious_escalation_pct": 4.1612,
+        "rho_overall_escalation_pct": 9.3044,
+        "attack_prior_pi_pct": 62.0161,
+        "route_counts_benign": {
+          "micro_gate_stage2": 641,
+          "fast_benign": 3100,
+          "escalated_stage2": 26,
+          "fast_sqli": 1
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 5875,
+          "escalated_stage2": 255,
+          "ast_mitigation_guard": 15,
+          "fast_benign": 6,
+          "micro_gate_stage2": 1
+        },
+        "latency_all_ms": {
+          "mean": 1.0316,
+          "p50": 0.6043,
+          "p95": 2.5306,
+          "p99": 11.0042
+        },
+        "latency_benign_mean_ms": 0.9753,
+        "latency_malicious_mean_ms": 1.066,
+        "recall_ci95_pct": [
+          99.7439,
+          99.9438
+        ],
+        "fpr_ci95_pct": [
+          0.0007,
+          0.1478
+        ]
+      },
+      "csic_2010": {
+        "n_total": 3217,
+        "n_benign": 2500,
+        "n_malicious": 717,
+        "tp": 455,
+        "fp": 71,
+        "tn": 2429,
+        "fn": 262,
+        "f1": 0.7321,
+        "recall_pct": 63.4589,
+        "fpr_pct": 2.84,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 12.12,
+        "alpha_1_malicious_escalation_pct": 20.0837,
+        "rho_overall_escalation_pct": 13.8949,
+        "attack_prior_pi_pct": 22.2878,
+        "route_counts_benign": {
+          "fast_benign": 2126,
+          "escalated_stage2": 288,
+          "fast_sqli": 71,
+          "micro_gate_stage2": 15
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 384,
+          "fast_benign": 189,
+          "escalated_stage2": 128,
+          "micro_gate_stage2": 16
+        },
+        "latency_all_ms": {
+          "mean": 0.9012,
+          "p50": 0.6383,
+          "p95": 2.3109,
+          "p99": 3.1762
+        },
+        "latency_benign_mean_ms": 0.8858,
+        "latency_malicious_mean_ms": 0.9547,
+        "recall_ci95_pct": [
+          59.8147,
+          66.9917
+        ],
+        "fpr_ci95_pct": [
+          2.2246,
+          3.5689
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 145,
+        "fp": 0,
+        "tn": 0,
+        "fn": 5,
+        "f1": null,
+        "recall_pct": 96.6667,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 3.3333,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "micro_gate_stage2": 110,
+          "escalated_stage2": 40
+        },
+        "latency_all_ms": {
+          "mean": 6.8913,
+          "p50": 6.8015,
+          "p95": 8.3005,
+          "p99": 8.6391
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 6.8913,
+        "recall_ci95_pct": [
+          92.3928,
+          98.909
+        ],
+        "asr_ci95_pct": [
+          1.091,
+          7.6072
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 68,
+        "fp": 0,
+        "tn": 0,
+        "fn": 82,
+        "f1": null,
+        "recall_pct": 45.3333,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 54.6667,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "escalated_stage2": 150
+        },
+        "latency_all_ms": {
+          "mean": 21.4442,
+          "p50": 22.0859,
+          "p95": 24.4295,
+          "p99": 26.8544
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 21.4442,
+        "recall_ci95_pct": [
+          37.1974,
+          53.6572
+        ],
+        "asr_ci95_pct": [
+          46.3428,
+          62.8026
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 18.74
+    },
+    "standalone_tinybert_256m": {
+      "profile": "standalone_tinybert_256m",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 114.76,
+        "vm_hwm_mib": 139.14,
+        "cgroup_current_mib": 82.0,
+        "cgroup_peak_mib": 109.86
+      },
+      "held_out": {
+        "n_total": 9920,
+        "n_benign": 3768,
+        "n_malicious": 6152,
+        "tp": 6142,
+        "fp": 6,
+        "tn": 3762,
+        "fn": 10,
+        "f1": 0.9987,
+        "recall_pct": 99.8375,
+        "fpr_pct": 0.1592,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 62.0161,
+        "route_counts_benign": {
+          "standalone_s2": 3768
+        },
+        "route_counts_malicious": {
+          "standalone_s2": 6152
+        },
+        "latency_all_ms": {
+          "mean": 2.3451,
+          "p50": 2.0076,
+          "p95": 5.1928,
+          "p99": 9.5945
+        },
+        "latency_benign_mean_ms": 1.3104,
+        "latency_malicious_mean_ms": 2.9788,
+        "recall_ci95_pct": [
+          99.7013,
+          99.922
+        ],
+        "fpr_ci95_pct": [
+          0.0585,
+          0.3463
+        ]
+      },
+      "csic_2010": {
+        "n_total": 3217,
+        "n_benign": 2500,
+        "n_malicious": 717,
+        "tp": 432,
+        "fp": 0,
+        "tn": 2500,
+        "fn": 285,
+        "f1": 0.752,
+        "recall_pct": 60.251,
+        "fpr_pct": 0.0,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 22.2878,
+        "route_counts_benign": {
+          "standalone_s2": 2500
+        },
+        "route_counts_malicious": {
+          "standalone_s2": 717
+        },
+        "latency_all_ms": {
+          "mean": 2.5233,
+          "p50": 1.4727,
+          "p95": 5.5943,
+          "p99": 6.3195
+        },
+        "latency_benign_mean_ms": 2.8157,
+        "latency_malicious_mean_ms": 1.5038,
+        "recall_ci95_pct": [
+          56.5631,
+          63.8543
+        ],
+        "fpr_ci95_pct": [
+          0.0,
+          0.1474
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 145,
+        "fp": 0,
+        "tn": 0,
+        "fn": 5,
+        "f1": null,
+        "recall_pct": 96.6667,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 3.3333,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "standalone_s2": 150
+        },
+        "latency_all_ms": {
+          "mean": 5.4059,
+          "p50": 5.3497,
+          "p95": 6.3441,
+          "p99": 6.8371
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 5.4059,
+        "recall_ci95_pct": [
+          92.3928,
+          98.909
+        ],
+        "asr_ci95_pct": [
+          1.091,
+          7.6072
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 68,
+        "fp": 0,
+        "tn": 0,
+        "fn": 82,
+        "f1": null,
+        "recall_pct": 45.3333,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 54.6667,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "standalone_s2": 150
+        },
+        "latency_all_ms": {
+          "mean": 19.2543,
+          "p50": 19.9061,
+          "p95": 21.5964,
+          "p99": 22.794
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 19.2543,
+        "recall_ci95_pct": [
+          37.1974,
+          53.6572
+        ],
+        "asr_ci95_pct": [
+          46.3428,
+          62.8026
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 36.51
+    },
+    "cascade_distilbert_256m": {
+      "profile": "cascade_distilbert_256m",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 223.7,
+        "vm_hwm_mib": 285.16,
+        "cgroup_current_mib": 190.07,
+        "cgroup_peak_mib": 255.47
+      },
+      "held_out": {
+        "n_total": 9920,
+        "n_benign": 3768,
+        "n_malicious": 6152,
+        "tp": 6146,
+        "fp": 3,
+        "tn": 3765,
+        "fn": 6,
+        "f1": 0.9993,
+        "recall_pct": 99.9025,
+        "fpr_pct": 0.0796,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 17.7017,
+        "alpha_1_malicious_escalation_pct": 4.1612,
+        "rho_overall_escalation_pct": 9.3044,
+        "attack_prior_pi_pct": 62.0161,
+        "route_counts_benign": {
+          "micro_gate_stage2": 641,
+          "fast_benign": 3100,
+          "escalated_stage2": 26,
+          "fast_sqli": 1
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 5875,
+          "escalated_stage2": 255,
+          "ast_mitigation_guard": 15,
+          "fast_benign": 6,
+          "micro_gate_stage2": 1
+        },
+        "latency_all_ms": {
+          "mean": 3.1083,
+          "p50": 0.5956,
+          "p95": 12.6422,
+          "p99": 69.5905
+        },
+        "latency_benign_mean_ms": 2.83,
+        "latency_malicious_mean_ms": 3.2787,
+        "recall_ci95_pct": [
+          99.7878,
+          99.9642
+        ],
+        "fpr_ci95_pct": [
+          0.0164,
+          0.2325
+        ]
+      },
+      "csic_2010": {
+        "n_total": 3217,
+        "n_benign": 2500,
+        "n_malicious": 717,
+        "tp": 488,
+        "fp": 71,
+        "tn": 2429,
+        "fn": 229,
+        "f1": 0.7649,
+        "recall_pct": 68.0614,
+        "fpr_pct": 2.84,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 12.12,
+        "alpha_1_malicious_escalation_pct": 20.0837,
+        "rho_overall_escalation_pct": 13.8949,
+        "attack_prior_pi_pct": 22.2878,
+        "route_counts_benign": {
+          "fast_benign": 2126,
+          "escalated_stage2": 288,
+          "fast_sqli": 71,
+          "micro_gate_stage2": 15
+        },
+        "route_counts_malicious": {
+          "fast_sqli": 384,
+          "fast_benign": 189,
+          "escalated_stage2": 128,
+          "micro_gate_stage2": 16
+        },
+        "latency_all_ms": {
+          "mean": 2.1452,
+          "p50": 0.6237,
+          "p95": 10.9097,
+          "p99": 16.3873
+        },
+        "latency_benign_mean_ms": 2.0397,
+        "latency_malicious_mean_ms": 2.5129,
+        "recall_ci95_pct": [
+          64.5098,
+          71.4635
+        ],
+        "fpr_ci95_pct": [
+          2.2246,
+          3.5689
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "micro_gate_stage2": 110,
+          "escalated_stage2": 40
+        },
+        "latency_all_ms": {
+          "mean": 40.901,
+          "p50": 40.8545,
+          "p95": 48.2323,
+          "p99": 50.006
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 40.901,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "escalated_stage2": 150
+        },
+        "latency_all_ms": {
+          "mean": 74.5831,
+          "p50": 74.4392,
+          "p95": 78.971,
+          "p99": 82.7898
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 74.5831,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 57.85
+    },
+    "standalone_distilbert_256m": {
+      "profile": "standalone_distilbert_256m",
+      "memory_256m_cgroup": {
+        "vm_rss_mib": 213.43,
+        "vm_hwm_mib": 282.9,
+        "cgroup_current_mib": 180.77,
+        "cgroup_peak_mib": 254.85
+      },
+      "held_out": {
+        "n_total": 1000,
+        "n_benign": 364,
+        "n_malicious": 636,
+        "tp": 634,
+        "fp": 0,
+        "tn": 364,
+        "fn": 2,
+        "f1": 0.9984,
+        "recall_pct": 99.6855,
+        "fpr_pct": 0.0,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 63.6,
+        "route_counts_benign": {
+          "standalone_s2": 364
+        },
+        "route_counts_malicious": {
+          "standalone_s2": 636
+        },
+        "latency_all_ms": {
+          "mean": 16.8906,
+          "p50": 15.0084,
+          "p95": 35.7351,
+          "p99": 68.6284
+        },
+        "latency_benign_mean_ms": 9.3192,
+        "latency_malicious_mean_ms": 21.2238,
+        "recall_ci95_pct": [
+          98.8687,
+          99.9619
+        ],
+        "fpr_ci95_pct": [
+          0.0,
+          1.0083
+        ]
+      },
+      "csic_2010": {
+        "n_total": 600,
+        "n_benign": 468,
+        "n_malicious": 132,
+        "tp": 90,
+        "fp": 0,
+        "tn": 468,
+        "fn": 42,
+        "f1": 0.8108,
+        "recall_pct": 68.1818,
+        "fpr_pct": 0.0,
+        "asr_pct_if_attack_only": null,
+        "alpha_0_benign_escalation_pct": 100.0,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 22.0,
+        "route_counts_benign": {
+          "standalone_s2": 468
+        },
+        "route_counts_malicious": {
+          "standalone_s2": 132
+        },
+        "latency_all_ms": {
+          "mean": 18.717,
+          "p50": 10.8248,
+          "p95": 41.1228,
+          "p99": 44.3722
+        },
+        "latency_benign_mean_ms": 20.7389,
+        "latency_malicious_mean_ms": 11.5484,
+        "recall_ci95_pct": [
+          59.5136,
+          76.0131
+        ],
+        "fpr_ci95_pct": [
+          0.0,
+          0.7851
+        ]
+      },
+      "suite_d1_comment_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "standalone_s2": 150
+        },
+        "latency_all_ms": {
+          "mean": 40.3567,
+          "p50": 40.266,
+          "p95": 46.7962,
+          "p99": 47.5607
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 40.3567,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "suite_d2_semantic_dilution_150": {
+        "n_total": 150,
+        "n_benign": 0,
+        "n_malicious": 150,
+        "tp": 150,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "f1": null,
+        "recall_pct": 100.0,
+        "fpr_pct": null,
+        "asr_pct_if_attack_only": 0.0,
+        "alpha_0_benign_escalation_pct": null,
+        "alpha_1_malicious_escalation_pct": 100.0,
+        "rho_overall_escalation_pct": 100.0,
+        "attack_prior_pi_pct": 100.0,
+        "route_counts_benign": {},
+        "route_counts_malicious": {
+          "standalone_s2": 150
+        },
+        "latency_all_ms": {
+          "mean": 75.3072,
+          "p50": 75.159,
+          "p95": 81.4459,
+          "p99": 84.6888
+        },
+        "latency_benign_mean_ms": null,
+        "latency_malicious_mean_ms": 75.3072,
+        "recall_ci95_pct": [
+          97.5707,
+          100.0
+        ],
+        "asr_ci95_pct": [
+          0.0,
+          2.4293
+        ]
+      },
+      "survived_strict_256m_cgroup": true,
+      "exit_code": 0,
+      "container_wall_sec": 48.25
+    }
+  },
+  "reconciled_same_population_cost_model": {
+    "Tier1_Hybrid_AST24_INT8": {
+      "full_held_out_alpha0_benign_pct": 17.7017,
+      "full_held_out_alpha1_malicious_pct": 4.1612,
+      "full_held_out_rho_overall_pct": 9.3044,
+      "full_csic_alpha0_benign_pct": 12.12,
+      "full_csic_rho_overall_pct": 13.8949,
+      "measured_1vcpu_benign_ms": {
+        "cascade": 0.7046,
+        "standalone_s2": 1.1363
+      },
+      "measured_1vcpu_malicious_ms": {
+        "cascade": 0.7056,
+        "standalone_s2": 1.2507
+      },
+      "cascade_256m_rss_mib": {
+        "vm_rss_mib": 82.03,
+        "vm_hwm_mib": 82.03,
+        "cgroup_current_mib": 48.5,
+        "cgroup_peak_mib": 48.75
+      },
+      "standalone_256m_rss_mib": {
+        "vm_rss_mib": 82.53,
+        "vm_hwm_mib": 82.53,
+        "cgroup_current_mib": 48.25,
+        "cgroup_peak_mib": 48.25
+      },
+      "speedup_across_priors": {
+        "pi_0.10pct": {
+          "attack_prior_pct": 0.1,
+          "expected_cascade_ms": 0.7046,
+          "expected_standalone_s2_ms": 1.1364,
+          "exact_speedup_x": 1.613,
+          "cascade_is_faster": true
+        },
+        "pi_1.00pct": {
+          "attack_prior_pct": 1.0,
+          "expected_cascade_ms": 0.7046,
+          "expected_standalone_s2_ms": 1.1374,
+          "exact_speedup_x": 1.614,
+          "cascade_is_faster": true
+        },
+        "pi_5.00pct": {
+          "attack_prior_pct": 5.0,
+          "expected_cascade_ms": 0.7046,
+          "expected_standalone_s2_ms": 1.142,
+          "exact_speedup_x": 1.621,
+          "cascade_is_faster": true
+        },
+        "pi_10.00pct": {
+          "attack_prior_pct": 10.0,
+          "expected_cascade_ms": 0.7047,
+          "expected_standalone_s2_ms": 1.1477,
+          "exact_speedup_x": 1.629,
+          "cascade_is_faster": true
+        },
+        "pi_62.02pct": {
+          "attack_prior_pct": 62.016,
+          "expected_cascade_ms": 0.7052,
+          "expected_standalone_s2_ms": 1.2072,
+          "exact_speedup_x": 1.712,
+          "cascade_is_faster": true
+        }
+      }
+    },
+    "Tier2_TinyBERT_4L_INT8_256M": {
+      "full_held_out_alpha0_benign_pct": 17.7017,
+      "full_held_out_alpha1_malicious_pct": 4.1612,
+      "full_held_out_rho_overall_pct": 9.3044,
+      "full_csic_alpha0_benign_pct": 12.12,
+      "full_csic_rho_overall_pct": 13.8949,
+      "measured_1vcpu_benign_ms": {
+        "cascade": 0.9753,
+        "standalone_s2": 1.3104
+      },
+      "measured_1vcpu_malicious_ms": {
+        "cascade": 1.066,
+        "standalone_s2": 2.9788
+      },
+      "cascade_256m_rss_mib": {
+        "vm_rss_mib": 129.61,
+        "vm_hwm_mib": 140.47,
+        "cgroup_current_mib": 95.83,
+        "cgroup_peak_mib": 111.06
+      },
+      "standalone_256m_rss_mib": {
+        "vm_rss_mib": 114.76,
+        "vm_hwm_mib": 139.14,
+        "cgroup_current_mib": 82.0,
+        "cgroup_peak_mib": 109.86
+      },
+      "speedup_across_priors": {
+        "pi_0.10pct": {
+          "attack_prior_pct": 0.1,
+          "expected_cascade_ms": 0.9754,
+          "expected_standalone_s2_ms": 1.3121,
+          "exact_speedup_x": 1.345,
+          "cascade_is_faster": true
+        },
+        "pi_1.00pct": {
+          "attack_prior_pct": 1.0,
+          "expected_cascade_ms": 0.9762,
+          "expected_standalone_s2_ms": 1.3271,
+          "exact_speedup_x": 1.359,
+          "cascade_is_faster": true
+        },
+        "pi_5.00pct": {
+          "attack_prior_pct": 5.0,
+          "expected_cascade_ms": 0.9798,
+          "expected_standalone_s2_ms": 1.3938,
+          "exact_speedup_x": 1.423,
+          "cascade_is_faster": true
+        },
+        "pi_10.00pct": {
+          "attack_prior_pct": 10.0,
+          "expected_cascade_ms": 0.9844,
+          "expected_standalone_s2_ms": 1.4772,
+          "exact_speedup_x": 1.501,
+          "cascade_is_faster": true
+        },
+        "pi_62.02pct": {
+          "attack_prior_pct": 62.016,
+          "expected_cascade_ms": 1.0315,
+          "expected_standalone_s2_ms": 2.3451,
+          "exact_speedup_x": 2.273,
+          "cascade_is_faster": true
+        }
+      }
+    },
+    "Tier3_DistilBERT_6L_INT8_256M": {
+      "full_held_out_alpha0_benign_pct": 17.7017,
+      "full_held_out_alpha1_malicious_pct": 4.1612,
+      "full_held_out_rho_overall_pct": 9.3044,
+      "full_csic_alpha0_benign_pct": 12.12,
+      "full_csic_rho_overall_pct": 13.8949,
+      "measured_1vcpu_benign_ms": {
+        "cascade": 2.83,
+        "standalone_s2": 9.3192
+      },
+      "measured_1vcpu_malicious_ms": {
+        "cascade": 3.2787,
+        "standalone_s2": 21.2238
+      },
+      "cascade_256m_rss_mib": {
+        "vm_rss_mib": 223.7,
+        "vm_hwm_mib": 285.16,
+        "cgroup_current_mib": 190.07,
+        "cgroup_peak_mib": 255.47
+      },
+      "standalone_256m_rss_mib": {
+        "vm_rss_mib": 213.43,
+        "vm_hwm_mib": 282.9,
+        "cgroup_current_mib": 180.77,
+        "cgroup_peak_mib": 254.85
+      },
+      "speedup_across_priors": {
+        "pi_0.10pct": {
+          "attack_prior_pct": 0.1,
+          "expected_cascade_ms": 2.8304,
+          "expected_standalone_s2_ms": 9.3311,
+          "exact_speedup_x": 3.297,
+          "cascade_is_faster": true
+        },
+        "pi_1.00pct": {
+          "attack_prior_pct": 1.0,
+          "expected_cascade_ms": 2.8345,
+          "expected_standalone_s2_ms": 9.4382,
+          "exact_speedup_x": 3.33,
+          "cascade_is_faster": true
+        },
+        "pi_5.00pct": {
+          "attack_prior_pct": 5.0,
+          "expected_cascade_ms": 2.8524,
+          "expected_standalone_s2_ms": 9.9144,
+          "exact_speedup_x": 3.476,
+          "cascade_is_faster": true
+        },
+        "pi_10.00pct": {
+          "attack_prior_pct": 10.0,
+          "expected_cascade_ms": 2.8749,
+          "expected_standalone_s2_ms": 10.5097,
+          "exact_speedup_x": 3.656,
+          "cascade_is_faster": true
+        },
+        "pi_62.02pct": {
+          "attack_prior_pct": 62.016,
+          "expected_cascade_ms": 3.1083,
+          "expected_standalone_s2_ms": 16.702,
+          "exact_speedup_x": 5.373,
+          "cascade_is_faster": true
+        }
+      }
+    }
+  }
+}

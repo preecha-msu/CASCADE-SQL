@@ -1,0 +1,186 @@
+{
+  "step": "STEP_1_FORENSIC_DIFF_V4_VS_V5",
+  "v4_pdf_size_kb": 1043.8,
+  "v5_pdf_size_kb": 745.0,
+  "char_deficit_in_v5": 14175,
+  "v4_macro_count": 116,
+  "v4_macro_sample": [
+    "VFourAdaptiveHotFlipPostASRPct",
+    "VFourAdvTrainAsrPct",
+    "VFourCRSPLOneMeanMs",
+    "VFourCRSPLTwoMeanMs",
+    "VFourCRSSpeedRange",
+    "VFourCSICFOne",
+    "VFourCSICFPRPct",
+    "VFourCSICRecallPct",
+    "VFourCascadeECE",
+    "VFourCascadeEqACE",
+    "VFourCleanCeilingFOne",
+    "VFourColdReductionPct",
+    "VFourCostDistilBertUSD",
+    "VFourCostStridedUSD",
+    "VFourCostTfIntEightUSD",
+    "VFourCostTinyBertUSD",
+    "VFourCpuModel",
+    "VFourCrossSourceAUROC",
+    "VFourDistilBertFOne",
+    "VFourDistilBertMeanMs",
+    "VFourDistilBertSpeedup",
+    "VFourEagerColdMs",
+    "VFourEscalationPct",
+    "VFourFiveSeedFOne",
+    "VFourFullProcColdMs"
+  ],
+  "v4_manuscript_blueprint": {
+    "documentclass": "\\documentclass[preprint,12pt]{elsarticle}",
+    "total_chars": 47069,
+    "total_lines": 304,
+    "author_and_affiliation": "\\author[msu]{Preecha Noiumkar\\corref{cor1}}\n\\ead{preecha.n@msu.ac.th}\n\\cortext[cor1]{Corresponding author.}\n\\affiliation[msu]{\n  organization={Research Center of Information Technology for the Future, Department of Information Technology, Faculty of Informatics, Mahasarakham University},\n  city={Maha Sarakham},\n  postcode={44150},\n  country={Thailand}\n}",
+    "equations_count": 1,
+    "unique_citations_count": 37,
+    "embedded_tables_and_inputs": [
+      "glyphtounicode",
+      "metrics_v4_macros.tex",
+      "05_results_and_paper/manuscript/metrics_v4_macros.tex",
+      "tables_latex_v4/#1",
+      "../tables_latex_v4/#1",
+      "05_results_and_paper/tables_latex_v4/#1",
+      "tab0_v4_related_work.tex",
+      "alg1_v4_routing.tex",
+      "tab1_v4_dataset_provenance.tex",
+      "tab2_v4_reconciled_sota_and_finops.tex",
+      "tab3_v4_external_ood_and_lofo.tex",
+      "tab5_v4_seeds_calibration_failmodes.tex",
+      "tab11_v4_cross_dialect_imbalance_and_5fold.tex",
+      "tab4_v4_adaptive_whitebox_advtrain.tex",
+      "tab6_v4_padding_and_dos.tex",
+      "tab7_v4_live_http_concurrency.tex",
+      "tab8_v4_latency_and_coldstart_breakdown.tex",
+      "tab9_v4_ablation_and_quantization.tex",
+      "tab10_v4_shap_ast_attributions.tex",
+      "tab12_v4_docker_cloudrun_and_mitigations.tex"
+    ],
+    "embedded_figures": [
+      "figures_pdf_v4/#2",
+      "../figures_pdf_v4/#2",
+      "05_results_and_paper/figures_pdf_v4/#2",
+      "fig1_v4_clean_architecture.pdf",
+      "fig3_v4_pareto_and_finops.pdf",
+      "fig5_v4_calibration_and_adaptive_b1000.pdf",
+      "fig2_v4_latency_and_coldstart.pdf",
+      "fig7_v4_shap_and_dos_resilience.pdf",
+      "fig8_v4_cv_and_threshold_heatmap.pdf",
+      "fig4_v4_prefix_padding_scaling.pdf",
+      "fig6_v4_live_http_concurrency.pdf",
+      "fig9_v4_ood_lofo_and_mitigations.pdf",
+      "fig10_v4_docker_multidb_crs_and_cloudrun.pdf"
+    ],
+    "section_char_breakdown": [
+      {
+        "heading": "\\section{Introduction}",
+        "chars": 6150
+      },
+      {
+        "heading": "\\section{Related Work}",
+        "chars": 205
+      },
+      {
+        "heading": "\\subsection{Rule-Based WAFs, Lexical Analyzers, and AST Parsers}",
+        "chars": 815
+      },
+      {
+        "heading": "\\subsection{Neural Detectors, Cascaded Inference, and Security ML Pitfalls}",
+        "chars": 1218
+      },
+      {
+        "heading": "\\section{Threat Model, Deployment Scope, and Architecture}",
+        "chars": 20
+      },
+      {
+        "heading": "\\subsection{Deployment Scope and Multi-Layer Parameter Normalization}",
+        "chars": 843
+      },
+      {
+        "heading": "\\subsection{Attacker Capabilities}",
+        "chars": 1062
+      },
+      {
+        "heading": "\\subsection{Bounded Strided Cascade and Fast-Allow Mitigation Mechanics}",
+        "chars": 1741
+      },
+      {
+        "heading": "\\section{Dataset Provenance, Cross-Source Controls, and Setup}",
+        "chars": 1840
+      },
+      {
+        "heading": "\\section{Empirical Results and Analysis}",
+        "chars": 22
+      },
+      {
+        "heading": "\\subsection{Fair Baseline Comparison, ORT Optimization Audit, and Cloud FinOps}",
+        "chars": 3554
+      },
+      {
+        "heading": "\\subsection{Cross-Source Shortcut Control, HTTP CSIC 2010, External OOD, and Error Taxonomy}",
+        "chars": 3306
+      },
+      {
+        "heading": "\\subsection{Class Imbalance ($100{:}",
+        "chars": 2515
+      },
+      {
+        "heading": "\\subsection{High-Budget ($N=500, B=1{,}",
+        "chars": 4547
+      },
+      {
+        "heading": "\\subsection{Reconciled Strided Ablation, Prefix-Padding Parity, Memory RSS, and Multi-Worker Scaling}",
+        "chars": 3918
+      },
+      {
+        "heading": "\\section{Limitations}",
+        "chars": 2258
+      },
+      {
+        "heading": "\\subsection{Production Containerization, Multi-DBMS Execution, and Live Google Cloud Run Validation}",
+        "chars": 4170
+      },
+      {
+        "heading": "\\section{Conclusion}",
+        "chars": 857
+      },
+      {
+        "heading": "\\section*{Responsible Disclosure and Ethics Statement}",
+        "chars": 409
+      },
+      {
+        "heading": "\\section*{Data and Code Availability}",
+        "chars": 528
+      },
+      {
+        "heading": "\\section*{CRediT Authorship Contribution Statement}",
+        "chars": 246
+      },
+      {
+        "heading": "\\section*{Declaration of Competing Interest}",
+        "chars": 329
+      },
+      {
+        "heading": "\\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}",
+        "chars": 409
+      },
+      {
+        "heading": "\\section*{Funding and Acknowledgments}",
+        "chars": 333
+      }
+    ]
+  },
+  "v5_current_short_state": {
+    "documentclass": "\\documentclass[final,5p,twocolumn]{elsarticle}",
+    "total_chars": 32894,
+    "equations_count": 1,
+    "unique_citations_count": 37,
+    "embedded_tables_count": 14,
+    "embedded_figures_count": 10
+  },
+  "v4_zip_untouched_sha16": "88a6216688b09d50"
+}

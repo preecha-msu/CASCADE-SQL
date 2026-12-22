@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{External blind evaluation comparing pre-frozen locked models, broadened-cue semantic cascade, C \texttt{libinjection}, and official containerized OWASP CRS~v4 across upstream \texttt{sqlmap} XML ($N{=}260$), OWASP CRS-942 ($N{=}40$), author-independent external benign parameters ($N{=}1{,}000$, $0\%$ train/val overlap), and live PostgreSQL~17 stress benign parameters ($N{=}600$), followed by $36$ live \texttt{sqlmap} CLI exploitation campaigns ($4$ standardized app archetypes $\times 3$ tamper seeds).}
+\label{tab:blind_and_sqlmap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Detector / Evaluation Tier} & \textbf{\texttt{sqlmap} XML ($N{=}260$)} & \textbf{CRS-942 ($N{=}40$)} & \textbf{Combined Rec.\ [95\% CI]} & \textbf{Author-Indep.\ FPR ($N{=}1{,}000$)} & \textbf{Author-Indep.\ $\boldsymbol{F_1}$} & \textbf{PG17 Stress FPR ($N{=}600$)} & \textbf{PG17 Stress $\boldsymbol{F_1}$} \\
+\midrule
+Locked CASCADE-SQL-Lite (Pre-Frozen SHA) & 75.00\% & 5.00\% & 65.67\% [59.99, 71.03] & \textbf{0.00\%} [0.00, 0.37] & 0.7928 & \textbf{0.00\%} & 0.7928 \\
+Locked Stage-1 $\to$ DistilBERT-6L (256M, Pre-Frozen Cue) & 78.46\% & 27.50\% & 71.67\% [66.20, 76.70] & 0.30\% [0.06, 0.87] & 0.8301 & \textbf{0.00\%} & 0.8350 \\
+\textbf{CASCADE-SQL-Semantic (256M, Broadened HTTP Cue)$^\S$} & 93.46\% & 30.00\% & 85.00\% [80.45, 88.84] & 0.90\% [0.41, 1.70] & \textbf{0.9043} & \textbf{0.00\%} & 0.9189 \\
+Standalone DistilBERT-6L INT8 (No Stage-1 Filter) & \textbf{100.00\%} & \textbf{62.50\%} & \textbf{95.00\%} [91.89, 97.17] & 5.30\% [3.99, 6.88] & 0.8934 & 53.67\% & 0.6284 \\
+Upstream C \texttt{libinjection} (4-Layer Decoded) & 66.54\% & 15.00\% & 59.67\% [53.88, 65.26] & 10.20\% [8.39, 12.24] & 0.6162 & \textbf{0.00\%} & 0.7474 \\
+Official OWASP ModSecurity CRS~v4 (Docker PL1) & 97.69\% & 30.00\% & 88.67\% [84.52, 92.02] & 10.40\% [8.58, 12.46] & 0.7940 & 1.67\% & \textbf{0.9236} \\
+Official OWASP ModSecurity CRS~v4 (Docker PL2) & 97.69\% & 30.00\% & 88.67\% [84.52, 92.02] & 11.30\% [9.40, 13.43] & 0.7835 & 1.83\% & 0.9220 \\
+\midrule
+\multicolumn{8}{l}{\textit{\textbf{Live End-to-End \texttt{sqlmap} CLI Exploitation Campaigns ($4$ Standardized App Archetypes $\times 3$ Tamper Seeds $= 12$ Live Runs / Defense Tier)}}} \\
+Unprotected Web Applications (DVWA, JuiceShop, bWAPP, Numeric) & \multicolumn{2}{c}{Total Vault Breaches: \textbf{12 / 12} (0.0\% defended)} & \multicolumn{2}{c}{Quoted Endpoints: 9/9 breached} & \multicolumn{2}{c}{Unquoted Integer: 3/3 breached} & 376 probes / 0 blocked \\
+CASCADE-SQL-Lite Inline WAF (256\,MiB Profile) & \multicolumn{2}{c}{Total Vault Breaches: \textbf{1 / 12} (91.7\% [61.5, 99.8]\%)} & \multicolumn{2}{c}{Quoted Endpoints: \textbf{0/9 breached}} & \multicolumn{2}{c}{Unquoted Integer: 1/3 breached} & 1,356 probes / 1,085 HTTP 403 \\
+\textbf{CASCADE-SQL-Semantic Inline WAF (256\,MiB Profile)} & \multicolumn{2}{c}{\textbf{Total Vault Breaches: 0 / 12 (100.0\% [73.5, 100.0]\%)}} & \multicolumn{2}{c}{\textbf{Quoted Endpoints: 0/9 breached}} & \multicolumn{2}{c}{\textbf{Unquoted Integer: 0/3 breached}} & \textbf{1,560 probes / 1,493 HTTP 403} \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^\S$Post-diagnosis ablation expanding the pre-frozen scalar HTTP boundary cue to include \texttt{)}/operator closures; ONNX weights and thresholds remain untouched.}
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,19 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Full-row cross-source OOD benchmarks, live four-tier PostgreSQL~17 production stack telemetry (16 workers), and privacy-preserving shadow-mode replay evaluation ($N{=}5{,}000$ requests at $\pi{=}1.0\%$, zero raw PII persisted).}
+\label{tab:ood_and_shadow}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccl}
+\toprule
+\textbf{Evaluation Scope} & \textbf{Dataset / Operational Regime} & \textbf{$N$} & \textbf{Recall [95\% CI]} & \textbf{FPR [95\% CI]} & \textbf{$\boldsymbol{F_1}$} & \textbf{Latency ($p_{50}$ / $p_{99}$)} & \textbf{Key Diagnostic / Operational Note} \\
+\midrule
+Source-Disjoint OOD & Unseen Spider/WikiSQL + PayloadsAllTheThings & 3,775 & 94.84\% [93.04, 96.29] & 0.67\% [0.41, 1.03] & 0.9608 & 0.71 / 3.48\,ms & $24.1\times$ lower FPR than char $n$-gram LR \\
+Imbalanced $100:1$ & Empirical Low-Prior Held-Out Split (P2 Tiered) & 3,737 & 89.19\% [74.58, 96.97] & 0.05\% [0.01, 0.20] & 0.9296 & 0.70 / 3.39\,ms & 100.0\% empirical hard-block precision \\
+6-Channel HTTP/ORM & Structured HTTP Query/Form/JSON + ORM/CTE & 1,200 & 100.00\% [99.23, 100.0] & 0.00\% [0.00, 0.51] & 1.0000 & 0.07 / 3.31\,ms & Eliminates raw URL/JSON scalar FPs \\
+4-Tier Live PG17 WAF & Reverse Proxy $\to$ WAF $\to$ App $\to$ \texttt{postgres:17} & 1,200 & 100.00\% (180/180) & 0.00\% (0/1,020) & 1.0000 & 0.07 / 3.31\,ms & 267.3~RPS E2E; $+9.14$\,MiB RSS delta \\
+\textbf{Zero-PII Shadow Trial} & \texttt{shadow\_mode\_privacy\_collector.py} ($\pi{=}1\%$) & \textbf{5,000} & 20.00\% (narrow cue)$^*$ & \textbf{0.00\%} [0.00, 0.07] & --- & \textbf{0.0071 / 0.0368\,ms} & \textbf{0/1,000 PII tokens leaked (HMAC+whitelist)} \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize $^*$Shadow collector default scalar pre-filter prioritizes zero friction ($0.00\%$ FPR, $0.72\%$ Stage-2 escalation) on unquoted raw query strings, detecting $20.0\%$ ($10/50$) of raw PayloadsAllTheThings vectors without quote-breakout prefixes; enabling broadened HTTP cues raises attack recall to $85.0$--$93.5\%$ at $0.90\%$ external FPR (Table~\ref{tab:blind_and_sqlmap}).}
+\end{tabular}%
+}
+\end{table*}

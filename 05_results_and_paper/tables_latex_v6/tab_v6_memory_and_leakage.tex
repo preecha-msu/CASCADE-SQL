@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Unified eight-scope memory accounting (reconciling bare host ONNX Runtime RSS, container \texttt{VmRSS}, Linux cgroup~v2 \texttt{memory.peak}, and Cloud Run telemetry across both \texttt{Lite} and \texttt{Semantic} tiers) and four-tier dataset leakage isolation audit on the Held-Out split ($N=9{,}920$).}
+\label{tab:v6_memory_and_leakage}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrl}
+\toprule
+\textbf{Audit Dimension / Measurement Scope} & \textbf{Configuration / Isolation Criterion} & \textbf{Evaluated $N$} & \textbf{Measured Value} & \textbf{95\% CI / Verification Scope} \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Unified Memory Accounting Across Host, Container Cgroup~v2, and Managed Serverless Scopes (1~vCPU Equivalence)}} \\
+M1. Host Python + ORT Runtime Base & Prior to ONNX model session load & --- & 51.70~MiB & Isolated subprocess baseline \\
+M2. Host Lazy Stage-1 + AST Ready & Stage-1 INT8 loaded; Stage-2 deferred & --- & 70.82~MiB & $+\!19.15$~MiB model+parser delta \\
+M3. Host Full Eager Cascade (Idle) & ORT CPU arena disabled ($D_{\mathrm{dec}}=4$) & --- & 72.25~MiB & $+\!20.55$~MiB model+parser delta \\
+M4. Host Post-Warmup Active RSS & Median across 3 cold-start spawns & --- & 74.43~MiB & Active bare host RSS (74.65~MiB single-run log) \\
+M5. Container ASGI Daemon / Batch Harness & \texttt{1 vCPU / 256 MiB} HTTP daemon vs.\ batch & 9,920 & 75.52 / 99.40~MiB & Streaming ASGI worker vs.\ full-batch harness \\
+M6. Google Cloud Run Managed Instance & \texttt{us-central1}, concurrency=50 telemetry & 1,000 & 126.51~MiB & Includes Cloud Run supervisor + ASGI buffers \\
+M7. \texttt{CASCADE-SQL-Lite} Cgroup~v2 Parity & \texttt{AST-HybridNet} INT8 (\texttt{memory.peak} / \texttt{VmRSS}) & 9,920 & 48.75 / 82.03~MiB & Kernel cgroup~v2 anon+file peak vs.\ shared-lib \texttt{VmRSS} \\
+M8. \texttt{CASCADE-SQL-Semantic} Cgroup~v2 Parity & Arena-off \texttt{DistilBERT-6L} INT8 (steady / peak) & 9,920 & 190.07 / 255.47~MiB & Fits strict 256~MiB single-worker cap (arena-on OOMs) \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel B: Four-Tier Dataset Leakage \& Structural Disjointness Audit on Held-Out Split ($N=9{,}920$)}} \\
+L0. Exact-Byte String Overlap & Raw byte identity vs.\ Train$\cup$Val & 9,920 & 0.00\% (0) & Full Held-Out $F_1 = 0.9989$, FPR $= 0.11\%$ \\
+L1. C2 Canonical Template Hash & GroupKFold split key (\texttt{template\_hash}) & 9,920 & 0.00\% (0) & Zero group-template leakage across splits \\
+L2. Literal-Stripped Canonical Disjoint & Purging all 2,005 benign+SQLi canonical matches & 7,915 & $F_1 = 0.9985$ & Recall $= 99.79\%$, FPR $= 0.11\%$ (1.36\% malicious norm.; $N{=}3{,}757$ benign strict) \\
+L3. Ultra-Strict Coarse AST-Walk Disjoint & Zero shared 64-node AST type sequences & 1,266 & $F_1 = 0.9978$ & Recall $= 99.74\%$ [99.25\%, 99.95\%] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

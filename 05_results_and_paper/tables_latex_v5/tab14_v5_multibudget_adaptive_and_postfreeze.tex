@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Comprehensive component-ablation and cross-architecture adversarial audit: (Panel A) multi-budget strategy-switching bandit ($N{=}60$ disjoint seeds, $B \in \{100,500,1000,5000\}$) comparing Stage-1-only, standalone Always-On Stage-2, and CASCADE-SQL; (Panel B) general transformer cascade (\texttt{TinyBERT-4L $\to$ DistilBERT-6L}), verified live-SQLite executable dilution ($N{=}150$), $K_{\max}$ DoS flood capping, and ORT arena-disabled memory verification.}
+\label{tab:v5_multibudget_adaptive}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Architecture / Audit Scope} & \textbf{Exec.\ ASR ($B{=}100$)} & \textbf{Exec.\ ASR ($B{=}1{,}000$)} & \textbf{Exec.\ ASR ($B{=}5{,}000$) [95\% CI]} & \textbf{Held-Out FPR / FBM} & \textbf{C2 / Valid-Dil.\ ASR} & \textbf{Key Architectural Takeaway} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel A: Stage-1-Only vs.\ Standalone Stage-2 vs.\ CASCADE-SQL Under Strategy-Switching Bandit \& Dilution}}} \\
+Stage-1 Fixed-256B Only & 85.00\% & 96.67\% & 100.00\% [94.04, 100.0] & 0.05\% (530.8) & 61.5\% / --- & Collapses under prefix dilution \\
+Stage-1 Strided Only ($D_{\mathrm{dec}}{=}4$) & 68.33\% & 86.67\% & 86.67\% [75.41, 94.06] & 0.08\% (796.2) & 61.5\% / --- & Lacks AST structural verification \\
+Unguarded Cascade (No $\mathcal{G}, D_{\mathrm{dec}}{=}0$) & 40.00\% & 76.67\% & 88.33\% [77.43, 95.18] & 0.11\% (1,061.6) & --- / --- & 68.33\% escape via Fast-Allow \\
+Always-On Stage-2 (Raw Standalone) & 48.33\% & 48.33\% & 48.33\% [35.23, 61.61] & 0.19\% (1,857.7) & 11.0\% / --- & $1.75\times$ higher FPR \& encoding gap \\
+Always-On Stage-2 (With $D_{\mathrm{dec}}{=}4$ + Gates) & 30.00\% & 30.00\% & 30.00\% [18.85, 43.21] & 0.11\% (1,061.6) & \textbf{11.0\%} / \textbf{28.0\%} & Viable when Stage-2 is sub-ms ($\tau_{\mathrm{low}}{=}0$) \\
+\textbf{CASCADE-SQL (Selective Routing)} & \textbf{28.33\%} & \textbf{30.00\%} & \textbf{30.00\%} [18.85, 43.21] & \textbf{0.11\%} (1,061.6) & 19.5\% / \textbf{28.0\%} & 90.7\% HTTP fast-exit; matches S2-Guarded \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Panel B: General Transformer Cascade Proof, $K_{\max}$ Grey-Zone Flood Mitigation, and ORT Arena-Disabled Memory Audit}}} \\
+Unguarded \texttt{TinyBERT $\to$ DistilBERT} & \multicolumn{2}{c}{$6.58\times$ faster than DistilBERT ($11.12$ vs.\ $73.19$\,ms)} & 1\,KB Pad ASR: \textbf{100.0\%} & 100\% Fast-Allow Escape & Valid-Dil.\ ASR: 66.7\% & Confirms general cascade flaw \\
+Hardened \texttt{TinyBERT $\to$ DistilBERT} & \multicolumn{2}{c}{$5.03\times$ faster than DistilBERT ($14.55$ vs.\ $73.19$\,ms)} & 1\,KB Pad ASR: \textbf{19.0\%} & $-81$ pp Escape Reduction & Valid-Dil.\ ASR: 66.0\% & Architecture-agnostic defense \\
+8\,KB Flood + Stratified $K_{\max}{=}8$ Cap & Default ($K{=}63$): $63.50$\,ms & $K_{\max}{=}16$: $19.74$\,ms & \textbf{$K_{\max}{=}8$: $9.93$\,ms} ($p_{99}$: $12.55$\,ms) & \textbf{100.7 RPS/vCPU} ($6.4\times$) & 8\,KB Tail Rec: \textbf{100.0\%} & Bounds worst-case CPU flood cost \\
+ORT Arena-Disabled Memory Opt. & CASCADE: \textbf{74.65\,MiB} ($1.02$\,ms) & TinyBERT: 112.85\,MiB ($12.57$\,ms) & DistilBERT: 207.38\,MiB ($77.26$\,ms) & Saves only $3.2$--$4.0$\,MiB & $+4.8\%$ to $+22.0\%$ slower & Disabling arena cannot fix latency/WSGI OOM \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

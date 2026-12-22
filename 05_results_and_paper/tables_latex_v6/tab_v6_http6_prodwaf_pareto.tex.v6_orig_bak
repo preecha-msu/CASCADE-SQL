@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Six-channel HTTP/SQL false-positive decomposition ($N=1{,}200$), live four-tier production WAF stack telemetry (16 concurrent workers against live PostgreSQL~17), and Cascade security--availability--latency Pareto policy analysis ($N=9{,}920$).}
+\label{tab:v6_http6_prodwaf_pareto}
+\footnotesize
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{llrrrrl}
+\toprule
+\textbf{Operational Dimension / Policy} & \textbf{Traffic / SLA Regime} & \textbf{Metric 1 (Security)} & \textbf{Metric 2 (Availability)} & \textbf{Metric 3 (FPR / Friction)} & \textbf{Latency ($p_{50}$ / $p_{99}$)} & \textbf{Pareto / Deployment Verdict} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Six-Channel Multi-Parameter HTTP \& Enterprise SQL Evaluation ($200$ Requests/Channel; Raw V5 vs.\ Structured V6)}} \\
+C1--C4: Query, Form, JSON, URL-Enc & 480 Benign + 320 SQLi & 100.0\% V6 Recall & 100.0\% Benign Allow & \textbf{0.00\% V6 FPR} (100\% raw V5) & $<0.10$~ms scalar pass & McNemar $p_{\mathrm{Holm}} = 2.10 \times 10^{-191}$ \\
+C5--C6: ORM \& Analytical CTE SQL & 240 Benign + 160 SQLi & 100.0\% V6 Recall & 100.0\% Benign Allow & \textbf{0.00\% V6 FPR} & 0.76~ms mean AST & Fixes ORM quote-break FN (55\%$\to$100\%) \\
+Legacy CSIC~2010 HTTP Fuzzing & 2,500 Benign + 717 SQLi & 71.55\% Raw Recall & 97.16\% Benign Allow & 2.84\% Raw FPR & --- & Legacy malformed fuzzing $\to$ use P3 Hold \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Production-Like 4-Tier End-to-End Stack (Reverse Proxy $\to$ CASCADE-SQL V6 WAF $\to$ Web App $\to$ Live \texttt{postgres:17})}} \\
+Inline WAF Inspection Layer & 1,020 Benign + 180 Attack & \textbf{100.0\% Blocked} & \textbf{100.0\% HTTP 200} & \textbf{0.00\% 5xx / 0 Breaches} & \textbf{0.0656~ms} / 3.305~ms & $p_{95}=2.386$~ms, $p_{99.9}=4.601$~ms \\
+Full Proxy-to-PG17 Round-Trip & 16 workers, \texttt{psycopg} TCP & 0 DB secret leaks & 267.33~req/s sustained & $+\!9.14$~MiB RSS delta & 44.78~ms / 68.38~ms ($p_{95}$) & Cold start: 8.34~ms S1 / 344.3~ms proc \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel C: Cascade Security--Availability--Performance Trade-off Across Stage-2 SLA Caps ($N=9{,}920$ Held-Out)}} \\
+P1: Fail-Open (Stage-2 Timeout$\to$Allow) & $\Delta t_{\mathrm{SLA}} = 0.60$~ms & 95.74\% AMR & \textbf{99.97\% Avail.} & 0.03\% Hard-Block / 0\% Hold & Mean 1.07~ms / 3.39~ms & Pareto-optimal (Ultra-low friction) \\
+P2: Fail-Closed (Timeout$\to$Hard Block) & $\Delta t_{\mathrm{SLA}} = 0.60$~ms & 99.90\% AMR & 82.27\% Avail. & 17.73\% Hard-Block & Mean 1.07~ms / 3.39~ms & \textbf{Strictly Dominated} (Availability collapse) \\
+\textbf{P3: Risk-Tiered (Balanced)} & $\Delta t_{\mathrm{SLA}} = 1.75$~ms & \textbf{99.85\% AMR} & \textbf{99.89\% Avail.} & \textbf{0.11\% Block} / 1.11\% Hold & Mean 1.16~ms / 3.39~ms & \textbf{Pareto Knee} (Recommended JISA policy) \\
+\bottomrule
+\end{tabular}
+\end{table*}

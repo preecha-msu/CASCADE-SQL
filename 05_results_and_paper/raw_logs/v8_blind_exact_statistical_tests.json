@@ -1,0 +1,147 @@
+{
+  "status": "EXACT_BLIND_STATISTICAL_TESTS_ADDITIVE_TP_VERIFIED",
+  "verified_detector_counts": {
+    "Locked_CASCADE_SQL_Lite": {
+      "fp_ext_1000": 0,
+      "fp_stress_600": 0,
+      "tp_sqlmap_260": 195,
+      "tp_crs942_40": 2,
+      "tp_combined_300": 197,
+      "fn_combined_300": 103
+    },
+    "Locked_Stage1_to_DistilBERT_256M": {
+      "fp_ext_1000": 3,
+      "fp_stress_600": 0,
+      "tp_sqlmap_260": 204,
+      "tp_crs942_40": 11,
+      "tp_combined_300": 215,
+      "fn_combined_300": 85
+    },
+    "CASCADE_SQL_Semantic_256M_BroadCue": {
+      "fp_ext_1000": 9,
+      "fp_stress_600": 0,
+      "tp_sqlmap_260": 243,
+      "tp_crs942_40": 12,
+      "tp_combined_300": 255,
+      "fn_combined_300": 45
+    },
+    "Standalone_DistilBERT_6L_INT8": {
+      "fp_ext_1000": 53,
+      "fp_stress_600": 322,
+      "tp_sqlmap_260": 260,
+      "tp_crs942_40": 25,
+      "tp_combined_300": 285,
+      "fn_combined_300": 15
+    },
+    "C_libinjection": {
+      "fp_ext_1000": 102,
+      "fp_stress_600": 0,
+      "tp_sqlmap_260": 173,
+      "tp_crs942_40": 6,
+      "tp_combined_300": 179,
+      "fn_combined_300": 121
+    },
+    "Official_CRS_v4_PL1": {
+      "fp_ext_1000": 104,
+      "fp_stress_600": 10,
+      "tp_sqlmap_260": 254,
+      "tp_crs942_40": 12,
+      "tp_combined_300": 266,
+      "fn_combined_300": 34
+    },
+    "Official_CRS_v4_PL2": {
+      "fp_ext_1000": 113,
+      "fp_stress_600": 11,
+      "tp_sqlmap_260": 254,
+      "tp_crs942_40": 12,
+      "tp_combined_300": 266,
+      "fn_combined_300": 34
+    }
+  },
+  "exact_tests": {
+    "Ext1000_Lite_vs_CRSPL1_ExactMcNemar": {
+      "n": 1000,
+      "err_a": 0,
+      "err_b": 104,
+      "is_point_exact": true,
+      "p_mcnemar_min": 9.860761315262648e-32,
+      "p_mcnemar_max_upper_bound": 9.860761315262648e-32,
+      "p_fisher_exact_two_sided": 5.845051445502874e-33
+    },
+    "Ext1000_Lite_vs_libinjection_ExactMcNemar": {
+      "n": 1000,
+      "err_a": 0,
+      "err_b": 102,
+      "is_point_exact": true,
+      "p_mcnemar_min": 3.944304526105059e-31,
+      "p_mcnemar_max_upper_bound": 3.944304526105059e-31,
+      "p_fisher_exact_two_sided": 2.612661209207849e-32
+    },
+    "Ext1000_Sem_vs_CRSPL1": {
+      "n": 1000,
+      "err_a": 9,
+      "err_b": 104,
+      "is_point_exact": false,
+      "p_mcnemar_min": 5.048709793414476e-29,
+      "p_mcnemar_max_upper_bound": 1.25629706703917e-21,
+      "p_fisher_exact_two_sided": 1.1733676799919023e-22
+    },
+    "Ext1000_Sem_vs_libinjection": {
+      "n": 1000,
+      "err_a": 9,
+      "err_b": 102,
+      "is_point_exact": false,
+      "p_mcnemar_min": 2.0194839173657902e-28,
+      "p_mcnemar_max_upper_bound": 4.2608701445754604e-21,
+      "p_fisher_exact_two_sided": 4.40501263618481e-22
+    },
+    "Stress600_Sem_vs_StandaloneDistilBERT_ExactMcNemar": {
+      "n": 600,
+      "err_a": 0,
+      "err_b": 322,
+      "is_point_exact": true,
+      "p_mcnemar_min": 2.3408381773460992e-97,
+      "p_mcnemar_max_upper_bound": 2.3408381773460992e-97,
+      "p_fisher_exact_two_sided": 1.648799042023923e-123
+    },
+    "Stress600_Sem_vs_CRSPL1_ExactMcNemar": {
+      "n": 600,
+      "err_a": 0,
+      "err_b": 10,
+      "is_point_exact": true,
+      "p_mcnemar_min": 0.001953125,
+      "p_mcnemar_max_upper_bound": 0.001953125,
+      "p_fisher_exact_two_sided": 0.0018806754919459948
+    },
+    "Attacks300_Sem_vs_Lite_Recall": {
+      "n": 300,
+      "err_a": 45,
+      "err_b": 103,
+      "is_point_exact": false,
+      "p_mcnemar_min": 6.938893903907228e-18,
+      "p_mcnemar_max_upper_bound": 2.096878096362e-06,
+      "p_fisher_exact_two_sided": 4.999317215786647e-08
+    },
+    "Attacks300_Sem_vs_libinjection_Recall": {
+      "n": 300,
+      "err_a": 45,
+      "err_b": 121,
+      "is_point_exact": false,
+      "p_mcnemar_min": 2.6469779601696886e-23,
+      "p_mcnemar_max_upper_bound": 3.119997736245451e-09,
+      "p_fisher_exact_two_sided": 3.964166328456267e-12
+    }
+  },
+  "holm_bonferroni_adjusted_pvalues": {
+    "Stress600_Sem_vs_DistilSolo_McNemar": 2.340838177346099e-96,
+    "Ext1000_Lite_vs_CRSPL1_McNemar": 8.874685183736383e-31,
+    "Ext1000_Lite_vs_libinj_McNemar": 3.1554436208840472e-30,
+    "Ext1000_Sem_vs_CRSPL1_Fisher": 8.213573759943316e-22,
+    "Ext1000_Sem_vs_libinj_Fisher": 2.6430075817108858e-21,
+    "Ext1000_Sem_vs_CRSPL1_McNemarUB": 6.28148533519585e-21,
+    "Ext1000_Sem_vs_libinj_McNemarUB": 1.7043480578301842e-20,
+    "Attacks300_Sem_vs_libinj_Fisher": 1.1892498985368802e-11,
+    "Attacks300_Sem_vs_Lite_Fisher": 9.998634431573294e-08,
+    "Stress600_Sem_vs_CRSPL1_McNemar": 0.001953125
+  }
+}

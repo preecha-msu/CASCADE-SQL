@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN pip install --no-cache-dir numpy onnxruntime sqlglot fastapi uvicorn psutil transformers
+COPY 02_models_colab/src /app/02_models_colab/src
+COPY 02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx /app/02_models_colab/exported_onnx/
+COPY 02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx /app/02_models_colab/exported_onnx/
+COPY 02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_int8.onnx /app/02_models_colab/exported_onnx/
+COPY 02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx /app/02_models_colab/exported_onnx/
+COPY 02_models_colab/exported_onnx/_hf_tok_cache /app/hf_tok_cache
+COPY 03_cloud_testbed/v5_parity_bench/parity_server.py /app/parity_server.py
+CMD ["python", "/app/parity_server.py"]

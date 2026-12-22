@@ -1,0 +1,21 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Four-tier structural leakage audit on Held-Out ($N{=}9{,}920$) and explicit diagnostic design-split verification on live PostgreSQL~17 JSONB ($N{=}350$) and five-DBMS cross-dialect suites ($N{=}600$).}
+\label{tab:supp_leakage_design}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrll}
+\toprule
+\textbf{Audit Scope} & \textbf{Isolation / Verification Criterion} & \textbf{$N$} & \textbf{Metric / Result} & \textbf{Benign FPR} & \textbf{Methodological Role} \\
+\midrule
+L0. Exact-Byte Disjointness & Raw byte identity vs.\ Train$\cup$Val & 9,920 & 0.00\% overlap ($F_1{=}0.9989$) & 0.11\% & Primary held-out split \\
+L1. Canonical AST Hash & GroupKFold split key (\texttt{template\_hash}) & 9,920 & 0.00\% overlap ($F_1{=}0.9989$) & 0.11\% & Prevents template leakage \\
+L2. Literal-Stripped SQL & Removing all 2,005 canonical structure matches & 7,915 & $F_1{=}0.9985$ (99.79\% rec.) & 0.11\% & Strict structural generalization \\
+L3. Coarse 64-Node AST Walk & Zero shared 64-node AST type sequences & 1,266 & $F_1{=}0.9978$ (99.74\% rec.) & 0.16\% & Ultra-strict novel AST trees \\
+\midrule
+3-Oracle Behavioral Consensus & Live PG17 + MariaDB + C-SQLite execution & 1,000 & Fleiss' $\kappa{=}0.8015$ ($F_1{=}0.9399$ base) & 0.00\% & Tool-independent ground truth \\
+PG17 JSONB Fuzzing (J1--J5) & Live \texttt{postgres:17} (250 attack + 100 benign) & 350 & Bypass reduced $60.0\% \to 4.0\%$ & 0.00\% & \emph{Design-verification split} \\
+Five-DBMS Dialect Matrix & PG17, MariaDB, SQLite3, Oracle-mode, T-SQL & 600 & $F_1{=}1.0000$ across 5 dialects & 0.00\% & \emph{Design-verification split} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

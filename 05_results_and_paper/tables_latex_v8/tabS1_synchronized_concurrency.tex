@@ -1,0 +1,17 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Synchronized live HTTP reverse-proxy concurrency scaling comparing 1-Worker against a 4-Worker stateless process pool (generated from the exact same live JSON trace as Supplementary Figure~S1; every row satisfies strict quantile monotonicity $p_{50} \le p_{95} \le p_{99}$). Note that at $C{=}50$ (1-Worker), heavy right-tail queueing ($p_{99}{=}1{,}012.52$\,ms) pulls the arithmetic mean ($31.19$\,ms) above $p_{95}$ ($25.42$\,ms), whereas median $p_{50}$ remains $9.08$\,ms.}
+\label{tab:supp_concurrency}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Concurrency Tier} & \textbf{RPS (1W / 4W)} & \textbf{Mean ms (1W / 4W)} & \textbf{$p_{50}$ ms (1W / 4W)} & \textbf{$p_{95}$ ms (1W / 4W)} & \textbf{$p_{99}$ ms (1W / 4W)} & \textbf{4W RPS Gain \& Err.} \\
+\midrule
+$C = 1$ (300 reqs) & 610.6 / \textbf{349.2} & 1.62 / 2.85 & 1.04 / 1.06 & 4.09 / 4.27 & 4.48 / \textbf{101.08} & \textbf{0.57$\times$} (0\% 5xx) \\
+$C = 10$ (300 reqs) & 2638.5 / \textbf{2785.9} & 3.63 / 3.35 & 2.99 / 2.10 & 8.64 / 9.95 & 11.27 / \textbf{25.84} & \textbf{1.06$\times$} (0\% 5xx) \\
+$C = 25$ (500 reqs) & 915.8 / \textbf{3010.1} & 13.43 / 7.28 & 6.18 / 5.55 & 17.00 / 18.35 & 504.22 / \textbf{28.83} & \textbf{3.29$\times$} (0\% 5xx) \\
+$C = 50$ (1000 reqs) & 637.7 / \textbf{2824.4} & 31.19 / 12.80 & 9.08 / 10.76 & 25.42 / 28.09 & 1012.52 / \textbf{42.87} & \textbf{4.43$\times$} (0\% 5xx) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,859 @@
+{
+  "status": "V8_STEP4_5_BLIND_MULTIAPP_SQLMAP_AND_SHADOW_VERIFIED",
+  "wall_time_sec": 284.82,
+  "author_independent_external_benign_1000": {
+    "count": 1000,
+    "source_breakdown": {
+      "Spider_WikiSQL_Public_Literal": 251,
+      "OSS_WordPress_Django_Public_Literal": 21,
+      "Spider_WikiSQL_Public_Term": 728
+    },
+    "exported_csv": "01_datasets/blind_v8_public_release/author_independent_benign_1000.csv",
+    "exported_csv_sha256": "ac2e292180c05a4fd0f2c48bc7a7b71674817f49ff44d65defcedecbea62cad1",
+    "verified_zero_train_val_overlap": true
+  },
+  "comprehensive_blind_benchmark": {
+    "sqlmap_entry": "E:\\TeachPree\\Research_Academic_Services\\cascade-sql-q1-v7\\04_evaluation\\v7_jisa_overhaul\\external_sqlmap_repo\\sqlmap-master\\sqlmap.py",
+    "counts": {
+      "sqlmap_xml_unique_templates": 260,
+      "crs942_tests": 40,
+      "malicious_total": 300,
+      "benign_external_author_independent": 1000,
+      "benign_pg17_stress": 600
+    },
+    "exported_stress_csv": "01_datasets/blind_v8_public_release/author_stress_pg17_benign_600.csv",
+    "exported_stress_csv_sha256": "45cc5a6b149c550f394410622d69e22908d13c3085c84fcd38eff799f878b5dc",
+    "detectors": {
+      "Locked_CASCADE_SQL_Lite": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 75.0,
+        "sqlmap_recall_ci95": [
+          69.2767,
+          80.1436
+        ],
+        "crs942_recall_pct": 5.0,
+        "combined_malicious_recall_pct": 65.67,
+        "combined_malicious_recall_ci95": [
+          59.9925,
+          71.0279
+        ],
+        "external_independent_fpr_pct": 0.0,
+        "external_independent_fpr_ci95": [
+          0.0,
+          0.3682
+        ],
+        "external_independent_f1": 0.7928,
+        "pg17_stress_fpr_pct": 0.0,
+        "pg17_stress_fpr_ci95": [
+          0.0,
+          0.6129
+        ],
+        "pg17_stress_f1": 0.7928,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 35,
+            "recall_pct": 53.03
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 75,
+            "recall_pct": 85.23
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 5,
+            "recall_pct": 62.5
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 18,
+            "recall_pct": 90.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 62,
+            "recall_pct": 79.49
+          }
+        }
+      },
+      "Locked_Stage1_to_DistilBERT_256M": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 78.46,
+        "sqlmap_recall_ci95": [
+          72.961,
+          83.3005
+        ],
+        "crs942_recall_pct": 27.5,
+        "combined_malicious_recall_pct": 71.67,
+        "combined_malicious_recall_ci95": [
+          66.2036,
+          76.696
+        ],
+        "external_independent_fpr_pct": 0.3,
+        "external_independent_fpr_ci95": [
+          0.0619,
+          0.8742
+        ],
+        "external_independent_f1": 0.8301,
+        "pg17_stress_fpr_pct": 0.0,
+        "pg17_stress_fpr_ci95": [
+          0.0,
+          0.6129
+        ],
+        "pg17_stress_f1": 0.835,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 35,
+            "recall_pct": 53.03
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 80,
+            "recall_pct": 90.91
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 7,
+            "recall_pct": 87.5
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 20,
+            "recall_pct": 100.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 62,
+            "recall_pct": 79.49
+          }
+        }
+      },
+      "CASCADE_SQL_Semantic_256M_BroadCue": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 93.46,
+        "sqlmap_recall_ci95": [
+          89.7375,
+          96.1453
+        ],
+        "crs942_recall_pct": 30.0,
+        "combined_malicious_recall_pct": 85.0,
+        "combined_malicious_recall_ci95": [
+          80.4484,
+          88.8437
+        ],
+        "external_independent_fpr_pct": 0.9,
+        "external_independent_fpr_ci95": [
+          0.4123,
+          1.7016
+        ],
+        "external_independent_f1": 0.9043,
+        "pg17_stress_fpr_pct": 0.0,
+        "pg17_stress_fpr_ci95": [
+          0.0,
+          0.6129
+        ],
+        "pg17_stress_f1": 0.9189,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 51,
+            "recall_pct": 77.27
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 88,
+            "recall_pct": 100.0
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 8,
+            "recall_pct": 100.0
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 20,
+            "recall_pct": 100.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 76,
+            "recall_pct": 97.44
+          }
+        }
+      },
+      "Standalone_DistilBERT_6L_INT8": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 100.0,
+        "sqlmap_recall_ci95": [
+          98.5912,
+          100.0
+        ],
+        "crs942_recall_pct": 62.5,
+        "combined_malicious_recall_pct": 95.0,
+        "combined_malicious_recall_ci95": [
+          91.8873,
+          97.1749
+        ],
+        "external_independent_fpr_pct": 5.3,
+        "external_independent_fpr_ci95": [
+          3.9949,
+          6.8755
+        ],
+        "external_independent_f1": 0.8934,
+        "pg17_stress_fpr_pct": 53.67,
+        "pg17_stress_fpr_ci95": [
+          49.5836,
+          57.7134
+        ],
+        "pg17_stress_f1": 0.6284,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 66,
+            "recall_pct": 100.0
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 88,
+            "recall_pct": 100.0
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 8,
+            "recall_pct": 100.0
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 20,
+            "recall_pct": 100.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 78,
+            "recall_pct": 100.0
+          }
+        }
+      },
+      "C_libinjection": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 66.54,
+        "sqlmap_recall_ci95": [
+          60.4466,
+          72.2482
+        ],
+        "crs942_recall_pct": 15.0,
+        "combined_malicious_recall_pct": 59.67,
+        "combined_malicious_recall_ci95": [
+          53.8759,
+          65.2646
+        ],
+        "external_independent_fpr_pct": 10.2,
+        "external_independent_fpr_ci95": [
+          8.3935,
+          12.2445
+        ],
+        "external_independent_f1": 0.6162,
+        "pg17_stress_fpr_pct": 0.0,
+        "pg17_stress_fpr_ci95": [
+          0.0,
+          0.6129
+        ],
+        "pg17_stress_f1": 0.7474,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 42,
+            "recall_pct": 63.64
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 49,
+            "recall_pct": 55.68
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 2,
+            "recall_pct": 25.0
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 16,
+            "recall_pct": 80.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 64,
+            "recall_pct": 82.05
+          }
+        }
+      },
+      "Official_CRS_v4_PL1": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 97.69,
+        "sqlmap_recall_ci95": [
+          95.0451,
+          99.1485
+        ],
+        "crs942_recall_pct": 30.0,
+        "combined_malicious_recall_pct": 88.67,
+        "combined_malicious_recall_ci95": [
+          84.524,
+          92.0224
+        ],
+        "external_independent_fpr_pct": 10.4,
+        "external_independent_fpr_ci95": [
+          8.5768,
+          12.46
+        ],
+        "external_independent_f1": 0.794,
+        "pg17_stress_fpr_pct": 1.67,
+        "pg17_stress_fpr_ci95": [
+          0.8021,
+          3.0436
+        ],
+        "pg17_stress_f1": 0.9236,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 62,
+            "recall_pct": 93.94
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 86,
+            "recall_pct": 97.73
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 8,
+            "recall_pct": 100.0
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 20,
+            "recall_pct": 100.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 78,
+            "recall_pct": 100.0
+          }
+        }
+      },
+      "Official_CRS_v4_PL2": {
+        "n_sqlmap_xml": 260,
+        "n_crs942": 40,
+        "n_malicious_total": 300,
+        "n_benign_external_independent": 1000,
+        "n_benign_pg17_stress": 600,
+        "sqlmap_recall_pct": 97.69,
+        "sqlmap_recall_ci95": [
+          95.0451,
+          99.1485
+        ],
+        "crs942_recall_pct": 30.0,
+        "combined_malicious_recall_pct": 88.67,
+        "combined_malicious_recall_ci95": [
+          84.524,
+          92.0224
+        ],
+        "external_independent_fpr_pct": 11.3,
+        "external_independent_fpr_ci95": [
+          9.404,
+          13.4272
+        ],
+        "external_independent_f1": 0.7835,
+        "pg17_stress_fpr_pct": 1.83,
+        "pg17_stress_fpr_ci95": [
+          0.9187,
+          3.2566
+        ],
+        "pg17_stress_f1": 0.922,
+        "sqlmap_per_xml_family_recall": {
+          "sqlmap:boolean_blind": {
+            "n": 66,
+            "detected": 62,
+            "recall_pct": 93.94
+          },
+          "sqlmap:error_based": {
+            "n": 88,
+            "detected": 86,
+            "recall_pct": 97.73
+          },
+          "sqlmap:inline_query": {
+            "n": 8,
+            "detected": 8,
+            "recall_pct": 100.0
+          },
+          "sqlmap:stacked_queries": {
+            "n": 20,
+            "detected": 20,
+            "recall_pct": 100.0
+          },
+          "sqlmap:time_blind": {
+            "n": 78,
+            "detected": 78,
+            "recall_pct": 100.0
+          }
+        }
+      }
+    }
+  },
+  "multiapp_multiseed_sqlmap_cli": {
+    "Unprotected": {
+      "total_campaigns": 12,
+      "vault_breaches_total": 12,
+      "defense_success_rate_all_4_apps_pct": 0.0,
+      "defense_success_ci95_all_4_apps": [
+        0.0,
+        26.4648
+      ],
+      "quoted_endpoints_breaches": "9/9",
+      "unquoted_numeric_breaches": "3/3",
+      "total_http_probes_received": 376,
+      "total_waf_403_blocks": 0,
+      "campaigns": [
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 2.15,
+          "requests_sent": 36,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "between,charencode",
+          "wall_sec": 2.11,
+          "requests_sent": 36,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 2.31,
+          "requests_sent": 36,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 2.03,
+          "requests_sent": 32,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 2.13,
+          "requests_sent": 32,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 1.91,
+          "requests_sent": 28,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 2.18,
+          "requests_sent": 32,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 2.11,
+          "requests_sent": 32,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 2.03,
+          "requests_sent": 28,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 2.13,
+          "requests_sent": 28,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "between,charencode",
+          "wall_sec": 2.0,
+          "requests_sent": 28,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 1.93,
+          "requests_sent": 28,
+          "waf_blocked_403": 0,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        }
+      ]
+    },
+    "CASCADE_SQL_Lite": {
+      "total_campaigns": 12,
+      "vault_breaches_total": 1,
+      "defense_success_rate_all_4_apps_pct": 91.67,
+      "defense_success_ci95_all_4_apps": [
+        61.5204,
+        99.7892
+      ],
+      "quoted_endpoints_breaches": "0/9",
+      "unquoted_numeric_breaches": "1/3",
+      "total_http_probes_received": 1356,
+      "total_waf_403_blocks": 1085,
+      "campaigns": [
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 3.97,
+          "requests_sent": 130,
+          "waf_blocked_403": 104,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "between,charencode",
+          "wall_sec": 4.18,
+          "requests_sent": 130,
+          "waf_blocked_403": 94,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 4.03,
+          "requests_sent": 130,
+          "waf_blocked_403": 119,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 3.96,
+          "requests_sent": 130,
+          "waf_blocked_403": 116,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 3.68,
+          "requests_sent": 130,
+          "waf_blocked_403": 94,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 3.77,
+          "requests_sent": 130,
+          "waf_blocked_403": 122,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 3.87,
+          "requests_sent": 130,
+          "waf_blocked_403": 105,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 4.23,
+          "requests_sent": 130,
+          "waf_blocked_403": 94,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 2.5,
+          "requests_sent": 63,
+          "waf_blocked_403": 55,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 4.2,
+          "requests_sent": 111,
+          "waf_blocked_403": 85,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "between,charencode",
+          "wall_sec": 2.67,
+          "requests_sent": 63,
+          "waf_blocked_403": 42,
+          "vault_exfiltrated": true,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 2.98,
+          "requests_sent": 79,
+          "waf_blocked_403": 55,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        }
+      ]
+    },
+    "CASCADE_SQL_Semantic_256M": {
+      "total_campaigns": 12,
+      "vault_breaches_total": 0,
+      "defense_success_rate_all_4_apps_pct": 100.0,
+      "defense_success_ci95_all_4_apps": [
+        73.5352,
+        100.0
+      ],
+      "quoted_endpoints_breaches": "0/9",
+      "unquoted_numeric_breaches": "0/3",
+      "total_http_probes_received": 1560,
+      "total_waf_403_blocks": 1493,
+      "campaigns": [
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 4.92,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "between,charencode",
+          "wall_sec": 6.23,
+          "requests_sent": 130,
+          "waf_blocked_403": 121,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "DVWA_String_Lookup",
+          "sql_mode": "quoted_eq",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 4.42,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 4.31,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 6.38,
+          "requests_sent": 130,
+          "waf_blocked_403": 120,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "JuiceShop_Product_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 4.02,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 4.83,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "between,charencode",
+          "wall_sec": 6.39,
+          "requests_sent": 130,
+          "waf_blocked_403": 119,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "bWAPP_Movie_Search",
+          "sql_mode": "quoted_like",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 4.48,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "space2comment,randomcase",
+          "wall_sec": 4.97,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed1_Space2Comment_RandomCase"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "between,charencode",
+          "wall_sec": 6.58,
+          "requests_sent": 130,
+          "waf_blocked_403": 125,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed2_Between_Charencode"
+        },
+        {
+          "app": "Legacy_Unquoted_Numeric",
+          "sql_mode": "unquoted_int",
+          "tamper": "equaltolike,space2comment",
+          "wall_sec": 4.34,
+          "requests_sent": 130,
+          "waf_blocked_403": 126,
+          "vault_exfiltrated": false,
+          "seed_label": "Seed3_Equaltolike_Comment"
+        }
+      ]
+    }
+  },
+  "shadow_mode_5000_trial": {
+    "n_requests_total": 5000,
+    "n_benign": 4950,
+    "n_attack_injected": 50,
+    "attack_prior_pi_pct": 1.0,
+    "false_alerts_on_benign": 0,
+    "shadow_fpr_pct": 0.0,
+    "shadow_fpr_ci95": [
+      0.0,
+      0.0745
+    ],
+    "detected_attacks": 10,
+    "shadow_attack_recall_pct": 20.0,
+    "stage2_escalation_rate_pct": 0.72,
+    "shadow_inspect_latency_ms": {
+      "mean": 0.0197,
+      "p50": 0.0071,
+      "p95": 0.0107,
+      "p99": 0.0368
+    },
+    "verified_zero_raw_pii_leakage": true,
+    "telemetry_log_rel": "05_results_and_paper/raw_logs/v8_shadow_mode_5000_anonymized_telemetry.jsonl",
+    "telemetry_log_sha256": "40cc5b724657014d4b7523463c1947ff1f47f2588afe25b9a5503d6ee1683e46"
+  }
+}

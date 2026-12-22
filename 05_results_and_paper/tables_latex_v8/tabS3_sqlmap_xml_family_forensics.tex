@@ -1,0 +1,18 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Forensic distribution-shift decomposition of blind \texttt{sqlmap} XML recall ($N{=}260$ unique templates across 5 XML vector families), explaining the gap between Held-Out recall ($99.85\%$) and pre-frozen scalar HTTP recall ($75.00\%$).}
+\label{tab:supp_sqlmap_forensics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Upstream \texttt{sqlmap} XML Vector Family} & \textbf{$N$} & \textbf{Locked Lite} & \textbf{Locked S1$\to$DistilBERT} & \textbf{Semantic-256M (Broad Cue)} & \textbf{C \texttt{libinjection}} & \textbf{Official CRS PL1} \\
+\midrule
+\texttt{boolean\_blind.xml} & 66 & 53.03\% & 53.03\% & \textbf{77.27\%} & 63.64\% & 93.94\% \\
+\texttt{error\_based.xml} & 88 & 85.23\% & 90.91\% & \textbf{100.00\%} & 55.68\% & 97.73\% \\
+\texttt{inline\_query.xml} & 8 & 62.50\% & 87.50\% & \textbf{100.00\%} & 25.00\% & 100.00\% \\
+\texttt{stacked\_queries.xml} & 20 & 90.00\% & 100.00\% & \textbf{100.00\%} & 80.00\% & 100.00\% \\
+\texttt{time\_blind.xml} & 78 & 79.49\% & 79.49\% & \textbf{97.44\%} & 82.05\% & 100.00\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

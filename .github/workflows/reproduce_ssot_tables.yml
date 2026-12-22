@@ -1,0 +1,19 @@
+name: Reproduce JISA SSOT Tables & Zero-Drift Audit
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+jobs:
+  verify-ssot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install lightweight verification dependencies
+        run: pip install numpy matplotlib
+      - name: Rebuild LaTeX tables & macros directly from v7_jisa_master_ssot.json
+        run: python 04_evaluation/v7_jisa_overhaul/run_v7_task6_repo_hygiene_and_pure_ssot_assets.py --ci-from-ssot
+      - name: Run Zero-Drift SSOT-to-LaTeX Verifier
+        run: python 04_evaluation/v7_jisa_overhaul/verify_v7_zero_drift_ssot.py

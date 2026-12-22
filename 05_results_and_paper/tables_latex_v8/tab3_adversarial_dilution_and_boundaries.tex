@@ -1,0 +1,23 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Adversarial evaluation across live-executable token dilution (Suites D1 \& D2, $N{=}150$ each), router-aware white-box gradient + query attacks ($N{=}90$, $B{=}200$), 16-offset window-seam sweeps ($N{=}80$), and 5-seed schema-coupled semantic tautology bandits ($N{=}60 \times 5$ seeds), explicitly exposing structural vs.\ semantic boundaries.}
+\label{tab:adversarial_boundaries}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccl}
+\toprule
+\textbf{Adversarial Suite / Threat Model} & \textbf{Evaluated $N$} & \textbf{Unhardened Cascade} & \textbf{CASCADE-SQL-Lite} & \textbf{Always-On AST S2} & \textbf{CASCADE-SQL-Semantic (256M)} & \textbf{Boundary / Architectural Finding} \\
+\midrule
+D1: Comment-Bearing Prose Dilution & $150$ (SQLite-exec) & 100.00\% (150/150) & \textbf{0.00\% (0/150)} & 0.00\% (0/150) & \textbf{0.00\% (0/150)} & Micro-gate eliminates comment fast-allow escape \\
+D2: Comment-Free Valid SQL Dilution & $150$ (SQLite-exec) & 100.00\% (150/150) & 57.33\% (86/150) & 57.33\% (86/150) & \textbf{0.00\% (0/150)} & 0.00~pp routing loss; DistilBERT S2 closes AST gap \\
+\midrule
+White-Box HotFlip + S2 Query (String F1,F3,F4) & $45$ ($B{=}200$/seed) & 68.89\% (31/45) & \textbf{0.00\% (0/45)} & 0.00\% (0/45) & \textbf{0.00\% (0/45)} & [0.00\%, 7.87\%] CP CI; quote-escape invariant holds \\
+White-Box HotFlip + S2 Query (All 6 Families) & $90$ ($B{=}200$/seed) & 88.89\% (80/90) & 34.44\% (31/90) & 34.44\% (31/90) & 21.11\% (19/90) & Residual escapes occur in unquoted raw-clause seeds \\
+16-Offset Window-Boundary Seam Sweep & $80$ ($64$--$1{,}750$~B) & 6.25\% (5/80, prefix) & \textbf{1.25\% (1/80)} & 8.75\% (7/80) & \textbf{0.00\% (0/80)} & 64~B stride overlap ($W{=}256, S{=}192$) prevents seam split \\
+Cross-Arch Surrogate Transfer (DistilBERT/RNN) & $90$ ($B{=}120$/seed) & --- & \textbf{0.00\% (0/90)} & 0.00\% (0/90) & --- & Subword/RNN surrogates fail against byte+AST cascade \\
+\midrule
+8-Op Syntax-Mutating Bandit (5 Seeds, $B{=}200$) & $60 \times 5$ seeds & $76.67\%$ & \textbf{0.00\% $\pm$ 0.00\%} & $0.00\% \pm 0.00\%$ & \textbf{0.00\% $\pm$ 0.00\%} & Canonical $D{=}4$ decoding neutralizes encoding mutations \\
+Schema-Coupled Semantic Bandit (5 Seeds, $B{=}200$) & $60 \times 5$ seeds & $100.00\%$ & $99.67\% \pm 0.75\%$ & $99.67\% \pm 0.75\%$ & $96.00\% \pm 1.49\%$ & Valid schema predicates (\texttt{OR active>=0}) require prepared SQL \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

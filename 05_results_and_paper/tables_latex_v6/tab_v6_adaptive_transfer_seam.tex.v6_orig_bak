@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Fully adaptive router-aware white-box evaluation ($N=90$ context-bound live-executable seeds, $B=200$ queries/seed on RTX~2050 GPU), cross-architecture transferability matrix, and 16-offset window-boundary seam sweep ($W=256, S=192$).}
+\label{tab:v6_adaptive_transfer_seam}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrrrrl}
+\toprule
+\textbf{Attack Campaign / Threat Vector} & \textbf{Target Defender} & \textbf{Seeds / Probes} & \textbf{Exec.\ ASR} & \textbf{95\% Clopper--Pearson CI} & \textbf{Median $Q$ (Evaded / Pop.)} & \textbf{Eval Latency ($p_{50}$ / $p_{95}$)} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Fully Adaptive Joint Stage-1 Gradient (HotFlip) + Stage-2 Query-Aware White-Box ($B=200$)}} \\
+String-Parameter Families (F1, F3, F4) & CASCADE-SQL (V5 \& V6) & 45 & \textbf{0.00\%} (0/45) & [0.00\%, 7.87\%] & N/A ($>200$ censored) & 0.78~ms / 2.41~ms \\
+All 6 Families (incl.\ Unquoted/Raw-Clause) & CASCADE-SQL (V5 \& V6) & 90 & 34.44\% (31/90) & [24.74\%, 45.20\%] & 5.0 (IQR 5--22) / $>200$ & 3.14~ms / 11.26~ms \\
+All 6 Families (Routing Loss Baseline) & Always-On Stage-2 Verifier & 90 & 34.44\% (31/90) & [24.74\%, 45.20\%] & 5.0 (IQR 5--17) / $>200$ & 2.05~ms / 7.27~ms \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Adaptive Window-Boundary Seam Sweep Across 16 Byte Offsets ($64\text{--}1{,}750$~B, incl.\ $>64$~B Overlap-Spanning Payloads)}} \\
+Exact Seam \& Overlap-Span Sweep & \textbf{CASCADE-SQL (Strided 256/192)} & 80 & \textbf{1.25\%} (1/80) & [0.03\%, 6.77\%] & $7.0\times$ lower than Always-S2 & Strided 64~B overlap intact \\
+Exact Seam \& Overlap-Span Sweep & Naive $K_{\max}=8$ Prefix-Only Cap & 80 & 6.25\% (5/80) & [2.06\%, 13.99\%] & Tail-truncation escape $>1.6$~KB & Motivates Head+Tail pooling \\
+Exact Seam \& Overlap-Span Sweep & Always-On Stage-2 Verifier & 80 & 8.75\% (7/80) & [3.59\%, 17.20\%] & Full-string dilution without S1 & Stage-1 max-pool suppresses \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel C: Cross-Architecture Live-Executable Transferability ($N=90$ Payloads Crafted per Surrogate at $B=120$)}} \\
+TinyBERT-4L INT8 $\rightarrow$ Targets & CASCADE-SQL V6 / Char-BiLSTM & 90 & \textbf{7.78\%} / 75.56\% & [3.18\%, 15.37\%] (CASCADE) & 100.0\% self-ASR on TinyBERT & Strong subword$\to$byte barrier \\
+DistilBERT-6L INT8 $\rightarrow$ Targets & CASCADE-SQL V6 / TinyBERT-4L & 90 & \textbf{0.00\%} / 100.00\% & [0.00\%, 4.02\%] (CASCADE) & 17.78\% self-ASR on DistilBERT & Zero transfer into CASCADE \\
+Char-BiLSTM-Attn $\rightarrow$ Targets & CASCADE-SQL V6 / TinyBERT-4L & 90 & \textbf{0.00\%} / 0.00\% & [0.00\%, 4.02\%] (CASCADE) & 100.0\% self-ASR on Char-RNN & AST Stage-2 blocks RNN shifts \\
+\bottomrule
+\end{tabular}
+\end{table*}
