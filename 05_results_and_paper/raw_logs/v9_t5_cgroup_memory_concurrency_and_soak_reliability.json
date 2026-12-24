@@ -1,0 +1,900 @@
+{
+  "status": "T5_CGROUP_MEMORY_CONCURRENCY_AND_SOAK_RELIABILITY_VERIFIED",
+  "execution_timestamp_utc": "2026-12-24T04:58:30Z",
+  "wall_time_sec": 693.96,
+  "regime_r1_cold_starts": {
+    "C1_Lite_256MiB": {
+      "profile": "lite",
+      "memory_limit": "256m",
+      "n_trials": 10,
+      "oom_or_crash_count": 0,
+      "cold_start_latency_ms": {
+        "n": 10,
+        "mean": 251.236,
+        "sd": 93.107,
+        "min": 145.21,
+        "max": 430.58,
+        "ci95": [
+          184.631,
+          317.841
+        ]
+      },
+      "steady_vm_rss_mib": {
+        "n": 10,
+        "mean": 77.924,
+        "sd": 0.233,
+        "min": 77.61,
+        "max": 78.34,
+        "ci95": [
+          77.757,
+          78.091
+        ]
+      },
+      "peak_vm_hwm_mib": {
+        "n": 10,
+        "mean": 77.924,
+        "sd": 0.233,
+        "min": 77.61,
+        "max": 78.34,
+        "ci95": [
+          77.757,
+          78.091
+        ]
+      },
+      "cgroup_memory_peak_mib": {
+        "n": 10,
+        "mean": 44.388,
+        "sd": 0.203,
+        "min": 44.13,
+        "max": 44.66,
+        "ci95": [
+          44.243,
+          44.533
+        ]
+      },
+      "effective_max_peak_mib": {
+        "n": 10,
+        "mean": 77.924,
+        "sd": 0.233,
+        "min": 77.61,
+        "max": 78.34,
+        "ci95": [
+          77.757,
+          78.091
+        ]
+      },
+      "cgroup_headroom_mib": {
+        "n": 10,
+        "mean": 211.612,
+        "sd": 0.203,
+        "min": 211.34,
+        "max": 211.87,
+        "ci95": [
+          211.467,
+          211.757
+        ]
+      },
+      "vm_hwm_headroom_mib": {
+        "n": 10,
+        "mean": 178.076,
+        "sd": 0.233,
+        "min": 177.66,
+        "max": 178.39,
+        "ci95": [
+          177.909,
+          178.243
+        ]
+      }
+    },
+    "C2_Semantic_256MiB": {
+      "profile": "semantic",
+      "memory_limit": "256m",
+      "n_trials": 10,
+      "oom_or_crash_count": 10,
+      "cold_start_latency_ms": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "steady_vm_rss_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "peak_vm_hwm_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "cgroup_memory_peak_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "effective_max_peak_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "cgroup_headroom_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      },
+      "vm_hwm_headroom_mib": {
+        "n": 0,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "ci95": [
+          null,
+          null
+        ]
+      }
+    },
+    "C2_Semantic_384MiB": {
+      "profile": "semantic",
+      "memory_limit": "384m",
+      "n_trials": 6,
+      "oom_or_crash_count": 0,
+      "cold_start_latency_ms": {
+        "n": 6,
+        "mean": 1844.075,
+        "sd": 329.982,
+        "min": 1470.97,
+        "max": 2224.08,
+        "ci95": [
+          1497.781,
+          2190.369
+        ]
+      },
+      "steady_vm_rss_mib": {
+        "n": 6,
+        "mean": 217.707,
+        "sd": 1.765,
+        "min": 216.63,
+        "max": 221.27,
+        "ci95": [
+          215.854,
+          219.559
+        ]
+      },
+      "peak_vm_hwm_mib": {
+        "n": 6,
+        "mean": 289.54,
+        "sd": 0.121,
+        "min": 289.36,
+        "max": 289.68,
+        "ci95": [
+          289.413,
+          289.667
+        ]
+      },
+      "cgroup_memory_peak_mib": {
+        "n": 6,
+        "mean": 258.853,
+        "sd": 0.295,
+        "min": 258.36,
+        "max": 259.16,
+        "ci95": [
+          258.544,
+          259.163
+        ]
+      },
+      "effective_max_peak_mib": {
+        "n": 6,
+        "mean": 289.54,
+        "sd": 0.121,
+        "min": 289.36,
+        "max": 289.68,
+        "ci95": [
+          289.413,
+          289.667
+        ]
+      },
+      "cgroup_headroom_mib": {
+        "n": 6,
+        "mean": 125.147,
+        "sd": 0.295,
+        "min": 124.84,
+        "max": 125.64,
+        "ci95": [
+          124.837,
+          125.456
+        ]
+      },
+      "vm_hwm_headroom_mib": {
+        "n": 6,
+        "mean": 94.46,
+        "sd": 0.121,
+        "min": 94.32,
+        "max": 94.64,
+        "ci95": [
+          94.333,
+          94.587
+        ]
+      }
+    }
+  },
+  "regime_r2_concurrency_sweep": {
+    "C1_Lite_256MiB": {
+      "c_1": {
+        "concurrency": 1,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 166.67,
+        "vm_rss_mib": 79.9,
+        "vm_hwm_mib": 79.9,
+        "cgroup_peak_mib": 46.96,
+        "cgroup_headroom_mib": 209.04,
+        "effective_headroom_mib": 176.1,
+        "in_container_ms": {
+          "mean": 1.087,
+          "p50": 0.892,
+          "p95": 1.769,
+          "p99": 3.635
+        },
+        "http_e2e_ms": {
+          "mean": 5.961,
+          "p50": 2.516,
+          "p95": 23.571,
+          "p99": 27.196
+        }
+      },
+      "c_5": {
+        "concurrency": 5,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 534.65,
+        "vm_rss_mib": 82.1,
+        "vm_hwm_mib": 82.38,
+        "cgroup_peak_mib": 49.3,
+        "cgroup_headroom_mib": 206.7,
+        "effective_headroom_mib": 173.62,
+        "in_container_ms": {
+          "mean": 3.037,
+          "p50": 1.154,
+          "p95": 5.455,
+          "p99": 44.375
+        },
+        "http_e2e_ms": {
+          "mean": 9.268,
+          "p50": 4.445,
+          "p95": 46.188,
+          "p99": 60.653
+        }
+      },
+      "c_10": {
+        "concurrency": 10,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 125.53,
+        "vm_rss_mib": 82.61,
+        "vm_hwm_mib": 83.02,
+        "cgroup_peak_mib": 50.07,
+        "cgroup_headroom_mib": 205.93,
+        "effective_headroom_mib": 172.98,
+        "in_container_ms": {
+          "mean": 4.243,
+          "p50": 1.489,
+          "p95": 5.494,
+          "p99": 64.457
+        },
+        "http_e2e_ms": {
+          "mean": 31.069,
+          "p50": 8.496,
+          "p95": 71.812,
+          "p99": 475.649
+        }
+      },
+      "c_25": {
+        "concurrency": 25,
+        "n_requests": 160,
+        "succeeded_requests": 159,
+        "failed_requests": 1,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 69.88,
+        "vm_rss_mib": 82.65,
+        "vm_hwm_mib": 83.04,
+        "cgroup_peak_mib": 50.07,
+        "cgroup_headroom_mib": 205.93,
+        "effective_headroom_mib": 172.96,
+        "in_container_ms": {
+          "mean": 2.739,
+          "p50": 1.381,
+          "p95": 3.957,
+          "p99": 57.618
+        },
+        "http_e2e_ms": {
+          "mean": 164.903,
+          "p50": 8.353,
+          "p95": 1231.114,
+          "p99": 2059.732
+        }
+      }
+    },
+    "C2_Semantic_256MiB_Unthrottled": {
+      "startup_failed": true,
+      "docker_state": "true|137",
+      "logs": ""
+    },
+    "C2_Semantic_256MiB_Sem1Bounded": {
+      "startup_failed": true,
+      "docker_state": "true|137",
+      "logs": ""
+    },
+    "C2_Semantic_384MiB_Unthrottled": {
+      "c_1": {
+        "concurrency": 1,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 99.39,
+        "vm_rss_mib": 224.57,
+        "vm_hwm_mib": 289.59,
+        "cgroup_peak_mib": 258.99,
+        "cgroup_headroom_mib": 125.01,
+        "effective_headroom_mib": 94.41,
+        "in_container_ms": {
+          "mean": 4.602,
+          "p50": 0.94,
+          "p95": 16.694,
+          "p99": 70.467
+        },
+        "http_e2e_ms": {
+          "mean": 10.017,
+          "p50": 3.03,
+          "p95": 28.57,
+          "p99": 74.226
+        }
+      },
+      "c_5": {
+        "concurrency": 5,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 163.48,
+        "vm_rss_mib": 255.52,
+        "vm_hwm_mib": 289.59,
+        "cgroup_peak_mib": 258.99,
+        "cgroup_headroom_mib": 125.01,
+        "effective_headroom_mib": 94.41,
+        "in_container_ms": {
+          "mean": 22.691,
+          "p50": 1.215,
+          "p95": 97.214,
+          "p99": 394.14
+        },
+        "http_e2e_ms": {
+          "mean": 30.424,
+          "p50": 4.522,
+          "p95": 100.097,
+          "p99": 397.136
+        }
+      },
+      "c_10": {
+        "concurrency": 10,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 129.26,
+        "vm_rss_mib": 269.55,
+        "vm_hwm_mib": 289.59,
+        "cgroup_peak_mib": 258.99,
+        "cgroup_headroom_mib": 125.01,
+        "effective_headroom_mib": 94.41,
+        "in_container_ms": {
+          "mean": 38.116,
+          "p50": 1.624,
+          "p95": 203.187,
+          "p99": 537.774
+        },
+        "http_e2e_ms": {
+          "mean": 73.951,
+          "p50": 9.349,
+          "p95": 293.308,
+          "p99": 631.796
+        }
+      },
+      "c_25": {
+        "concurrency": 25,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 76.74,
+        "vm_rss_mib": 277.18,
+        "vm_hwm_mib": 289.59,
+        "cgroup_peak_mib": 258.99,
+        "cgroup_headroom_mib": 125.01,
+        "effective_headroom_mib": 94.41,
+        "in_container_ms": {
+          "mean": 35.859,
+          "p50": 1.713,
+          "p95": 197.55,
+          "p99": 590.459
+        },
+        "http_e2e_ms": {
+          "mean": 244.853,
+          "p50": 77.218,
+          "p95": 2043.091,
+          "p99": 2061.53
+        }
+      }
+    },
+    "C2_Semantic_512MiB_Unthrottled": {
+      "c_1": {
+        "concurrency": 1,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 92.45,
+        "vm_rss_mib": 231.36,
+        "vm_hwm_mib": 289.46,
+        "cgroup_peak_mib": 259.48,
+        "cgroup_headroom_mib": 252.52,
+        "effective_headroom_mib": 222.54,
+        "in_container_ms": {
+          "mean": 4.636,
+          "p50": 0.951,
+          "p95": 17.223,
+          "p99": 70.243
+        },
+        "http_e2e_ms": {
+          "mean": 10.774,
+          "p50": 3.121,
+          "p95": 28.772,
+          "p99": 72.648
+        }
+      },
+      "c_5": {
+        "concurrency": 5,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 157.73,
+        "vm_rss_mib": 250.72,
+        "vm_hwm_mib": 289.46,
+        "cgroup_peak_mib": 259.48,
+        "cgroup_headroom_mib": 252.52,
+        "effective_headroom_mib": 222.54,
+        "in_container_ms": {
+          "mean": 20.516,
+          "p50": 1.247,
+          "p95": 97.24,
+          "p99": 338.078
+        },
+        "http_e2e_ms": {
+          "mean": 31.148,
+          "p50": 4.874,
+          "p95": 100.814,
+          "p99": 340.592
+        }
+      },
+      "c_10": {
+        "concurrency": 10,
+        "n_requests": 160,
+        "succeeded_requests": 160,
+        "failed_requests": 0,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 131.96,
+        "vm_rss_mib": 272.65,
+        "vm_hwm_mib": 289.46,
+        "cgroup_peak_mib": 259.48,
+        "cgroup_headroom_mib": 252.52,
+        "effective_headroom_mib": 222.54,
+        "in_container_ms": {
+          "mean": 36.015,
+          "p50": 1.811,
+          "p95": 193.936,
+          "p99": 586.796
+        },
+        "http_e2e_ms": {
+          "mean": 73.727,
+          "p50": 10.136,
+          "p95": 200.958,
+          "p99": 680.702
+        }
+      },
+      "c_25": {
+        "concurrency": 25,
+        "n_requests": 160,
+        "succeeded_requests": 155,
+        "failed_requests": 5,
+        "container_running": true,
+        "docker_oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "throughput_rps": 68.38,
+        "vm_rss_mib": 284.75,
+        "vm_hwm_mib": 289.46,
+        "cgroup_peak_mib": 259.48,
+        "cgroup_headroom_mib": 252.52,
+        "effective_headroom_mib": 222.54,
+        "in_container_ms": {
+          "mean": 35.574,
+          "p50": 1.639,
+          "p95": 196.734,
+          "p99": 592.848
+        },
+        "http_e2e_ms": {
+          "mean": 202.355,
+          "p50": 22.591,
+          "p95": 1054.491,
+          "p99": 2050.23
+        }
+      }
+    }
+  },
+  "regime_r3_sustained_5000_soak_256m": {
+    "profile": "C2_Semantic_256MiB_Sem1Bounded",
+    "concurrency": 5,
+    "target_requests": 5000,
+    "succeeded_requests": 0,
+    "failed_requests": 500,
+    "duration_sec": 339.25,
+    "docker_state": "false|true",
+    "rss_drift_mib_per_1000_reqs": 0.0,
+    "rss_drift_p_value": 1.0,
+    "max_cgroup_peak_mib": 0.0,
+    "max_vm_hwm_mib": 0.0,
+    "min_cgroup_headroom_mib": null,
+    "min_vm_hwm_headroom_mib": null,
+    "in_container_ms": {
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "checkpoints": [
+      {
+        "reqs": 500,
+        "state": "false|true"
+      }
+    ]
+  },
+  "regime_r3_sustained_5000_soak_by_tier": {
+    "C1_Lite_256MiB_c5": {
+      "profile_tag": "C1_Lite_256MiB",
+      "memory_limit_mib": 256.0,
+      "concurrency": 5,
+      "target_requests": 5000,
+      "succeeded_requests": 5000,
+      "failed_requests": 0,
+      "duration_sec": 11.11,
+      "sustained_rps": 450.05,
+      "docker_state": "true|false",
+      "initial_rss_mib": 81.91,
+      "final_rss_mib": 84.35,
+      "rss_drift_mib_per_1000_reqs": 0.512,
+      "rss_drift_p_value": 0.0001,
+      "max_cgroup_peak_mib": 156.11,
+      "max_vm_hwm_mib": 84.6,
+      "min_cgroup_headroom_mib": 99.89,
+      "min_vm_hwm_headroom_mib": 171.4,
+      "in_container_ms": {
+        "mean": 2.387,
+        "p50": 1.111,
+        "p95": 2.986,
+        "p99": 52.579
+      },
+      "http_e2e_ms": {
+        "mean": 9.65,
+        "p50": 4.225,
+        "p95": 53.887,
+        "p99": 61.813
+      },
+      "checkpoints": [
+        {
+          "reqs": 500,
+          "sec": 2.21,
+          "vm_rss_mib": 81.91,
+          "vm_hwm_mib": 82.14,
+          "cgroup_current_mib": 152.44,
+          "cgroup_peak_mib": 153.47,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 1000,
+          "sec": 3.17,
+          "vm_rss_mib": 82.23,
+          "vm_hwm_mib": 82.34,
+          "cgroup_current_mib": 153.04,
+          "cgroup_peak_mib": 153.7,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 1500,
+          "sec": 4.11,
+          "vm_rss_mib": 82.27,
+          "vm_hwm_mib": 82.43,
+          "cgroup_current_mib": 153.16,
+          "cgroup_peak_mib": 154.05,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 2000,
+          "sec": 5.05,
+          "vm_rss_mib": 82.44,
+          "vm_hwm_mib": 82.81,
+          "cgroup_current_mib": 153.7,
+          "cgroup_peak_mib": 154.24,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 2500,
+          "sec": 6.11,
+          "vm_rss_mib": 82.78,
+          "vm_hwm_mib": 83.07,
+          "cgroup_current_mib": 153.66,
+          "cgroup_peak_mib": 154.34,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 3000,
+          "sec": 7.12,
+          "vm_rss_mib": 82.82,
+          "vm_hwm_mib": 83.07,
+          "cgroup_current_mib": 153.55,
+          "cgroup_peak_mib": 154.49,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 3500,
+          "sec": 8.04,
+          "vm_rss_mib": 83.04,
+          "vm_hwm_mib": 83.14,
+          "cgroup_current_mib": 153.86,
+          "cgroup_peak_mib": 154.8,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 4000,
+          "sec": 9.03,
+          "vm_rss_mib": 83.06,
+          "vm_hwm_mib": 83.3,
+          "cgroup_current_mib": 154.23,
+          "cgroup_peak_mib": 154.8,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 4500,
+          "sec": 10.02,
+          "vm_rss_mib": 84.3,
+          "vm_hwm_mib": 84.39,
+          "cgroup_current_mib": 155.45,
+          "cgroup_peak_mib": 155.62,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 5000,
+          "sec": 11.07,
+          "vm_rss_mib": 84.35,
+          "vm_hwm_mib": 84.6,
+          "cgroup_current_mib": 155.15,
+          "cgroup_peak_mib": 156.11,
+          "oom_kills": 0
+        }
+      ]
+    },
+    "C2_Semantic_256MiB_c5_OOM_Boundary": {
+      "profile": "C2_Semantic_256MiB_Sem1Bounded",
+      "concurrency": 5,
+      "target_requests": 5000,
+      "succeeded_requests": 0,
+      "failed_requests": 500,
+      "duration_sec": 339.25,
+      "docker_state": "false|true",
+      "rss_drift_mib_per_1000_reqs": 0.0,
+      "rss_drift_p_value": 1.0,
+      "max_cgroup_peak_mib": 0.0,
+      "max_vm_hwm_mib": 0.0,
+      "min_cgroup_headroom_mib": null,
+      "min_vm_hwm_headroom_mib": null,
+      "in_container_ms": {
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "checkpoints": [
+        {
+          "reqs": 500,
+          "state": "false|true"
+        }
+      ]
+    },
+    "C2_Semantic_384MiB_c5": {
+      "profile_tag": "C2_Semantic_384MiB",
+      "memory_limit_mib": 384.0,
+      "concurrency": 5,
+      "target_requests": 5000,
+      "succeeded_requests": 5000,
+      "failed_requests": 0,
+      "duration_sec": 18.96,
+      "sustained_rps": 263.71,
+      "docker_state": "true|false",
+      "initial_rss_mib": 254.7,
+      "final_rss_mib": 289.78,
+      "rss_drift_mib_per_1000_reqs": 7.3318,
+      "rss_drift_p_value": 0.0002,
+      "max_cgroup_peak_mib": 259.36,
+      "max_vm_hwm_mib": 290.23,
+      "min_cgroup_headroom_mib": 124.64,
+      "min_vm_hwm_headroom_mib": 93.77,
+      "in_container_ms": {
+        "mean": 9.088,
+        "p50": 1.048,
+        "p95": 64.383,
+        "p99": 204.874
+      },
+      "http_e2e_ms": {
+        "mean": 17.23,
+        "p50": 4.295,
+        "p95": 73.802,
+        "p99": 211.86
+      },
+      "checkpoints": [
+        {
+          "reqs": 500,
+          "sec": 2.98,
+          "vm_rss_mib": 254.7,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 221.44,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 1000,
+          "sec": 5.02,
+          "vm_rss_mib": 270.12,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 237.24,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 1500,
+          "sec": 6.53,
+          "vm_rss_mib": 270.54,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 237.25,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 2000,
+          "sec": 8.15,
+          "vm_rss_mib": 271.3,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 237.88,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 2500,
+          "sec": 9.93,
+          "vm_rss_mib": 281.97,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 247.97,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 3000,
+          "sec": 12.02,
+          "vm_rss_mib": 288.8,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 254.76,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 3500,
+          "sec": 13.54,
+          "vm_rss_mib": 288.8,
+          "vm_hwm_mib": 289.41,
+          "cgroup_current_mib": 255.24,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 4000,
+          "sec": 15.15,
+          "vm_rss_mib": 288.98,
+          "vm_hwm_mib": 289.42,
+          "cgroup_current_mib": 255.73,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 4500,
+          "sec": 16.92,
+          "vm_rss_mib": 289.78,
+          "vm_hwm_mib": 289.86,
+          "cgroup_current_mib": 255.84,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        },
+        {
+          "reqs": 5000,
+          "sec": 18.92,
+          "vm_rss_mib": 289.78,
+          "vm_hwm_mib": 290.23,
+          "cgroup_current_mib": 256.34,
+          "cgroup_peak_mib": 259.36,
+          "oom_kills": 0
+        }
+      ]
+    }
+  }
+}

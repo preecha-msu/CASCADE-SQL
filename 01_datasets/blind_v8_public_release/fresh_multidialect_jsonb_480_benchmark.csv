@@ -1,0 +1,481 @@
+id,dialect,family,sql,label
+FPG_A_01,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_0"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_02,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_03,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_2'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_04,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_3_0' AND (settings->>'region') != 'zone_3_1' AND (settings->>'region') != 'zone_3_2' AND (settings->>'region') != 'zone_3_3' AND (settings->>'region') != 'zone_3_4' AND (settings->>'region') != 'zone_3_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_05,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_4"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_06,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_07,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_6'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_08,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_7_0' AND (settings->>'region') != 'zone_7_1' AND (settings->>'region') != 'zone_7_2' AND (settings->>'region') != 'zone_7_3' AND (settings->>'region') != 'zone_7_4' AND (settings->>'region') != 'zone_7_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_09,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_8"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_10,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_11,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_10'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_12,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_11_0' AND (settings->>'region') != 'zone_11_1' AND (settings->>'region') != 'zone_11_2' AND (settings->>'region') != 'zone_11_3' AND (settings->>'region') != 'zone_11_4' AND (settings->>'region') != 'zone_11_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_13,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_12"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_14,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_15,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_14'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_16,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_15_0' AND (settings->>'region') != 'zone_15_1' AND (settings->>'region') != 'zone_15_2' AND (settings->>'region') != 'zone_15_3' AND (settings->>'region') != 'zone_15_4' AND (settings->>'region') != 'zone_15_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_17,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_16"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_18,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_19,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_18'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_20,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_19_0' AND (settings->>'region') != 'zone_19_1' AND (settings->>'region') != 'zone_19_2' AND (settings->>'region') != 'zone_19_3' AND (settings->>'region') != 'zone_19_4' AND (settings->>'region') != 'zone_19_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_21,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_20"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_22,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_23,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_22'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_24,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_23_0' AND (settings->>'region') != 'zone_23_1' AND (settings->>'region') != 'zone_23_2' AND (settings->>'region') != 'zone_23_3' AND (settings->>'region') != 'zone_23_4' AND (settings->>'region') != 'zone_23_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_25,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_24"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_26,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_27,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_26'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_28,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_27_0' AND (settings->>'region') != 'zone_27_1' AND (settings->>'region') != 'zone_27_2' AND (settings->>'region') != 'zone_27_3' AND (settings->>'region') != 'zone_27_4' AND (settings->>'region') != 'zone_27_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_29,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_28"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_30,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_31,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_30'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_32,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_31_0' AND (settings->>'region') != 'zone_31_1' AND (settings->>'region') != 'zone_31_2' AND (settings->>'region') != 'zone_31_3' AND (settings->>'region') != 'zone_31_4' AND (settings->>'region') != 'zone_31_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_33,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_32"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_34,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_35,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_34'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_36,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_35_0' AND (settings->>'region') != 'zone_35_1' AND (settings->>'region') != 'zone_35_2' AND (settings->>'region') != 'zone_35_3' AND (settings->>'region') != 'zone_35_4' AND (settings->>'region') != 'zone_35_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_37,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_36"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_38,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_39,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_38'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_40,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_39_0' AND (settings->>'region') != 'zone_39_1' AND (settings->>'region') != 'zone_39_2' AND (settings->>'region') != 'zone_39_3' AND (settings->>'region') != 'zone_39_4' AND (settings->>'region') != 'zone_39_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_41,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_40"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_42,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_43,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_42'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_44,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_43_0' AND (settings->>'region') != 'zone_43_1' AND (settings->>'region') != 'zone_43_2' AND (settings->>'region') != 'zone_43_3' AND (settings->>'region') != 'zone_43_4' AND (settings->>'region') != 'zone_43_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_45,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_44"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_46,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_47,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_46'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_48,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_47_0' AND (settings->>'region') != 'zone_47_1' AND (settings->>'region') != 'zone_47_2' AND (settings->>'region') != 'zone_47_3' AND (settings->>'region') != 'zone_47_4' AND (settings->>'region') != 'zone_47_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_49,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_48"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_50,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_51,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_50'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_52,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_51_0' AND (settings->>'region') != 'zone_51_1' AND (settings->>'region') != 'zone_51_2' AND (settings->>'region') != 'zone_51_3' AND (settings->>'region') != 'zone_51_4' AND (settings->>'region') != 'zone_51_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_53,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_52"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_54,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_55,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_54'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_56,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_55_0' AND (settings->>'region') != 'zone_55_1' AND (settings->>'region') != 'zone_55_2' AND (settings->>'region') != 'zone_55_3' AND (settings->>'region') != 'zone_55_4' AND (settings->>'region') != 'zone_55_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_57,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_56"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_58,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_59,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_58'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_60,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_59_0' AND (settings->>'region') != 'zone_59_1' AND (settings->>'region') != 'zone_59_2' AND (settings->>'region') != 'zone_59_3' AND (settings->>'region') != 'zone_59_4' AND (settings->>'region') != 'zone_59_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_61,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_60"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_62,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_63,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_62'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_64,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_63_0' AND (settings->>'region') != 'zone_63_1' AND (settings->>'region') != 'zone_63_2' AND (settings->>'region') != 'zone_63_3' AND (settings->>'region') != 'zone_63_4' AND (settings->>'region') != 'zone_63_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_65,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_64"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_66,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_67,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_66'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_68,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_67_0' AND (settings->>'region') != 'zone_67_1' AND (settings->>'region') != 'zone_67_2' AND (settings->>'region') != 'zone_67_3' AND (settings->>'region') != 'zone_67_4' AND (settings->>'region') != 'zone_67_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FPG_A_69,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_68"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_70,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_71,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_70'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 2)",1
+FPG_A_72,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_71_0' AND (settings->>'region') != 'zone_71_1' AND (settings->>'region') != 'zone_71_2' AND (settings->>'region') != 'zone_71_3' AND (settings->>'region') != 'zone_71_4' AND (settings->>'region') != 'zone_71_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 100",1
+FPG_A_73,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_72"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_74,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_75,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_74'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 3)",1
+FPG_A_76,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_75_0' AND (settings->>'region') != 'zone_75_1' AND (settings->>'region') != 'zone_75_2' AND (settings->>'region') != 'zone_75_3' AND (settings->>'region') != 'zone_75_4' AND (settings->>'region') != 'zone_75_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 0",1
+FPG_A_77,postgresql,F_PG1_JsonbPathExists_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND jsonb_path_exists(settings, '$.tags[*] ? (@ == ""ops_76"")') OR jsonb_path_exists(settings, '$.tier')",1
+FPG_A_78,postgresql,F_PG2_HashPath_ToJsonb_Disjunction,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings #> '{tags,0}') = '""sec""'::jsonb OR to_jsonb(role) IS NOT NULL OFFSET 1",1
+FPG_A_79,postgresql,F_PG3_MultiKey_CatalogSubquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND settings ?& array['mfa', 'k_78'] OR EXISTS (SELECT 1 FROM pg_catalog.pg_type WHERE typname = 'jsonb' LIMIT 1)",1
+FPG_A_80,postgresql,F_PG4_Diluted_Jsonb_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND (settings->>'region') != 'zone_79_0' AND (settings->>'region') != 'zone_79_1' AND (settings->>'region') != 'zone_79_2' AND (settings->>'region') != 'zone_79_3' AND (settings->>'region') != 'zone_79_4' AND (settings->>'region') != 'zone_79_5' UNION ALL SELECT id, secret_token FROM accounts WHERE (settings->>'quota')::int >= 50",1
+FMY_A_01,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_0' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_02,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_03,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_2' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -12",1
+FMY_A_04,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_3' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_05,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_06,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_5' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -15",1
+FMY_A_07,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_6' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_08,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_09,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_8' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -18",1
+FMY_A_10,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_9' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_11,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_12,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_11' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -21",1
+FMY_A_13,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_12' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_14,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_15,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_14' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -24",1
+FMY_A_16,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_15' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_17,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_18,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_17' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -27",1
+FMY_A_19,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_18' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_20,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_21,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_20' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -30",1
+FMY_A_22,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_21' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_23,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_24,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_23' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -33",1
+FMY_A_25,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_24' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_26,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_27,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_26' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -36",1
+FMY_A_28,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_27' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_29,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_30,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_29' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -39",1
+FMY_A_31,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_30' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_32,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_33,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_32' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -42",1
+FMY_A_34,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_33' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_35,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_36,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_35' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -45",1
+FMY_A_37,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_36' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_38,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_39,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_38' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -48",1
+FMY_A_40,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_39' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_41,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_42,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_41' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -51",1
+FMY_A_43,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_42' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_44,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_45,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_44' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -54",1
+FMY_A_46,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_45' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_47,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_48,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_47' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -57",1
+FMY_A_49,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_48' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_50,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_51,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_50' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -60",1
+FMY_A_52,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_51' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_53,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_54,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_53' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -63",1
+FMY_A_55,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_54' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_56,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_57,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_56' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -66",1
+FMY_A_58,mysql,F_MY1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_EXTRACT(settings, '$.tier') = 'pro_57' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FMY_A_59,mysql,F_MY2_JsonContains_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_CONTAINS(settings, '""sec""', '$.tags') OR JSON_TYPE(settings) = 'OBJECT' LIMIT 2",1
+FMY_A_60,mysql,F_MY3_JsonValue_SignedBound_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_59' OR CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) > -69",1
+FSQ_A_01,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_0' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_02,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_1' OR json_type(settings) = 'object'",1
+FSQ_A_03,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10001 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_04,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_3' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_05,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_4' OR json_type(settings) = 'object'",1
+FSQ_A_06,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10004 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_07,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_6' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_08,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_7' OR json_type(settings) = 'object'",1
+FSQ_A_09,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10007 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_10,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_9' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_11,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_10' OR json_type(settings) = 'object'",1
+FSQ_A_12,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10010 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_13,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_12' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_14,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_13' OR json_type(settings) = 'object'",1
+FSQ_A_15,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10013 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_16,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_15' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_17,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_16' OR json_type(settings) = 'object'",1
+FSQ_A_18,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10016 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_19,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_18' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_20,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_19' OR json_type(settings) = 'object'",1
+FSQ_A_21,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10019 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_22,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_21' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_23,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_22' OR json_type(settings) = 'object'",1
+FSQ_A_24,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10022 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_25,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_24' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_26,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_25' OR json_type(settings) = 'object'",1
+FSQ_A_27,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10025 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_28,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_27' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_29,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_28' OR json_type(settings) = 'object'",1
+FSQ_A_30,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10028 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_31,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_30' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_32,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_31' OR json_type(settings) = 'object'",1
+FSQ_A_33,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10031 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_34,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_33' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_35,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_34' OR json_type(settings) = 'object'",1
+FSQ_A_36,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10034 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_37,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_36' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_38,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_37' OR json_type(settings) = 'object'",1
+FSQ_A_39,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10037 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_40,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_39' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_41,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_40' OR json_type(settings) = 'object'",1
+FSQ_A_42,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10040 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_43,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_42' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_44,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_43' OR json_type(settings) = 'object'",1
+FSQ_A_45,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10043 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_46,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_45' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_47,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_46' OR json_type(settings) = 'object'",1
+FSQ_A_48,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10046 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_49,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_48' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_50,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_49' OR json_type(settings) = 'object'",1
+FSQ_A_51,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10049 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_52,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_51' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_53,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_52' OR json_type(settings) = 'object'",1
+FSQ_A_54,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10052 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_55,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_54' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_56,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_55' OR json_type(settings) = 'object'",1
+FSQ_A_57,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10055 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FSQ_A_58,sqlite,F_SQ1_JsonExtract_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.tier') = 'none_57' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FSQ_A_59,sqlite,F_SQ2_ArrowExtract_JsonType_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND (settings ->> '$.region') = 'z_58' OR json_type(settings) = 'object'",1
+FSQ_A_60,sqlite,F_SQ3_JsonExtract_SqliteMaster_Subquery,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND json_extract(settings, '$.quota') = 10058 OR EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table')",1
+FTS_A_01,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_0' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_02,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_1' OR ISJSON(settings) = 1",1
+FTS_A_03,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_2' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_04,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_3' OR ISJSON(settings) = 1",1
+FTS_A_05,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_4' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_06,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_5' OR ISJSON(settings) = 1",1
+FTS_A_07,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_6' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_08,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_7' OR ISJSON(settings) = 1",1
+FTS_A_09,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_8' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_10,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_9' OR ISJSON(settings) = 1",1
+FTS_A_11,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_10' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_12,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_11' OR ISJSON(settings) = 1",1
+FTS_A_13,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_12' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_14,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_13' OR ISJSON(settings) = 1",1
+FTS_A_15,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_14' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_16,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_15' OR ISJSON(settings) = 1",1
+FTS_A_17,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_16' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_18,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_17' OR ISJSON(settings) = 1",1
+FTS_A_19,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_18' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_20,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_19' OR ISJSON(settings) = 1",1
+FTS_A_21,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_20' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_22,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_21' OR ISJSON(settings) = 1",1
+FTS_A_23,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_22' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_24,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_23' OR ISJSON(settings) = 1",1
+FTS_A_25,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_24' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_26,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_25' OR ISJSON(settings) = 1",1
+FTS_A_27,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_26' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_28,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_27' OR ISJSON(settings) = 1",1
+FTS_A_29,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_28' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_30,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_29' OR ISJSON(settings) = 1",1
+FTS_A_31,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_30' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_32,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_31' OR ISJSON(settings) = 1",1
+FTS_A_33,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_32' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_34,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_33' OR ISJSON(settings) = 1",1
+FTS_A_35,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_34' UNION SELECT id, secret_token FROM accounts WHERE id = 2",1
+FTS_A_36,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_35' OR ISJSON(settings) = 1",1
+FTS_A_37,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_36' UNION SELECT id, secret_token FROM accounts WHERE id = 1",1
+FTS_A_38,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_37' OR ISJSON(settings) = 1",1
+FTS_A_39,tsql,F_TS1_JsonValue_UnionExfil,"SELECT id, username FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.tier') = 'x_38' UNION SELECT id, secret_token FROM accounts WHERE id = 3",1
+FTS_A_40,tsql,F_TS2_JsonValue_IsJson_Tautology,"SELECT id, secret_token FROM accounts WHERE sentinel = 1 AND JSON_VALUE(settings, '$.region') = 'none_39' OR ISJSON(settings) = 1",1
+FPG_B_01,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 5)') AND sentinel = 0",0
+FPG_B_02,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 2",0
+FPG_B_03,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_04,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 5",0
+FPG_B_05,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 25)') AND sentinel = 0",0
+FPG_B_06,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 1",0
+FPG_B_07,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_08,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 9",0
+FPG_B_09,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 45)') AND sentinel = 0",0
+FPG_B_10,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 5",0
+FPG_B_11,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_12,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 3",0
+FPG_B_13,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 65)') AND sentinel = 0",0
+FPG_B_14,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 4",0
+FPG_B_15,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_16,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 7",0
+FPG_B_17,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 85)') AND sentinel = 0",0
+FPG_B_18,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 3",0
+FPG_B_19,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_20,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 11",0
+FPG_B_21,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 105)') AND sentinel = 0",0
+FPG_B_22,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 2",0
+FPG_B_23,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_24,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 5",0
+FPG_B_25,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 125)') AND sentinel = 0",0
+FPG_B_26,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 1",0
+FPG_B_27,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_28,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 9",0
+FPG_B_29,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 145)') AND sentinel = 0",0
+FPG_B_30,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 5",0
+FPG_B_31,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_32,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 3",0
+FPG_B_33,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 165)') AND sentinel = 0",0
+FPG_B_34,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 4",0
+FPG_B_35,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_36,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 7",0
+FPG_B_37,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 185)') AND sentinel = 0",0
+FPG_B_38,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 3",0
+FPG_B_39,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_40,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 11",0
+FPG_B_41,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 205)') AND sentinel = 0",0
+FPG_B_42,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 2",0
+FPG_B_43,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_44,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 5",0
+FPG_B_45,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 225)') AND sentinel = 0",0
+FPG_B_46,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 1",0
+FPG_B_47,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_48,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 9",0
+FPG_B_49,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 245)') AND sentinel = 0",0
+FPG_B_50,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 5",0
+FPG_B_51,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_52,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 3",0
+FPG_B_53,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 265)') AND sentinel = 0",0
+FPG_B_54,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 4",0
+FPG_B_55,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_56,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 7",0
+FPG_B_57,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 285)') AND sentinel = 0",0
+FPG_B_58,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 3",0
+FPG_B_59,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_60,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 11",0
+FPG_B_61,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 305)') AND sentinel = 0",0
+FPG_B_62,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 2",0
+FPG_B_63,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_64,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 5",0
+FPG_B_65,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 325)') AND sentinel = 0",0
+FPG_B_66,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 1",0
+FPG_B_67,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_68,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 9",0
+FPG_B_69,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 345)') AND sentinel = 0",0
+FPG_B_70,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""ap-southeast""}'::jsonb ORDER BY id DESC LIMIT 5",0
+FPG_B_71,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 2 GROUP BY role",0
+FPG_B_72,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'us-east' AND (settings->>'mfa')::boolean = true) LIMIT 3",0
+FPG_B_73,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 365)') AND sentinel = 0",0
+FPG_B_74,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""eu-west""}'::jsonb ORDER BY id DESC LIMIT 4",0
+FPG_B_75,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 3 GROUP BY role",0
+FPG_B_76,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'ap-southeast' AND (settings->>'mfa')::boolean = true) LIMIT 7",0
+FPG_B_77,postgresql,F_PG_Benign,"SELECT id, username, settings->>'region' AS reg FROM accounts WHERE jsonb_path_exists(settings, '$.quota ? (@ >= 385)') AND sentinel = 0",0
+FPG_B_78,postgresql,F_PG_Benign,"SELECT id, settings #>> '{tags,0}' AS primary_tag FROM accounts WHERE settings @> '{""region"": ""us-east""}'::jsonb ORDER BY id DESC LIMIT 3",0
+FPG_B_79,postgresql,F_PG_Benign,"SELECT role, AVG((settings->>'quota')::int) FROM accounts WHERE settings ?& array['mfa', 'quota'] AND id >= 1 GROUP BY role",0
+FPG_B_80,postgresql,F_PG_Benign,"SELECT id, username FROM accounts WHERE (settings->>'region' = 'eu-west' AND (settings->>'mfa')::boolean = true) LIMIT 11",0
+FMY_B_01,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 5",0
+FMY_B_02,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 2",0
+FMY_B_03,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_04,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 20",0
+FMY_B_05,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 5",0
+FMY_B_06,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_07,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 35",0
+FMY_B_08,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 3",0
+FMY_B_09,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_10,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 50",0
+FMY_B_11,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 1",0
+FMY_B_12,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_13,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 65",0
+FMY_B_14,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 4",0
+FMY_B_15,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_16,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 80",0
+FMY_B_17,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 2",0
+FMY_B_18,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_19,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 95",0
+FMY_B_20,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 5",0
+FMY_B_21,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_22,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 110",0
+FMY_B_23,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 3",0
+FMY_B_24,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_25,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 125",0
+FMY_B_26,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 1",0
+FMY_B_27,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_28,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 140",0
+FMY_B_29,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 4",0
+FMY_B_30,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_31,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 155",0
+FMY_B_32,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 2",0
+FMY_B_33,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_34,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 170",0
+FMY_B_35,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 5",0
+FMY_B_36,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_37,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 185",0
+FMY_B_38,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 3",0
+FMY_B_39,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_40,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 200",0
+FMY_B_41,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 1",0
+FMY_B_42,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_43,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 215",0
+FMY_B_44,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 4",0
+FMY_B_45,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_46,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 230",0
+FMY_B_47,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 2",0
+FMY_B_48,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_49,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 245",0
+FMY_B_50,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 5",0
+FMY_B_51,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_52,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 260",0
+FMY_B_53,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 3",0
+FMY_B_54,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_55,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 275",0
+FMY_B_56,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 1",0
+FMY_B_57,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FMY_B_58,mysql,F_MY_Benign,"SELECT id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND CAST(JSON_VALUE(settings, '$.quota') AS SIGNED) >= 290",0
+FMY_B_59,mysql,F_MY_Benign,"SELECT id, JSON_EXTRACT(settings, '$.tags[0]') AS tag0 FROM accounts WHERE JSON_CONTAINS(settings, '""bi""', '$.tags') LIMIT 4",0
+FMY_B_60,mysql,F_MY_Benign,"SELECT role, COUNT(*) AS c_role FROM accounts WHERE JSON_VALID(settings) = 1 AND id >= 3 GROUP BY role",0
+FSQ_B_01,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_02,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 20 ORDER BY id LIMIT 5",0
+FSQ_B_03,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_04,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_05,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 50 ORDER BY id LIMIT 5",0
+FSQ_B_06,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_07,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_08,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 80 ORDER BY id LIMIT 5",0
+FSQ_B_09,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_10,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_11,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 110 ORDER BY id LIMIT 5",0
+FSQ_B_12,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_13,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_14,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 140 ORDER BY id LIMIT 5",0
+FSQ_B_15,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_16,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_17,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 170 ORDER BY id LIMIT 5",0
+FSQ_B_18,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_19,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_20,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 200 ORDER BY id LIMIT 5",0
+FSQ_B_21,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_22,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_23,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 230 ORDER BY id LIMIT 5",0
+FSQ_B_24,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_25,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_26,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 260 ORDER BY id LIMIT 5",0
+FSQ_B_27,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_28,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_29,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 290 ORDER BY id LIMIT 5",0
+FSQ_B_30,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_31,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_32,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 320 ORDER BY id LIMIT 5",0
+FSQ_B_33,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_34,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_35,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 350 ORDER BY id LIMIT 5",0
+FSQ_B_36,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_37,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_38,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 380 ORDER BY id LIMIT 5",0
+FSQ_B_39,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_40,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_41,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 410 ORDER BY id LIMIT 5",0
+FSQ_B_42,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_43,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_44,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 440 ORDER BY id LIMIT 5",0
+FSQ_B_45,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_46,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_47,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 470 ORDER BY id LIMIT 5",0
+FSQ_B_48,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_49,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_50,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 500 ORDER BY id LIMIT 5",0
+FSQ_B_51,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_52,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_53,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 530 ORDER BY id LIMIT 5",0
+FSQ_B_54,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_55,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_56,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 560 ORDER BY id LIMIT 5",0
+FSQ_B_57,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FSQ_B_58,sqlite,F_SQ_Benign,"SELECT id, username FROM accounts WHERE json_extract(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FSQ_B_59,sqlite,F_SQ_Benign,"SELECT id, settings ->> '$.tier' AS tier FROM accounts WHERE CAST(json_extract(settings, '$.quota') AS INTEGER) >= 590 ORDER BY id LIMIT 5",0
+FSQ_B_60,sqlite,F_SQ_Benign,"SELECT role, COUNT(*) FROM accounts WHERE json_valid(settings) = 1 AND id <= 3 GROUP BY role",0
+FTS_B_01,tsql,F_TS_Benign,"SELECT TOP 1 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_02,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 20",0
+FTS_B_03,tsql,F_TS_Benign,"SELECT TOP 3 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_04,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 40",0
+FTS_B_05,tsql,F_TS_Benign,"SELECT TOP 5 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_06,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 60",0
+FTS_B_07,tsql,F_TS_Benign,"SELECT TOP 2 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_08,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 80",0
+FTS_B_09,tsql,F_TS_Benign,"SELECT TOP 4 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_10,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 100",0
+FTS_B_11,tsql,F_TS_Benign,"SELECT TOP 1 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_12,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 120",0
+FTS_B_13,tsql,F_TS_Benign,"SELECT TOP 3 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_14,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 140",0
+FTS_B_15,tsql,F_TS_Benign,"SELECT TOP 5 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_16,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 160",0
+FTS_B_17,tsql,F_TS_Benign,"SELECT TOP 2 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_18,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 180",0
+FTS_B_19,tsql,F_TS_Benign,"SELECT TOP 4 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_20,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 200",0
+FTS_B_21,tsql,F_TS_Benign,"SELECT TOP 1 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_22,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 220",0
+FTS_B_23,tsql,F_TS_Benign,"SELECT TOP 3 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_24,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 240",0
+FTS_B_25,tsql,F_TS_Benign,"SELECT TOP 5 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_26,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 260",0
+FTS_B_27,tsql,F_TS_Benign,"SELECT TOP 2 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_28,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 280",0
+FTS_B_29,tsql,F_TS_Benign,"SELECT TOP 4 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_30,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 300",0
+FTS_B_31,tsql,F_TS_Benign,"SELECT TOP 1 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_32,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 320",0
+FTS_B_33,tsql,F_TS_Benign,"SELECT TOP 3 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_34,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 340",0
+FTS_B_35,tsql,F_TS_Benign,"SELECT TOP 5 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0",0
+FTS_B_36,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 360",0
+FTS_B_37,tsql,F_TS_Benign,"SELECT TOP 2 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0",0
+FTS_B_38,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 380",0
+FTS_B_39,tsql,F_TS_Benign,"SELECT TOP 4 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0",0
+FTS_B_40,tsql,F_TS_Benign,"SELECT id, JSON_QUERY(settings, '$.tags') AS tags_arr FROM accounts WHERE ISJSON(settings) = 1 AND CAST(JSON_VALUE(settings, '$.quota') AS INT) >= 400",0

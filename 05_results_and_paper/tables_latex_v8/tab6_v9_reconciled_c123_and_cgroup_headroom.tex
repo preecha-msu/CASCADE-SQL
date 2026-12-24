@@ -1,0 +1,31 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Configuration separation (pre-diagnosis frozen \textbf{C1}/\textbf{C2} vs.\ post-diagnosis \textbf{C3}; unit: individual HTTP parameter payload) across original and strictly disjoint fresh blind benchmarks ($0\%$ overlap, pre-locked SHA-256), paired with swap-locked Linux cgroup (\texttt{--cpus=1.0 --memory=M --memory-swap=M}) memory headroom, multi-concurrency ($c \in \{1,\dots,25\}$), and $5{,}000$-request sustained soak audits.}
+\label{tab:v9_c123_and_cgroup}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\multicolumn{8}{l}{\textbf{Panel A: Strict Pre- vs.\ Post-Diagnosis Configuration Separation \& Disjoint Fresh External Blind Replication}} \\
+\midrule
+\textbf{Configuration ID} & \textbf{Governance Status} & \textbf{Orig.\ Blind Rec.\ (95\% CI)} & \textbf{Orig.\ Blind FPR (95\% CI)} & \textbf{Orig.\ $F_1$} & \textbf{Fresh Rep.\ Rec.\ ($N{=}350$)} & \textbf{Fresh Rep.\ FPR ($N{=}1{,}200$)} & \textbf{Fresh $F_1$} \\
+\midrule
+\textbf{C1: Pure Frozen Lite} & Primary (pre-diag.\ frozen) & $85.76\%$ $[81.25, 89.54]$ & $\mathbf{0.00\%}$ $[0.00, 0.37]$ & $0.9234$ & $42.29\%$ $[37.05, 47.65]$ & $\mathbf{0.00\%}$ $[0.00, 0.31]$ & $0.5944$ \\
+\textbf{C2: Pure Frozen Semantic} & Primary (pre-diag.\ frozen) & $92.88\%$ $[89.32, 95.54]$ & $\mathbf{0.30\%}$ $[0.06, 0.87]$ & $\mathbf{0.9580}$ & $63.43\%$ $[58.14, 68.48]$ & $\mathbf{0.25\%}$ $[0.05, 0.73]$ & $0.7722$ \\
+\textbf{C3: Hardened Semantic} & Exploratory (post-diag.\ cue) & $94.24\%$ $[90.93, 96.61]$ & $0.90\%$ $[0.41, 1.70]$ & $0.9553$ & $\mathbf{68.86\%}$ $[63.72, 73.67]$ & $0.42\%$ $[0.14, 0.97]$ & $\mathbf{0.8087}$ \\
+Official OWASP CRS v4 PL1 & Containerized baseline & $85.76\%$ $[81.25, 89.54]$ & $10.40\%$ $[8.58, 12.46]$ & $0.7761$ & $58.86\%$ $[53.50, 64.06]$ & $0.58\%$ $[0.23, 1.20]$ & $0.7318$ \\
+Compiled C \texttt{libinjection} ($D{=}4$) & Lexical FSM baseline & $57.97\%$ $[52.11, 63.66]$ & $10.20\%$ $[8.39, 12.24]$ & $0.6021$ & $40.29\%$ $[35.11, 45.63]$ & $0.50\%$ $[0.18, 1.09]$ & $0.5674$ \\
+Standalone DistilBERT-6L INT8 & Un-gated neural baseline & $\mathbf{97.63\%}$ $[95.17, 99.04]$ & $5.30\%$ $[3.99, 6.88]$ & $0.9057$ & $88.29\%$ $[84.45, 91.46]$ & $3.42\%$ $[2.46, 4.61]$ & $0.8829$ \\
+\midrule
+\multicolumn{8}{l}{\textbf{Panel B: Linux Cgroup Memory Headroom, Cold-Start Reliability, Concurrency ($c=1..25$), and $5{,}000$-Request Soak}} \\
+\midrule
+\textbf{Container Profile \& Cap} & \textbf{Workload Stack} & \textbf{Cold-Start OOM} & \textbf{Cgroup Peak (MiB)} & \textbf{Peak VmHWM (MiB)} & \textbf{Cgroup Headroom} & \textbf{Concurrency $c{=}1..25$ OOM} & \textbf{5k-Req Soak RPS} \\
+\midrule
+\textbf{C1 Lite @ 256\,MiB} & Full HTTP WAF daemon & $\mathbf{0/10}$ ($251.2$\,ms) & $\mathbf{44.39\text{--}50.07}$ & $77.92\text{--}83.04$ & $\mathbf{205.93\text{--}211.61\,\mathrm{MiB}}$ & $\mathbf{0}$ OOM ($534.7$\,RPS @ $c{=}5$) & $\mathbf{450.1}$\,RPS ($0$ fail) \\
+\textbf{C2 Semantic @ 256\,MiB} & Bare single-stream CLI & $0/1$ (batch stream) & $255.47$ & $223.70$ & $0.53\,\mathrm{MiB}$ ($0.21\%$) & Marginal (unsafe for HTTP) & N/A (HTTP OOM) \\
+\textbf{C2 Semantic @ 256\,MiB} & Full HTTP WAF daemon & $10/10$ (\texttt{Exit 137}) & $>256.00$ (OOM) & $>256.00$ (OOM) & $\mathbf{-2.85\,\mathrm{MiB}}$ (exceeded) & OOM at startup (\texttt{rc=137}) & OOM (\texttt{rc=137}) \\
+\textbf{C2 Semantic @ 384\,MiB} & Full HTTP WAF daemon & $\mathbf{0/6}$ ($1{,}844.1$\,ms) & $\mathbf{258.85\text{--}259.36}$ & $289.54\text{--}290.23$ & $\mathbf{124.64\text{--}125.15\,\mathrm{MiB}}$ & $\mathbf{0}$ OOM ($163.5$\,RPS @ $c{=}5$) & $\mathbf{263.7}$\,RPS ($0$ fail) \\
+\textbf{C2 Semantic @ 512\,MiB} & Full HTTP WAF daemon & $\mathbf{0/6}$ (verified) & $\mathbf{259.48}$ & $289.46$ & $\mathbf{252.52\,\mathrm{MiB}}$ & $\mathbf{0}$ OOM ($157.7$\,RPS @ $c{=}5$) & Verified ($0$ OOM) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

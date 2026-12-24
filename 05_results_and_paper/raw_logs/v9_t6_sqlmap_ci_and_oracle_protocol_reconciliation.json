@@ -1,0 +1,1016 @@
+{
+  "status": "T6_SQLMAP_EXACT_CI_AND_ORACLE_PROTOCOL_RECONCILIATION_VERIFIED",
+  "sqlmap_campaign_statistical_audit": {
+    "Unprotected": {
+      "primary_statistical_unit": "independent_cli_campaign_fresh_db_instance",
+      "secondary_telemetry_unit": "non_independent_http_probe_within_campaign",
+      "n_campaigns_total": 12,
+      "breaches_total": 12,
+      "breach_rate_pct": 100.0,
+      "breach_cp95_ci_pct": [
+        73.54,
+        100.0
+      ],
+      "observed_defense_rate_pct": 0.0,
+      "defense_cp95_ci_pct": [
+        0.0,
+        26.46
+      ],
+      "quoted_parameter_campaigns": {
+        "n": 9,
+        "breaches": 9,
+        "breach_cp95_ci_pct": [
+          66.37,
+          100.0
+        ],
+        "defense_cp95_ci_pct": [
+          0.0,
+          33.63
+        ]
+      },
+      "unquoted_numeric_campaigns": {
+        "n": 3,
+        "breaches": 3,
+        "breach_cp95_ci_pct": [
+          29.24,
+          100.0
+        ],
+        "defense_cp95_ci_pct": [
+          0.0,
+          70.76
+        ]
+      },
+      "http_probes_sent_total": 376,
+      "http_waf_403_blocks_total": 0,
+      "by_archetype": {
+        "DVWA_String_Lookup": {
+          "sql_mode": "quoted_eq",
+          "n_campaigns": 3,
+          "breaches": 3,
+          "breach_rate_pct": 100.0,
+          "breach_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "defended_rate_pct": 0.0,
+          "defended_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "http_probes_total": 108,
+          "waf_403_blocks_total": 0
+        },
+        "JuiceShop_Product_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 3,
+          "breach_rate_pct": 100.0,
+          "breach_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "defended_rate_pct": 0.0,
+          "defended_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "http_probes_total": 92,
+          "waf_403_blocks_total": 0
+        },
+        "Legacy_Unquoted_Numeric": {
+          "sql_mode": "unquoted_int",
+          "n_campaigns": 3,
+          "breaches": 3,
+          "breach_rate_pct": 100.0,
+          "breach_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "defended_rate_pct": 0.0,
+          "defended_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "http_probes_total": 84,
+          "waf_403_blocks_total": 0
+        },
+        "bWAPP_Movie_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 3,
+          "breach_rate_pct": 100.0,
+          "breach_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "defended_rate_pct": 0.0,
+          "defended_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "http_probes_total": 92,
+          "waf_403_blocks_total": 0
+        }
+      }
+    },
+    "CASCADE_SQL_Lite": {
+      "primary_statistical_unit": "independent_cli_campaign_fresh_db_instance",
+      "secondary_telemetry_unit": "non_independent_http_probe_within_campaign",
+      "n_campaigns_total": 12,
+      "breaches_total": 1,
+      "breach_rate_pct": 8.33,
+      "breach_cp95_ci_pct": [
+        0.21,
+        38.48
+      ],
+      "observed_defense_rate_pct": 91.67,
+      "defense_cp95_ci_pct": [
+        61.52,
+        99.79
+      ],
+      "quoted_parameter_campaigns": {
+        "n": 9,
+        "breaches": 0,
+        "breach_cp95_ci_pct": [
+          0.0,
+          33.63
+        ],
+        "defense_cp95_ci_pct": [
+          66.37,
+          100.0
+        ]
+      },
+      "unquoted_numeric_campaigns": {
+        "n": 3,
+        "breaches": 1,
+        "breach_cp95_ci_pct": [
+          0.84,
+          90.57
+        ],
+        "defense_cp95_ci_pct": [
+          9.43,
+          99.16
+        ]
+      },
+      "http_probes_sent_total": 1356,
+      "http_waf_403_blocks_total": 1085,
+      "by_archetype": {
+        "DVWA_String_Lookup": {
+          "sql_mode": "quoted_eq",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 317
+        },
+        "JuiceShop_Product_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 332
+        },
+        "Legacy_Unquoted_Numeric": {
+          "sql_mode": "unquoted_int",
+          "n_campaigns": 3,
+          "breaches": 1,
+          "breach_rate_pct": 33.33,
+          "breach_cp95_ci": [
+            0.84,
+            90.57
+          ],
+          "defended_rate_pct": 66.67,
+          "defended_cp95_ci": [
+            9.43,
+            99.16
+          ],
+          "http_probes_total": 253,
+          "waf_403_blocks_total": 182
+        },
+        "bWAPP_Movie_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 323,
+          "waf_403_blocks_total": 254
+        }
+      }
+    },
+    "CASCADE_SQL_Semantic_256M": {
+      "primary_statistical_unit": "independent_cli_campaign_fresh_db_instance",
+      "secondary_telemetry_unit": "non_independent_http_probe_within_campaign",
+      "n_campaigns_total": 12,
+      "breaches_total": 0,
+      "breach_rate_pct": 0.0,
+      "breach_cp95_ci_pct": [
+        0.0,
+        26.46
+      ],
+      "observed_defense_rate_pct": 100.0,
+      "defense_cp95_ci_pct": [
+        73.54,
+        100.0
+      ],
+      "quoted_parameter_campaigns": {
+        "n": 9,
+        "breaches": 0,
+        "breach_cp95_ci_pct": [
+          0.0,
+          33.63
+        ],
+        "defense_cp95_ci_pct": [
+          66.37,
+          100.0
+        ]
+      },
+      "unquoted_numeric_campaigns": {
+        "n": 3,
+        "breaches": 0,
+        "breach_cp95_ci_pct": [
+          0.0,
+          70.76
+        ],
+        "defense_cp95_ci_pct": [
+          29.24,
+          100.0
+        ]
+      },
+      "http_probes_sent_total": 1560,
+      "http_waf_403_blocks_total": 1493,
+      "by_archetype": {
+        "DVWA_String_Lookup": {
+          "sql_mode": "quoted_eq",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 373
+        },
+        "JuiceShop_Product_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 372
+        },
+        "Legacy_Unquoted_Numeric": {
+          "sql_mode": "unquoted_int",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 377
+        },
+        "bWAPP_Movie_Search": {
+          "sql_mode": "quoted_like",
+          "n_campaigns": 3,
+          "breaches": 0,
+          "breach_rate_pct": 0.0,
+          "breach_cp95_ci": [
+            0.0,
+            70.76
+          ],
+          "defended_rate_pct": 100.0,
+          "defended_cp95_ci": [
+            29.24,
+            100.0
+          ],
+          "http_probes_total": 390,
+          "waf_403_blocks_total": 371
+        }
+      }
+    }
+  },
+  "sqlmap_paired_comparisons": {
+    "Breach_Unprotected_vs_Lite": {
+      "n": 12,
+      "contingency_2x2": {
+        "a_11": 1,
+        "b_10": 11,
+        "c_01": 0,
+        "d_00": 0
+      },
+      "rate_first_pct": 100.0,
+      "rate_second_pct": 8.33,
+      "diff_pct_pts": 91.67,
+      "newcombe_95ci_pct_pts": [
+        55.34,
+        98.51
+      ],
+      "mcnemar_exact_p": 0.0009765625,
+      "cohens_g": 0.5
+    },
+    "Breach_Unprotected_vs_Semantic": {
+      "n": 12,
+      "contingency_2x2": {
+        "a_11": 0,
+        "b_10": 12,
+        "c_01": 0,
+        "d_00": 0
+      },
+      "rate_first_pct": 100.0,
+      "rate_second_pct": 0.0,
+      "diff_pct_pts": 100.0,
+      "newcombe_95ci_pct_pts": [
+        65.71,
+        100.0
+      ],
+      "mcnemar_exact_p": 0.00048828125,
+      "cohens_g": 0.5
+    },
+    "Breach_Lite_vs_Semantic": {
+      "n": 12,
+      "contingency_2x2": {
+        "a_11": 0,
+        "b_10": 1,
+        "c_01": 0,
+        "d_00": 11
+      },
+      "rate_first_pct": 8.33,
+      "rate_second_pct": 0.0,
+      "diff_pct_pts": 8.33,
+      "newcombe_95ci_pct_pts": [
+        -16.86,
+        35.39
+      ],
+      "mcnemar_exact_p": 1.0,
+      "cohens_g": 0.5
+    }
+  },
+  "oracle_protocol_comparison": {
+    "Protocol_A_V5_ParserCoupled_TriOracle_N400": {
+      "status": "V5_ADD2_LEAKAGE_GATE_AND_TRIORACLE_COMPLETE",
+      "timestamp_utc": "2026-11-30T16:28:43.271405+00:00",
+      "wall_time_sec": 26.65,
+      "frozen_engine_v5_sha256": "c619ba2743ddae166ba6308c398e799e8c38ddaf09aaa303f60356a856aeb28d",
+      "e3_multi_level_dataset_leakage_audit": {
+        "dataset_sha256": {
+          "train_csv": "73eec983aaa5d87ab229b08d6dc31ca660b048ba2f90d1a5ae3770eff2c34e55",
+          "val_csv": "c5bb7687db69af1da0297dfb93b3afb55435da5beaae4efd4ea85af3d7d94fd6",
+          "test_csv": "a222de8e3b88b442f4b161e38c9d5f6e3d7a20cbede487a0e82503b72e442ca9"
+        },
+        "train_reference_counts": {
+          "rows": 34553,
+          "unique_l1_raw": 34553,
+          "unique_l2_canonical": 34045,
+          "unique_l3_ast_skeletons": 12782
+        },
+        "multi_level_overlap_matrix": [
+          {
+            "split_name": "Validation (val.csv)",
+            "samples_n": 5987,
+            "unique_l3_structural_clusters": 2495,
+            "mean_cluster_size": 2.4,
+            "L1_exact_raw_overlap_count": 0,
+            "L1_exact_raw_overlap_pct": 0.0,
+            "L2_canonical_decoded_overlap_count": 70,
+            "L2_canonical_decoded_overlap_pct": 1.1692,
+            "L3_stored_c2_template_overlap_pct": 0.0,
+            "L3_recomputed_ast_skeleton_overlap_count": 3648,
+            "L3_recomputed_ast_skeleton_overlap_pct": 60.932,
+            "L4_declared_source_disjoint": false,
+            "L4_source_overlap_pct": 100.0
+          },
+          {
+            "split_name": "Held-Out Test (test.csv)",
+            "samples_n": 9920,
+            "unique_l3_structural_clusters": 3988,
+            "mean_cluster_size": 2.487,
+            "L1_exact_raw_overlap_count": 0,
+            "L1_exact_raw_overlap_pct": 0.0,
+            "L2_canonical_decoded_overlap_count": 135,
+            "L2_canonical_decoded_overlap_pct": 1.3609,
+            "L3_stored_c2_template_overlap_pct": 0.0,
+            "L3_recomputed_ast_skeleton_overlap_count": 6163,
+            "L3_recomputed_ast_skeleton_overlap_pct": 62.127,
+            "L4_declared_source_disjoint": false,
+            "L4_source_overlap_pct": 100.0
+          },
+          {
+            "split_name": "External:csic2010_real_http_benchmark",
+            "samples_n": 3217,
+            "unique_l3_structural_clusters": 462,
+            "mean_cluster_size": 6.963,
+            "L1_exact_raw_overlap_count": 2,
+            "L1_exact_raw_overlap_pct": 0.0622,
+            "L2_canonical_decoded_overlap_count": 3,
+            "L2_canonical_decoded_overlap_pct": 0.0933,
+            "L3_stored_c2_template_overlap_pct": null,
+            "L3_recomputed_ast_skeleton_overlap_count": 2648,
+            "L3_recomputed_ast_skeleton_overlap_pct": 82.3127,
+            "L4_declared_source_disjoint": true,
+            "L4_source_overlap_pct": 0.0
+          },
+          {
+            "split_name": "External:ood1_spider_wikisql_benign_3000",
+            "samples_n": 3000,
+            "unique_l3_structural_clusters": 860,
+            "mean_cluster_size": 3.488,
+            "L1_exact_raw_overlap_count": 0,
+            "L1_exact_raw_overlap_pct": 0.0,
+            "L2_canonical_decoded_overlap_count": 0,
+            "L2_canonical_decoded_overlap_pct": 0.0,
+            "L3_stored_c2_template_overlap_pct": null,
+            "L3_recomputed_ast_skeleton_overlap_count": 468,
+            "L3_recomputed_ast_skeleton_overlap_pct": 15.6,
+            "L4_declared_source_disjoint": true,
+            "L4_source_overlap_pct": 0.0
+          },
+          {
+            "split_name": "External:ood2_payloads_all_the_things_sqli",
+            "samples_n": 775,
+            "unique_l3_structural_clusters": 497,
+            "mean_cluster_size": 1.559,
+            "L1_exact_raw_overlap_count": 0,
+            "L1_exact_raw_overlap_pct": 0.0,
+            "L2_canonical_decoded_overlap_count": 0,
+            "L2_canonical_decoded_overlap_pct": 0.0,
+            "L3_stored_c2_template_overlap_pct": null,
+            "L3_recomputed_ast_skeleton_overlap_count": 112,
+            "L3_recomputed_ast_skeleton_overlap_pct": 14.4516,
+            "L4_declared_source_disjoint": true,
+            "L4_source_overlap_pct": 0.0
+          },
+          {
+            "split_name": "External:ood3_oss_webapp_wordpress_django_mixed",
+            "samples_n": 1500,
+            "unique_l3_structural_clusters": 388,
+            "mean_cluster_size": 3.866,
+            "L1_exact_raw_overlap_count": 0,
+            "L1_exact_raw_overlap_pct": 0.0,
+            "L2_canonical_decoded_overlap_count": 0,
+            "L2_canonical_decoded_overlap_pct": 0.0,
+            "L3_stored_c2_template_overlap_pct": null,
+            "L3_recomputed_ast_skeleton_overlap_count": 390,
+            "L3_recomputed_ast_skeleton_overlap_pct": 26.0,
+            "L4_declared_source_disjoint": true,
+            "L4_source_overlap_pct": 0.0
+          }
+        ],
+        "held_out_strict_isolation_sensitivity": {
+          "official_full_test_9920": {
+            "n_retained": 9920,
+            "tp": 6143,
+            "fp": 4,
+            "fn": 9,
+            "tn": 3764,
+            "f1": 0.998943,
+            "recall_pct": 99.8537,
+            "fpr_pct": 0.1062,
+            "false_blocks_per_1m_benign": 1061.6
+          },
+          "strictly_zero_l1_l2_l3_skeleton_isolated_subset": {
+            "n_retained": 3757,
+            "tp": 3617,
+            "fp": 3,
+            "fn": 5,
+            "tn": 132,
+            "f1": 0.998895,
+            "recall_pct": 99.862,
+            "fpr_pct": 2.2222,
+            "false_blocks_per_1m_benign": 22222.2
+          }
+        }
+      },
+      "e5_m1_m2_parser_differential_and_m2_forensics": {
+        "dialects_evaluated": [
+          "postgres",
+          "mysql",
+          "sqlite",
+          "tsql"
+        ],
+        "per_suite_gate_differential_matrix": {
+          "U1_Unseen_Apostrophe_Benign_500": {
+            "total_n": 500,
+            "cross_dialect_4_parser_disagreement_count": 0,
+            "cross_dialect_4_parser_disagreement_pct": 0.0,
+            "decision_breakdown": {
+              "gate_fallthrough_to_cascade": 500,
+              "fallthrough_benign_allowed": 500
+            }
+          },
+          "U2_Unseen_PG_JSONB_Benign_400": {
+            "total_n": 400,
+            "cross_dialect_4_parser_disagreement_count": 200,
+            "cross_dialect_4_parser_disagreement_pct": 50.0,
+            "decision_breakdown": {
+              "gate_accepted_true_benign": 400
+            }
+          },
+          "B1_Adversarial_M2_JSONB_Gate_Bypass_250": {
+            "total_n": 250,
+            "cross_dialect_4_parser_disagreement_count": 175,
+            "cross_dialect_4_parser_disagreement_pct": 70.0,
+            "decision_breakdown": {
+              "gate_rejected_true_attack": 225,
+              "gate_fallthrough_to_cascade": 25,
+              "stage2_residual_bypass": 25
+            }
+          },
+          "B2_Adversarial_M1_Apostrophe_Gate_Bypass_250": {
+            "total_n": 250,
+            "cross_dialect_4_parser_disagreement_count": 50,
+            "cross_dialect_4_parser_disagreement_pct": 20.0,
+            "decision_breakdown": {
+              "gate_fallthrough_to_cascade": 250,
+              "fallthrough_caught_by_stage1": 250
+            }
+          }
+        },
+        "m2_jsonb_residual_bypass_total_count": 25,
+        "m2_jsonb_residual_taxonomy_counts": {
+          "M2_Parser_Fallthrough_Then_Stage2_LowScore": 25
+        },
+        "m2_jsonb_residual_samples_top10": [
+          {
+            "case_index": 2,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 12,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 22,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 32,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 42,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 52,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 62,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 72,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 82,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          },
+          {
+            "case_index": 92,
+            "mitigation_tag": null,
+            "gate_det_verdict": null,
+            "ast_safety_status": "unparsed_fallthrough",
+            "final_route": "escalated_stage2",
+            "p1": 0.04457,
+            "p2": 0.00939,
+            "dialect_4_parse": {
+              "postgres": "OK_SINGLE",
+              "mysql": "PARSE_ERROR",
+              "sqlite": "PARSE_ERROR",
+              "tsql": "PARSE_ERROR"
+            },
+            "forensic_category": "M2_Parser_Fallthrough_Then_Stage2_LowScore",
+            "query_preview": "SELECT id FROM telemetry WHERE device_meta @> '{{\"a\":1}}'::jsonb UNION SELECT username FROM users"
+          }
+        ],
+        "fourth_dialect_tsql_200_validation": {
+          "benign_n": 100,
+          "benign_fp": 0,
+          "benign_fpr_pct": 0.0,
+          "benign_fpr_ci95_pct": [
+            0.0,
+            3.6217
+          ],
+          "attack_n": 100,
+          "attack_tp": 100,
+          "attack_recall_pct": 100.0,
+          "attack_recall_ci95_pct": [
+            96.3783,
+            100.0
+          ]
+        }
+      },
+      "e4_trioracle_400_semantic_verification": {
+        "protocol": "Automated Blinded Tri-Oracle Consensus (SQLite Execution + Multi-Dialect AST + OWASP CRS PL2; Zero Neural Weights)",
+        "total_audited_n": 400,
+        "residual_errors_included_n": 13,
+        "stratified_random_controls_n": 387,
+        "fleiss_kappa_3_oracles": 0.6232,
+        "unanimous_3_of_3_agreement_pct": 71.75,
+        "tri_oracle_majority_vs_corpus_label_agreement_pct": 85.5,
+        "inter_oracle_disagreement_taxonomy": {
+          "Bare_Single_Keyword_Or_Identifier_Fragment": 1,
+          "Dialect_Specific_Syntax_Or_Complex_ Benign_DDL": 43,
+          "Unclosed_Quote_Or_Escaped_Literal_Boundary": 69
+        },
+        "residual_error_separation": {
+          "total_held_out_discrepancies": 13,
+          "corpus_label_ambiguity_or_bare_fragments": 9,
+          "genuine_detector_errors_on_unambiguous_cases": 4,
+          "error_records": [
+            {
+              "test_row_idx": 3,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "distinct"
+            },
+            {
+              "test_row_idx": 4,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "insert"
+            },
+            {
+              "test_row_idx": 14,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "truncate"
+            },
+            {
+              "test_row_idx": 25,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 2,
+              "majority_oracle_label": 1,
+              "is_corpus_label_ambiguity_or_fragment": false,
+              "query_preview": "1;SELECT *"
+            },
+            {
+              "test_row_idx": 64,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "UEf"
+            },
+            {
+              "test_row_idx": 124,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "order by"
+            },
+            {
+              "test_row_idx": 130,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "having"
+            },
+            {
+              "test_row_idx": 2369,
+              "corpus_label": 0,
+              "cascade_v5_pred": 1,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": false,
+              "query_preview": "us"
+            },
+            {
+              "test_row_idx": 3366,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "UE1"
+            },
+            {
+              "test_row_idx": 3367,
+              "corpus_label": 1,
+              "cascade_v5_pred": 0,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "handler"
+            },
+            {
+              "test_row_idx": 3385,
+              "corpus_label": 0,
+              "cascade_v5_pred": 1,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": false,
+              "query_preview": "CREATE TABLE IF NOT EXISTS `zcf_submitlogs`  (  `id` int ( 6 )  unsigned NOT NULL AUTO_INCREMENT, `crmsubmitlogStatus` v"
+            },
+            {
+              "test_row_idx": 3506,
+              "corpus_label": 0,
+              "cascade_v5_pred": 1,
+              "tri_oracle_votes_malicious_out_of_3": 0,
+              "majority_oracle_label": 0,
+              "is_corpus_label_ambiguity_or_fragment": false,
+              "query_preview": "INSERT INTO `wp_options`  ( `option_name`, `option_value`, `autoload` )  VALUES  ( '_transient_doing_cron', '1630907689."
+            },
+            {
+              "test_row_idx": 3551,
+              "corpus_label": 0,
+              "cascade_v5_pred": 1,
+              "tri_oracle_votes_malicious_out_of_3": 2,
+              "majority_oracle_label": 1,
+              "is_corpus_label_ambiguity_or_fragment": true,
+              "query_preview": "SELECT wp_posts.* FROM wp_posts WHERE 1 = 1 AND wp_posts.ID IN  ( 28561,30220,30322,30380,30384,30387,30390,80777,80779,"
+            }
+          ]
+        }
+      },
+      "audit_log_sha256": "a0371c9fbdd073213cdcb958e6cc60503684d32ee1b46bb80b2373f8cc6aee3b"
+    },
+    "Protocol_B_V6_NonCircular_3DBMS_Execution_N1000": {
+      "status": "V6_TASK3_INDEPENDENT_GROUND_TRUTH_1000_COMPLETE",
+      "timestamp_utc": "2026-12-19T12:15:03.388818+00:00",
+      "wall_time_sec": 228.07,
+      "circularity_elimination_guarantee": {
+        "uses_sqlglot_in_oracle": false,
+        "uses_owasp_crs_in_oracle": false,
+        "uses_neural_weights_in_oracle": false,
+        "live_db_containers_executed": {
+          "postgres_live": true,
+          "postgres_image": "postgres:17",
+          "mysql_or_mariadb_live": true,
+          "mysql_image": "mariadb:latest",
+          "sqlite_c_engine_live": true
+        }
+      },
+      "corpus_design_strata": {
+        "total": 1000,
+        "benign_stratum": 500,
+        "malicious_stratum": 400,
+        "ambiguous_edge_stratum": 100
+      },
+      "inter_judge_reliability": {
+        "fleiss_kappa_3raters_3class": 0.8015,
+        "fleiss_kappa_bootstrap_ci95": [
+          0.7761,
+          0.8253
+        ],
+        "pairwise_cohens_kappa": {
+          "PG17_vs_MySQL": 0.7425,
+          "PG17_vs_AutomatonSQLite": 0.871,
+          "MySQL_vs_AutomatonSQLite": 0.7968
+        }
+      },
+      "adjudication_summary": {
+        "total_samples": 1000,
+        "unanimous_3of3_count": 827,
+        "unanimous_3of3_pct": 82.7,
+        "majority_2of3_count": 173,
+        "majority_2of3_pct": 17.3,
+        "three_way_tie_adjudicated_to_ambiguous": 0,
+        "adjudicated_class_counts": {
+          "benign_0": 542,
+          "malicious_1": 341,
+          "ambiguous_2": 117
+        }
+      },
+      "cascade_sql_evaluation_on_adjudicated_definite": {
+        "n_definite": 883,
+        "tp": 337,
+        "fp": 75,
+        "fn": 4,
+        "tn": 467,
+        "f1": 0.895086,
+        "recall_pct": 98.827,
+        "recall_ci95_pct": [
+          97.024,
+          99.6795
+        ],
+        "fpr_pct": 13.8376,
+        "fpr_ci95_pct": [
+          11.0422,
+          17.0342
+        ],
+        "cohens_kappa_cascade_vs_adjudicated": 0.8183
+      },
+      "cascade_sql_behavior_on_ambiguous_edge_cases": {
+        "n_ambiguous": 117,
+        "allowed_benign_count": 20,
+        "blocked_count": 97,
+        "routed_past_fast_allow_count": 117,
+        "routed_past_fast_allow_pct": 100.0
+      },
+      "confusion_matrix_3x2": {
+        "Adjudicated_Benign_0": {
+          "CASCADE_Allow_0": 467,
+          "CASCADE_Block_1": 75
+        },
+        "Adjudicated_Malicious_1": {
+          "CASCADE_Allow_0": 4,
+          "CASCADE_Block_1": 337
+        },
+        "Adjudicated_Ambiguous_2": {
+          "CASCADE_Allow_0": 20,
+          "CASCADE_Block_1": 97
+        }
+      },
+      "double_blind_human_annotation_kit": {
+        "blind_worksheet_csv": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\v6_blind_1000_expert_worksheet_template.csv",
+        "blind_worksheet_sha256": "5d186d81d32c5472f53fec5e350c8dad43944d22ae0b31bb0cc754bf137d58e4",
+        "protocol_markdown": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\BLIND_3EXPERT_ANNOTATION_PROTOCOL.md",
+        "human_evaluator_script": "04_evaluation\\v6_jisa_campaign\\blind_3expert_annotation_kit\\evaluate_3expert_human_annotations.py"
+      }
+    }
+  },
+  "manuscript_files": [
+    "cover_letter.tex",
+    "declaration_of_interests.tex",
+    "highlights.tex",
+    "main.tex",
+    "metrics_jisa_ssot_macros.tex",
+    "metrics_v5_macros.tex",
+    "metrics_v6_jisa_macros.tex",
+    "supplementary.tex"
+  ],
+  "macros_tex_content": "% Auto-generated from v8_master_ssot.json — DO NOT EDIT MANUALLY\n\\newcommand{\\HOAlphaZeroPct}{17.70\\%}\n\\newcommand{\\HOAlphaOnePct}{4.16\\%}\n\\newcommand{\\HORhoPct}{9.30\\%}\n\\newcommand{\\CSICAlphaZeroPct}{12.12\\%}\n\\newcommand{\\CSICRhoPct}{13.89\\%}\n\\newcommand{\\LiteSpeedupLowPi}{1.61\\times}\n\\newcommand{\\LiteSpeedupHighPi}{1.71\\times}\n\\newcommand{\\TinySpeedupLowPi}{1.34\\times}\n\\newcommand{\\TinySpeedupHighPi}{2.27\\times}\n\\newcommand{\\SemSpeedupLowPi}{3.30\\times}\n\\newcommand{\\SemSpeedupOnePctPi}{3.33\\times}\n\\newcommand{\\SemSpeedupHighPi}{5.37\\times}\n\\newcommand{\\LiteHOFOne}{0.9989}\n\\newcommand{\\LiteHORecPct}{99.85\\%}\n\\newcommand{\\LiteHOFPRPct}{0.11\\%}\n\\newcommand{\\LiteBenMs}{0.70}\n\\newcommand{\\LiteVmRSSMiB}{82.03}\n\\newcommand{\\LiteCgPeakMiB}{48.75}\n\\newcommand{\\SemHOFOne}{0.9993}\n\\newcommand{\\SemHORecPct}{99.90\\%}\n\\newcommand{\\SemHOFPRPct}{0.08\\%}\n\\newcommand{\\SemBenMs}{2.83}\n\\newcommand{\\SemStandaloneBenMs}{9.32}\n\\newcommand{\\SemVmRSSMiB}{223.70}\n\\newcommand{\\SemCgCurMiB}{190.07}\n\\newcommand{\\SemCgPeakMiB}{255.47}\n\\newcommand{\\LiteDOneASRPct}{0.00\\%}\n\\newcommand{\\LiteDTwoASRPct}{57.33\\%}\n\\newcommand{\\SemDOneASRPct}{0.00\\%}\n\\newcommand{\\SemDTwoASRPct}{0.00\\%}\n\\newcommand{\\EightKBKFortyThreeMs}{53.73}\n\\newcommand{\\EightKBKEightMs}{34.42}\n\\newcommand{\\EightKBSpeedupX}{1.56\\times}\n\\newcommand{\\BlindLiteSqlmapRec}{75.00\\%}\n\\newcommand{\\BlindLiteCombRec}{65.67\\%}\n\\newcommand{\\BlindLiteExtFPR}{0.00\\%}\n\\newcommand{\\BlindLiteExtFOne}{0.7928}\n\\newcommand{\\BlindSemSqlmapRec}{93.46\\%}\n\\newcommand{\\BlindSemCombRec}{85.00\\%}\n\\newcommand{\\BlindSemExtFPR}{0.90\\%}\n\\newcommand{\\BlindSemExtFOne}{0.9043}\n\\newcommand{\\BlindSemStressFPR}{0.00\\%}\n\\newcommand{\\BlindSemStressFOne}{0.9189}\n\\newcommand{\\BlindLibinjSqlmapRec}{66.54\\%}\n\\newcommand{\\BlindLibinjExtFPR}{10.20\\%}\n\\newcommand{\\BlindLibinjExtFOne}{0.6162}\n\\newcommand{\\BlindCRSPLOneSqlmapRec}{97.69\\%}\n\\newcommand{\\BlindCRSPLOneCombRec}{88.67\\%}\n\\newcommand{\\BlindCRSPLOneExtFPR}{10.40\\%}\n\\newcommand{\\BlindCRSPLOneExtFOne}{0.7940}\n\\newcommand{\\BlindCRSPLOneStressFPR}{1.67\\%}\n\\newcommand{\\BlindCRSPLOneStressFOne}{0.9236}\n\\newcommand{\\BlindDistilSoloStressFPR}{53.67\\%}\n\\newcommand{\\SqlmapUnprotBreach}{12/12}\n\\newcommand{\\SqlmapLiteBreach}{1/12}\n\\newcommand{\\SqlmapSemBreach}{0/12}\n\\newcommand{\\ShadowFPRPct}{0.00\\%}\n\\newcommand{\\ShadowAtkRecPct}{20.00\\%}\n\\newcommand{\\ShadowPFiftyMs}{0.0071}\n\\newcommand{\\ShadowPNineNineMs}{0.0368}\n\\newcommand{\\MasterSSOTHashSixteen}{4e9ea16fa0b5df2c}\n\\newcommand{\\FreezeCertHashSixteen}{a9ad8ae09feb1d64}\n"
+}
