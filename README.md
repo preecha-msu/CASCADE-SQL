@@ -1,4 +1,4 @@
-# CASCADE-SQL (v1.0.1-jisa)
+# CASCADE-SQL (v1.0.4-jisa): Official JISA Reproducibility Artifact
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25585154.svg)](https://doi.org/10.5281/zenodo.25585154)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -7,7 +7,7 @@
 
 - **Author:** Siriporn Noiumkar and Preecha Noiumkar (ORCID: [0009-0000-5964-4896](https://orcid.org/0009-0000-5964-4896)), Mahasarakham University
 - **Permanent Zenodo Archive DOI:** [10.5281/zenodo.25585154](https://doi.org/10.5281/zenodo.25585154)
-- **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v1.0.1-jisa`)
+- **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v1.0.4-jisa`)
 
 ## Cryptographic SHA-256 Verification
 
@@ -25,7 +25,7 @@ python tools/final_f1_3_engine_fix_and_real_verification.py
 python tools/final_f1_2_math_and_ssot_forensic_audit.py
 ```
 
-## One-Command JISA Artifact & SHA-256 Verification (`v1.0.1-jisa`)
+## One-Command JISA Artifact & SHA-256 Verification (`v1.0.4-jisa`)
 
 To verify full 64-hex SHA-256 digests of all quantized INT8 ONNX models, publicly exported blind HTTP benign benchmarks (`N=1,000` author-independent external benign + `N=600` live PostgreSQL 17 stress benign), exact statistical test logs, the 5,000-request zero-PII shadow-mode JSONL log, Overleaf LaTeX bundles, and the Held-Out full-population routing identity (`(1 - pi)*alpha_0 + pi*alpha_1 == rho` on `N=9,920`):
 
@@ -33,4 +33,4 @@ To verify full 64-hex SHA-256 digests of all quantized INT8 ONNX models, publicl
 python -W error verify_jisa_artifacts_sha256.py
 ```
 
-Expected output: `"status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK"` across all 16 tracked artifacts.
+Expected output: `"status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK"` across all 59 verified artifacts.

@@ -1,20 +1,13 @@
 cff-version: 1.2.0
-message: "If you use CASCADE-SQL, its quantized ONNX models, or its public blind evaluation benchmarks, please cite our work."
+message: "If you use CASCADE-SQL, please cite our work."
 title: "CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints"
 type: software
-version: "1.0.1-jisa"
-doi: "10.5281/zenodo.25585154"
-date-released: "2026-12-23"
+version: "1.0.4-jisa"
+doi: "10.5281/zenodo.24686540"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/preecha-msu/CASCADE-SQL"
-url: "https://doi.org/10.5281/zenodo.25585154"
-keywords:
-  - sql-injection
-  - web-application-firewall
-  - serverless-security
-  - adversarial-machine-learning
-  - onnx-runtime
-  - ast-verification
+url: "https://doi.org/10.5281/zenodo.24686540"
 authors:
   - family-names: "Noiumkar"
     given-names: "Siriporn"
@@ -23,3 +16,4 @@ authors:
     given-names: "Preecha"
     affiliation: "Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand"
     email: "preecha.n@msu.ac.th"
+    orcid: "https://orcid.org/0009-0000-5964-4896"
