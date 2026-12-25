@@ -167,28 +167,28 @@
     {
       "relative_path": "05_results_and_paper/manuscript/main.tex",
       "size_bytes": 91544,
-      "sha256_full_64hex": "cbdb314cc2816a70fbc5b9fe7886a9764922a79f5d5700cf86e35be8947e027c",
+      "sha256_full_64hex": "46a16f6314446e48dd9c61d8983cb2d08d315d31ee0f87dbf506bd2ce2415711",
       "sha256_prefix_24hex": "cbdb314cc2816a70fbc5b9fe",
       "description": "JISA Main Manuscript LaTeX Source (v1.0.2-jisa)"
     },
     {
       "relative_path": "05_results_and_paper/manuscript/main.pdf",
-      "size_bytes": 1483909,
-      "sha256_full_64hex": "3609bdf5ff12a174b9733f7fc68062a837059e95249a7848431201b887042bcc",
+      "size_bytes": 1483902,
+      "sha256_full_64hex": "caee11017cbdcc7c142ebee693893795410c1d68a4c05f761c232b9fc39acf7e",
       "sha256_prefix_24hex": "3609bdf5ff12a174b9733f7f",
       "description": "JISA Main Manuscript Compiled PDF (31 pages, 0.0pt overfull)"
     },
     {
       "relative_path": "05_results_and_paper/manuscript/supplementary.tex",
       "size_bytes": 26148,
-      "sha256_full_64hex": "54571df7ee9008ee75ae9fa6300365a13e1836e62066fd913a5b3556cfd53f27",
+      "sha256_full_64hex": "954ecb5c53b783e43418f4dbae8f675b4714e71d657a3709e9f8d8781a234455",
       "sha256_prefix_24hex": "54571df7ee9008ee75ae9fa6",
       "description": "JISA Supplementary Material LaTeX Source (v1.0.2-jisa)"
     },
     {
       "relative_path": "05_results_and_paper/manuscript/supplementary.pdf",
-      "size_bytes": 775452,
-      "sha256_full_64hex": "599c91ce86853bdecd59c1a4a006438a79eecb9c7f9614b35f0c9eab840e8281",
+      "size_bytes": 775455,
+      "sha256_full_64hex": "61d8fe45c85ba82db2828703b10ba2da07c97bbbb791c0ba0012645b28db346e",
       "sha256_prefix_24hex": "599c91ce86853bdecd59c1a4",
       "description": "JISA Supplementary Material Compiled PDF (6 pages, 0.0pt overfull)"
     },
@@ -317,14 +317,14 @@
     },
     {
       "relative_path": "FINAL_SEND_TO_JISA_V104/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
-      "size_bytes": 2180521,
-      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
+      "size_bytes": 806372,
+      "sha256_full_64hex": "8309ef3dcffd9e015b9fa83779e496011de5b1b739986c210d2f1ca55372e60e",
       "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
     },
     {
       "relative_path": "FINAL_SEND_TO_JISA_V104/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
-      "size_bytes": 2154531,
-      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
+      "size_bytes": 784132,
+      "sha256_full_64hex": "e18d8da00c8767966922aca3ae2155f4de0b49cb266e56353ef67faa80573e95",
       "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
     }
   ],

@@ -1,12 +1,12 @@
 # CASCADE-SQL (v1.0.4-jisa): Official JISA Reproducibility Artifact
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25585154.svg)](https://doi.org/10.5281/zenodo.25585154)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25621261.svg)](https://doi.org/10.5281/zenodo.25621261)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **CASCADE-SQL: Mitigating Fast-Allow and Prefix-Padding Vulnerabilities in Cascaded Byte-to-AST SQL Injection Inspection Under Serverless Constraints**
 
 - **Author:** Siriporn Noiumkar and Preecha Noiumkar (ORCID: [0009-0000-5964-4896](https://orcid.org/0009-0000-5964-4896)), Mahasarakham University
-- **Permanent Zenodo Archive DOI:** [10.5281/zenodo.25585154](https://doi.org/10.5281/zenodo.25585154)
+- **Permanent Zenodo Archive DOI:** [10.5281/zenodo.25621261](https://doi.org/10.5281/zenodo.25621261)
 - **GitHub Repository:** [https://github.com/preecha-msu/CASCADE-SQL](https://github.com/preecha-msu/CASCADE-SQL) (Tag: `v1.0.4-jisa`)
 
 ## Cryptographic SHA-256 Verification
