@@ -1,6 +1,6 @@
 {
   "project": "CASCADE-SQL (Journal of Information Security and Applications)",
-  "release_tag": "v1.0.2-jisa",
+  "release_tag": "v1.0.4-jisa",
   "artifacts_count": 59,
   "artifacts": [
     {
@@ -86,18 +86,6 @@
       "size_bytes": 24778,
       "sha256_full_64hex": "4e9ea16fa0b5df2cb8f2adf8c5fedcee079f7a507d18aafc1f11fdab00a3e651",
       "sha256_prefix_24hex": "4e9ea16fa0b5df2cb8f2adf8"
-    },
-    {
-      "relative_path": "FINAL_SEND_TO_JISA_V8/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
-      "size_bytes": 2180521,
-      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
-      "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
-    },
-    {
-      "relative_path": "FINAL_SEND_TO_JISA_V8/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
-      "size_bytes": 2154531,
-      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
-      "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
     },
     {
       "relative_path": "01_datasets/blind_v8_public_release/fresh_independent_benign_replication.csv",
@@ -212,18 +200,6 @@
       "description": "JISA Highlights Compiled PDF (<=85 chars/bullet verified)"
     },
     {
-      "relative_path": "FINAL_SEND_TO_JISA_V9/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
-      "size_bytes": 2180521,
-      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
-      "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
-    },
-    {
-      "relative_path": "FINAL_SEND_TO_JISA_V9/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
-      "size_bytes": 2154531,
-      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
-      "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
-    },
-    {
       "size_bytes": 45669,
       "relative_path": "01_datasets/blind_v8_public_release/v10_jsonb_5class_dev_200_pg17.csv",
       "sha256_full_64hex": "5d284e5227980340ccccb14f58e2f1fe2167b299fa933ee547c8f9c65ce62d41"
@@ -272,16 +248,6 @@
       "size_bytes": 4140,
       "relative_path": "05_results_and_paper/tables_latex_v8/tabS4_protocol_jsonb_mutators_matrix.tex",
       "sha256_full_64hex": "a674c698afa21babffc3aad2a17256c0adfa5947b95f4f3615b369fb63a5c0a2"
-    },
-    {
-      "size_bytes": 2180521,
-      "relative_path": "FINAL_SEND_TO_JISA_V10/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
-      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5"
-    },
-    {
-      "size_bytes": 2154531,
-      "relative_path": "FINAL_SEND_TO_JISA_V10/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
-      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3"
     },
     {
       "relative_path": "01_datasets/blind_v8_public_release/v10_dev_disjoint_sqli_300.csv",

@@ -33,4 +33,4 @@ To verify full 64-hex SHA-256 digests of all quantized INT8 ONNX models, publicl
 python -W error verify_jisa_artifacts_sha256.py
 ```
 
-Expected output: `"status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK"` across all 59 verified artifacts.
+Expected output: `"status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK"` across all 53 verified artifacts.

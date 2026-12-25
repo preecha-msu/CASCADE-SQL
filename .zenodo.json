@@ -4,7 +4,7 @@
   "version": "1.0.4-jisa",
   "publication_date": "2026-12-25",
   "license": "MIT",
-  "description": "Official JISA reproducibility release (v1.0.4-jisa, 59 SHA-256 verified artifacts) for CASCADE-SQL.",
+  "description": "Official JISA reproducibility release (v1.0.4-jisa, 53 SHA-256 verified artifacts) for CASCADE-SQL.",
   "creators": [
     {
       "name": "Noiumkar, Siriporn",
