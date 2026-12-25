@@ -1,0 +1,87 @@
+{
+  "status": "V11_V104_ALL_TASKS_T1_TO_T9_COMPLETED_AND_VERIFIED",
+  "release_version": "v1.0.4-jisa",
+  "timestamp_utc": "2026-12-25T04:06:10Z",
+  "wall_time_sec": 19.22,
+  "v11_master_ssot_v104_sha256": "e7304d3e5b73fb5bfe215f5572d87c64b6666928b3faec95913a7c3e23d4b9d0",
+  "artifact_sha256_ledger_sha256": "a1a387f5b01aa6c088cbbf8c5b6054d7467a3f8418004f3e9b4545ae1dec9724",
+  "ledger_entries_updated": 12,
+  "ledger_entries_added": 13,
+  "total_verified_artifacts": 59,
+  "verifier_output": {
+    "status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK",
+    "verified_artifacts_count": 59,
+    "exact_routing_identity_pct": 9.304435,
+    "shadow_jsonl_records_verified": 5000
+  },
+  "synchronized_counts": {
+    "main_manuscript": {
+      "tables": 23,
+      "figures": 13,
+      "algorithms": 1
+    },
+    "supplementary_material": {
+      "tables": 9,
+      "figures": 5,
+      "algorithms": 0
+    }
+  },
+  "zero_split_brain_gate": {
+    "main_release_tag": "v1.0.4-jisa",
+    "supp_release_tag": "v1.0.4-jisa",
+    "stale_v102_or_v103_hits": 0,
+    "stale_five_dbms_heading_hits": 0
+  },
+  "pdf_builds": {
+    "main_pdf": {
+      "pdf_path": "05_results_and_paper/manuscript/main.pdf",
+      "sha256": "3609bdf5ff12a174b9733f7fc68062a837059e95249a7848431201b887042bcc",
+      "pages": 33,
+      "size_kb": 1449.13,
+      "overfull_hbox_count": 0,
+      "max_overfull_pt": 0.0,
+      "undefined_refs_or_cites": 0,
+      "multiply_defined_labels": 0,
+      "undefined_samples": []
+    },
+    "supplementary_pdf": {
+      "pdf_path": "05_results_and_paper/manuscript/supplementary.pdf",
+      "sha256": "599c91ce86853bdecd59c1a4a006438a79eecb9c7f9614b35f0c9eab840e8281",
+      "pages": 8,
+      "size_kb": 757.28,
+      "overfull_hbox_count": 0,
+      "max_overfull_pt": 0.0,
+      "undefined_refs_or_cites": 0,
+      "multiply_defined_labels": 0,
+      "undefined_samples": []
+    }
+  },
+  "overleaf_packages_v104": {
+    "export_dir": "FINAL_SEND_TO_JISA_V104",
+    "main_overleaf_zip": {
+      "zip_name": "Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "sha256": "ea34966194d0b0d632738d49fefeb1ece9e119f0995c83efb527655d89889d80",
+      "size_kb": 2129.2,
+      "files_count": 74,
+      "pages": 33,
+      "overfull_hbox_count": 0,
+      "max_overfull_pt": 0.0,
+      "undefined_refs_or_cites": 0
+    },
+    "supplementary_overleaf_zip": {
+      "zip_name": "Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "sha256": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
+      "size_kb": 2104.0,
+      "files_count": 71,
+      "pages": 8,
+      "overfull_hbox_count": 0,
+      "max_overfull_pt": 0.0,
+      "undefined_refs_or_cites": 0
+    },
+    "root_zip_copy": {
+      "name": "CASCADE_SQL_JISA_Overleaf_Source_v1.0.4.zip",
+      "size_kb": 2129.2,
+      "sha256": "ea34966194d0b0d632738d49fefeb1ece9e119f0995c83efb527655d89889d80"
+    }
+  }
+}

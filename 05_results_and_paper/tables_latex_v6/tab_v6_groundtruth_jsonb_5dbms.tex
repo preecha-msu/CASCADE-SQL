@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Tool-independent three-DBMS behavioral execution ground-truth audit ($N=1{,}000$, zero \texttt{sqlglot}/CRS overlap), live PostgreSQL~17 JSONB stage-by-stage differential fuzzing ($N=350$), and five-DBMS cross-dialect generalization ($N=600$; pre-frozen external blind evaluation reported in Section~\ref{sec:reconciled_cost_blind_shadow}).}
+\caption{Tool-independent three-DBMS behavioral execution ground-truth audit ($N=1{,}000$, zero \texttt{sqlglot}/CRS overlap), live PostgreSQL~17 JSONB stage-by-stage differential fuzzing ($N=350$), and five-dialect generalization across three live DBMS engines and two dialect-specific validation protocols ($N=600$; pre-frozen external blind evaluation reported in Section~\ref{sec:reconciled_cost_blind_shadow}).}
 \label{tab:v6_groundtruth_jsonb_5dbms}
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
@@ -20,7 +20,7 @@ J4: Functional / Self-Path Tautology & Live \texttt{postgres:17} container & 50 
 J5: Empty-\texttt{@>'\{\}'} Containment & Live \texttt{postgres:17} container & 50 & 100.0\% bypass & \textbf{0.00\% bypass} & 0.00\% & AST JSONB sub-predicate guard blocks \texttt{@>'\{\}'::jsonb} \\
 \textbf{Total PG17 JSONB Suite} & \textbf{Live \texttt{postgres:17} Execution} & \textbf{350} & \textbf{60.00\% bypass} & \textbf{4.00\% bypass} & \textbf{0.00\% (0/100)} & McNemar $p_{\mathrm{Holm}} = 2.87 \times 10^{-42}$ (0/250 M2 gate false-allow) \\
 \midrule
-\multicolumn{7}{l}{\textit{Panel C: Five-DBMS Cross-Dialect Security Generalization (60 Dialect-Specific Benign + 60 Dialect-Specific SQLi per DBMS)}} \\
+\multicolumn{7}{l}{\textit{Panel C: Five-Dialect Cross-Dialect Security Generalization (60 Dialect-Specific Benign + 60 Dialect-Specific SQLi per DBMS)}} \\
 PostgreSQL~17 (JSONB, \texttt{ILIKE}, CTE) & Live \texttt{postgres:17} (100\% exec) & 120 & $F_1 = 0.8571$ & \textbf{$F_1 = 1.0000$} & 0.00\% & Resolves \texttt{WITH} CTE false positives \\
 MySQL / MariaDB (\texttt{/*!50000*/}, \texttt{`id`}) & Live \texttt{mariadb:13.1} (100\% exec) & 120 & $F_1 = 1.0000$ & \textbf{$F_1 = 1.0000$} & 0.00\% & 100\% versioned-comment detection \\
 SQLite~3 (\texttt{sqlite\_master}, \texttt{SUBSTR}) & Native SQLite~3 C-Engine (100\%) & 120 & $F_1 = 1.0000$ & \textbf{$F_1 = 1.0000$} & 0.00\% & 100\% parser \& execution parity \\

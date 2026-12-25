@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3.5em}
+\hfuzz=0.0pt
+
+\IfFileExists{metrics_v5_macros.tex}{\input{metrics_v5_macros.tex}}{\input{05_results_and_paper/manuscript/metrics_v5_macros.tex}}
+\newcommand{\InputVFiveTable}[1]{%
+  \IfFileExists{tables_latex_v5/#1}{\input{tables_latex_v5/#1}}{%
+    \IfFileExists{../tables_latex_v5/#1}{\input{../tables_latex_v5/#1}}{\input{05_results_and_paper/tables_latex_v5/#1}}%
+  }%
+}
+\newcommand{\IncludeVFiveFig}[2]{%
+  \IfFileExists{figures_pdf_v5/#2}{\includegraphics[#1]{figures_pdf_v5/#2}}{%
+    \IfFileExists{../figures_pdf_v5/#2}{\includegraphics[#1]{../figures_pdf_v5/#2}}{\includegraphics[#1]{05_results_and_paper/figures_pdf_v5/#2}}%
+  }%
+}
+
+\IfFileExists{metrics_v6_jisa_macros.tex}{\input{metrics_v6_jisa_macros.tex}}{}
+\input{metrics_jisa_ssot_macros.tex}
+\sloppy
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{center}
+  {\LARGE \textbf{Supplementary Material: CASCADE-SQL}}\\[6pt]
+  {\normalsize Siriporn Noiumkar and Preecha Noiumkar --- Faculty of Informatics, Mahasarakham University}
+\end{center}
+\vspace{6pt}
+\noindent\fbox{\parbox{0.97\textwidth}{\small
+\textbf{Protocol Lineage \& Configuration Nomenclature Note (Synchronized with Main Manuscript \texttt{v1.0.2-jisa}):}
+Sections~S1--S5 document the locked \textbf{C1: CASCADE-SQL-Lite} base engine (\texttt{AST-HybridNet} Stage-2, $256$\,MiB serverless tier); Section~S6 reconciles adaptive ASR denominators across \textbf{C1}, \textbf{Always-On Stage-2}, and \textbf{C2: CASCADE-SQL-Semantic} (strided \texttt{DistilBERT-6L} INT8 Stage-2, recommended $384$--$512$\,MiB HTTP daemon tier); and Section~S7 reports synchronized multi-worker HTTP quantiles, per-family \texttt{sqlmap} XML forensics, and the cryptographic SHA-256 manifest covering both original and strictly disjoint fresh replication datasets ($N{=}1{,}550$ blind + $N{=}480$ four-dialect JSON/JSONB).}}
+\vspace{6pt}
+
+\section*{S1. Interleaved Latency Stability, Multi-Seed Calibration, and Imbalance Prior-Shift}
+Supplementary Figure~S1 illustrates the exact additive single-thread host latency breakdown alongside the 10-trial counterbalanced (ABBA) latency stability series ($\delta = +\SSOTCliffsDeltaDFourDZero{}$ between $D_{\mathrm{dec}}=4$ and $D_{\mathrm{dec}}=0$). Supplementary Tables~S1 and~S2 report 5-seed weight initialization stability, Stage-2 fault policies, dual-annotator label-noise verification ($\kappa=\SSOTKappa{}$, conducted by the authors and a blinded faculty SQL-security colleague), empirical $100{:}1$ evaluation ($\SSOTImbStaticPrecPct{}$ precision, $F_1=\SSOTImbStaticFOne{}$), and exact-count Bayesian prior-shift projections ($100{:}1$ to $10{,}000{:}1$).
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.96\textwidth}{fig2_v5_latency_and_coldstart.pdf}
+  \caption{Supplementary Figure S1: (a) Exact additive host latency decomposition; (b) 10-trial counterbalanced ABBA latency stability across $N=1{,}000$ stratified queries.}
+\end{figure}
+
+\InputVFiveTable{tab5_v5_seeds_calibration_failmodes.tex}
+\InputVFiveTable{tab11_v5_cross_dialect_imbalance_and_5fold.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig8_v5_cv_and_threshold_heatmap.pdf}
+  \caption{Supplementary Figure S2: 5-fold AST-template GroupKFold generalization stability and router $(\tau_{\mathrm{low}}, \tau_{\mathrm{high}})$ sensitivity surface.}
+\end{figure}
+
+\section*{S2. Multi-Worker HTTP Proxy Scaling, 5-Container Multi-DBMS Stack, and Cloud Run Telemetry}
+Supplementary Tables~S3 and~S4 (below) and Supplementary Figures~S3--S4 detail our 1-worker vs.\ 4-worker Uvicorn reverse-proxy concurrency scaling ($C \in \{1, 10, 50, 100\}$), frozen-design zero-tuning M1/M2 validation ($N=1{,}400$), 5-container Docker Compose verification with live PostgreSQL~16 and MySQL~8.0 backends alongside official \nolinkurl{owasp/modsecurity-crs} Nginx containers, and live Google Cloud Run (\texttt{us-central1}) auto-scaling and FinOps compute formulas ($C_{\mathrm{comp}} = \$0.024625 \times T_{\mathrm{ms}}$ per $10^6$ requests at $1$~vCPU / $256$~MiB).
+
+\InputVFiveTable{tab7_v5_live_http_concurrency.tex}
+\InputVFiveTable{tab12_v5_docker_cloudrun_and_mitigations.tex}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig6_v5_live_http_concurrency.pdf}
+  \caption{Supplementary Figure S3: Multi-worker FastAPI/Uvicorn local HTTP concurrency scaling and live Cloud Run auto-scaling throughput.}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \IncludeVFiveFig{width=0.95\textwidth}{fig10_v5_docker_multidb_crs_and_cloudrun.pdf}
+  \caption{Supplementary Figure S4: Five-container PostgreSQL 16 / MySQL 8.0 / Official ModSecurity CRS benchmark and container peak RSS relative to $256$~MiB.}
+\end{figure}
+
+
+% === BEGIN SUPP ADDITIVE FORENSICS (E3, E4, E5, POINT 4.3) ===
+\begingroup\sloppy\setlength{\emergencystretch}{3em}
+\section*{Supplementary Audit S5: Multi-Level Leakage, Four-Dialect M2 Residual Forensics, Concurrency Trade-Offs, and Tri-Oracle Verification}
+Table~\ref{tab:v5_leakage_gate_trioracle} reports three complementary verification layers requested for operational security auditing without modifying any base frozen engine weights or thresholds:
+\begin{enumerate}
+  \item \textbf{Four-Level Leakage \& Strict Zero-Skeleton Sensitivity:} External suites (Spider/WikiSQL $N=3{,}000$, PayloadsAllTheThings $N=775$, OSS WebApp $N=1{,}500$) exhibit $0.00\%$ raw (L1), $0.00\%$ canonical-$D_{\mathrm{dec}}=4$ (L2), and $0.00\%$ source (L4) overlap with training data. On Held-Out Test ($N=9{,}920$), removing every query whose normalized \texttt{sqlglot} AST node-type skeleton ever appeared in \texttt{train.csv} leaves $N=\AddHeldOutStrictIsoN{}$ structurally novel queries on which Frozen CASCADE-SQL maintains $F_1=\AddHeldOutStrictIsoFOne{}$ ($\AddHeldOutStrictIsoRecallPct{}$ recall).
+  \item \textbf{Reconciling the $25/250$ Single-Family Diagnostic with Five-State Live PG17 JSONB ($150/250 \to 10/250$) \& Fresh Four-Dialect ($N=480$) Audits:} On the initial single-family \texttt{device\_meta @>} diagnostic corpus ($N=250$, Table~\ref{tab:v5_leakage_gate_trioracle}), frozen M2 rejected $225/250$ comment/exploit signatures while $25/250$ ($10.00\%$) fell through to Stage-2 as neural false negatives ($p_2=0.0094 < 0.50$) due to $70.0\%$ four-dialect parser disagreement. When expanded to the broader five-family live PostgreSQL~17 differential fuzzing benchmark (J1--J5, $N=250$ exploits + $100$ benign; main text Section~6.3), five-state accounting shows: \textbf{State~S0} (M2 disabled) incurs $120/250$ ($48.00\%$) bypasses and $40.00\%$ benign FPR; \textbf{State~S1} (frozen \textbf{C1 Lite}) achieves $0.00\%$ benign FPR with $150/250$ ($60.00\%$) total bypasses = $125/250$ ($50.00\%$) M2 benign short-circuits (\texttt{OR settings @> '\{\}'::jsonb}) + $25/250$ ($10.00\%$) neural fallthrough misses; \textbf{State~S2} (frozen \textbf{C2 Semantic}) reduces neural fallthrough misses to $0/250$ while retaining the $125/250$ M2 short-circuits; and \textbf{States~S3/S4} (post-diagnosis AST JSONB sub-predicate guard) cut live PG17 bypasses to \textbf{$10/250$ ($4.00\%$, $p_{\mathrm{Holm}}=1.29\times 10^{-41}$)} at $0.00\%$ benign FPR. On the strictly disjoint fresh four-dialect JSON/JSONB benchmark ($N=480$, SHA-256 \texttt{c376fd2aa718dcae}), \textbf{S3} reduces unseen PG17 JSONB bypasses from $80/80$ (\textbf{C1}) and $60/80$ (\textbf{C2}) to $40/80$ ($50.0\%$, $p_{\mathrm{Holm}}=1.09\times 10^{-11}$) at $0.00\%$ ($0/240$) four-dialect benign FPR. Extending baseline T-SQL evaluation ($N=200$: \texttt{OPENJSON}, \nolinkurl{JSON_VALUE}, bracketed identifiers, \texttt{WAITFOR DELAY}) yields $\AddTSQLBenignFPRPct{}$ FPR $[0.00\%, 3.62\%]$ and $\AddTSQLAttackRecallPct{}$ recall $[96.38\%, 100.0\%]$.
+  \item \textbf{Low- vs.\ High-Concurrency Worker Scaling (Table~S3 Clarification):} Multi-worker deployment is not universally faster at every concurrency level: at $C=1$, 4-worker Uvicorn exhibits lower throughput ($409.0$ vs.\ $455.2$~RPS) and slightly higher mean latency ($2.42$ vs.\ $2.17$~ms) than 1-worker due to OS socket-distribution and inter-process scheduling overhead, whereas at $C \ge 10$ multi-worker parallelism amortizes event-loop queueing ($1{,}326.5$ vs.\ $1{,}015.2$~RPS at $C=10$; $508.25$ vs.\ $647.06$~ms $p_{99}$ at $C=100$).
+  \item \textbf{Protocol~A ($N=\AddTriOracleN{}$ Preliminary Diagnostic Tri-Oracle) vs.\ Protocol~B ($N=1{,}000$ Non-Circular Three-DBMS Consensus):} In \textbf{Protocol~A} (Table~\ref{tab:v5_leakage_gate_trioracle}), evaluating all $13$ held-out discrepancies alongside $387$ stratified controls across SQLite execution, \texttt{sqlglot} AST, and OWASP CRS~PL2 yields Fleiss' $\kappa = \AddTriOracleFleissKappa{}$ ($\AddTriOracleUnanimousPct{}$ unanimous agreement; $\AddTriOracleAmbigCount{}/13$ corpus-label ambiguities, $\AddTriOracleGenuineErrCount{}$ genuine model errors). Because \texttt{sqlglot} and CRS share parser/rule assumptions with evaluated detectors, \textbf{Protocol~A} is retained solely as an internal error-inspection check and superseded for external validity by \textbf{Protocol~B} (main text Section~6.3, $N=1{,}000$ queries adjudicated exclusively by live PostgreSQL~17, MariaDB~13.1, and C-SQLite~3 execution with zero \texttt{sqlglot}/CRS coupling; Fleiss' $\kappa = 0.8015$, $95\%$ CI $[0.7761, 0.8253]$).
+\end{enumerate}
+\InputVFiveTable{tab15_v5_leakage_gate_and_trioracle.tex}
+\endgroup
+% === END SUPP ADDITIVE FORENSICS ===
+
+
+\subsection*{Archival Persistence and Cryptographic SHA-256 Verification}
+All experimental logs, quantized INT8 ONNX weights, processed datasets, and container configurations are permanently archived on Zenodo (DOI: \nolinkurl{10.5281/zenodo.25585154}, \url{https://doi.org/10.5281/zenodo.25585154}) and synchronized with \url{https://github.com/preecha-msu/CASCADE-SQL} (tag \texttt{v1.0.2-jisa}). Verified SHA-256 prefixes: \nolinkurl{cascade_sql_engine_v5.py} (\texttt{e1a05fc3f4208e22}), \nolinkurl{stage1_cnn_bilstm_int8.onnx} (\texttt{c9dc1e6422d43d56}), \nolinkurl{stage2_ast_verifier_int8.onnx} (\texttt{c6743b41897eb7b5}), and \texttt{test.csv} (\texttt{a222de8e3b88b442}).
+
+
+\section*{Supplementary Audit S6 (Extended Protocol): ASR Denominator Reconciliation, Unseen Cross-Source Zero-Tuning Generalization, and Double-Blind Expert Kit}
+\textbf{1. Exact ASR Denominator \& Architecture Reconciliation Across All Adversarial Suites:}
+To eliminate any ambiguity across adversarial tables, every campaign in the main manuscript reports exact numerator/denominator counts ($k/N_{\mathrm{seed}}$), statistical units, and live relational execution verification:
+(i) Multi-Budget Black-Box Strategy-Switching Bandit ($N=60$ seeds, \textbf{C1 Lite}): $17/60 = 28.33\%$ at $B=200$ and $18/60 = 30.00\%$ at $B \in \{1{,}000, 5{,}000\}$;
+(ii) Single-Window Comment-Free Dilution Carrier ($N=150$ seeds, \textbf{C1 Lite}): $42/150 = 28.00\%$;
+(iii) Multi-Clause Comment-Free String-Parameter Dilution Suite~D2 ($N=150$ distinct SQLite-verified exploits evaluated across all five architectures): \texttt{Stage-1 Only} misses $0/150$ ($0.00\%$, vs.\ $150/150=100.0\%$ on comment-padded Suite~D1), \textbf{C1 Frozen Lite} and \textbf{Always-On Stage-2 AST} both miss identically $86/150 = 57.33\%$ ($95\%$ CI $[49.01\%, 65.36\%]$, McNemar $p=1.0$), and \textbf{C2 Frozen Semantic} and \textbf{Always-On Stage-2 Semantic} both miss $0/150 = 0.00\%$ ($95\%$ CI $[0.00\%, 2.43\%]$, $p_{\mathrm{Holm}}=1.29\times 10^{-25}$);
+(iv) Priority-1A Fully Adaptive White-Box ($N=90$ context-bound seeds at $B=200$): $0/45 = 0.00\%$ ($95\%$ CI $[0.00\%, 7.87\%]$) across all quoted string-parameter injection families (F1, F3, F4---consistent with Suite~D2's $0/150$), and $31/45 = 68.89\%$ on unquoted numeric and raw SQL filter-clause families (F2, F5, F6), yielding $31/90 = 34.44\%$ ($95\%$ CI $[24.74\%, 45.20\%]$) overall across \textbf{C1}, \textbf{Always-On Stage-2}, and \textbf{V6 Hardened} ($0.00\%$ routing-induced degradation).
+
+\textbf{2. Zero-Threshold-Tuning Unseen Cross-Source Evaluation (Priority~5):}
+Without modifying frozen thresholds ($\tau_{\mathrm{low}}=0.02, \tau_{\mathrm{high}}=0.65, \tau_2=0.50$), CASCADE-SQL achieves:
+99.53\% recall ($F_1=0.9977$) on WAF-A-MoLe obfuscated attacks ($N=1{,}500$);
+0.87\% FPR (1,487/1,500 benign allowed) on complex multi-join Spider/WikiSQL queries ($N=1{,}500$);
+94.84\% recall ($F_1=0.9735$) on unseen PayloadsAllTheThings SQLi ($N=775$);
+and 0.13\% FPR with 92.31\% recall on the 100:1 imbalanced benchmark ($N=1{,}500$).
+
+\textbf{3. Non-Circular External Public Benign \& Multi-DBMS Behavioral Verification:}
+To avoid tool circularity with \texttt{sqlglot} or OWASP CRS without introducing subjective manual scoring panels, independent validation pairs the $N=1{,}000$ three-DBMS live behavioral execution audit (PostgreSQL~17, MariaDB~13.1, and native C-SQLite~3; Fleiss' $\kappa = 0.8015$) with the publicly exported $N=1{,}000$ author-independent external benign suite (\nolinkurl{01_datasets/blind_v8_public_release/author_independent_benign_1000.csv}).
+
+\section*{Supplementary Audit S7: Synchronized Monotonic Process-Pool Quantiles, Per-Family \texttt{sqlmap} XML Forensics, and Reconciled SHA-256 Ledger}
+Complementing the full-stack ASGI and Google Cloud Run HTTPS benchmarks in Section~S2 ($C \in \{1,10,50,100\}$), Table~\ref{tab:supp_concurrency} and Figure~\ref{fig:supp_concurrency} report a dedicated keep-alive HTTP reverse-proxy process-pool trace ($C \in \{1,10,25,50\}$) generated from a single synchronized log verifying strict quantile monotonicity ($p_{50} \le p_{95} \le p_{99}$) across every concurrency tier. Table~\ref{tab:supp_sqlmap_forensics} decomposes blind recall across all five upstream \texttt{sqlmap} XML payload families ($N{=}260$), and Table~\ref{tab:supp_sha256_v8} records on-disk SHA-256 digests verified automatically via \nolinkurl{verify_jisa_artifacts_sha256.py}.
+
+\IfFileExists{tables_latex_v8/tabS1_synchronized_concurrency.tex}{\input{tables_latex_v8/tabS1_synchronized_concurrency.tex}}{\input{../tables_latex_v8/tabS1_synchronized_concurrency.tex}}
+
+\begin{figure*}[!htbp]
+  \centering
+  \IfFileExists{figures_v8/figS1_synchronized_concurrency.pdf}{\includegraphics[width=0.92\textwidth]{figures_v8/figS1_synchronized_concurrency.pdf}}{\includegraphics[width=0.92\textwidth]{../figures_v8/figS1_synchronized_concurrency.pdf}}
+  \caption{Synchronized keep-alive HTTP reverse-proxy throughput and monotonic latency quantiles ($p_{50} \le p_{95} \le p_{99}$ verified) matching Table~\ref{tab:supp_concurrency}.}
+  \label{fig:supp_concurrency}
+\end{figure*}
+
+\IfFileExists{tables_latex_v8/tabS3_sqlmap_xml_family_forensics.tex}{\input{tables_latex_v8/tabS3_sqlmap_xml_family_forensics.tex}}{\input{../tables_latex_v8/tabS3_sqlmap_xml_family_forensics.tex}}
+
+\begin{table*}[!htbp]
+\centering
+\caption{On-disk cryptographic SHA-256 verification manifest for quantized INT8 ONNX models, public blind benchmarks, zero-PII shadow logs, exact statistical tests, and master SSOT (full 64-hex hashes archived in \nolinkurl{ARTIFACT_SHA256_LEDGER.json}).}
+\label{tab:supp_sha256_v8}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrl}
+\toprule
+\textbf{Artifact Description} & \textbf{Repository Relative Path} & \textbf{Size} & \textbf{Verified SHA-256 Prefix (24 Hex)} \\
+\midrule
+Stage-1 Strided Byte CNN--BiLSTM (INT8 ONNX) & \nolinkurl{02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx} & 530.2\,KB & \texttt{c9dc1e6422d43d56ae93b239...} \\
+Stage-2 AST-HybridNet Verifier (INT8 ONNX) & \nolinkurl{02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx} & 191.7\,KB & \texttt{c6743b41897eb7b5d4ae7044...} \\
+Stage-2 TinyBERT-4L Verifier (INT8 ONNX) & \nolinkurl{02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_int8.onnx} & 42,586.1\,KB & \texttt{22588edddb55c9c9f6947267...} \\
+Stage-2 DistilBERT-6L Verifier (INT8 ONNX) & \nolinkurl{02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx} & 135,604.8\,KB & \texttt{51fa1fe02b77c52df75733f2...} \\
+Author-Independent Blind Benign CSV ($N{=}1{,}000$) & \nolinkurl{01_datasets/blind_v8_public_release/author_independent_benign_1000.csv} & 52.7\,KB & \texttt{ac2e292180c05a4fd0f2c48b...} \\
+Live PG17 Benign Stress CSV ($N{=}600$) & \nolinkurl{01_datasets/blind_v8_public_release/author_stress_pg17_benign_600.csv} & 861.8\,KB & \texttt{29e1abb9c9913507b52e4f4a...} \\
+Zero-PII Shadow Telemetry Collector & \nolinkurl{04_evaluation/v7_jisa_overhaul/shadow_mode_privacy_collector.py} & 3.3\,KB & \texttt{2ed37de7e8939bf2a57c19ab...} \\
+Anonymized 5,000-Req Shadow Log (JSONL) & \nolinkurl{05_results_and_paper/raw_logs/v8_shadow_mode_5000_anonymized_telemetry.jsonl} & 982.6\,KB & \texttt{40cc5b724657014d4b752346...} \\
+Blind Exact Statistical Significance Log & \nolinkurl{05_results_and_paper/raw_logs/v8_blind_exact_statistical_tests.json} & 4.5\,KB & \texttt{448ef5884a6412a7b1d370cd...} \\
+Upstream V8 Master SSOT Log (JSON) & \nolinkurl{05_results_and_paper/raw_logs/v8_master_ssot.json} & 24.2\,KB & \texttt{4e9ea16fa0b5df2cb8f2adf8...} \\
+Fresh Blind Benign Replication CSV ($N{=}1{,}200$) & \nolinkurl{01_datasets/blind_v8_public_release/fresh_independent_benign_replication.csv} & 82.4\,KB & \texttt{482425ac8272521914deb267...} \\
+Fresh Blind SQLi Replication CSV ($N{=}350$) & \nolinkurl{01_datasets/blind_v8_public_release/fresh_independent_sqli_replication.csv} & 24.0\,KB & \texttt{9f4410ffec04be240b1a4698...} \\
+Fresh 4-Dialect JSON/JSONB Benchmark ($N{=}480$) & \nolinkurl{01_datasets/blind_v8_public_release/fresh_multidialect_jsonb_480_benchmark.csv} & 90.7\,KB & \texttt{c376fd2aa718dcae32e345ba...} \\
+C1/C2/C3 \& Fresh Blind Audit Log (JSON) & \nolinkurl{05_results_and_paper/raw_logs/v9_t2_c1_c2_c3_and_fresh_blind_replication.json} & 19.4\,KB & \texttt{2eb4711cc62b64434060b369...} \\
+JSONB 5-State \& 4-Dialect Audit Log (JSON) & \nolinkurl{05_results_and_paper/raw_logs/v9_t3_jsonb_reconciliation_and_fresh_multidialect.json} & 24.5\,KB & \texttt{bbc38ccacd8fa4d789075c4a...} \\
+Cgroup Concurrency \& 5k-Soak Log (JSON) & \nolinkurl{05_results_and_paper/raw_logs/v9_t5_cgroup_memory_concurrency_and_soak_reliability.json} & 21.5\,KB & \texttt{8645f21e4bb9907e296afb16...} \\
+Reconciled V9 Master SSOT Ledger (JSON) & \nolinkurl{05_results_and_paper/raw_logs/v9_master_ssot.json} & 93.5\,KB & \texttt{5348ef81994e2a0abfbb724b...} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\end{document}

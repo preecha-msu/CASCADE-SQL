@@ -1,0 +1,32 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Consolidated supplementary verification across protocol-separated confirmation ($N=1{,}600$: $400$ external public SQLi across $8$ unequal natural families $n_g \in [2, 125]$ + $1{,}200$ public benign parameters, $0\%$ overlap), five-class live-DBMS SQL/JSON Pareto confirmation ($N=460$ \& fresh $N=300$), and rule-independent vs.\ white-box adversarial mutation ($N=120$ live seeds, $B=25..500$; synchronized with release \texttt{v1.0.4-jisa}).}
+\label{tab:supp_confirm_jsonb_mutators}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrl}
+\toprule
+\textbf{Evaluation Track / Configuration} & \textbf{Protocol Role \& Freeze Scope} & \textbf{$N$ (Atk / Ben)} & \textbf{Recall or Exec.\ ASR} & \textbf{95\% CP CI} & \textbf{Benign FPR ($F_1$)} & \textbf{Cluster-Adjusted / Live-DBMS Finding} \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Locked External Public Confirmation Benchmark ($N=1{,}600$: $8$ Natural Families $n_g \in [2, 125]$ + $1{,}200$ \texttt{CSIC~2010}/\texttt{Firdhokk} Benign)}} \\
+\textbf{C1: Frozen Lite} (\texttt{AST-HybridNet}) & Pre-diagnosis frozen primary ($256$\,MiB) & $400 / 1{,}200$ & 54.00\% Rec & [48.98, 58.96]\% & 0.08\% (0.7002) & $1/1{,}200$ FP serverless baseline \\
+\textbf{C2: Pure Frozen Semantic} (\texttt{DistilBERT}) & Pre-diagnosis frozen primary ($384$\,MiB) & $400 / 1{,}200$ & 77.25\% Rec & [72.82, 81.27]\% & 0.08\% (0.8704) & Untouched narrow HTTP pre-gate \\
+\textbf{C3: Post-Diag Broad-Cue Semantic} & Single-quote framed + broad cue & $400 / 1{,}200$ & 93.00\% Rec & [90.04, 95.30]\% & 0.08\% (0.9625) & Misses $17/42$ unquoted numeric/raw \\
+\textbf{C4: Dev-Frozen Dual-Context Semantic} & Dev-calibrated ($N=1{,}300$), pre-locked & $400 / 1{,}200$ & \textbf{97.00\%} Rec & [94.82, 98.44]\% & \textbf{0.08\%} (\textbf{0.9835}) & LOFO recall $[96.28, 99.16]\%$; $0\%$ CSIC FP \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel B: Live-DBMS Five-Class SQL/JSON Differential Pareto ($N=460$ Pre-Locked \& $N=300$ Disjoint Fresh across PG17.12, MySQL, C-SQLite~3.51)}} \\
+\textbf{S1 / S2: Base Frozen C1 / C2} & Pre-mitigation M2 short-circuit & $230 / 230$ & 93.48\% ASR & [89.47, 96.30]\% & 6.52\% (0.1154) & $215/230$ bypasses; $15/150$ PG \texttt{P5} FP \\
+\textbf{S5-Strict: Structural Guard (Strict)} & Dev-frozen ($N=200$) + \texttt{S3} wrapper & $230 / 230$ & 4.35\% ASR & [2.10, 7.85]\% & 13.04\% (0.9167) & $30/230$ FP (all PG \texttt{P5} conjunctive SRF) \\
+\textbf{S5-Tiered: Risk-Tiered Structural Guard} & Dev-frozen ($N=200$) conjunctive-safe & $230 / 230$ & \textbf{4.35\%} ASR & [2.10, 7.85]\% & \textbf{0.00\%} (\textbf{0.9778}) & $0/230$ FP ($100\%$ avail., $p=1.86\times 10^{-9}$) \\
+\textbf{S5-Tiered on Disjoint Fresh-300} & Single-pass blind ($0\%$ overlap) & $150 / 150$ & \textbf{2.00\%} ASR & [0.41, 5.73]\% & \textbf{0.00\%} (\textbf{0.9899}) & $3/150$ schema-bound \texttt{P3b}; $0/150$ FP \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel C: Rule-Independent External Mutators vs.\ Architecture-Aware White-Box ($N=120$ Live-Verified Exploits, Budget Progression $B=25 \to 500$)}} \\
+\textbf{A1: Upstream \texttt{sqlmap} Tampers} ($12$ plugins) & Zero-feedback external tamper chains & $120$ seeds & \textbf{0.00\%} ASR (C2) & [0.00, 3.03]\% & 47.50\% ASR on C1 & $0.00\%$ across $B \in \{25,100,250,500\}$ on C2 \\
+\textbf{A2: Score-Guided WAF-A-MoLE} & Black-box evolution (no seam rules) & $120$ seeds & \textbf{0.00\%} ASR (C2) & [0.00, 3.03]\% & 45.00\% ASR on C1 & $0/120$ on C2 \& Always-On DistilBERT \\
+\textbf{A3: White-Box Seam/Clause Adaptive} & Full architecture \& $256$\,B seam aware & $120$ seeds & 25.00\% ASR (C2) & [17.55, 33.73]\% & 43.33\% ASR on C1 & $19.17\% (B{=}25) \to 25.00\% (B{=}500)$; $0\%$ loss \\
+\bottomrule
+\multicolumn{7}{l}{\scriptsize Held-Out ($N=9{,}920$) non-regression verified bit-identically for both \texttt{S5-Strict} and \texttt{S5-Tiered} ($\mathrm{TP}=6{,}143, \mathrm{FP}=4, \mathrm{FN}=9, \mathrm{TN}=3{,}764, F_1=0.9989$). Residual \texttt{P3b} bounds (\texttt{\$.quota >= -10}) require bind parameters.}
+\end{tabular}%
+}
+\end{table*}

@@ -155,3 +155,4 @@ CASCADE-SQL_Supplementary_V*.pdf
 FINAL_SEND_TO_JISA_V8/*.pdf
 !ARTIFACT_SHA256_LEDGER.json
 !verify_jisa_artifacts_sha256.py
+CASCADE-SQL_Zenodo_Artifact_v5.0.1.zip

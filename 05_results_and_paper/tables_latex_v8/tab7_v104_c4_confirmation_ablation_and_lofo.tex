@@ -1,0 +1,37 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Protocol-separated confirmation and four-way component ablation on the pre-locked disjoint confirmation corpus ($N=1{,}600$: $400$ external public SQLi payloads across $8$ natural families + $1{,}200$ public benign HTTP parameters from \texttt{CSIC~2010} and \texttt{Firdhokk}, $0\%$ overlap with train/val/test, original blind, or $N=1{,}550$ fresh replication sets; \textbf{C4} frozen on $N=1{,}300$ development split at \texttt{2026-12-24T09:37:25Z}, code SHA-256 prefix \texttt{30e5b394b3527df8}).}
+\label{tab:v104_c4_confirmation_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Configuration / Ablation Variant} & \textbf{Input Framing \& Pre-Gate Scope} & \textbf{TP / FN} & \textbf{FP / TN} & \textbf{Attack Recall [95\% CI]} & \textbf{Benign FPR [95\% CI]} & \textbf{$F_1$-Score} & \textbf{Cluster / Paired Finding} \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A: End-to-End Confusion Matrices, Four-Way Component Ablation, and External Baselines ($N_{\mathrm{atk}}=400, N_{\mathrm{ben}}=1{,}200$)}} \\
+\textbf{C1: Frozen Lite} (\texttt{AST-HybridNet}) & Single-quote framed + narrow cue & $216 / 184$ & $1 / 1199$ & 54.00\% [48.98, 58.96]\% & 0.08\% [0.00, 0.46]\% & 0.7002 & $256$\,MiB serverless baseline \\
+\textbf{C2: Pure Frozen Semantic} (\texttt{DistilBERT}) & Single-quote framed + narrow cue & $309 / 91$ & $1 / 1199$ & 77.25\% [72.82, 81.27]\% & 0.08\% [0.00, 0.46]\% & 0.8704 & Untouched pre-diagnosis cue \\
+\textbf{Ablation A1: Raw Parameter Only} & Unframed raw parameter + broad cue & $372 / 28$ & $1 / 1199$ & 93.00\% [90.04, 95.30]\% & 0.08\% [0.00, 0.46]\% & 0.9625 & Misses $28$ unframed clauses \\
+\textbf{C3 (Ablation A2): Query-Framed Only} & Single-quote framed + broad cue & $372 / 28$ & $1 / 1199$ & 93.00\% [90.04, 95.30]\% & 0.08\% [0.00, 0.46]\% & 0.9625 & Misses $17/42$ numeric/raw SQL \\
+\textbf{Ablation A3: Dual-Context (No Cue)} & Raw + slot-framed, \emph{no} structural cue & $399 / 1$ & $90 / 1110$ & 99.75\% [98.62, 99.99]\% & 7.50\% [6.07, 9.14]\% & 0.8976 & $90\times$ higher FP ($47.1$\,ms mean) \\
+\textbf{C4: Dev-Frozen Dual-Context Semantic} & Dual-context + dev-frozen structural cue & $\mathbf{388 / 12}$ & $\mathbf{1 / 1199}$ & \textbf{97.00\%} [94.82, 98.44]\% & \textbf{0.08\%} [0.00, 0.46]\% & \textbf{0.9835} & $+19.75$\,pp vs.\ C2 ($p<10^{-23}$) \\
+\textbf{Standalone \texttt{DistilBERT-6L} INT8} & Monolithic always-on ($100\%$ Stage-2) & $394 / 6$ & $28 / 1172$ & 98.50\% [96.76, 99.45]\% & 2.33\% [1.56, 3.35]\% & 0.9586 & $28\times$ higher FP ($p=1.49\times 10^{-8}$) \\
+\textbf{Compiled C \texttt{libinjection}} ($D=4$) & Canonicalized lexical token state machine & $284 / 116$ & $0 / 1200$ & 71.00\% [66.29, 75.40]\% & 0.00\% [0.00, 0.31]\% & 0.8304 & Misses $116/400$ semantic/blind \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: Per-Family Attack Recall Breakdown \& 8-Fold Leave-One-Attack-Family-Out (LOFO) Jackknife Sensitivity ($N_{\mathrm{atk}}=400$, Unequal Cluster Sizes $n_g \in [2, 125]$)}} \\
+\textbf{Attack Family ($g=1..8$)} & \textbf{$n_g$} & \textbf{C1 Recall} & \textbf{C2 Recall} & \textbf{C3 Recall} & \textbf{C4 Recall (TP/$n_g$)} & \textbf{C4 95\% CP CI} & \textbf{LOFO Remaining-7-Fam C4} \\
+\midrule
+F1: Boolean-Based Blind & $125$ & 52.80\% ($66/125$) & 77.60\% ($97/125$) & 92.00\% ($115/125$) & \textbf{97.60\%} ($122/125$) & [93.15, 99.50]\% & 96.73\% ($F_1=0.9815$) \\
+F2: UNION-Based Exfiltration & $66$ & 75.76\% ($50/66$) & 100.00\% ($66/66$) & 100.00\% ($66/66$) & \textbf{100.00\%} ($66/66$) & [94.56, 100.00]\% & 96.41\% ($F_1=0.9802$) \\
+F3: Error-Based Extraction & $27$ & 29.63\% ($8/27$) & 88.89\% ($24/27$) & 100.00\% ($27/27$) & \textbf{100.00\%} ($27/27$) & [87.23, 100.00]\% & 96.78\% ($F_1=0.9823$) \\
+F4: Time-Based Blind Delay & $77$ & 68.83\% ($53/77$) & 97.40\% ($75/77$) & 98.70\% ($76/77$) & \textbf{100.00\%} ($77/77$) & [95.32, 100.00]\% & 96.28\% ($F_1=0.9795$) \\
+F5: Stacked Multi-Statement & $7$ & 42.86\% ($3/7$) & 100.00\% ($7/7$) & 100.00\% ($7/7$) & \textbf{100.00\%} ($7/7$) & [59.04, 100.00]\% & 96.95\% ($F_1=0.9832$) \\
+F6: Encoding \& Tamper Evasion & $54$ & 53.70\% ($29/54$) & 57.41\% ($31/54$) & 100.00\% ($54/54$) & \textbf{100.00\%} ($54/54$) & [93.40, 100.00]\% & 96.53\% ($F_1=0.9809$) \\
+F7: JSON / JSONB Predicate & $2$ & 50.00\% ($1/2$) & 100.00\% ($2/2$) & 100.00\% ($2/2$) & \textbf{100.00\%} ($2/2$) & [15.81, 100.00]\% & 96.98\% ($F_1=0.9834$) \\
+F8: Unquoted Numeric / Raw SQL & $42$ & 14.29\% ($6/42$) & 16.67\% ($7/42$) & 59.52\% ($25/42$) & \textbf{78.57\%} ($33/42$) & [63.19, 89.70]\% & 99.16\% ($F_1=0.9944$) \\
+\bottomrule
+\multicolumn{8}{l}{\scriptsize Cluster-adjusted inference (\textbf{C4} vs.\ \textbf{C2}, $+19.75$\,pp): by template skeleton ($G=387, \mathrm{DEFF}=1.09, N_{\mathrm{eff}}=365.3$), ratio-bootstrap $95\%$ CI $[15.78, 23.95]$\,pp; by coarse family ($G=8, \mathrm{ICC}=0.2746, \mathrm{DEFF}=22.26$), CI $[6.30, 37.83]$\,pp.}
+\end{tabular}%
+}
+\end{table*}

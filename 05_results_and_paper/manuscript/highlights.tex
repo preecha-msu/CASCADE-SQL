@@ -1,12 +1,14 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \begin{document}
-\section*{Highlights}
+\section*{Highlights --- CASCADE-SQL (\texttt{v1.0.4-jisa})}
 \begin{itemize}
-  \item Guarded strided SQLi cascade audited across 256-512 MiB Linux cgroups.
-  \item Full-population routing reconciled (rho=9.30\% on N=9,920 held-out SQL).
-  \item Frozen C2 Semantic Stage-2 cuts comment-free D2 dilution to 0/150 ASR.
-  \item Disjoint blind \& fresh replication (N=2,845) confirm <=0.42\% benign FPR.
-  \item Zero quoted sqlmap CLI breaches (0/9) and zero-PII shadow telemetry.
+  \item Guarded byte-to-AST/subword SQLi cascade audited across 256--512 MiB Linux cgroups.
+  \item Frozen Lite (106K params) sustains 450--483 RPS in 256 MiB caps with zero OOM kills.
+  \item Dev-frozen dual-context C4 reaches 97.00\% recall, 0.08\% FPR, F1=0.9835 (N=1,600).
+  \item Risk-tiered SQL/JSON guard cuts live-DBMS bypasses to 2.00--4.35\% at 0.00\% FPR.
+  \item Semantic tier blocks 100\% of B=500 sqlmap/WAF-A-MoLE mutations \& 36 CLI campaigns.
 \end{itemize}
 \end{document}

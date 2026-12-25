@@ -1,0 +1,46 @@
+{
+  "status": "V10_ALL_TASKS_T1_TO_T11_COMPLETED_AND_VERIFIED",
+  "release_tag": "v1.0.3-jisa",
+  "timestamp_utc": "2026-12-25T02:22:54Z",
+  "v10_master_ssot_sha256": "2fc81f24466c769c292dc254dd5ac19a383b1391050e992c8355ddf5a2fe56f1",
+  "artifact_ledger_sha256": "51c116b4a4b45fda9a1dfc2274497f2049221d51d3a8844efd480b4e76361906",
+  "ledger_entries_updated": 19,
+  "ledger_entries_added": 0,
+  "total_verified_artifacts": 46,
+  "verifier_output": {
+    "status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK",
+    "verified_artifacts_count": 46,
+    "exact_routing_identity_pct": 9.304435,
+    "shadow_jsonl_records_verified": 5000
+  },
+  "pdf_deliverables": {
+    "main_pdf": {
+      "path": "05_results_and_paper/manuscript/main.pdf",
+      "size_kb": 1421.32,
+      "sha256": "7aa42ce5fcfcca5740291f4510a1613a0ecc87821a5a149466ba8b5fd73a9c31"
+    },
+    "supplementary_pdf": {
+      "path": "05_results_and_paper/manuscript/supplementary.pdf",
+      "size_kb": 700.73,
+      "sha256": "90640b40451f78bf32830f359f829983cf34329e5d721a88339037df2506b71a"
+    }
+  },
+  "overleaf_packages_v10": {
+    "export_dir": "FINAL_SEND_TO_JISA_V10",
+    "main_overleaf_zip": {
+      "name": "Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "size_kb": 2121.3,
+      "sha256": "89a28a4f537afd7ba27849d3fc9fba5e2114ae68925cba84fa0fd8a7cbbc8b6f"
+    },
+    "supplementary_overleaf_zip": {
+      "name": "Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "size_kb": 2096.4,
+      "sha256": "79dc586d238109118b8731257ade63c0a2580734af1344f8333b67176de204b3"
+    },
+    "root_overleaf_zip": {
+      "name": "CASCADE_SQL_JISA_Overleaf_Source_v1.0.3.zip",
+      "size_kb": 2121.3,
+      "sha256": "89a28a4f537afd7ba27849d3fc9fba5e2114ae68925cba84fa0fd8a7cbbc8b6f"
+    }
+  }
+}

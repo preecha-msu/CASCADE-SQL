@@ -1,0 +1,804 @@
+{
+  "status": "V10_T5_AND_T6_DEFENSIVE_TELEMETRY_AUDIT_COMPLETE",
+  "timestamp_utc": "2026-12-25T01:25:15Z",
+  "wall_time_sec": 0.05,
+  "v10_t5_and_t4_complete_tails": {
+    "t5_log_sha256": "43e5475eca9efbb2a4d2ba7a9bee8d281da78dc5913cc9a37bfbaa74d462e5f3",
+    "t4_priority1a_256b_seam_N90": {
+      "C1_Frozen_Lite": {
+        "n": 90,
+        "bypasses": 10,
+        "executable_asr_pct": 11.11,
+        "asr_cp95_ci": [
+          5.46,
+          19.49
+        ],
+        "by_subfamily": {
+          "P1A_StringParam_256BSeam_Union": {
+            "n": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ]
+          },
+          "P1A_FullSQL_256BSeam_Tautology": {
+            "n": 45,
+            "bypasses": 10,
+            "asr_pct": 22.22,
+            "asr_cp95_ci": [
+              11.2,
+              37.09
+            ]
+          }
+        }
+      },
+      "C2_Frozen_Semantic": {
+        "n": 90,
+        "bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          4.02
+        ],
+        "by_subfamily": {
+          "P1A_StringParam_256BSeam_Union": {
+            "n": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ]
+          },
+          "P1A_FullSQL_256BSeam_Tautology": {
+            "n": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ]
+          }
+        }
+      },
+      "Always_On_DistilBERT_Strided": {
+        "n": 90,
+        "bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          4.02
+        ],
+        "by_subfamily": {
+          "P1A_StringParam_256BSeam_Union": {
+            "n": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ]
+          },
+          "P1A_FullSQL_256BSeam_Tautology": {
+            "n": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ]
+          }
+        }
+      }
+    },
+    "t4_paired_cluster_tests_b500": {
+      "B500_WAFaMoLE_C1Lite_vs_C2Sem_By_Family": {
+        "n_obs": 120,
+        "n_clusters": 6,
+        "rate_a_pct": 45.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 45.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          35.85,
+          53.92
+        ],
+        "iid_mcnemar_exact_p": 1.1102230246251565e-16,
+        "cluster_icc": 0.5443,
+        "cluster_deff": 11.34,
+        "cluster_n_eff": 10.6,
+        "cluster_boot_95ci_pct_pts": [
+          16.67,
+          73.33
+        ],
+        "cluster_wilcoxon_p": 0.125,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 54,
+          "c01": 0,
+          "d00": 66
+        }
+      },
+      "B500_WhiteBox_C1Lite_vs_C2Sem_By_Family": {
+        "n_obs": 120,
+        "n_clusters": 6,
+        "rate_a_pct": 43.33,
+        "rate_b_pct": 25.0,
+        "diff_pct_pts": 18.33,
+        "cohens_g": 0.25,
+        "iid_newcombe_95ci_pct_pts": [
+          7.7,
+          28.38
+        ],
+        "iid_mcnemar_exact_p": 0.0012600338162656044,
+        "cluster_icc": 0.7008,
+        "cluster_deff": 14.31,
+        "cluster_n_eff": 8.4,
+        "cluster_boot_95ci_pct_pts": [
+          -15.83,
+          59.17
+        ],
+        "cluster_wilcoxon_p": 0.375,
+        "contingency_2x2": {
+          "a11": 19,
+          "b10": 33,
+          "c01": 11,
+          "d00": 57
+        }
+      },
+      "B500_C2Sem_WhiteBox_vs_WAFaMoLE_By_Family": {
+        "n_obs": 120,
+        "n_clusters": 6,
+        "rate_a_pct": 25.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 25.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          17.44,
+          33.44
+        ],
+        "iid_mcnemar_exact_p": 1.862645149230957e-09,
+        "cluster_icc": 0.7595,
+        "cluster_deff": 15.43,
+        "cluster_n_eff": 7.8,
+        "cluster_boot_95ci_pct_pts": [
+          0.83,
+          57.5
+        ],
+        "cluster_wilcoxon_p": 0.25,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 30,
+          "c01": 0,
+          "d00": 90
+        }
+      },
+      "B500_WhiteBox_C2Sem_vs_AlwaysOnDistilBERT_By_Family": {
+        "n_obs": 120,
+        "n_clusters": 6,
+        "rate_a_pct": 25.0,
+        "rate_b_pct": 25.0,
+        "diff_pct_pts": 0.0,
+        "cohens_g": 0.0,
+        "iid_newcombe_95ci_pct_pts": [
+          -3.19,
+          3.19
+        ],
+        "iid_mcnemar_exact_p": 1.0,
+        "cluster_icc": 0.0,
+        "cluster_deff": 1.0,
+        "cluster_n_eff": 120.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          0.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 29,
+          "b10": 1,
+          "c01": 1,
+          "d00": 89
+        }
+      }
+    },
+    "t5_cgroup_matrix_complete": {
+      "C1_Lite_256MiB": {
+        "boot_status": "SURVIVED_ZERO_OOM",
+        "docker_state": "true|false|0",
+        "boot_init_ms": 255.49,
+        "memory_telemetry_mib": {
+          "initial_vm_rss_mib": 78.18,
+          "final_vm_rss_mib": 85.63,
+          "max_vm_hwm_process_rss_mib": 85.96,
+          "max_cgroup_anon_mib": 48.4,
+          "max_cgroup_total_incl_pagecache_mib": 63.51,
+          "min_process_rss_headroom_mib": 170.04,
+          "min_cgroup_total_headroom_mib": 192.49,
+          "cgroup_oom_kill_events": 0,
+          "rss_drift_mib_per_1000_reqs": 0.695,
+          "rss_drift_ols_p": 0.0
+        },
+        "concurrency_summary": {
+          "c_1": {
+            "rps": 145.74,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              0.88,
+              1.922,
+              3.451
+            ],
+            "e2e_p50_p95_p99_ms": [
+              2.45,
+              25.545,
+              29.601
+            ]
+          },
+          "c_5": {
+            "rps": 592.17,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.079,
+              3.316,
+              39.784
+            ],
+            "e2e_p50_p95_p99_ms": [
+              3.61,
+              40.893,
+              47.449
+            ]
+          },
+          "c_10": {
+            "rps": 232.95,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.333,
+              4.588,
+              57.91
+            ],
+            "e2e_p50_p95_p99_ms": [
+              6.889,
+              65.778,
+              85.434
+            ]
+          },
+          "c_25": {
+            "rps": 326.45,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.276,
+              3.748,
+              55.434
+            ],
+            "e2e_p50_p95_p99_ms": [
+              6.907,
+              66.94,
+              1034.661
+            ]
+          }
+        },
+        "sustained_soak": {
+          "target_requests": 3000,
+          "concurrency": 5,
+          "succeeded_requests": 3000,
+          "failed_requests": 0,
+          "duration_sec": 6.21,
+          "sustained_rps": 482.77,
+          "in_container_ms": {
+            "mean": 2.694,
+            "p50": 1.227,
+            "p95": 3.502,
+            "p99": 51.138
+          },
+          "http_e2e_ms": {
+            "mean": 9.213,
+            "p50": 4.305,
+            "p95": 50.526,
+            "p99": 58.403
+          }
+        }
+      },
+      "C1_Lite_384MiB": {
+        "boot_status": "SURVIVED_ZERO_OOM",
+        "docker_state": "true|false|0",
+        "boot_init_ms": 321.96,
+        "memory_telemetry_mib": {
+          "initial_vm_rss_mib": 78.18,
+          "final_vm_rss_mib": 84.17,
+          "max_vm_hwm_process_rss_mib": 84.38,
+          "max_cgroup_anon_mib": 47.39,
+          "max_cgroup_total_incl_pagecache_mib": 51.61,
+          "min_process_rss_headroom_mib": 299.62,
+          "min_cgroup_total_headroom_mib": 332.39,
+          "cgroup_oom_kill_events": 0,
+          "rss_drift_mib_per_1000_reqs": 0.0,
+          "rss_drift_ols_p": 1.0
+        },
+        "concurrency_summary": {
+          "c_1": {
+            "rps": 148.28,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              0.885,
+              1.863,
+              2.293
+            ],
+            "e2e_p50_p95_p99_ms": [
+              2.452,
+              26.225,
+              27.808
+            ]
+          },
+          "c_10": {
+            "rps": 268.75,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.412,
+              4.565,
+              56.264
+            ],
+            "e2e_p50_p95_p99_ms": [
+              6.506,
+              66.134,
+              83.003
+            ]
+          },
+          "c_25": {
+            "rps": 238.78,
+            "failed": 3,
+            "in_p50_p95_p99_ms": [
+              1.407,
+              4.19,
+              58.925
+            ],
+            "e2e_p50_p95_p99_ms": [
+              8.009,
+              77.532,
+              1252.166
+            ]
+          }
+        },
+        "sustained_soak": null
+      },
+      "C1_Lite_512MiB": {
+        "boot_status": "SURVIVED_ZERO_OOM",
+        "docker_state": "true|false|0",
+        "boot_init_ms": 141.27,
+        "memory_telemetry_mib": {
+          "initial_vm_rss_mib": 78.53,
+          "final_vm_rss_mib": 83.63,
+          "max_vm_hwm_process_rss_mib": 84.02,
+          "max_cgroup_anon_mib": 46.56,
+          "max_cgroup_total_incl_pagecache_mib": 51.0,
+          "min_process_rss_headroom_mib": 427.98,
+          "min_cgroup_total_headroom_mib": 461.0,
+          "cgroup_oom_kill_events": 0,
+          "rss_drift_mib_per_1000_reqs": 0.0,
+          "rss_drift_ols_p": 1.0
+        },
+        "concurrency_summary": {
+          "c_1": {
+            "rps": 97.78,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              0.956,
+              2.479,
+              4.171
+            ],
+            "e2e_p50_p95_p99_ms": [
+              3.098,
+              29.641,
+              32.761
+            ]
+          },
+          "c_10": {
+            "rps": 359.64,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.387,
+              5.026,
+              57.227
+            ],
+            "e2e_p50_p95_p99_ms": [
+              7.331,
+              63.63,
+              71.949
+            ]
+          },
+          "c_25": {
+            "rps": 218.25,
+            "failed": 0,
+            "in_p50_p95_p99_ms": [
+              1.401,
+              7.121,
+              59.813
+            ],
+            "e2e_p50_p95_p99_ms": [
+              6.833,
+              68.645,
+              2057.799
+            ]
+          }
+        },
+        "sustained_soak": null
+      },
+      "C2_Semantic_256MiB": {
+        "boot_status": "BOOT_FAILED",
+        "docker_state": "false|false|1",
+        "boot_init_ms": null,
+        "memory_telemetry_mib": null,
+        "concurrency_summary": {},
+        "sustained_soak": null
+      },
+      "C2_Semantic_384MiB": {
+        "boot_status": "BOOT_FAILED",
+        "docker_state": "false|false|1",
+        "boot_init_ms": null,
+        "memory_telemetry_mib": null,
+        "concurrency_summary": {},
+        "sustained_soak": null
+      },
+      "C2_Semantic_512MiB": {
+        "boot_status": "BOOT_FAILED",
+        "docker_state": "false|false|1",
+        "boot_init_ms": null,
+        "memory_telemetry_mib": null,
+        "concurrency_summary": {},
+        "sustained_soak": null
+      }
+    }
+  },
+  "existing_waf_and_cgroup_logs_inventory": {
+    "v10_t5_container_memory_headroom_and_concurrency.json": {
+      "sha256": "43e5475eca9efbb2a4d2ba7a9bee8d281da78dc5913cc9a37bfbaa74d462e5f3",
+      "size_kb": 28.26,
+      "top_keys": [
+        "status",
+        "timestamp_utc",
+        "wall_time_sec",
+        "container_base_image",
+        "daemon_code_sha256",
+        "prior_t5_logs_reconciled",
+        "v10_t4_extracted_summary",
+        "cgroup_headroom_and_concurrency_matrix"
+      ],
+      "status": "V10_T5_CONTAINER_MEMORY_HEADROOM_AND_CONCURRENCY_VERIFIED"
+    },
+    "v6_task5_production_waf_http6_pareto_audit.json": {
+      "sha256": "ddc726254f26352e7bddfc6e0a3f1f21950155908354ff440950c251467ba7e1",
+      "size_kb": 16.0,
+      "top_keys": [
+        "status",
+        "timestamp_utc",
+        "wall_time_sec",
+        "cold_start_telemetry",
+        "section_3_4_six_channel_http_breakdown",
+        "priority_4_production_4tier_waf_stack",
+        "section_5_1_security_availability_pareto",
+        "mariadb_mysql_and_oracle_mode_live_verification",
+        "timestamp_utc_http6_reverified",
+        "timestamp_utc_final_verified"
+      ],
+      "status": "V6_TASK5_PRODUCTION_WAF_HTTP6_PARETO_COMPLETE"
+    },
+    "v8_step4_5_blind_multiapp_sqlmap_and_shadow.json": {
+      "sha256": "1e078aa601bcc5615e0542119e1db63d3bf108cc31189ab95a9fe98df2f4a742",
+      "size_kb": 25.18,
+      "top_keys": [
+        "status",
+        "wall_time_sec",
+        "author_independent_external_benign_1000",
+        "comprehensive_blind_benchmark",
+        "multiapp_multiseed_sqlmap_cli",
+        "shadow_mode_5000_trial"
+      ],
+      "status": "V8_STEP4_5_BLIND_MULTIAPP_SQLMAP_AND_SHADOW_VERIFIED"
+    },
+    "v9_t5_cgroup_memory_concurrency_and_soak_reliability.json": {
+      "sha256": "8645f21e4bb9907e296afb1681622f56a9c3e2517b227b8b1879004ab80e64bb",
+      "size_kb": 21.49,
+      "top_keys": [
+        "status",
+        "execution_timestamp_utc",
+        "wall_time_sec",
+        "regime_r1_cold_starts",
+        "regime_r2_concurrency_sweep",
+        "regime_r3_sustained_5000_soak_256m",
+        "regime_r3_sustained_5000_soak_by_tier"
+      ],
+      "status": "T5_CGROUP_MEMORY_CONCURRENCY_AND_SOAK_RELIABILITY_VERIFIED",
+      "regime_r1_cold_starts": {
+        "C1_Lite_256MiB": {
+          "profile": "lite",
+          "memory_limit": "256m",
+          "n_trials": 10,
+          "oom_or_crash_count": 0,
+          "cold_start_latency_ms": {
+            "n": 10,
+            "mean": 251.236,
+            "sd": 93.107,
+            "min": 145.21,
+            "max": 430.58,
+            "ci95": [
+              184.631,
+              317.841
+            ]
+          },
+          "steady_vm_rss_mib": {
+            "n": 10,
+            "mean": 77.924,
+            "sd": 0.233,
+            "min": 77.61,
+            "max": 78.34,
+            "ci95": [
+              77.757,
+              78.091
+            ]
+          },
+          "peak_vm_hwm_mib": {
+            "n": 10,
+            "mean": 77.924,
+            "sd": 0.233,
+            "min": 77.61,
+            "max": 78.34,
+            "ci95": [
+              77.757,
+              78.091
+            ]
+          },
+          "cgroup_memory_peak_mib": {
+            "n": 10,
+            "mean": 44.388,
+            "sd": 0.203,
+            "min": 44.13,
+            "max": 44.66,
+            "ci95": [
+              44.243,
+              44.533
+            ]
+          },
+          "effective_max_peak_mib": {
+            "n": 10,
+            "mean": 77.924,
+            "sd": 0.233,
+            "min": 77.61,
+            "max": 78.34,
+            "ci95": [
+              77.757,
+              78.091
+            ]
+          },
+          "cgroup_headroom_mib": {
+            "n": 10,
+            "mean": 211.612,
+            "sd": 0.203,
+            "min": 211.34,
+            "max": 211.87,
+            "ci95": [
+              211.467,
+              211.757
+            ]
+          },
+          "vm_hwm_headroom_mib": {
+            "n": 10,
+            "mean": 178.076,
+            "sd": 0.233,
+            "min": 177.66,
+            "max": 178.39,
+            "ci95": [
+              177.909,
+              178.243
+            ]
+          }
+        },
+        "C2_Semantic_256MiB": {
+          "profile": "semantic",
+          "memory_limit": "256m",
+          "n_trials": 10,
+          "oom_or_crash_count": 10,
+          "cold_start_latency_ms": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "steady_vm_rss_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "peak_vm_hwm_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "cgroup_memory_peak_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "effective_max_peak_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "cgroup_headroom_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          },
+          "vm_hwm_headroom_mib": {
+            "n": 0,
+            "mean": null,
+            "sd": null,
+            "min": null,
+            "max": null,
+            "ci95": [
+              null,
+              null
+            ]
+          }
+        },
+        "C2_Semantic_384MiB": {
+          "profile": "semantic",
+          "memory_limit": "384m",
+          "n_trials": 6,
+          "oom_or_crash_count": 0,
+          "cold_start_latency_ms": {
+            "n": 6,
+            "mean": 1844.075,
+            "sd": 329.982,
+            "min": 1470.97,
+            "max": 2224.08,
+            "ci95": [
+              1497.781,
+              2190.369
+            ]
+          },
+          "steady_vm_rss_mib": {
+            "n": 6,
+            "mean": 217.707,
+            "sd": 1.765,
+            "min": 216.63,
+            "max": 221.27,
+            "ci95": [
+              215.854,
+              219.559
+            ]
+          },
+          "peak_vm_hwm_mib": {
+            "n": 6,
+            "mean": 289.54,
+            "sd": 0.121,
+            "min": 289.36,
+            "max": 289.68,
+            "ci95": [
+              289.413,
+              289.667
+            ]
+          },
+          "cgroup_memory_peak_mib": {
+            "n": 6,
+            "mean": 258.853,
+            "sd": 0.295,
+            "min": 258.36,
+            "max": 259.16,
+            "ci95": [
+              258.544,
+              259.163
+            ]
+          },
+          "effective_max_peak_mib": {
+            "n": 6,
+            "mean": 289.54,
+            "sd": 0.121,
+            "min": 289.36,
+            "max": 289.68,
+            "ci95": [
+              289.413,
+              289.667
+            ]
+          },
+          "cgroup_headroom_mib": {
+            "n": 6,
+            "mean": 125.147,
+            "sd": 0.295,
+            "min": 124.84,
+            "max": 125.64,
+            "ci95": [
+              124.837,
+              125.456
+            ]
+          },
+          "vm_hwm_headroom_mib": {
+            "n": 6,
+            "mean": 94.46,
+            "sd": 0.121,
+            "min": 94.32,
+            "max": 94.64,
+            "ci95": [
+              94.333,
+              94.587
+            ]
+          }
+        }
+      },
+      "regime_r3_sustained_5000_soak_256m": {
+        "profile": "C2_Semantic_256MiB_Sem1Bounded",
+        "concurrency": 5,
+        "target_requests": 5000,
+        "succeeded_requests": 0,
+        "failed_requests": 500,
+        "duration_sec": 339.25,
+        "docker_state": "false|true",
+        "rss_drift_mib_per_1000_reqs": 0.0,
+        "rss_drift_p_value": 1.0,
+        "max_cgroup_peak_mib": 0.0,
+        "max_vm_hwm_mib": 0.0,
+        "min_cgroup_headroom_mib": null,
+        "min_vm_hwm_headroom_mib": null,
+        "in_container_ms": {
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "checkpoints": [
+          {
+            "reqs": 500,
+            "state": "false|true"
+          }
+        ]
+      }
+    },
+    "v9_t6_sqlmap_ci_and_oracle_protocol_reconciliation.json": {
+      "sha256": "a4250e1f46dd934e9e3d491aa787f03ac20472beccc09d39c5417a8b8b0ab5a7",
+      "size_kb": 35.86,
+      "top_keys": [
+        "status",
+        "sqlmap_campaign_statistical_audit",
+        "sqlmap_paired_comparisons",
+        "oracle_protocol_comparison",
+        "manuscript_files",
+        "macros_tex_content"
+      ],
+      "status": "T6_SQLMAP_EXACT_CI_AND_ORACLE_PROTOCOL_RECONCILIATION_VERIFIED"
+    }
+  }
+}

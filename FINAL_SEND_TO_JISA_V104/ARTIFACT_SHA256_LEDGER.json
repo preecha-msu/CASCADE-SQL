@@ -1,0 +1,366 @@
+{
+  "project": "CASCADE-SQL (Journal of Information Security and Applications)",
+  "release_tag": "v1.0.2-jisa",
+  "artifacts_count": 59,
+  "artifacts": [
+    {
+      "relative_path": "02_models_colab/exported_onnx/stage1_cnn_bilstm_int8.onnx",
+      "size_bytes": 542892,
+      "sha256_full_64hex": "c9dc1e6422d43d56ae93b239ec057f8126277c9eee4bd8948a74dca3f9fce802",
+      "sha256_prefix_24hex": "c9dc1e6422d43d56ae93b239"
+    },
+    {
+      "relative_path": "02_models_colab/exported_onnx/stage2_ast_verifier_int8.onnx",
+      "size_bytes": 196267,
+      "sha256_full_64hex": "c6743b41897eb7b5d4ae7044ccceb2e163d51aa91dbfc5e9245e9a770ea3fa41",
+      "sha256_prefix_24hex": "c6743b41897eb7b5d4ae7044"
+    },
+    {
+      "relative_path": "02_models_colab/exported_onnx/v3_pretrained_tinybert_4l_312d_int8.onnx",
+      "size_bytes": 43608153,
+      "sha256_full_64hex": "22588edddb55c9c9f6947267f0640e2b32b5fde4973d22e5e6816c319ae0215c",
+      "sha256_prefix_24hex": "22588edddb55c9c9f6947267"
+    },
+    {
+      "relative_path": "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx",
+      "size_bytes": 138859295,
+      "sha256_full_64hex": "51fa1fe02b77c52df75733f2676f8c2e2de8b932b9def9236f3bf6078d8ccdcc",
+      "sha256_prefix_24hex": "51fa1fe02b77c52df75733f2"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/author_independent_benign_1000.csv",
+      "size_bytes": 53936,
+      "sha256_full_64hex": "ac2e292180c05a4fd0f2c48bc7a7b71674817f49ff44d65defcedecbea62cad1",
+      "sha256_prefix_24hex": "ac2e292180c05a4fd0f2c48b"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/author_stress_pg17_benign_600.csv",
+      "size_bytes": 882487,
+      "sha256_full_64hex": "29e1abb9c9913507b52e4f4a3db65bf776adb027407d627dc46d082cc78da5c7",
+      "sha256_prefix_24hex": "29e1abb9c9913507b52e4f4a"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/DATASET_MANIFEST.json",
+      "size_bytes": 1153,
+      "sha256_full_64hex": "aa01d7d0ba2478bc4c4c8022517a7760fc4b42d3b0010e95e51888097463b68c",
+      "sha256_prefix_24hex": "aa01d7d0ba2478bc4c4c8022"
+    },
+    {
+      "relative_path": "04_evaluation/v7_jisa_overhaul/shadow_mode_privacy_collector.py",
+      "size_bytes": 3384,
+      "sha256_full_64hex": "2ed37de7e8939bf2a57c19abe526683134f6cf09a05df1bfa439d95d110bc7a4",
+      "sha256_prefix_24hex": "2ed37de7e8939bf2a57c19ab"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_step2_onnx_alpha_256m_container_proof.json",
+      "size_bytes": 7708,
+      "sha256_full_64hex": "95b5dd431ede80a66a0ea8385cb8e2bf1836145eea5e34fffcb9e24d90203493",
+      "sha256_prefix_24hex": "95b5dd431ede80a66a0ea838"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_step3_full_population_and_dual_256m_profiles.json",
+      "size_bytes": 33795,
+      "sha256_full_64hex": "785bf674ae6b0165130f0d3a8feac8bebe6fda78999e83989024e78ec8f73abe",
+      "sha256_prefix_24hex": "785bf674ae6b0165130f0d3a"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_step4_5_blind_multiapp_sqlmap_and_shadow.json",
+      "size_bytes": 25784,
+      "sha256_full_64hex": "1e078aa601bcc5615e0542119e1db63d3bf108cc31189ab95a9fe98df2f4a742",
+      "sha256_prefix_24hex": "1e078aa601bcc5615e054211"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_shadow_mode_5000_anonymized_telemetry.jsonl",
+      "size_bytes": 1006158,
+      "sha256_full_64hex": "40cc5b724657014d4b7523463c1947ff1f47f2588afe25b9a5503d6ee1683e46",
+      "sha256_prefix_24hex": "40cc5b724657014d4b752346"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_blind_exact_statistical_tests.json",
+      "size_bytes": 4568,
+      "sha256_full_64hex": "448ef5884a6412a7b1d370cd0f8e0d7e6d1baa2696c5e3efb12276c8ff6af301",
+      "sha256_prefix_24hex": "448ef5884a6412a7b1d370cd"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v8_master_ssot.json",
+      "size_bytes": 24778,
+      "sha256_full_64hex": "4e9ea16fa0b5df2cb8f2adf8c5fedcee079f7a507d18aafc1f11fdab00a3e651",
+      "sha256_prefix_24hex": "4e9ea16fa0b5df2cb8f2adf8"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V8/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "size_bytes": 2180521,
+      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
+      "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V8/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "size_bytes": 2154531,
+      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
+      "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/fresh_independent_benign_replication.csv",
+      "size_bytes": 83148,
+      "sha256_full_64hex": "95cf1d4366e150e1be1e1159005351c45167611477dd9df5fe0395bf02ba7030",
+      "sha256_prefix_24hex": "95cf1d4366e150e1be1e1159",
+      "description": "Fresh Author-Independent Disjoint Benign Replication Corpus (N=1,200)"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/fresh_independent_sqli_replication.csv",
+      "size_bytes": 24209,
+      "sha256_full_64hex": "d9724cc226aa51455de5a7570221acf75af1c4776047aeaf93f3f7c9bfc0df17",
+      "sha256_prefix_24hex": "d9724cc226aa51455de5a757",
+      "description": "Fresh Disjoint External SQLi Replication Corpus (N=350)"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/fresh_multidialect_jsonb_480_benchmark.csv",
+      "size_bytes": 92369,
+      "sha256_full_64hex": "564594091bc580d11577ff53e9c6cdbe9d1b146d8cd33619a3804f201bb99414",
+      "sha256_prefix_24hex": "564594091bc580d11577ff53",
+      "description": "Fresh 4-Dialect Live DBMS JSON/JSONB Generalization Benchmark (N=480)"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_t2_c1_c2_c3_and_fresh_blind_replication.json",
+      "size_bytes": 19904,
+      "sha256_full_64hex": "2eb4711cc62b64434060b369ddd6ccec3018ab6b1b7d87b6dacf7c6a15754873",
+      "sha256_prefix_24hex": "2eb4711cc62b64434060b369",
+      "description": "C1/C2/C3 Configuration Separation & Fresh Blind Replication Audit Log"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_t3_jsonb_reconciliation_and_fresh_multidialect.json",
+      "size_bytes": 25123,
+      "sha256_full_64hex": "bbc38ccacd8fa4d789075c4a38ba3900b633c67b1a0caaab4033cdf0ae8f327e",
+      "sha256_prefix_24hex": "bbc38ccacd8fa4d789075c4a",
+      "description": "JSONB 5-State Reconciliation & Fresh 4-Dialect Audit Log"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_t4_5arch_d1_d2_and_priority1_reconciliation.json",
+      "size_bytes": 25111,
+      "sha256_full_64hex": "70ff8e53e0c2f91d1167873f8d3a1796eeab07d774a85ec62e46b6494dbee8ac",
+      "sha256_prefix_24hex": "70ff8e53e0c2f91d1167873f",
+      "description": "5-Architecture Suite D1/D2 & Priority-1A Scope Reconciliation Log"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_t5_cgroup_memory_concurrency_and_soak_reliability.json",
+      "size_bytes": 22010,
+      "sha256_full_64hex": "8645f21e4bb9907e296afb1681622f56a9c3e2517b227b8b1879004ab80e64bb",
+      "sha256_prefix_24hex": "8645f21e4bb9907e296afb16",
+      "description": "Linux Cgroup 256/384/512 MiB Cold-Start, Concurrency & 5k-Soak Audit Log"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_t6_sqlmap_ci_and_oracle_protocol_reconciliation.json",
+      "size_bytes": 36717,
+      "sha256_full_64hex": "a4250e1f46dd934e9e3d491aa787f03ac20472beccc09d39c5417a8b8b0ab5a7",
+      "sha256_prefix_24hex": "a4250e1f46dd934e9e3d491a",
+      "description": "sqlmap Exact 95% Clopper-Pearson CI & Dual-Oracle Protocol Reconciliation Log"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v9_master_ssot.json",
+      "size_bytes": 95732,
+      "sha256_full_64hex": "5348ef81994e2a0abfbb724b1393039f3c7be036fdd391a908bb5737bf3187b2",
+      "sha256_prefix_24hex": "5348ef81994e2a0abfbb724b",
+      "description": "Reconciled V9 Master Single-Source-of-Truth (SSOT) Ledger"
+    },
+    {
+      "relative_path": "05_results_and_paper/tables_latex_v8/tab6_v9_reconciled_c123_and_cgroup_headroom.tex",
+      "size_bytes": 3883,
+      "sha256_full_64hex": "4fd008abc19b6010012766313e395a8001cf8090830780ec8720a28d9a8cfdcd",
+      "sha256_prefix_24hex": "4fd008abc19b601001276631",
+      "description": "Table: C1/C2/C3 Blind Replication & Linux Cgroup Memory Headroom"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/metrics_jisa_ssot_macros.tex",
+      "size_bytes": 4971,
+      "sha256_full_64hex": "87ae4545fa7fa50faacfb738fe5867d3ddbed048adc97e14517ac49f07cf6efa",
+      "sha256_prefix_24hex": "87ae4545fa7fa50faacfb738",
+      "description": "Reconciled JISA LaTeX SSOT Macros"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/main.tex",
+      "size_bytes": 91544,
+      "sha256_full_64hex": "cbdb314cc2816a70fbc5b9fe7886a9764922a79f5d5700cf86e35be8947e027c",
+      "sha256_prefix_24hex": "cbdb314cc2816a70fbc5b9fe",
+      "description": "JISA Main Manuscript LaTeX Source (v1.0.2-jisa)"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/main.pdf",
+      "size_bytes": 1483909,
+      "sha256_full_64hex": "3609bdf5ff12a174b9733f7fc68062a837059e95249a7848431201b887042bcc",
+      "sha256_prefix_24hex": "3609bdf5ff12a174b9733f7f",
+      "description": "JISA Main Manuscript Compiled PDF (31 pages, 0.0pt overfull)"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/supplementary.tex",
+      "size_bytes": 26148,
+      "sha256_full_64hex": "54571df7ee9008ee75ae9fa6300365a13e1836e62066fd913a5b3556cfd53f27",
+      "sha256_prefix_24hex": "54571df7ee9008ee75ae9fa6",
+      "description": "JISA Supplementary Material LaTeX Source (v1.0.2-jisa)"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/supplementary.pdf",
+      "size_bytes": 775452,
+      "sha256_full_64hex": "599c91ce86853bdecd59c1a4a006438a79eecb9c7f9614b35f0c9eab840e8281",
+      "sha256_prefix_24hex": "599c91ce86853bdecd59c1a4",
+      "description": "JISA Supplementary Material Compiled PDF (6 pages, 0.0pt overfull)"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/highlights.pdf",
+      "size_bytes": 87934,
+      "sha256_full_64hex": "65cdc9500e45d8ec6a41317933121f10ff1c3716da92e88a4ac7c10624f1f7f8",
+      "sha256_prefix_24hex": "65cdc9500e45d8ec6a413179",
+      "description": "JISA Highlights Compiled PDF (<=85 chars/bullet verified)"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V9/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "size_bytes": 2180521,
+      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
+      "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V9/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "size_bytes": 2154531,
+      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
+      "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
+    },
+    {
+      "size_bytes": 45669,
+      "relative_path": "01_datasets/blind_v8_public_release/v10_jsonb_5class_dev_200_pg17.csv",
+      "sha256_full_64hex": "5d284e5227980340ccccb14f58e2f1fe2167b299fa933ee547c8f9c65ce62d41"
+    },
+    {
+      "size_bytes": 106400,
+      "relative_path": "01_datasets/blind_v8_public_release/v10_jsonb_5class_confirm_460_livedbms.csv",
+      "sha256_full_64hex": "ab524ebb840003393a7a2a864a53fb80852f5ca516769d22f7dec97a6c7984ff"
+    },
+    {
+      "size_bytes": 30689,
+      "relative_path": "05_results_and_paper/raw_logs/v10_t2_error_taxonomy_cluster_stats_and_confirmation.json",
+      "sha256_full_64hex": "1cd6376c6154a2ae647427f3de2433b6c916303169c63cb2d4e0fa1694f42cd7"
+    },
+    {
+      "size_bytes": 63233,
+      "relative_path": "05_results_and_paper/raw_logs/v10_t3_jsonb_5class_differential_and_confirmation.json",
+      "sha256_full_64hex": "e14dece88c8469f888699ad7570f3b4c78e9b64e7feae8d4a0b331a338f8045c"
+    },
+    {
+      "size_bytes": 58489,
+      "relative_path": "05_results_and_paper/raw_logs/v10_t4_external_mutators_whitebox_and_dilution_reconciliation.json",
+      "sha256_full_64hex": "75e232e62df2be67b53ad19ae2dd5f9e233883bc68ad2ed3892f16c779731093"
+    },
+    {
+      "size_bytes": 28942,
+      "relative_path": "05_results_and_paper/raw_logs/v10_t5_container_memory_headroom_and_concurrency.json",
+      "sha256_full_64hex": "43e5475eca9efbb2a4d2ba7a9bee8d281da78dc5913cc9a37bfbaa74d462e5f3"
+    },
+    {
+      "size_bytes": 20926,
+      "relative_path": "05_results_and_paper/raw_logs/v10_t6_defensive_telemetry_and_unit_audit.json",
+      "sha256_full_64hex": "720c5502fa31a10b07ea033c6ec47e5557a600eded3994410840c3ab96bb5236"
+    },
+    {
+      "size_bytes": 203457,
+      "relative_path": "05_results_and_paper/raw_logs/v10_master_ssot_ledger.json",
+      "sha256_full_64hex": "2fc81f24466c769c292dc254dd5ac19a383b1391050e992c8355ddf5a2fe56f1"
+    },
+    {
+      "size_bytes": 2282,
+      "relative_path": "05_results_and_paper/manuscript/v10_ssot_macros.tex",
+      "sha256_full_64hex": "29f0e2021cb4b370638da089aeba5312b28d63d1ec9e64d4e5f269c816579324"
+    },
+    {
+      "size_bytes": 4140,
+      "relative_path": "05_results_and_paper/tables_latex_v8/tabS4_protocol_jsonb_mutators_matrix.tex",
+      "sha256_full_64hex": "a674c698afa21babffc3aad2a17256c0adfa5947b95f4f3615b369fb63a5c0a2"
+    },
+    {
+      "size_bytes": 2180521,
+      "relative_path": "FINAL_SEND_TO_JISA_V10/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5"
+    },
+    {
+      "size_bytes": 2154531,
+      "relative_path": "FINAL_SEND_TO_JISA_V10/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/v10_dev_disjoint_sqli_300.csv",
+      "size_bytes": 53381,
+      "sha256_full_64hex": "ad3124d8b668eb6874ecdb20bdd706f8ff95399d275f60a64529ac9770a4d21a",
+      "sha256_prefix_24hex": "ad3124d8b668eb6874ecdb20"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/v10_dev_disjoint_benign_1000.csv",
+      "size_bytes": 121682,
+      "sha256_full_64hex": "cb0dce568bfcea861a893fc750cca69e2a62f85fb6902c383a6ebae255d509d9",
+      "sha256_prefix_24hex": "cb0dce568bfcea861a893fc7"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/v10_confirm_disjoint_sqli_400.csv",
+      "size_bytes": 72745,
+      "sha256_full_64hex": "7d8ee09aa881b7dc9ff394d6a99449dfec51bda16a52823d1c73f0d9fbf7ba46",
+      "sha256_prefix_24hex": "7d8ee09aa881b7dc9ff394d6"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/v10_confirm_disjoint_benign_1200.csv",
+      "size_bytes": 147123,
+      "sha256_full_64hex": "2a6044c070b7f95a5ae8fd0a4de425135a7d2e52d93afe2b65950961d79dd9d7",
+      "sha256_prefix_24hex": "2a6044c070b7f95a5ae8fd0a"
+    },
+    {
+      "relative_path": "01_datasets/blind_v8_public_release/v11_jsonb_5class_fresh_confirm_300_livedbms.csv",
+      "size_bytes": 66927,
+      "sha256_full_64hex": "4e63ac0ba6801e0855c4efa7bd67c14b387cf0cfc455a1355a45e0cfab8fcaff",
+      "sha256_prefix_24hex": "4e63ac0ba6801e0855c4efa7"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v11_t2_c4_ablation_lofo_and_public_stratification.json",
+      "size_bytes": 44589,
+      "sha256_full_64hex": "01bef9b5b24bb7409d63b53a0bd7313ed1f407b2474f3cf3500f222070385cd4",
+      "sha256_prefix_24hex": "01bef9b5b24bb7409d63b53a"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v11_t3_sqljson_fpr_reduction_pareto_and_fresh300.json",
+      "size_bytes": 73996,
+      "sha256_full_64hex": "c3d21bd60d957f0cd5af7e9b8c2a5cf7296ce5d9f065bfa30c7271654dbc52d8",
+      "sha256_prefix_24hex": "c3d21bd60d957f0cd5af7e9b"
+    },
+    {
+      "relative_path": "05_results_and_paper/raw_logs/v11_master_ssot_v104.json",
+      "size_bytes": 154694,
+      "sha256_full_64hex": "e7304d3e5b73fb5bfe215f5572d87c64b6666928b3faec95913a7c3e23d4b9d0",
+      "sha256_prefix_24hex": "e7304d3e5b73fb5bfe215f55"
+    },
+    {
+      "relative_path": "05_results_and_paper/manuscript/v11_v104_ssot_macros.tex",
+      "size_bytes": 1349,
+      "sha256_full_64hex": "ddbc4932a50a1b126f8edc8c24c2f0e94fa1c27ac49045027f4654b7aa9840a2",
+      "sha256_prefix_24hex": "ddbc4932a50a1b126f8edc8c"
+    },
+    {
+      "relative_path": "05_results_and_paper/tables_latex_v8/tab7_v104_c4_confirmation_ablation_and_lofo.tex",
+      "size_bytes": 5046,
+      "sha256_full_64hex": "d75ef2e0fe09ee19b024e2020fa1226e9859faf2a6404a85db246aa22e69b0eb",
+      "sha256_prefix_24hex": "d75ef2e0fe09ee19b024e202"
+    },
+    {
+      "relative_path": "05_results_and_paper/tables_latex_v8/tab8_v104_sqljson_pareto_and_budget_matrix.tex",
+      "size_bytes": 4606,
+      "sha256_full_64hex": "bce979164d09849fc1fee1184c670ca5c092ab487d854920142d12eb0cd3bf87",
+      "sha256_prefix_24hex": "bce979164d09849fc1fee118"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V104/Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip",
+      "size_bytes": 2180521,
+      "sha256_full_64hex": "2fb6d6e9b4fe097d8b0ac40409f8075fb22e62d2dd7495260e26e95d06e12fe5",
+      "sha256_prefix_24hex": "2fb6d6e9b4fe097d8b0ac404"
+    },
+    {
+      "relative_path": "FINAL_SEND_TO_JISA_V104/Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip",
+      "size_bytes": 2154531,
+      "sha256_full_64hex": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3",
+      "sha256_prefix_24hex": "5bb8656098a91b56f82d5fae"
+    }
+  ],
+  "release_version": "v1.0.4-jisa"
+}

@@ -1,0 +1,77 @@
+{
+  "status": "FINAL_PRE_SUBMISSION_ZERO_BIAS_GATE_ALL_6_GATES_PASSED",
+  "release_version": "v1.0.4-jisa",
+  "gate1_confusion_and_metric_identities": {
+    "passed_checks": [
+      "HeldOut_9920_Exact_Confusion_And_F1_OK",
+      "Confirm_1600_All_Detectors_And_8Family_Sums_OK",
+      "C4_8Fold_LOFO_Jackknife_Identities_OK",
+      "SQLJSON_Confirm460_And_Fresh300_Pareto_Identities_OK"
+    ],
+    "count": 4
+  },
+  "gate2_statistical_and_lexer_edge_cases": {
+    "passed_edge_tests": [
+      "Edge1_ZeroVariance_Identical_Predictions_DEFF1_OK",
+      "Edge2_NegativeRawICC_Truncated_No_Artificial_Neff_Inflation_OK",
+      "Edge3_UnequalCluster_PerfectICC1_Matches_Analytical_m_star_OK",
+      "Edge4_ClopperPearson_k0_and_kn_Boundaries_No_NaN_OK",
+      "Edge5_SQLLexer_PG_HashArrow_DollarQuote_And_PrecedenceWidening_OK"
+    ],
+    "count": 5
+  },
+  "gate3_4_figures_tables_and_zero_splitbrain": {
+    "main_verified_figure_files_count": 13,
+    "supp_verified_figure_files_count": 5,
+    "main_labels_count": 52,
+    "supp_labels_count": 11,
+    "unresolved_refs_main": 0,
+    "unresolved_refs_supp": 0,
+    "split_brain_version_mismatches": 0
+  },
+  "gate5_6_package_verifier_and_git_hygiene": {
+    "final_package_dir": "FINAL_SEND_TO_JISA_V104",
+    "deliverables": {
+      "main.pdf": {
+        "size_kb": 1449.13,
+        "sha256": "3609bdf5ff12a174b9733f7fc68062a837059e95249a7848431201b887042bcc"
+      },
+      "supplementary.pdf": {
+        "size_kb": 757.28,
+        "sha256": "599c91ce86853bdecd59c1a4a006438a79eecb9c7f9614b35f0c9eab840e8281"
+      },
+      "Overleaf_01_CASCADE_SQL_JISA_Main_Manuscript.zip": {
+        "size_kb": 2129.17,
+        "sha256": "ea34966194d0b0d632738d49fefeb1ece9e119f0995c83efb527655d89889d80"
+      },
+      "Overleaf_02_CASCADE_SQL_JISA_Supplementary.zip": {
+        "size_kb": 2104.03,
+        "sha256": "5bb8656098a91b56f82d5faeb1231ff1a8c26bdba945dd5bf447d94dfcfa42e3"
+      },
+      "ARTIFACT_SHA256_LEDGER.json": {
+        "size_kb": 17.47,
+        "sha256": "a1a387f5b01aa6c088cbbf8c5b6054d7467a3f8418004f3e9b4545ae1dec9724"
+      }
+    },
+    "official_verifier": {
+      "status": "ALL_JISA_ARTIFACTS_AND_INVARIANTS_VERIFIED_OK",
+      "verified_artifacts_count": 59,
+      "exact_routing_identity_pct": 9.304435,
+      "shadow_jsonl_records_verified": 5000
+    },
+    "large_files_gt95mb_for_gitignore_awareness": [
+      {
+        "rel_path": "CASCADE-SQL_Zenodo_Artifact_v5.0.1.zip",
+        "size_mb": 532.49
+      },
+      {
+        "rel_path": "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_fp32.onnx",
+        "size_mb": 255.53
+      },
+      {
+        "rel_path": "02_models_colab/exported_onnx/v3_pretrained_distilbert_6l_768d_int8.onnx",
+        "size_mb": 132.43
+      }
+    ]
+  }
+}

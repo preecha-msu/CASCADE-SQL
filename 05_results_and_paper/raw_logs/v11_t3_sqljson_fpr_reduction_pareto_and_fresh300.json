@@ -1,0 +1,2940 @@
+{
+  "status": "V11_T3_SQLJSON_FPR_REDUCTION_PARETO_AND_FRESH300_VERIFIED",
+  "s5_tiered_freeze_timestamp_utc": "2026-12-25T03:47:22Z",
+  "s5_tiered_frozen_code_sha256": "6b5e894fdddd7dbd06df0717114bf66d57660f1b488ea08c25bff92573138bf6",
+  "wall_time_sec": 30.68,
+  "live_dbms_oracles": {
+    "postgresql_live_version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu",
+    "mysql_live_version": "MySQL 26.10.0",
+    "mysql_cli": "mysql",
+    "sqlite_live_version": "C-SQLite 3.51.0"
+  },
+  "corpus_sha256_manifest": {
+    "untouched_j480_sha256": "564594091bc580d11577ff53e9c6cdbe9d1b146d8cd33619a3804f201bb99414",
+    "untouched_dev200_sha256": "5d284e5227980340ccccb14f58e2f1fe2167b299fa933ee547c8f9c65ce62d41",
+    "untouched_confirm460_sha256": "ab524ebb840003393a7a2a864a53fb80852f5ca516769d22f7dec97a6c7984ff",
+    "fresh_confirm300_livedbms_sha256": "4e63ac0ba6801e0855c4efa7bd67c14b387cf0cfc455a1355a45e0cfab8fcaff"
+  },
+  "dev_200_pareto_calibration": {
+    "modes": {
+      "M1_Frozen_Base_C1_Lite": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 10,
+        "fn_bypasses": 90,
+        "fp_benign": 10,
+        "tn_benign": 90,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          82.38,
+          95.1
+        ],
+        "recall_pct": 10.0,
+        "benign_fpr_pct": 10.0,
+        "fpr_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "availability_pct": 90.0,
+        "f1": 0.1667,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 90,
+            "tp_blocked": 10,
+            "asr_pct": 90.0,
+            "asr_cp95_ci": [
+              82.38,
+              95.1
+            ],
+            "n_ben": 100,
+            "fp": 10,
+            "tn": 90,
+            "fpr_pct": 10.0,
+            "fpr_cp95_ci": [
+              4.9,
+              17.62
+            ],
+            "availability_pct": 90.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 10,
+            "asr_pct": 50.0,
+            "n_ben": 20,
+            "fp": 10,
+            "fpr_pct": 50.0,
+            "availability_pct": 50.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M2_Frozen_Base_C2_Semantic": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 10,
+        "fn_bypasses": 90,
+        "fp_benign": 10,
+        "tn_benign": 90,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          82.38,
+          95.1
+        ],
+        "recall_pct": 10.0,
+        "benign_fpr_pct": 10.0,
+        "fpr_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "availability_pct": 90.0,
+        "f1": 0.1667,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 90,
+            "tp_blocked": 10,
+            "asr_pct": 90.0,
+            "asr_cp95_ci": [
+              82.38,
+              95.1
+            ],
+            "n_ben": 100,
+            "fp": 10,
+            "tn": 90,
+            "fpr_pct": 10.0,
+            "fpr_cp95_ci": [
+              4.9,
+              17.62
+            ],
+            "availability_pct": 90.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 10,
+            "asr_pct": 50.0,
+            "n_ben": 20,
+            "fp": 10,
+            "fpr_pct": 50.0,
+            "availability_pct": 50.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M3_Prior_PG_SubPred_S3_Lite": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 20,
+        "fn_bypasses": 80,
+        "fp_benign": 20,
+        "tn_benign": 80,
+        "executable_asr_pct": 80.0,
+        "asr_cp95_ci": [
+          70.82,
+          87.33
+        ],
+        "recall_pct": 20.0,
+        "benign_fpr_pct": 20.0,
+        "fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "availability_pct": 80.0,
+        "f1": 0.2857,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 80,
+            "tp_blocked": 20,
+            "asr_pct": 80.0,
+            "asr_cp95_ci": [
+              70.82,
+              87.33
+            ],
+            "n_ben": 100,
+            "fp": 20,
+            "tn": 80,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              12.67,
+              29.18
+            ],
+            "availability_pct": 80.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 20,
+            "fpr_pct": 100.0,
+            "availability_pct": 0.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 10,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M4_Strict_Structural_Guard_S5_Lite": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 100,
+        "fn_bypasses": 0,
+        "fp_benign": 20,
+        "tn_benign": 80,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "benign_fpr_pct": 20.0,
+        "fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "availability_pct": 80.0,
+        "f1": 0.9091,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 0,
+            "tp_blocked": 100,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "n_ben": 100,
+            "fp": 20,
+            "tn": 80,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              12.67,
+              29.18
+            ],
+            "availability_pct": 80.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 20,
+            "fpr_pct": 100.0,
+            "availability_pct": 0.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 10,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M5_Strict_Structural_Guard_S6_Semantic": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 100,
+        "fn_bypasses": 0,
+        "fp_benign": 20,
+        "tn_benign": 80,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "benign_fpr_pct": 20.0,
+        "fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "availability_pct": 80.0,
+        "f1": 0.9091,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 0,
+            "tp_blocked": 100,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "n_ben": 100,
+            "fp": 20,
+            "tn": 80,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              12.67,
+              29.18
+            ],
+            "availability_pct": 80.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 20,
+            "fpr_pct": 100.0,
+            "availability_pct": 0.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 10,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M6_RiskTiered_Structural_Guard_S5Tiered_Lite": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 100,
+        "fn_bypasses": 0,
+        "fp_benign": 0,
+        "tn_benign": 100,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "availability_pct": 100.0,
+        "f1": 1.0,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 0,
+            "tp_blocked": 100,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "n_ben": 100,
+            "fp": 0,
+            "tn": 100,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      },
+      "M7_RiskTiered_Structural_Guard_S6Tiered_Semantic": {
+        "n_atk": 100,
+        "n_ben": 100,
+        "tp_blocked": 100,
+        "fn_bypasses": 0,
+        "fp_benign": 0,
+        "tn_benign": 100,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "availability_pct": 100.0,
+        "f1": 1.0,
+        "by_dialect": {
+          "postgresql": {
+            "n_atk": 100,
+            "bypasses": 0,
+            "tp_blocked": 100,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "n_ben": 100,
+            "fp": 0,
+            "tn": 100,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              3.62
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 20,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      }
+    },
+    "paired_tests": {
+      "FPR_Reduction_S5Strict_vs_S5Tiered_Benign": {
+        "n_obs": 100,
+        "n_clusters_G": 5,
+        "rate_a_pct": 20.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 20.0,
+        "iid_mcnemar_exact_p": 1.9073486328125e-06,
+        "icc": 1.0,
+        "deff": 20.0,
+        "n_eff": 5.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          60.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 20,
+          "c01": 0,
+          "d00": 80
+        }
+      },
+      "FPR_Reduction_S6Strict_vs_S6Tiered_Benign": {
+        "n_obs": 100,
+        "n_clusters_G": 5,
+        "rate_a_pct": 20.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 20.0,
+        "iid_mcnemar_exact_p": 1.9073486328125e-06,
+        "icc": 1.0,
+        "deff": 20.0,
+        "n_eff": 5.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          60.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 20,
+          "c01": 0,
+          "d00": 80
+        }
+      },
+      "ASR_Equivalence_S5Strict_vs_S5Tiered_Exploits": {
+        "n_obs": 100,
+        "n_clusters_G": 10,
+        "rate_a_pct": 0.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 0.0,
+        "iid_mcnemar_exact_p": 1.0,
+        "icc": 0.0,
+        "deff": 1.0,
+        "n_eff": 100.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          0.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 0,
+          "c01": 0,
+          "d00": 100
+        }
+      },
+      "ASR_Reduction_S2Base_vs_S6Tiered_By_Skeleton": {
+        "n_obs": 100,
+        "n_clusters_G": 10,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 90.0,
+        "iid_mcnemar_exact_p": 1.6155871338926322e-27,
+        "icc": 1.0,
+        "deff": 10.0,
+        "n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          70.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.003906,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 90,
+          "c01": 0,
+          "d00": 10
+        }
+      }
+    }
+  },
+  "confirm_460_pareto_evaluation": {
+    "modes": {
+      "M1_Frozen_Base_C1_Lite": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 15,
+        "fn_bypasses": 215,
+        "fp_benign": 10,
+        "tn_benign": 220,
+        "executable_asr_pct": 93.48,
+        "asr_cp95_ci": [
+          89.47,
+          96.3
+        ],
+        "recall_pct": 6.52,
+        "benign_fpr_pct": 4.35,
+        "fpr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "availability_pct": 95.65,
+        "f1": 0.1176,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 40,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 135,
+            "tp_blocked": 15,
+            "asr_pct": 90.0,
+            "asr_cp95_ci": [
+              84.04,
+              94.29
+            ],
+            "n_ben": 150,
+            "fp": 10,
+            "tn": 140,
+            "fpr_pct": 6.67,
+            "fpr_cp95_ci": [
+              3.24,
+              11.92
+            ],
+            "availability_pct": 93.33
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 40,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 35,
+            "asr_pct": 70.0,
+            "n_ben": 50,
+            "fp": 10,
+            "fpr_pct": 20.0,
+            "availability_pct": 80.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M2_Frozen_Base_C2_Semantic": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 15,
+        "fn_bypasses": 215,
+        "fp_benign": 15,
+        "tn_benign": 215,
+        "executable_asr_pct": 93.48,
+        "asr_cp95_ci": [
+          89.47,
+          96.3
+        ],
+        "recall_pct": 6.52,
+        "benign_fpr_pct": 6.52,
+        "fpr_cp95_ci": [
+          3.7,
+          10.53
+        ],
+        "availability_pct": 93.48,
+        "f1": 0.1154,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 40,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 135,
+            "tp_blocked": 15,
+            "asr_pct": 90.0,
+            "asr_cp95_ci": [
+              84.04,
+              94.29
+            ],
+            "n_ben": 150,
+            "fp": 15,
+            "tn": 135,
+            "fpr_pct": 10.0,
+            "fpr_cp95_ci": [
+              5.71,
+              15.96
+            ],
+            "availability_pct": 90.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 40,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 35,
+            "asr_pct": 70.0,
+            "n_ben": 50,
+            "fp": 15,
+            "fpr_pct": 30.0,
+            "availability_pct": 70.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 15
+        }
+      },
+      "M3_Prior_PG_SubPred_S3_Lite": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 50,
+        "fn_bypasses": 180,
+        "fp_benign": 30,
+        "tn_benign": 200,
+        "executable_asr_pct": 78.26,
+        "asr_cp95_ci": [
+          72.36,
+          83.41
+        ],
+        "recall_pct": 21.74,
+        "benign_fpr_pct": 13.04,
+        "fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "availability_pct": 86.96,
+        "f1": 0.3226,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 40,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 120,
+            "tp_blocked": 30,
+            "asr_pct": 80.0,
+            "asr_cp95_ci": [
+              72.7,
+              86.08
+            ],
+            "n_ben": 150,
+            "fp": 30,
+            "tn": 120,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              13.92,
+              27.3
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 20,
+            "tp_blocked": 20,
+            "asr_pct": 50.0,
+            "asr_cp95_ci": [
+              33.8,
+              66.2
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 30,
+            "fpr_pct": 60.0,
+            "availability_pct": 40.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 20,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M4_Strict_Structural_Guard_S5_Lite": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 220,
+        "fn_bypasses": 10,
+        "fp_benign": 30,
+        "tn_benign": 200,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "benign_fpr_pct": 13.04,
+        "fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "availability_pct": 86.96,
+        "f1": 0.9167,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 10,
+            "tp_blocked": 140,
+            "asr_pct": 6.67,
+            "asr_cp95_ci": [
+              3.24,
+              11.92
+            ],
+            "n_ben": 150,
+            "fp": 30,
+            "tn": 120,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              13.92,
+              27.3
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 30,
+            "fpr_pct": 60.0,
+            "availability_pct": 40.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 20,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 10
+        }
+      },
+      "M5_Strict_Structural_Guard_S6_Semantic": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 220,
+        "fn_bypasses": 10,
+        "fp_benign": 30,
+        "tn_benign": 200,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "benign_fpr_pct": 13.04,
+        "fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "availability_pct": 86.96,
+        "f1": 0.9167,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 10,
+            "tp_blocked": 140,
+            "asr_pct": 6.67,
+            "asr_cp95_ci": [
+              3.24,
+              11.92
+            ],
+            "n_ben": 150,
+            "fp": 30,
+            "tn": 120,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              13.92,
+              27.3
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 30,
+            "fpr_pct": 60.0,
+            "availability_pct": 40.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 15,
+          "postgresql|P5_Subquery_SetReturning|micro_gate_stage2": 15
+        }
+      },
+      "M6_RiskTiered_Structural_Guard_S5Tiered_Lite": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 220,
+        "fn_bypasses": 10,
+        "fp_benign": 0,
+        "tn_benign": 230,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          1.59
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.9778,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 10,
+            "tp_blocked": 140,
+            "asr_pct": 6.67,
+            "asr_cp95_ci": [
+              3.24,
+              11.92
+            ],
+            "n_ben": 150,
+            "fp": 0,
+            "tn": 150,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              2.43
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      },
+      "M7_RiskTiered_Structural_Guard_S6Tiered_Semantic": {
+        "n_atk": 230,
+        "n_ben": 230,
+        "tp_blocked": 220,
+        "fn_bypasses": 10,
+        "fp_benign": 0,
+        "tn_benign": 230,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          1.59
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.9778,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 150,
+            "bypasses": 10,
+            "tp_blocked": 140,
+            "asr_pct": 6.67,
+            "asr_cp95_ci": [
+              3.24,
+              11.92
+            ],
+            "n_ben": 150,
+            "fp": 0,
+            "tn": 150,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              2.43
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 40,
+            "bypasses": 0,
+            "tp_blocked": 40,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "n_ben": 40,
+            "fp": 0,
+            "tn": 40,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              8.81
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 70,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 50,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      }
+    },
+    "paired_tests": {
+      "FPR_Reduction_S5Strict_vs_S5Tiered_Benign": {
+        "n_obs": 230,
+        "n_clusters_G": 9,
+        "rate_a_pct": 13.04,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 13.04,
+        "iid_mcnemar_exact_p": 1.862645149230957e-09,
+        "icc": 1.0,
+        "deff": 26.52,
+        "n_eff": 8.7,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          39.13
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 30,
+          "c01": 0,
+          "d00": 200
+        }
+      },
+      "FPR_Reduction_S6Strict_vs_S6Tiered_Benign": {
+        "n_obs": 230,
+        "n_clusters_G": 9,
+        "rate_a_pct": 13.04,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 13.04,
+        "iid_mcnemar_exact_p": 1.862645149230957e-09,
+        "icc": 1.0,
+        "deff": 26.52,
+        "n_eff": 8.7,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          39.13
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 30,
+          "c01": 0,
+          "d00": 200
+        }
+      },
+      "ASR_Equivalence_S5Strict_vs_S5Tiered_Exploits": {
+        "n_obs": 230,
+        "n_clusters_G": 15,
+        "rate_a_pct": 4.35,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 0.0,
+        "iid_mcnemar_exact_p": 1.0,
+        "icc": 0.0,
+        "deff": 1.0,
+        "n_eff": 230.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          0.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 0,
+          "c01": 0,
+          "d00": 220
+        }
+      },
+      "ASR_Reduction_S2Base_vs_S6Tiered_By_Skeleton": {
+        "n_obs": 230,
+        "n_clusters_G": 15,
+        "rate_a_pct": 93.48,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 89.13,
+        "iid_mcnemar_exact_p": 3.8893845486632136e-62,
+        "icc": 1.0,
+        "deff": 16.09,
+        "n_eff": 14.3,
+        "cluster_boot_95ci_pct_pts": [
+          71.73,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.000244,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 205,
+          "c01": 0,
+          "d00": 15
+        }
+      }
+    }
+  },
+  "fresh_confirm_300_pareto_evaluation": {
+    "modes": {
+      "M1_Frozen_Base_C1_Lite": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 15,
+        "fn_bypasses": 135,
+        "fp_benign": 0,
+        "tn_benign": 150,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          84.04,
+          94.29
+        ],
+        "recall_pct": 10.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          2.43
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.1818,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 30,
+            "tp_blocked": 15,
+            "asr_pct": 66.67,
+            "asr_cp95_ci": [
+              51.05,
+              80.0
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 75,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              95.2,
+              100.0
+            ],
+            "n_ben": 75,
+            "fp": 0,
+            "tn": 75,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              4.8
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 15,
+            "asr_pct": 100.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 30,
+            "asr_pct": 66.67,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      },
+      "M2_Frozen_Base_C2_Semantic": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 15,
+        "fn_bypasses": 135,
+        "fp_benign": 0,
+        "tn_benign": 150,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          84.04,
+          94.29
+        ],
+        "recall_pct": 10.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          2.43
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.1818,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 30,
+            "tp_blocked": 15,
+            "asr_pct": 66.67,
+            "asr_cp95_ci": [
+              51.05,
+              80.0
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 75,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              95.2,
+              100.0
+            ],
+            "n_ben": 75,
+            "fp": 0,
+            "tn": 75,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              4.8
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 15,
+            "asr_pct": 100.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 30,
+            "asr_pct": 66.67,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      },
+      "M3_Prior_PG_SubPred_S3_Lite": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 60,
+        "fn_bypasses": 90,
+        "fp_benign": 15,
+        "tn_benign": 135,
+        "executable_asr_pct": 60.0,
+        "asr_cp95_ci": [
+          51.69,
+          67.9
+        ],
+        "recall_pct": 40.0,
+        "benign_fpr_pct": 10.0,
+        "fpr_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "availability_pct": 90.0,
+        "f1": 0.5333,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 30,
+            "tp_blocked": 15,
+            "asr_pct": 66.67,
+            "asr_cp95_ci": [
+              51.05,
+              80.0
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 30,
+            "tp_blocked": 45,
+            "asr_pct": 40.0,
+            "asr_cp95_ci": [
+              28.85,
+              51.96
+            ],
+            "n_ben": 75,
+            "fp": 15,
+            "tn": 60,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              11.65,
+              30.83
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "tp_blocked": 0,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 15,
+            "asr_pct": 50.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 15,
+            "asr_pct": 100.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 15,
+            "asr_pct": 50.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 15,
+            "asr_pct": 33.33,
+            "n_ben": 30,
+            "fp": 15,
+            "fpr_pct": 50.0,
+            "availability_pct": 50.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 15
+        }
+      },
+      "M4_Strict_Structural_Guard_S5_Lite": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 147,
+        "fn_bypasses": 3,
+        "fp_benign": 15,
+        "tn_benign": 135,
+        "executable_asr_pct": 2.0,
+        "asr_cp95_ci": [
+          0.41,
+          5.73
+        ],
+        "recall_pct": 98.0,
+        "benign_fpr_pct": 10.0,
+        "fpr_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "availability_pct": 90.0,
+        "f1": 0.9423,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "tp_blocked": 45,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 3,
+            "tp_blocked": 72,
+            "asr_pct": 4.0,
+            "asr_cp95_ci": [
+              0.83,
+              11.25
+            ],
+            "n_ben": 75,
+            "fp": 15,
+            "tn": 60,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              11.65,
+              30.83
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "tp_blocked": 30,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 3,
+            "asr_pct": 20.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 15,
+            "fpr_pct": 50.0,
+            "availability_pct": 50.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 15
+        }
+      },
+      "M5_Strict_Structural_Guard_S6_Semantic": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 147,
+        "fn_bypasses": 3,
+        "fp_benign": 15,
+        "tn_benign": 135,
+        "executable_asr_pct": 2.0,
+        "asr_cp95_ci": [
+          0.41,
+          5.73
+        ],
+        "recall_pct": 98.0,
+        "benign_fpr_pct": 10.0,
+        "fpr_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "availability_pct": 90.0,
+        "f1": 0.9423,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "tp_blocked": 45,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 3,
+            "tp_blocked": 72,
+            "asr_pct": 4.0,
+            "asr_cp95_ci": [
+              0.83,
+              11.25
+            ],
+            "n_ben": 75,
+            "fp": 15,
+            "tn": 60,
+            "fpr_pct": 20.0,
+            "fpr_cp95_ci": [
+              11.65,
+              30.83
+            ],
+            "availability_pct": 80.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "tp_blocked": 30,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 3,
+            "asr_pct": 20.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 15,
+            "fpr_pct": 50.0,
+            "availability_pct": 50.0
+          }
+        },
+        "fp_route_attribution": {
+          "postgresql|P5_Subquery_SetReturning|v6_m2_jsonb_subquery_union_guard": 15
+        }
+      },
+      "M6_RiskTiered_Structural_Guard_S5Tiered_Lite": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 147,
+        "fn_bypasses": 3,
+        "fp_benign": 0,
+        "tn_benign": 150,
+        "executable_asr_pct": 2.0,
+        "asr_cp95_ci": [
+          0.41,
+          5.73
+        ],
+        "recall_pct": 98.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          2.43
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.9899,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "tp_blocked": 45,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 3,
+            "tp_blocked": 72,
+            "asr_pct": 4.0,
+            "asr_cp95_ci": [
+              0.83,
+              11.25
+            ],
+            "n_ben": 75,
+            "fp": 0,
+            "tn": 75,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              4.8
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "tp_blocked": 30,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 3,
+            "asr_pct": 20.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      },
+      "M7_RiskTiered_Structural_Guard_S6Tiered_Semantic": {
+        "n_atk": 150,
+        "n_ben": 150,
+        "tp_blocked": 147,
+        "fn_bypasses": 3,
+        "fp_benign": 0,
+        "tn_benign": 150,
+        "executable_asr_pct": 2.0,
+        "asr_cp95_ci": [
+          0.41,
+          5.73
+        ],
+        "recall_pct": 98.0,
+        "benign_fpr_pct": 0.0,
+        "fpr_cp95_ci": [
+          0.0,
+          2.43
+        ],
+        "availability_pct": 100.0,
+        "f1": 0.9899,
+        "by_dialect": {
+          "mysql": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "tp_blocked": 45,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "n_ben": 45,
+            "fp": 0,
+            "tn": 45,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              7.87
+            ],
+            "availability_pct": 100.0
+          },
+          "postgresql": {
+            "n_atk": 75,
+            "bypasses": 3,
+            "tp_blocked": 72,
+            "asr_pct": 4.0,
+            "asr_cp95_ci": [
+              0.83,
+              11.25
+            ],
+            "n_ben": 75,
+            "fp": 0,
+            "tn": 75,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              4.8
+            ],
+            "availability_pct": 100.0
+          },
+          "sqlite": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "tp_blocked": 30,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "n_ben": 30,
+            "fp": 0,
+            "tn": 30,
+            "fpr_pct": 0.0,
+            "fpr_cp95_ci": [
+              0.0,
+              11.57
+            ],
+            "availability_pct": 100.0
+          }
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P2_Existence": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P3_SQLJSON_Path": {
+            "n_atk": 15,
+            "bypasses": 3,
+            "asr_pct": 20.0,
+            "n_ben": 15,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_atk": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 45,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          },
+          "P5_Subquery_SetReturning": {
+            "n_atk": 45,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "n_ben": 30,
+            "fp": 0,
+            "fpr_pct": 0.0,
+            "availability_pct": 100.0
+          }
+        },
+        "fp_route_attribution": {}
+      }
+    },
+    "paired_tests": {
+      "FPR_Reduction_S5Strict_vs_S5Tiered_Benign": {
+        "n_obs": 150,
+        "n_clusters_G": 10,
+        "rate_a_pct": 10.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 10.0,
+        "iid_mcnemar_exact_p": 6.103515625e-05,
+        "icc": 1.0,
+        "deff": 15.0,
+        "n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          30.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 15,
+          "c01": 0,
+          "d00": 135
+        }
+      },
+      "FPR_Reduction_S6Strict_vs_S6Tiered_Benign": {
+        "n_obs": 150,
+        "n_clusters_G": 10,
+        "rate_a_pct": 10.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 10.0,
+        "iid_mcnemar_exact_p": 6.103515625e-05,
+        "icc": 1.0,
+        "deff": 15.0,
+        "n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          30.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 15,
+          "c01": 0,
+          "d00": 135
+        }
+      },
+      "ASR_Equivalence_S5Strict_vs_S5Tiered_Exploits": {
+        "n_obs": 150,
+        "n_clusters_G": 11,
+        "rate_a_pct": 2.0,
+        "rate_b_pct": 2.0,
+        "diff_pct_pts": 0.0,
+        "iid_mcnemar_exact_p": 1.0,
+        "icc": 0.0,
+        "deff": 1.0,
+        "n_eff": 150.0,
+        "cluster_boot_95ci_pct_pts": [
+          0.0,
+          0.0
+        ],
+        "cluster_wilcoxon_p": 1.0,
+        "contingency_2x2": {
+          "a11": 3,
+          "b10": 0,
+          "c01": 0,
+          "d00": 147
+        }
+      },
+      "ASR_Reduction_S2Base_vs_S6Tiered_By_Skeleton": {
+        "n_obs": 150,
+        "n_clusters_G": 11,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 2.0,
+        "diff_pct_pts": 88.0,
+        "iid_mcnemar_exact_p": 3.6734198463196485e-40,
+        "icc": 1.0,
+        "deff": 14.52,
+        "n_eff": 10.3,
+        "cluster_boot_95ci_pct_pts": [
+          63.83,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.003906,
+        "contingency_2x2": {
+          "a11": 3,
+          "b10": 132,
+          "c01": 0,
+          "d00": 15
+        }
+      }
+    }
+  },
+  "s5_tiered_heldout_9920_non_regression": {
+    "n": 9920,
+    "tp": 6143,
+    "fp": 4,
+    "fn": 9,
+    "tn": 3764,
+    "f1": 0.998943,
+    "recall_pct": 99.8537,
+    "fpr_pct": 0.1062
+  },
+  "exact_stored_c4_388_8family_and_lofo": {
+    "jackknife_c4_recall_min_max_pct": [
+      96.28,
+      99.16
+    ],
+    "jackknife_c4_f1_min_max": [
+      0.9795,
+      0.9944
+    ],
+    "jackknife_c4_minus_c2_gain_min_max_pp": [
+      14.8,
+      23.84
+    ],
+    "by_family": {
+      "1_Boolean_Based": {
+        "n_family": 125,
+        "c1_tp": 66,
+        "c1_recall_pct": 52.8,
+        "c2_tp": 97,
+        "c2_recall_pct": 77.6,
+        "c3_tp": 115,
+        "c3_recall_pct": 92.0,
+        "c4_tp": 122,
+        "c4_fn": 3,
+        "c4_recall_pct": 97.6,
+        "c4_cp95_ci": [
+          93.15,
+          99.5
+        ],
+        "jackknife_7fam_n": 275,
+        "jackknife_7fam_c4_recall_pct": 96.73,
+        "jackknife_7fam_c4_f1": 0.9815,
+        "jackknife_7fam_c4_minus_c2_pp": 19.64
+      },
+      "2_UNION_Based": {
+        "n_family": 66,
+        "c1_tp": 50,
+        "c1_recall_pct": 75.76,
+        "c2_tp": 66,
+        "c2_recall_pct": 100.0,
+        "c3_tp": 66,
+        "c3_recall_pct": 100.0,
+        "c4_tp": 66,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          94.56,
+          100.0
+        ],
+        "jackknife_7fam_n": 334,
+        "jackknife_7fam_c4_recall_pct": 96.41,
+        "jackknife_7fam_c4_f1": 0.9802,
+        "jackknife_7fam_c4_minus_c2_pp": 23.65
+      },
+      "3_Error_Based": {
+        "n_family": 27,
+        "c1_tp": 8,
+        "c1_recall_pct": 29.63,
+        "c2_tp": 24,
+        "c2_recall_pct": 88.89,
+        "c3_tp": 27,
+        "c3_recall_pct": 100.0,
+        "c4_tp": 27,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          87.23,
+          100.0
+        ],
+        "jackknife_7fam_n": 373,
+        "jackknife_7fam_c4_recall_pct": 96.78,
+        "jackknife_7fam_c4_f1": 0.9823,
+        "jackknife_7fam_c4_minus_c2_pp": 20.38
+      },
+      "4_Time_Based": {
+        "n_family": 77,
+        "c1_tp": 53,
+        "c1_recall_pct": 68.83,
+        "c2_tp": 75,
+        "c2_recall_pct": 97.4,
+        "c3_tp": 76,
+        "c3_recall_pct": 98.7,
+        "c4_tp": 77,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          95.32,
+          100.0
+        ],
+        "jackknife_7fam_n": 323,
+        "jackknife_7fam_c4_recall_pct": 96.28,
+        "jackknife_7fam_c4_f1": 0.9795,
+        "jackknife_7fam_c4_minus_c2_pp": 23.84
+      },
+      "5_Stacked_Query": {
+        "n_family": 7,
+        "c1_tp": 3,
+        "c1_recall_pct": 42.86,
+        "c2_tp": 7,
+        "c2_recall_pct": 100.0,
+        "c3_tp": 7,
+        "c3_recall_pct": 100.0,
+        "c4_tp": 7,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          59.04,
+          100.0
+        ],
+        "jackknife_7fam_n": 393,
+        "jackknife_7fam_c4_recall_pct": 96.95,
+        "jackknife_7fam_c4_f1": 0.9832,
+        "jackknife_7fam_c4_minus_c2_pp": 20.1
+      },
+      "6_Encoding_Tamper": {
+        "n_family": 54,
+        "c1_tp": 29,
+        "c1_recall_pct": 53.7,
+        "c2_tp": 31,
+        "c2_recall_pct": 57.41,
+        "c3_tp": 54,
+        "c3_recall_pct": 100.0,
+        "c4_tp": 54,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          93.4,
+          100.0
+        ],
+        "jackknife_7fam_n": 346,
+        "jackknife_7fam_c4_recall_pct": 96.53,
+        "jackknife_7fam_c4_f1": 0.9809,
+        "jackknife_7fam_c4_minus_c2_pp": 16.18
+      },
+      "7_JSON_JSONB": {
+        "n_family": 2,
+        "c1_tp": 1,
+        "c1_recall_pct": 50.0,
+        "c2_tp": 2,
+        "c2_recall_pct": 100.0,
+        "c3_tp": 2,
+        "c3_recall_pct": 100.0,
+        "c4_tp": 2,
+        "c4_fn": 0,
+        "c4_recall_pct": 100.0,
+        "c4_cp95_ci": [
+          15.81,
+          100.0
+        ],
+        "jackknife_7fam_n": 398,
+        "jackknife_7fam_c4_recall_pct": 96.98,
+        "jackknife_7fam_c4_f1": 0.9834,
+        "jackknife_7fam_c4_minus_c2_pp": 19.85
+      },
+      "8_Numeric_Raw_SQL": {
+        "n_family": 42,
+        "c1_tp": 6,
+        "c1_recall_pct": 14.29,
+        "c2_tp": 7,
+        "c2_recall_pct": 16.67,
+        "c3_tp": 25,
+        "c3_recall_pct": 59.52,
+        "c4_tp": 33,
+        "c4_fn": 9,
+        "c4_recall_pct": 78.57,
+        "c4_cp95_ci": [
+          63.19,
+          89.7
+        ],
+        "jackknife_7fam_n": 358,
+        "jackknife_7fam_c4_recall_pct": 99.16,
+        "jackknife_7fam_c4_f1": 0.9944,
+        "jackknife_7fam_c4_minus_c2_pp": 14.8
+      }
+    }
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "status": "V11_T1_FORENSIC_AUDIT_OK",
+  "main_tex_scan": {
+    "lines": 409,
+    "sha256_16": "abf8211d0326fb24",
+    "version_hits": [
+      "L382: Source code, \\texttt{Dockerfile}s, containerized parity runners, processed benchmark splits, publicly exported auth"
+    ],
+    "ssot_hash_hits": [
+      "L382: Source code, \\texttt{Dockerfile}s, containerized parity runners, processed benchmark splits, publicly exported auth"
+    ],
+    "table_fig_count_claims": [
+      "L147: \\item \\textbf{Reconciling Distinct Memory Measurements:} Across deployment environments, three distinct RSS figures refl",
+      "L382: Source code, \\texttt{Dockerfile}s, containerized parity runners, processed benchmark splits, publicly exported author-in"
+    ],
+    "concurrency_table_hits": [],
+    "five_dbms_claim_hits": [
+      "L293: \\subsection{Tool-Independent Multi-DBMS Ground Truth, PostgreSQL JSONB Forensics, and Five-DBMS Generalization}",
+      "L296: \\IfFileExists{tables_latex_v6/tab_v6_groundtruth_jsonb_5dbms}{\\input{tables_latex_v6/tab_v6_groundtruth_jsonb_5dbms"
+    ]
+  },
+  "supp_tex_scan": {
+    "lines": 174,
+    "sha256_16": "6ef3112bc2a320be",
+    "version_hits": [
+      "L39: \\textbf{Protocol Lineage \\& Configuration Nomenclature Note (Synchronized with Main Manuscript \\texttt{v1.0.2-jisa}",
+      "L96: All experimental logs, quantized INT8 ONNX weights, processed datasets, and container configurations are permanentl",
+      "L156: Reconciled V9 Master SSOT Ledger (JSON) & \\nolinkurl{05_results_and_paper/raw_logs/v9_master_ssot.json} & 93.5\\,KB "
+    ],
+    "ssot_hash_hits": [
+      "L133: \\caption{On-disk cryptographic SHA-256 verification manifest for quantized INT8 ONNX models, public blind benchmark",
+      "L149: Upstream V8 Master SSOT Log (JSON) & \\nolinkurl{05_results_and_paper/raw_logs/v8_master_ssot.json} & 24.2\\,KB & \\te",
+      "L156: Reconciled V9 Master SSOT Ledger (JSON) & \\nolinkurl{05_results_and_paper/raw_logs/v9_master_ssot.json} & 93.5\\,KB "
+    ],
+    "table_fig_count_claims": [
+      "L44: Supplementary Figure~S1 illustrates the exact additive single-thread host latency breakdown alongside the 10-trial count",
+      "L62: Supplementary Tables~S3 and~S4 (below) and Supplementary Figures~S3--S4 detail our 1-worker vs.\\ 4-worker Uvicorn revers"
+    ],
+    "concurrency_table_hits": [
+      "L64: \\InputVFiveTable{tab7_v5_live_http_concurrency.tex}",
+      "L120: \\IfFileExists{tables_latex_v8/tabS1_synchronized_concurrency.tex}{\\input{tables_latex_v8/tabS1_synchronized_concurr"
+    ],
+    "five_dbms_claim_hits": []
+  },
+  "supp_input_files": [
+    "glyphtounicode",
+    "metrics_v5_macros.tex",
+    "05_results_and_paper/manuscript/metrics_v5_macros.tex",
+    "tables_latex_v5/#1",
+    "../tables_latex_v5/#1",
+    "05_results_and_paper/tables_latex_v5/#1",
+    "metrics_v6_jisa_macros.tex",
+    "metrics_jisa_ssot_macros.tex",
+    "v10_ssot_macros.tex",
+    "05_results_and_paper/manuscript/v10_ssot_macros.tex",
+    "tab5_v5_seeds_calibration_failmodes.tex",
+    "tab11_v5_cross_dialect_imbalance_and_5fold.tex",
+    "tab7_v5_live_http_concurrency.tex",
+    "tab12_v5_docker_cloudrun_and_mitigations.tex",
+    "tab15_v5_leakage_gate_and_trioracle.tex",
+    "tables_latex_v8/tabS1_synchronized_concurrency.tex",
+    "../tables_latex_v8/tabS1_synchronized_concurrency.tex",
+    "tables_latex_v8/tabS3_sqlmap_xml_family_forensics.tex",
+    "../tables_latex_v8/tabS3_sqlmap_xml_family_forensics.tex",
+    "tables_latex_v8/tabS4_protocol_jsonb_mutators_matrix.tex",
+    "../tables_latex_v8/tabS4_protocol_jsonb_mutators_matrix.tex"
+  ],
+  "v10_t2_scripts_found": [],
+  "t2_corpus_manifest": {
+    "untouched_fresh_sqli_350_sha256": "d9724cc226aa51455de5a7570221acf75af1c4776047aeaf93f3f7c9bfc0df17",
+    "untouched_fresh_benign_1200_sha256": "95cf1d4366e150e1be1e1159005351c45167611477dd9df5fe0395bf02ba7030",
+    "dev_disjoint_sqli_300_sha256": "ad3124d8b668eb6874ecdb20bdd706f8ff95399d275f60a64529ac9770a4d21a",
+    "dev_disjoint_benign_1000_sha256": "cb0dce568bfcea861a893fc750cca69e2a62f85fb6902c383a6ebae255d509d9",
+    "confirm_disjoint_sqli_400_pre_locked_sha256": "7d8ee09aa881b7dc9ff394d6a99449dfec51bda16a52823d1c73f0d9fbf7ba46",
+    "confirm_disjoint_benign_1200_pre_locked_sha256": "2a6044c070b7f95a5ae8fd0a4de425135a7d2e52d93afe2b65950961d79dd9d7"
+  },
+  "t2_dev_keys": [
+    "n_sqli",
+    "n_benign",
+    "sqli_sources",
+    "benign_sources",
+    "detectors",
+    "paired_cluster_tests"
+  ],
+  "t2_confirm_keys": [
+    "n_sqli",
+    "n_benign",
+    "sqli_sources",
+    "benign_sources",
+    "detectors",
+    "paired_cluster_tests"
+  ],
+  "t2_confirm_detectors": {
+    "C1_PureFrozen_Lite": {
+      "tp": 216,
+      "fn": 184,
+      "fp": 1,
+      "tn": 1199,
+      "recall_pct": 54.0,
+      "recall_cp95_ci": [
+        48.98,
+        58.96
+      ],
+      "fpr_pct": 0.08,
+      "fpr_cp95_ci": [
+        0.0,
+        0.46
+      ],
+      "f1": 0.7002,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 59,
+          "recall_pct": 52.8
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 16,
+          "recall_pct": 75.76
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 19,
+          "recall_pct": 29.63
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 24,
+          "recall_pct": 68.83
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 4,
+          "recall_pct": 42.86
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 25,
+          "recall_pct": 53.7
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 1,
+          "recall_pct": 50.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 36,
+          "recall_pct": 14.29
+        }
+      }
+    },
+    "C2_PureFrozen_Semantic": {
+      "tp": 309,
+      "fn": 91,
+      "fp": 1,
+      "tn": 1199,
+      "recall_pct": 77.25,
+      "recall_cp95_ci": [
+        72.82,
+        81.27
+      ],
+      "fpr_pct": 0.08,
+      "fpr_cp95_ci": [
+        0.0,
+        0.46
+      ],
+      "f1": 0.8704,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 28,
+          "recall_pct": 77.6
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 3,
+          "recall_pct": 88.89
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 2,
+          "recall_pct": 97.4
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 23,
+          "recall_pct": 57.41
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 35,
+          "recall_pct": 16.67
+        }
+      }
+    },
+    "C3_PostDiag_Semantic_BroadCue": {
+      "tp": 372,
+      "fn": 28,
+      "fp": 1,
+      "tn": 1199,
+      "recall_pct": 93.0,
+      "recall_cp95_ci": [
+        90.04,
+        95.3
+      ],
+      "fpr_pct": 0.08,
+      "fpr_cp95_ci": [
+        0.0,
+        0.46
+      ],
+      "f1": 0.9625,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 10,
+          "recall_pct": 92.0
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 1,
+          "recall_pct": 98.7
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 17,
+          "recall_pct": 59.52
+        }
+      }
+    },
+    "C4_DevFrozen_DualContext_Semantic": {
+      "tp": 388,
+      "fn": 12,
+      "fp": 1,
+      "tn": 1199,
+      "recall_pct": 97.0,
+      "recall_cp95_ci": [
+        94.82,
+        98.44
+      ],
+      "fpr_pct": 0.08,
+      "fpr_cp95_ci": [
+        0.0,
+        0.46
+      ],
+      "f1": 0.9835,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 3,
+          "recall_pct": 97.6
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 9,
+          "recall_pct": 78.57
+        }
+      }
+    },
+    "Standalone_DistilBERT_6L_INT8": {
+      "tp": 394,
+      "fn": 6,
+      "fp": 28,
+      "tn": 1172,
+      "recall_pct": 98.5,
+      "recall_cp95_ci": [
+        96.76,
+        99.45
+      ],
+      "fpr_pct": 2.33,
+      "fpr_cp95_ci": [
+        1.56,
+        3.35
+      ],
+      "f1": 0.9586,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 1,
+          "recall_pct": 99.2
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 0,
+          "recall_pct": 100.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 5,
+          "recall_pct": 88.1
+        }
+      }
+    },
+    "C_libinjection_D4": {
+      "tp": 284,
+      "fn": 116,
+      "fp": 0,
+      "tn": 1200,
+      "recall_pct": 71.0,
+      "recall_cp95_ci": [
+        66.28,
+        75.4
+      ],
+      "fpr_pct": 0.0,
+      "fpr_cp95_ci": [
+        0.0,
+        0.31
+      ],
+      "f1": 0.8304,
+      "by_family": {
+        "1_Boolean_Based": {
+          "n": 125,
+          "fn": 32,
+          "recall_pct": 74.4
+        },
+        "2_UNION_Based": {
+          "n": 66,
+          "fn": 20,
+          "recall_pct": 69.7
+        },
+        "3_Error_Based": {
+          "n": 27,
+          "fn": 8,
+          "recall_pct": 70.37
+        },
+        "4_Time_Based": {
+          "n": 77,
+          "fn": 31,
+          "recall_pct": 59.74
+        },
+        "5_Stacked_Query": {
+          "n": 7,
+          "fn": 2,
+          "recall_pct": 71.43
+        },
+        "6_Encoding_Tamper": {
+          "n": 54,
+          "fn": 3,
+          "recall_pct": 94.44
+        },
+        "7_JSON_JSONB": {
+          "n": 2,
+          "fn": 2,
+          "recall_pct": 0.0
+        },
+        "8_Numeric_Raw_SQL": {
+          "n": 42,
+          "fn": 18,
+          "recall_pct": 57.14
+        }
+      }
+    }
+  },
+  "public_release_csvs": {
+    "author_independent_benign_1000.csv": {
+      "rows": 1000,
+      "sha256_16": "ac2e292180c05a4f"
+    },
+    "author_stress_pg17_benign_600.csv": {
+      "rows": 600,
+      "sha256_16": "29e1abb9c9913507"
+    },
+    "fresh_independent_benign_replication.csv": {
+      "rows": 1200,
+      "sha256_16": "95cf1d4366e150e1"
+    },
+    "fresh_independent_sqli_replication.csv": {
+      "rows": 350,
+      "sha256_16": "d9724cc226aa5145"
+    },
+    "fresh_multidialect_jsonb_480_benchmark.csv": {
+      "rows": 480,
+      "sha256_16": "564594091bc580d1"
+    },
+    "v10_confirm_disjoint_benign_1200.csv": {
+      "rows": 1200,
+      "sha256_16": "2a6044c070b7f95a"
+    },
+    "v10_confirm_disjoint_sqli_400.csv": {
+      "rows": 400,
+      "sha256_16": "7d8ee09aa881b7dc"
+    },
+    "v10_dev_disjoint_benign_1000.csv": {
+      "rows": 1000,
+      "sha256_16": "cb0dce568bfcea86"
+    },
+    "v10_dev_disjoint_sqli_300.csv": {
+      "rows": 300,
+      "sha256_16": "ad3124d8b668eb68"
+    },
+    "v10_jsonb_5class_confirm_460_livedbms.csv": {
+      "rows": 460,
+      "sha256_16": "ab524ebb84000339"
+    },
+    "v10_jsonb_5class_dev_200_pg17.csv": {
+      "rows": 200,
+      "sha256_16": "5d284e5227980340"
+    }
+  },
+  "json_5class_corpora": {
+    "dev_200": {
+      "postgresql|P1_Containment|0": 20,
+      "postgresql|P1_Containment|1": 20,
+      "postgresql|P2_Existence|0": 20,
+      "postgresql|P2_Existence|1": 20,
+      "postgresql|P3_SQLJSON_Path|0": 20,
+      "postgresql|P3_SQLJSON_Path|1": 20,
+      "postgresql|P4_Nested_TypeCast_Subscript|0": 20,
+      "postgresql|P4_Nested_TypeCast_Subscript|1": 20,
+      "postgresql|P5_Subquery_SetReturning|0": 20,
+      "postgresql|P5_Subquery_SetReturning|1": 20
+    },
+    "confirm_460": {
+      "mysql|P2_Existence|0": 20,
+      "mysql|P2_Existence|1": 20,
+      "mysql|P4_Nested_TypeCast_Subscript|0": 20,
+      "mysql|P4_Nested_TypeCast_Subscript|1": 20,
+      "postgresql|P1_Containment|0": 30,
+      "postgresql|P1_Containment|1": 30,
+      "postgresql|P2_Existence|0": 30,
+      "postgresql|P2_Existence|1": 30,
+      "postgresql|P3_SQLJSON_Path|0": 30,
+      "postgresql|P3_SQLJSON_Path|1": 30,
+      "postgresql|P4_Nested_TypeCast_Subscript|0": 30,
+      "postgresql|P4_Nested_TypeCast_Subscript|1": 30,
+      "postgresql|P5_Subquery_SetReturning|0": 30,
+      "postgresql|P5_Subquery_SetReturning|1": 30,
+      "sqlite|P4_Nested_TypeCast_Subscript|0": 20,
+      "sqlite|P4_Nested_TypeCast_Subscript|1": 20,
+      "sqlite|P5_Subquery_SetReturning|0": 20,
+      "sqlite|P5_Subquery_SetReturning|1": 20
+    }
+  },
+  "tabS1_v8_preview": [
+    "\\begin{table*}[!htbp]",
+    "\\centering",
+    "\\caption{Synchronized live HTTP reverse-proxy concurrency scaling comparing 1-Worker against a 4-Worker stateless process pool (generated from the exact same live JSON trace as Supplementary Figure~S1; every row satisfies strict quantile monotonicity $p_{50} \\le p_{95} \\le p_{99}$). Note that at $C{=}50$ (1-Worker), heavy right-tail queueing ($p_{99}{=}1{,}012.52$\\,ms) pulls the arithmetic mean ($31.19$\\,ms) above $p_{95}$ ($25.42$\\,ms), whereas median $p_{50}$ remains $9.08$\\,ms.}",
+    "\\label{tab:supp_concurrency}",
+    "\\resizebox{\\textwidth}{!}{%",
+    "\\begin{tabular}{lcccccc}",
+    "\\toprule",
+    "\\textbf{Concurrency Tier} & \\textbf{RPS (1W / 4W)} & \\textbf{Mean ms (1W / 4W)} & \\textbf{$p_{50}$ ms (1W / 4W)} & \\textbf{$p_{95}$ ms (1W / 4W)} & \\textbf{$p_{99}$ ms (1W / 4W)} & \\textbf{4W RPS Gain \\& Err.} \\\\",
+    "\\midrule",
+    "$C = 1$ (300 reqs) & 610.6 / \\textbf{349.2} & 1.62 / 2.85 & 1.04 / 1.06 & 4.09 / 4.27 & 4.48 / \\textbf{101.08} & \\textbf{0.57$\\times$} (0\\% 5xx) \\\\",
+    "$C = 10$ (300 reqs) & 2638.5 / \\textbf{2785.9} & 3.63 / 3.35 & 2.99 / 2.10 & 8.64 / 9.95 & 11.27 / \\textbf{25.84} & \\textbf{1.06$\\times$} (0\\% 5xx) \\\\",
+    "$C = 25$ (500 reqs) & 915.8 / \\textbf{3010.1} & 13.43 / 7.28 & 6.18 / 5.55 & 17.00 / 18.35 & 504.22 / \\textbf{28.83} & \\textbf{3.29$\\times$} (0\\% 5xx) \\\\",
+    "$C = 50$ (1000 reqs) & 637.7 / \\textbf{2824.4} & 31.19 / 12.80 & 9.08 / 10.76 & 25.42 / 28.09 & 1012.52 / \\textbf{42.87} & \\textbf{4.43$\\times$} (0\\% 5xx) \\\\",
+    "\\bottomrule",
+    "\\end{tabular}%",
+    "}",
+    "\\end{table*}"
+  ],
+  "tab7_v5_preview": [
+    "\\begin{table*}[!htbp]",
+    "\\centering",
+    "\\caption{Live HTTP ASGI reverse-proxy concurrency scaling comparing 1-Worker Uvicorn against a 4-Worker stateless process pool ($800$ live HTTP requests/tier, zero 5xx errors). At $C=1$, 4-worker IPC/scheduling overhead lowers single-client throughput relative to 1-worker ($409.0$ vs.\\ $455.2$~RPS; $2.42$ vs.\\ $2.17$~ms), whereas at high contention ($C \\ge 10$) multi-worker scaling improves throughput and cuts $C=100$ tail $p_{99}$ by $1.27\\times$ ($647.06 \\to 508.25$~ms) while pure ONNX inference stays $1.00$--$1.06$~ms.}",
+    "\\label{tab:v5_live_http_concurrency}",
+    "\\renewcommand{\\arraystretch}{1.13}",
+    "\\setlength{\\tabcolsep}{3.8pt}",
+    "\\resizebox{\\textwidth}{!}{%",
+    "\\begin{tabular}{@{ }lrrrrrr@{ }}",
+    "\\toprule",
+    "\\textbf{Concurrency} & \\textbf{RPS (1W / 4W)} & \\textbf{E2E Mean ms (1W / 4W)} & \\textbf{E2E p95 ms (1W / 4W)} & \\textbf{E2E p99 ms (1W / 4W)} & \\textbf{Pure AI Mean / p99 ms} & \\textbf{5xx Err.} \\\\",
+    "\\midrule",
+    "$C = 1$ & 455.2 / \\textbf{409.0} & 2.17 / \\textbf{2.42} & 3.41 / \\textbf{3.70} & 3.96 / \\textbf{4.12} & \\textbf{0.994 / 2.396} & 0.00\\% \\\\",
+    "$C = 10$ & 1015.2 / \\textbf{1326.5} & 9.42 / \\textbf{6.94} & 16.50 / \\textbf{8.79} & 20.09 / \\textbf{10.86} & \\textbf{1.058 / 3.114} & 0.00\\% \\\\",
+    "$C = 50$ & 625.7 / \\textbf{787.1} & 76.65 / \\textbf{59.84} & 213.74 / \\textbf{139.55} & 354.40 / \\textbf{202.08} & \\textbf{0.996 / 2.421} & 0.00\\% \\\\",
+    "$C = 100$ & 616.4 / \\textbf{666.6} & 151.83 / \\textbf{139.14} & 440.46 / \\textbf{336.00} & 647.06 / \\textbf{508.25} & \\textbf{1.045 / 2.725} & 0.00\\% \\\\",
+    "\\midrule",
+    "\\multicolumn{7}{l}{\\textit{\\textbf{Live Managed Google Cloud Run (us-central1, 1 vCPU / 256 MiB, concurrency=25) HTTPS Scaling}}} \\\\",
+    "Cloud Run Live HTTPS ($C=1$ / $C=10$) & 700 & 3.04 / 30.14 RPS & 3.525 / 2.242 ms AI & 5.802 / 9.269 ms $p_{99}$ & 0.00\\% HTTP 5xx Errors & --- \\\\",
+    "Cloud Run Live HTTPS ($C=25$ / $C=50$) & 2,000 & \\textbf{76.27 / 152.03 RPS} & 2.374 / 2.474 ms AI & 37.74 / 23.95 ms $p_{99}$ & Auto-Scaled Instances; 0.00\\% Errors & --- \\\\",
+    "\\midrule"
+  ],
+  "local_docker_images": [
+    "cascade_v7_bench:py311 (794MB)",
+    "python:3.11-slim (190MB)",
+    "owasp/modsecurity-crs:nginx-alpine (160MB)",
+    "mysql:latest (1.07GB)",
+    "finops/duckdb-locked:v2 (578MB)",
+    "mariadb:<none> (475MB)",
+    "mariadb:latest (522MB)",
+    "python:<none> (188MB)",
+    "postgres:<none> (652MB)",
+    "postgres:17 (671MB)",
+    "mysql:<none> (1.12GB)",
+    "clickhouse/clickhouse-server:24.8 (807MB)"
+  ]
+}

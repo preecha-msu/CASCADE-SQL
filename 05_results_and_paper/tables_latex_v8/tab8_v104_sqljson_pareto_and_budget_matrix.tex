@@ -1,0 +1,32 @@
+\begin{table*}[!htbp]
+\centering
+\caption{Security--availability Pareto analysis of five-class live-DBMS SQL/JSON structural guards across the pre-locked confirmation suite ($N=460$: $230$ exploits / $230$ benign) and a strictly disjoint fresh confirmation suite ($N=300$: $150$ exploits / $150$ benign across live PostgreSQL~17.12, MySQL, and C-SQLite~3.51; \textbf{S5-Tiered} frozen on $N=200$ dev split, code SHA-256 prefix \texttt{6b5e894fdddd7dbd}), paired with cross-campaign adversarial attack-budget reconciliation.}
+\label{tab:v104_sqljson_pareto_and_budgets}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+\textbf{Guard Policy / Campaign} & \textbf{Calibration \& Mechanism} & \textbf{Exec.\ Bypasses / $N_{\mathrm{atk}}$} & \textbf{Exec.\ ASR [95\% CI]} & \textbf{Benign FP / $N_{\mathrm{ben}}$} & \textbf{Benign FPR [95\% CI]} & \textbf{Availability ($F_1$)} & \textbf{Per-Dialect FP / Operational Note} \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A: Five-Class Live-DBMS SQL/JSON Security--Availability Pareto Frontier (Confirm $N=460$ \& Disjoint Fresh Confirm $N=300$)}} \\
+\textbf{Frozen Base} (\textbf{C2} / \texttt{S2}) & Unmodified M2 JSON fast-allow & $215 / 230$ & 93.48\% [89.47, 96.30]\% & $15 / 230$ & 6.52\% [3.70, 10.53]\% & 93.48\% (0.1154) & PG: $15/150$ (\texttt{P5}); My/Sq: $0/80$ \\
+\textbf{Prior PG Wrapper} (\texttt{S3}) & Coarse subquery/\texttt{UNION} block & $180 / 230$ & 78.26\% [72.36, 83.41]\% & $30 / 230$ & 13.04\% [8.98, 18.09]\% & 86.96\% (0.3226) & PG: $30/150$ (\texttt{P5} SRF); My/Sq: $0/80$ \\
+\textbf{Strict Guard} (\texttt{S5-Strict}) & Dev-frozen ($N=200$) + \texttt{S3} wrapper & $10 / 230$ & \textbf{4.35\%} [2.10, 7.85]\% & $30 / 230$ & 13.04\% [8.98, 18.09]\% & 86.96\% (0.9167) & Inherits $30$ PG \texttt{P5} conjunctive FPs \\
+\textbf{Risk-Tiered Guard} (\texttt{S5-Tiered}) & Dev-frozen ($N=200$) conjunctive-safe & $\mathbf{10 / 230}$ & \textbf{4.35\%} [2.10, 7.85]\% & $\mathbf{0 / 230}$ & \textbf{0.00\%} [0.00, 1.59]\% & \textbf{100.00\%} (\textbf{0.9778}) & PG: $0/150$, My: $0/40$, Sq: $0/40$ ($p=1.86\times 10^{-9}$) \\
+\textbf{Fresh-300: Strict} (\texttt{S5-Strict}) & Single-pass blind ($0\%$ overlap) & $3 / 150$ & 2.00\% [0.41, 5.73]\% & $15 / 150$ & 10.00\% [5.71, 15.96]\% & 90.00\% (0.9423) & PG: $15/75$ (\texttt{P5} SRF); My/Sq: $0/75$ \\
+\textbf{Fresh-300: Risk-Tiered} (\texttt{S5-Tiered}) & Single-pass blind ($0\%$ overlap) & $\mathbf{3 / 150}$ & \textbf{2.00\%} [0.41, 5.73]\% & $\mathbf{0 / 150}$ & \textbf{0.00\%} [0.00, 2.43]\% & \textbf{100.00\%} (\textbf{0.9899}) & PG/My/Sq: $0/150$ FP; $0$ Held-Out regression \\
+\textbf{Prepared-Statement Baseline} & Parameterized bind variables (\texttt{\$1, ?}) & $0 / 230$ & 0.00\% [0.00, 1.59]\% & $0 / 230$ & 0.00\% [0.00, 1.59]\% & 100.00\% (1.0000) & Eliminates residual schema-coupled \texttt{P3b} \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: Unified Adversarial Campaign Matrix Separating Primary Statistical Units (Seeds / Endpoints) from Secondary Probe Telemetry}} \\
+\textbf{Campaign \& Section} & \textbf{Primary Statistical Unit} & \textbf{Attack Budget} & \textbf{C1 Lite ASR} & \textbf{C2 Semantic ASR} & \textbf{Always-On S2} & \textbf{Secondary Probe Volume} & \textbf{Scope \& Boundary Reconciliation} \\
+\midrule
+Router-Aware White-Box (\S6.2) & $90$ seeds ($45$ param + $45$ raw SQL) & $B = 200$ iters/seed & 34.44\% ($31/90$) & \textbf{0.00\%} ($0/90$) & 0.00\% ($0/90$) & $\le 18{,}000$ adaptive queries & Tests router seam + $>256$\,B clause dilution \\
+External Mutators: \texttt{sqlmap} / WAF-A-MoLE & $120$ live seeds ($6$ families $\times 20$) & $B = 25..500$/seed & 47.50\% / 45.00\% & \textbf{0.00\% / 0.00\%} & 0.00\% / 0.00\% & $\le 60{,}000$ queries/cell & $12$ upstream tampers \& black-box score search \\
+White-Box Seam/Clause (\S7.3) & $120$ live seeds ($80$ param + $40$ SQL) & $B = 25..500$/seed & 43.33\% ($52/120$) & 25.00\% ($30/120$) & 25.00\% ($30/120$) & $\le 60{,}000$ queries/cell & $0.00\%$ routing loss ($p=1.0$); $0/40$ full-SQL \\
+Window-Seam / Suite~D2 (\S6.2, \S7.1) & $80$ offset placements / $150$ D2 seeds & $16$ offsets / $1$ pass & 0.00\% / 50.00\% & \textbf{0.00\% / 0.00\%} & 0.00\% / 0.00\% & $230$ deterministic evals & Verifies $S=192$\,B overlap \& comment-free D2 \\
+Live \texttt{sqlmap} CLI (\S7.2) & $12$ endpoint$\times$seed campaigns/tier & Tool-driven CLI & \textbf{0.00\%} ($0/12$) & \textbf{0.00\%} ($0/12$) & --- & $7{,}632$ (C1) / $8{,}004$ (C2) reqs & Unguarded control: $12/12$ ($100\%$) breached \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

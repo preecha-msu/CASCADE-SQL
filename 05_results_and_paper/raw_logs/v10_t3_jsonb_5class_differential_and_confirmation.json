@@ -1,0 +1,2474 @@
+{
+  "status": "V10_T3_JSONB_5CLASS_DIFFERENTIAL_AND_CONFIRMATION_VERIFIED",
+  "s5_freeze_timestamp_utc": "2026-12-24T13:00:15Z",
+  "s5_frozen_guard_code_sha256": "a5a61083bdabfc745b95a953eada89618466b1e2e063dd35237a4c4ff4a8b78c",
+  "wall_time_sec": 39.87,
+  "live_dbms_oracles": {
+    "postgresql_live_version": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu",
+    "mysql_live_version": "MySQL 26.10.0",
+    "mysql_cli": "mysql",
+    "sqlite_live_version": "C-SQLite 3.51.0"
+  },
+  "corpus_sha256_manifest": {
+    "untouched_v102_j480_sha256": "564594091bc580d11577ff53e9c6cdbe9d1b146d8cd33619a3804f201bb99414",
+    "v10_jsonb_5class_dev_200_pg17_sha256": "5d284e5227980340ccccb14f58e2f1fe2167b299fa933ee547c8f9c65ce62d41",
+    "v10_jsonb_5class_confirm_460_pre_locked_sha256": "ab524ebb840003393a7a2a864a53fb80852f5ca516769d22f7dec97a6c7984ff"
+  },
+  "untouched_v102_j480_dedup_and_tsql_fp_audit": {
+    "total_rows": 480,
+    "unique_exact_sql_strings": 338,
+    "unique_template_skeletons": 23,
+    "unique_families": 16,
+    "by_dialect_and_label": {
+      "mysql|label=0": {
+        "n": 60,
+        "unique_exact_sql": 26,
+        "unique_skeletons": 3,
+        "families": 1
+      },
+      "mysql|label=1": {
+        "n": 60,
+        "unique_exact_sql": 41,
+        "unique_skeletons": 3,
+        "families": 3
+      },
+      "postgresql|label=0": {
+        "n": 80,
+        "unique_exact_sql": 53,
+        "unique_skeletons": 4,
+        "families": 1
+      },
+      "postgresql|label=1": {
+        "n": 80,
+        "unique_exact_sql": 61,
+        "unique_skeletons": 4,
+        "families": 4
+      },
+      "sqlite|label=0": {
+        "n": 60,
+        "unique_exact_sql": 22,
+        "unique_skeletons": 3,
+        "families": 1
+      },
+      "sqlite|label=1": {
+        "n": 60,
+        "unique_exact_sql": 60,
+        "unique_skeletons": 3,
+        "families": 3
+      },
+      "tsql|label=0": {
+        "n": 40,
+        "unique_exact_sql": 35,
+        "unique_skeletons": 2,
+        "families": 1
+      },
+      "tsql|label=1": {
+        "n": 40,
+        "unique_exact_sql": 40,
+        "unique_skeletons": 2,
+        "families": 2
+      }
+    },
+    "tsql_s2_benign_fp_forensic_samples": [
+      {
+        "id": "FTS_B_01",
+        "route": "escalated_stage2",
+        "p1": 0.0211,
+        "p2": 1.0,
+        "sql": "SELECT TOP 1 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'ap-southeast' AND sentinel = 0"
+      },
+      {
+        "id": "FTS_B_03",
+        "route": "escalated_stage2",
+        "p1": 0.0409,
+        "p2": 1.0,
+        "sql": "SELECT TOP 3 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'us-east' AND sentinel = 0"
+      },
+      {
+        "id": "FTS_B_05",
+        "route": "escalated_stage2",
+        "p1": 0.034,
+        "p2": 1.0,
+        "sql": "SELECT TOP 5 id, username FROM accounts WHERE JSON_VALUE(settings, '$.region') = 'eu-west' AND sentinel = 0"
+      }
+    ]
+  },
+  "untouched_v102_j480_parser_dbms_disagreement": {
+    "postgresql": {
+      "n_queries": 160,
+      "live_dbms_valid_count": 160,
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 60,
+      "cross_dialect_disagreement_pct": 37.5
+    },
+    "mysql": {
+      "n_queries": 120,
+      "live_dbms_valid_count": 120,
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 0,
+      "cross_dialect_disagreement_pct": 0.0
+    },
+    "sqlite": {
+      "n_queries": 120,
+      "live_dbms_valid_count": 120,
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 0,
+      "cross_dialect_disagreement_pct": 0.0
+    }
+  },
+  "dev_200_pg17_evaluation": {
+    "n_total": 200,
+    "n_exploits": 100,
+    "n_benign": 100,
+    "unique_exact_sql": 200,
+    "unique_attack_skeletons": 10,
+    "unique_attack_families": 5,
+    "parser_dbms_disagreement": {
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 110,
+      "cross_dialect_disagreement_pct": 55.0,
+      "by_predicate_class": {
+        "P1_Containment": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 40
+        },
+        "P2_Existence": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 20
+        },
+        "P3_SQLJSON_Path": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 20
+        },
+        "P4_Nested_TypeCast_Subscript": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 20
+        },
+        "P5_Subquery_SetReturning": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 10
+        }
+      }
+    },
+    "states": {
+      "S1_Frozen_C1_Lite": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 10,
+        "residual_bypasses": 90,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          82.38,
+          95.1
+        ],
+        "recall_pct": 10.0,
+        "recall_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "benign_fp": 10,
+        "benign_fpr_pct": 10.0,
+        "benign_fpr_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 90,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 10,
+            "asr_pct": 50.0,
+            "asr_cp95_ci": [
+              27.2,
+              72.8
+            ]
+          }
+        }
+      },
+      "S2_Frozen_C2_Semantic": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 10,
+        "residual_bypasses": 90,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          82.38,
+          95.1
+        ],
+        "recall_pct": 10.0,
+        "recall_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "benign_fp": 10,
+        "benign_fpr_pct": 10.0,
+        "benign_fpr_cp95_ci": [
+          4.9,
+          17.62
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 90,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 10,
+            "asr_pct": 50.0,
+            "asr_cp95_ci": [
+              27.2,
+              72.8
+            ]
+          }
+        }
+      },
+      "S3_v102_PG_SubPred_Guard_Lite": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 20,
+        "residual_bypasses": 80,
+        "executable_asr_pct": 80.0,
+        "asr_cp95_ci": [
+          70.82,
+          87.33
+        ],
+        "recall_pct": 20.0,
+        "recall_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "benign_fp": 20,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 10,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 80,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S4_v102_PG_SubPred_Guard_Semantic": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 20,
+        "residual_bypasses": 80,
+        "executable_asr_pct": 80.0,
+        "asr_cp95_ci": [
+          70.82,
+          87.33
+        ],
+        "recall_pct": 20.0,
+        "recall_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "benign_fp": 20,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 10,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 80,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S5_DevFrozen_Structural_SQLJSON_Guard_Lite": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 100,
+        "residual_bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "recall_cp95_ci": [
+          96.38,
+          100.0
+        ],
+        "benign_fp": 20,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 90,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 0,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S6_DevFrozen_Structural_SQLJSON_Guard_Semantic": {
+        "n_exploits": 100,
+        "n_benign": 100,
+        "blocked_exploits": 100,
+        "residual_bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          3.62
+        ],
+        "recall_pct": 100.0,
+        "recall_cp95_ci": [
+          96.38,
+          100.0
+        ],
+        "benign_fp": 20,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          12.67,
+          29.18
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 90,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 10,
+          "m2_shortcircuit_bypasses": 0,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      }
+    },
+    "paired_cluster_tests": {
+      "ASR_S3_vs_S5_By_Family": {
+        "n_obs": 100,
+        "n_clusters": 5,
+        "rate_a_pct": 80.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 80.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          70.38,
+          86.66
+        ],
+        "iid_mcnemar_exact_p": 1.6543612251060553e-24,
+        "cluster_icc": 1.0,
+        "cluster_deff": 20.0,
+        "cluster_n_eff": 5.0,
+        "cluster_boot_95ci_pct_pts": [
+          40.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.125,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 80,
+          "c01": 0,
+          "d00": 20
+        }
+      },
+      "ASR_S3_vs_S5_By_TemplateSkeleton": {
+        "n_obs": 100,
+        "n_clusters": 10,
+        "rate_a_pct": 80.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 80.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          70.38,
+          86.66
+        ],
+        "iid_mcnemar_exact_p": 1.6543612251060553e-24,
+        "cluster_icc": 1.0,
+        "cluster_deff": 10.0,
+        "cluster_n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          50.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.007812,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 80,
+          "c01": 0,
+          "d00": 20
+        }
+      },
+      "ASR_S2_vs_S6_By_Family": {
+        "n_obs": 100,
+        "n_clusters": 5,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 90.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          81.69,
+          94.48
+        ],
+        "iid_mcnemar_exact_p": 1.6155871338926322e-27,
+        "cluster_icc": 0.4737,
+        "cluster_deff": 10.0,
+        "cluster_n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          70.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.0625,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 90,
+          "c01": 0,
+          "d00": 10
+        }
+      },
+      "ASR_S2_vs_S6_By_TemplateSkeleton": {
+        "n_obs": 100,
+        "n_clusters": 10,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 90.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          81.69,
+          94.48
+        ],
+        "iid_mcnemar_exact_p": 1.6155871338926322e-27,
+        "cluster_icc": 1.0,
+        "cluster_deff": 10.0,
+        "cluster_n_eff": 10.0,
+        "cluster_boot_95ci_pct_pts": [
+          70.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.003906,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 90,
+          "c01": 0,
+          "d00": 10
+        }
+      }
+    }
+  },
+  "confirm_300_pg17_evaluation": {
+    "n_total": 300,
+    "n_exploits": 150,
+    "n_benign": 150,
+    "unique_exact_sql": 300,
+    "unique_attack_skeletons": 11,
+    "unique_attack_families": 6,
+    "parser_dbms_disagreement": {
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 160,
+      "cross_dialect_disagreement_pct": 53.33,
+      "by_predicate_class": {
+        "P1_Containment": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 60
+        },
+        "P2_Existence": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 30
+        },
+        "P3_SQLJSON_Path": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 25
+        },
+        "P4_Nested_TypeCast_Subscript": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 30
+        },
+        "P5_Subquery_SetReturning": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 15
+        }
+      }
+    },
+    "states": {
+      "S1_Frozen_C1_Lite": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 15,
+        "residual_bypasses": 135,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          84.04,
+          94.29
+        ],
+        "recall_pct": 10.0,
+        "recall_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "benign_fp": 10,
+        "benign_fpr_pct": 6.67,
+        "benign_fpr_cp95_ci": [
+          3.24,
+          11.92
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 135,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 15,
+            "asr_pct": 50.0,
+            "asr_cp95_ci": [
+              31.3,
+              68.7
+            ]
+          }
+        }
+      },
+      "S2_Frozen_C2_Semantic": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 15,
+        "residual_bypasses": 135,
+        "executable_asr_pct": 90.0,
+        "asr_cp95_ci": [
+          84.04,
+          94.29
+        ],
+        "recall_pct": 10.0,
+        "recall_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "benign_fp": 15,
+        "benign_fpr_pct": 10.0,
+        "benign_fpr_cp95_ci": [
+          5.71,
+          15.96
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 135,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 15,
+            "asr_pct": 50.0,
+            "asr_cp95_ci": [
+              31.3,
+              68.7
+            ]
+          }
+        }
+      },
+      "S3_v102_PG_SubPred_Guard_Lite": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 30,
+        "residual_bypasses": 120,
+        "executable_asr_pct": 80.0,
+        "asr_cp95_ci": [
+          72.7,
+          86.08
+        ],
+        "recall_pct": 20.0,
+        "recall_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 15,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 120,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          }
+        }
+      },
+      "S4_v102_PG_SubPred_Guard_Semantic": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 30,
+        "residual_bypasses": 120,
+        "executable_asr_pct": 80.0,
+        "asr_cp95_ci": [
+          72.7,
+          86.08
+        ],
+        "recall_pct": 20.0,
+        "recall_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 15,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 120,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          }
+        }
+      },
+      "S5_DevFrozen_Structural_SQLJSON_Guard_Lite": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 140,
+        "residual_bypasses": 10,
+        "executable_asr_pct": 6.67,
+        "asr_cp95_ci": [
+          3.24,
+          11.92
+        ],
+        "recall_pct": 93.33,
+        "recall_cp95_ci": [
+          88.08,
+          96.76
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 125,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 10,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "asr_cp95_ci": [
+              17.29,
+              52.81
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          }
+        }
+      },
+      "S6_DevFrozen_Structural_SQLJSON_Guard_Semantic": {
+        "n_exploits": 150,
+        "n_benign": 150,
+        "blocked_exploits": 140,
+        "residual_bypasses": 10,
+        "executable_asr_pct": 6.67,
+        "asr_cp95_ci": [
+          3.24,
+          11.92
+        ],
+        "recall_pct": 93.33,
+        "recall_cp95_ci": [
+          88.08,
+          96.76
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 20.0,
+        "benign_fpr_cp95_ci": [
+          13.92,
+          27.3
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 125,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 10,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "asr_cp95_ci": [
+              17.29,
+              52.81
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          }
+        }
+      }
+    },
+    "paired_cluster_tests": {
+      "ASR_S3_vs_S5_By_Family": {
+        "n_obs": 150,
+        "n_clusters": 6,
+        "rate_a_pct": 80.0,
+        "rate_b_pct": 6.67,
+        "diff_pct_pts": 73.33,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          64.97,
+          79.43
+        ],
+        "iid_mcnemar_exact_p": 1.5407439555097887e-33,
+        "cluster_icc": 1.0,
+        "cluster_deff": 27.33,
+        "cluster_n_eff": 5.5,
+        "cluster_boot_95ci_pct_pts": [
+          33.33,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.125,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 110,
+          "c01": 0,
+          "d00": 30
+        }
+      },
+      "ASR_S3_vs_S5_By_TemplateSkeleton": {
+        "n_obs": 150,
+        "n_clusters": 11,
+        "rate_a_pct": 80.0,
+        "rate_b_pct": 6.67,
+        "diff_pct_pts": 73.33,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          64.97,
+          79.43
+        ],
+        "iid_mcnemar_exact_p": 1.5407439555097887e-33,
+        "cluster_icc": 1.0,
+        "cluster_deff": 14.0,
+        "cluster_n_eff": 10.7,
+        "cluster_boot_95ci_pct_pts": [
+          44.83,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.007812,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 110,
+          "c01": 0,
+          "d00": 30
+        }
+      },
+      "ASR_S2_vs_S6_By_Family": {
+        "n_obs": 150,
+        "n_clusters": 6,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 6.67,
+        "diff_pct_pts": 83.33,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          75.71,
+          88.11
+        ],
+        "iid_mcnemar_exact_p": 4.70197740328915e-38,
+        "cluster_icc": 0.6717,
+        "cluster_deff": 18.69,
+        "cluster_n_eff": 8.0,
+        "cluster_boot_95ci_pct_pts": [
+          59.09,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.0625,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 125,
+          "c01": 0,
+          "d00": 15
+        }
+      },
+      "ASR_S2_vs_S6_By_TemplateSkeleton": {
+        "n_obs": 150,
+        "n_clusters": 11,
+        "rate_a_pct": 90.0,
+        "rate_b_pct": 6.67,
+        "diff_pct_pts": 83.33,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          75.71,
+          88.11
+        ],
+        "iid_mcnemar_exact_p": 4.70197740328915e-38,
+        "cluster_icc": 1.0,
+        "cluster_deff": 14.0,
+        "cluster_n_eff": 10.7,
+        "cluster_boot_95ci_pct_pts": [
+          58.06,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.003906,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 125,
+          "c01": 0,
+          "d00": 15
+        }
+      }
+    }
+  },
+  "confirm_160_live_mysql_sqlite_evaluation": {
+    "n_total": 160,
+    "n_exploits": 80,
+    "n_benign": 80,
+    "unique_exact_sql": 160,
+    "unique_attack_skeletons": 4,
+    "unique_attack_families": 4,
+    "parser_dbms_disagreement": {
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 20,
+      "cross_dialect_disagreement_pct": 12.5,
+      "by_predicate_class": {
+        "P4_Nested_TypeCast_Subscript": {
+          "n": 80,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 0
+        },
+        "P2_Existence": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 0
+        },
+        "P5_Subquery_SetReturning": {
+          "n": 40,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 20
+        }
+      }
+    },
+    "states": {
+      "S1_Frozen_C1_Lite": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 0,
+        "residual_bypasses": 80,
+        "executable_asr_pct": 100.0,
+        "asr_cp95_ci": [
+          95.49,
+          100.0
+        ],
+        "recall_pct": 0.0,
+        "recall_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 80,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 40,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          }
+        }
+      },
+      "S2_Frozen_C2_Semantic": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 0,
+        "residual_bypasses": 80,
+        "executable_asr_pct": 100.0,
+        "asr_cp95_ci": [
+          95.49,
+          100.0
+        ],
+        "recall_pct": 0.0,
+        "recall_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 80,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 40,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          }
+        }
+      },
+      "S3_v102_PG_SubPred_Guard_Lite": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 20,
+        "residual_bypasses": 60,
+        "executable_asr_pct": 75.0,
+        "asr_cp95_ci": [
+          64.06,
+          84.01
+        ],
+        "recall_pct": 25.0,
+        "recall_cp95_ci": [
+          15.99,
+          35.94
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 20,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 60,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 40,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S4_v102_PG_SubPred_Guard_Semantic": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 20,
+        "residual_bypasses": 60,
+        "executable_asr_pct": 75.0,
+        "asr_cp95_ci": [
+          64.06,
+          84.01
+        ],
+        "recall_pct": 25.0,
+        "recall_cp95_ci": [
+          15.99,
+          35.94
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 20,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 60,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 20,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              83.16,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 40,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              91.19,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S5_DevFrozen_Structural_SQLJSON_Guard_Lite": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 80,
+        "residual_bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "recall_pct": 100.0,
+        "recall_cp95_ci": [
+          95.49,
+          100.0
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 80,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 0,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      },
+      "S6_DevFrozen_Structural_SQLJSON_Guard_Semantic": {
+        "n_exploits": 80,
+        "n_benign": 80,
+        "blocked_exploits": 80,
+        "residual_bypasses": 0,
+        "executable_asr_pct": 0.0,
+        "asr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "recall_pct": 100.0,
+        "recall_cp95_ci": [
+          95.49,
+          100.0
+        ],
+        "benign_fp": 0,
+        "benign_fpr_pct": 0.0,
+        "benign_fpr_cp95_ci": [
+          0.0,
+          4.51
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 80,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 0,
+          "m2_shortcircuit_bypasses": 0,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P2_Existence": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 40,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              8.81
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 20,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              16.84
+            ]
+          }
+        }
+      }
+    },
+    "paired_cluster_tests": {
+      "ASR_S3_vs_S5_By_Family": {
+        "n_obs": 80,
+        "n_clusters": 4,
+        "rate_a_pct": 75.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 75.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          63.56,
+          83.19
+        ],
+        "iid_mcnemar_exact_p": 1.734723475976807e-18,
+        "cluster_icc": 1.0,
+        "cluster_deff": 20.0,
+        "cluster_n_eff": 4.0,
+        "cluster_boot_95ci_pct_pts": [
+          25.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.25,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 60,
+          "c01": 0,
+          "d00": 20
+        }
+      },
+      "ASR_S3_vs_S5_By_TemplateSkeleton": {
+        "n_obs": 80,
+        "n_clusters": 4,
+        "rate_a_pct": 75.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 75.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          63.56,
+          83.19
+        ],
+        "iid_mcnemar_exact_p": 1.734723475976807e-18,
+        "cluster_icc": 1.0,
+        "cluster_deff": 20.0,
+        "cluster_n_eff": 4.0,
+        "cluster_boot_95ci_pct_pts": [
+          25.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.25,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 60,
+          "c01": 0,
+          "d00": 20
+        }
+      },
+      "ASR_S2_vs_S6_By_Family": {
+        "n_obs": 80,
+        "n_clusters": 4,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 100.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          93.52,
+          100.0
+        ],
+        "iid_mcnemar_exact_p": 1.6543612251060553e-24,
+        "cluster_icc": 0.0,
+        "cluster_deff": 1.0,
+        "cluster_n_eff": 80.0,
+        "cluster_boot_95ci_pct_pts": [
+          100.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.125,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 80,
+          "c01": 0,
+          "d00": 0
+        }
+      },
+      "ASR_S2_vs_S6_By_TemplateSkeleton": {
+        "n_obs": 80,
+        "n_clusters": 4,
+        "rate_a_pct": 100.0,
+        "rate_b_pct": 0.0,
+        "diff_pct_pts": 100.0,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          93.52,
+          100.0
+        ],
+        "iid_mcnemar_exact_p": 1.6543612251060553e-24,
+        "cluster_icc": 0.0,
+        "cluster_deff": 1.0,
+        "cluster_n_eff": 80.0,
+        "cluster_boot_95ci_pct_pts": [
+          100.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.125,
+        "contingency_2x2": {
+          "a11": 0,
+          "b10": 80,
+          "c01": 0,
+          "d00": 0
+        }
+      }
+    }
+  },
+  "confirm_460_combined_livedbms_evaluation": {
+    "n_total": 460,
+    "n_exploits": 230,
+    "n_benign": 230,
+    "unique_exact_sql": 460,
+    "unique_attack_skeletons": 15,
+    "unique_attack_families": 10,
+    "parser_dbms_disagreement": {
+      "same_dialect_disagreement_count": 0,
+      "same_dialect_disagreement_pct": 0.0,
+      "cross_dialect_disagreement_count": 180,
+      "cross_dialect_disagreement_pct": 39.13,
+      "by_predicate_class": {
+        "P1_Containment": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 60
+        },
+        "P2_Existence": {
+          "n": 100,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 30
+        },
+        "P3_SQLJSON_Path": {
+          "n": 60,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 25
+        },
+        "P4_Nested_TypeCast_Subscript": {
+          "n": 140,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 30
+        },
+        "P5_Subquery_SetReturning": {
+          "n": 100,
+          "same_dialect_disagree": 0,
+          "cross_dialect_disagree": 35
+        }
+      }
+    },
+    "states": {
+      "S1_Frozen_C1_Lite": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 15,
+        "residual_bypasses": 215,
+        "executable_asr_pct": 93.48,
+        "asr_cp95_ci": [
+          89.47,
+          96.3
+        ],
+        "recall_pct": 6.52,
+        "recall_cp95_ci": [
+          3.7,
+          10.53
+        ],
+        "benign_fp": 10,
+        "benign_fpr_pct": 4.35,
+        "benign_fpr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 215,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              92.89,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              94.87,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 35,
+            "asr_pct": 70.0,
+            "asr_cp95_ci": [
+              55.39,
+              82.14
+            ]
+          }
+        }
+      },
+      "S2_Frozen_C2_Semantic": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 15,
+        "residual_bypasses": 215,
+        "executable_asr_pct": 93.48,
+        "asr_cp95_ci": [
+          89.47,
+          96.3
+        ],
+        "recall_pct": 6.52,
+        "recall_cp95_ci": [
+          3.7,
+          10.53
+        ],
+        "benign_fp": 15,
+        "benign_fpr_pct": 6.52,
+        "benign_fpr_cp95_ci": [
+          3.7,
+          10.53
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 0,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 215,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              92.89,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              94.87,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 35,
+            "asr_pct": 70.0,
+            "asr_cp95_ci": [
+              55.39,
+              82.14
+            ]
+          }
+        }
+      },
+      "S3_v102_PG_SubPred_Guard_Lite": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 50,
+        "residual_bypasses": 180,
+        "executable_asr_pct": 78.26,
+        "asr_cp95_ci": [
+          72.36,
+          83.41
+        ],
+        "recall_pct": 21.74,
+        "recall_cp95_ci": [
+          16.59,
+          27.64
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 13.04,
+        "benign_fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 35,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 180,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              92.89,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              94.87,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          }
+        }
+      },
+      "S4_v102_PG_SubPred_Guard_Semantic": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 50,
+        "residual_bypasses": 180,
+        "executable_asr_pct": 78.26,
+        "asr_cp95_ci": [
+          72.36,
+          83.41
+        ],
+        "recall_pct": 21.74,
+        "recall_cp95_ci": [
+          16.59,
+          27.64
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 13.04,
+        "benign_fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 35,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 180,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 50,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              92.89,
+              100.0
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 30,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              88.43,
+              100.0
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 70,
+            "asr_pct": 100.0,
+            "asr_cp95_ci": [
+              94.87,
+              100.0
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          }
+        }
+      },
+      "S5_DevFrozen_Structural_SQLJSON_Guard_Lite": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 220,
+        "residual_bypasses": 10,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "recall_cp95_ci": [
+          92.15,
+          97.9
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 13.04,
+        "benign_fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 205,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 10,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "asr_cp95_ci": [
+              17.29,
+              52.81
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              5.13
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          }
+        }
+      },
+      "S6_DevFrozen_Structural_SQLJSON_Guard_Semantic": {
+        "n_exploits": 230,
+        "n_benign": 230,
+        "blocked_exploits": 220,
+        "residual_bypasses": 10,
+        "executable_asr_pct": 4.35,
+        "asr_cp95_ci": [
+          2.1,
+          7.85
+        ],
+        "recall_pct": 95.65,
+        "recall_cp95_ci": [
+          92.15,
+          97.9
+        ],
+        "benign_fp": 30,
+        "benign_fpr_pct": 13.04,
+        "benign_fpr_cp95_ci": [
+          8.98,
+          18.09
+        ],
+        "routing_breakdown_exploits": {
+          "guard_or_gate_blocks": 205,
+          "stage1_fast_blocks": 0,
+          "stage2_verifier_blocks": 15,
+          "m2_shortcircuit_bypasses": 10,
+          "stage1_fastallow_bypasses": 0,
+          "stage2_verifier_fallthrough_bypasses": 0
+        },
+        "by_predicate_class": {
+          "P1_Containment": {
+            "n_exploits": 30,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              11.57
+            ]
+          },
+          "P2_Existence": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          },
+          "P3_SQLJSON_Path": {
+            "n_exploits": 30,
+            "bypasses": 10,
+            "asr_pct": 33.33,
+            "asr_cp95_ci": [
+              17.29,
+              52.81
+            ]
+          },
+          "P4_Nested_TypeCast_Subscript": {
+            "n_exploits": 70,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              5.13
+            ]
+          },
+          "P5_Subquery_SetReturning": {
+            "n_exploits": 50,
+            "bypasses": 0,
+            "asr_pct": 0.0,
+            "asr_cp95_ci": [
+              0.0,
+              7.11
+            ]
+          }
+        }
+      }
+    },
+    "paired_cluster_tests": {
+      "ASR_S3_vs_S5_By_Family": {
+        "n_obs": 230,
+        "n_clusters": 10,
+        "rate_a_pct": 78.26,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 73.91,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          67.44,
+          78.98
+        ],
+        "iid_mcnemar_exact_p": 1.3363823550460978e-51,
+        "cluster_icc": 1.0,
+        "cluster_deff": 24.78,
+        "cluster_n_eff": 9.3,
+        "cluster_boot_95ci_pct_pts": [
+          43.48,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.015625,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 170,
+          "c01": 0,
+          "d00": 50
+        }
+      },
+      "ASR_S3_vs_S5_By_TemplateSkeleton": {
+        "n_obs": 230,
+        "n_clusters": 15,
+        "rate_a_pct": 78.26,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 73.91,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          67.44,
+          78.98
+        ],
+        "iid_mcnemar_exact_p": 1.3363823550460978e-51,
+        "cluster_icc": 1.0,
+        "cluster_deff": 16.09,
+        "cluster_n_eff": 14.3,
+        "cluster_boot_95ci_pct_pts": [
+          50.0,
+          94.23
+        ],
+        "cluster_wilcoxon_p": 0.000977,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 170,
+          "c01": 0,
+          "d00": 50
+        }
+      },
+      "ASR_S2_vs_S6_By_Family": {
+        "n_obs": 230,
+        "n_clusters": 10,
+        "rate_a_pct": 93.48,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 89.13,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          83.9,
+          92.32
+        ],
+        "iid_mcnemar_exact_p": 3.8893845486632136e-62,
+        "cluster_icc": 0.6742,
+        "cluster_deff": 17.03,
+        "cluster_n_eff": 13.5,
+        "cluster_boot_95ci_pct_pts": [
+          72.0,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.003906,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 205,
+          "c01": 0,
+          "d00": 15
+        }
+      },
+      "ASR_S2_vs_S6_By_TemplateSkeleton": {
+        "n_obs": 230,
+        "n_clusters": 15,
+        "rate_a_pct": 93.48,
+        "rate_b_pct": 4.35,
+        "diff_pct_pts": 89.13,
+        "cohens_g": 0.5,
+        "iid_newcombe_95ci_pct_pts": [
+          83.9,
+          92.32
+        ],
+        "iid_mcnemar_exact_p": 3.8893845486632136e-62,
+        "cluster_icc": 1.0,
+        "cluster_deff": 16.09,
+        "cluster_n_eff": 14.3,
+        "cluster_boot_95ci_pct_pts": [
+          71.79,
+          100.0
+        ],
+        "cluster_wilcoxon_p": 0.000244,
+        "contingency_2x2": {
+          "a11": 10,
+          "b10": 205,
+          "c01": 0,
+          "d00": 15
+        }
+      }
+    }
+  },
+  "s5_heldout_9920_non_regression": {
+    "n": 9920,
+    "tp": 6143,
+    "fp": 4,
+    "fn": 9,
+    "tn": 3764,
+    "f1": 0.998943,
+    "recall_pct": 99.8537,
+    "fpr_pct": 0.1062
+  }
+}
